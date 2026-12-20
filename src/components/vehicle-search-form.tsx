@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { CitySelect } from "@/components/city-select";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -145,7 +146,14 @@ export function VehicleSearchForm({
               {input("puissanceMax", "Puissance fiscale max (CV)")}
               {input("anneeMax", "Année max")}
               {input("kmMin", "Kilométrage min (km)")}
-              {input("ville", "Ville", "text", "Tunis…")}
+              <div className="grid min-w-0 gap-1.5">
+                <Label htmlFor={`${id}-ville`}>Ville</Label>
+                <CitySelect
+                  id={`${id}-ville`}
+                  name="ville"
+                  defaultValue={String(search["ville"] ?? "")}
+                />
+              </div>
               {input("anneeMin", "Année min")}
               {input("kmMax", "Kilométrage max (km)")}
             </>

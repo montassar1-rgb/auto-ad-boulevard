@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CitySelect } from "@/components/city-select";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -168,13 +169,7 @@ function DetailsForm({ profile }: { profile: Profile }) {
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="account-city">Ville</Label>
-          <Input
-            id="account-city"
-            name="city"
-            required
-            maxLength={60}
-            defaultValue={profile.city}
-          />
+          <CitySelect id="account-city" required defaultValue={profile.city} />
         </div>
       </div>
       <p className="text-sm text-muted-foreground">

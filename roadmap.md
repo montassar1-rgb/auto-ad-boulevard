@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Remplacer les champs ville par les 24 gouvernorats tunisiens dans les annonces, comptes et recherches ; sélection et effacement du filtre vérifiés sur ordinateur et téléphone.
+
 - [x] Modification de ses annonces par le vendeur (retour en attente de validation).
 - [x] Page « Mon compte » : nom et prénom, téléphone, ville, adresse e-mail et mot de passe.
 

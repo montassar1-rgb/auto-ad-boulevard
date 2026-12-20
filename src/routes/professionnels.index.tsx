@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { CitySelect } from "@/components/city-select";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { MapPin, Phone, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -66,11 +67,10 @@ function ProfessionalsPage() {
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="professional-city-search">Ville</Label>
-          <Input
+          <CitySelect
             id="professional-city-search"
             name="ville"
             defaultValue={search.ville ?? ""}
-            placeholder="Toutes les villes"
           />
         </div>
         <Button type="submit">Rechercher</Button>

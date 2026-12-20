@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CitySelect } from "@/components/city-select";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { SellerBadge } from "@/components/seller-badge";
@@ -281,13 +282,7 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="account-city">Ville</Label>
-                <Input
-                  id="account-city"
-                  name="city"
-                  required
-                  maxLength={60}
-                  defaultValue={editing.city}
-                />
+                <CitySelect id="account-city" required defaultValue={editing.city} />
               </div>
               <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setEditing(null)}>

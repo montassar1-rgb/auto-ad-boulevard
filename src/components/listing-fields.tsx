@@ -1,4 +1,5 @@
 import { BrandModelFields } from "@/components/brand-model-fields";
+import { CitySelect } from "@/components/city-select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -184,7 +185,7 @@ export function ContactFields({ city, phone }: { city: string; phone: string }) 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1.5">
           <Label htmlFor="city">Ville</Label>
-          <Input id="city" name="city" required maxLength={60} defaultValue={city} />
+          <CitySelect id="city" required defaultValue={city} />
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="phone">Téléphone (visible sur l'annonce)</Label>

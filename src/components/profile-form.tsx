@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CitySelect } from "@/components/city-select";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { User, Wrench } from "lucide-react";
 import { toast } from "sonner";
@@ -100,7 +101,7 @@ export function ProfileForm({ userId }: { userId: string }) {
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="profile-city">Ville</Label>
-          <Input id="profile-city" name="city" required maxLength={60} placeholder="Tunis" />
+          <CitySelect id="profile-city" required />
         </div>
       </div>
       {type === "garage" ? (
