@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Calendar, Car, Fuel, Gauge, MapPin, Phone, Settings2 } from "lucide-react";
+import { ListingStatusBadge } from "@/components/listing-status-badge";
 import { SimilarListings } from "@/components/similar-listings";
 import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
@@ -154,10 +155,8 @@ function ListingPage() {
 
         <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
-            {listing.status === "sold" ? (
-              <p className="mb-3 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold">
-                Vendue
-              </p>
+            {listing.status !== "active" ? (
+              <ListingStatusBadge status={listing.status} className="mb-3" />
             ) : null}
             <h1 className="text-2xl leading-tight font-bold">{listing.title}</h1>
             <p className="mt-1 text-sm text-muted-foreground">

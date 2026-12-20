@@ -288,6 +288,30 @@ export type Database = {
         }
         Relationships: []
       }
+      suspended_accounts: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "suspended_accounts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -312,6 +336,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_list_accounts: {
+        Args: { _search?: string; _type?: string }
+        Returns: {
+          account_type: string
+          city: string
+          created_at: string
+          display_name: string
+          email: string
+          id: string
+          listings_count: number
+          phone: string
+          suspended: boolean
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

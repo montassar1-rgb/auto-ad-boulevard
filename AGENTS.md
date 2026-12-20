@@ -37,3 +37,5 @@ use the editor.
 - Blog posts and new-car pages are public to read; only users with the `admin` role in `user_roles` (checked by `has_role` in RLS) can write them. Why: the site owner alone publishes this content.
 - All user-facing copy is in French.
 - New cars reference the protected dealerships directory by name; require an explicit dealership on insert and filter by the stored association, never infer it from the brand at read time. Why: a dealership's catalog must match the administrator's assignment.
+- A listing's status (pending, active, sold, rejected, suspended) is governed by the `set_listing_seller` trigger: sellers always insert as pending and may only switch active/sold; the admin role decides everything else. Why: nothing reaches the public without the owner's validation.
+- Account suspension lives in `suspended_accounts` (admin-only writes), never on `profiles`; admin account listing goes through the `admin_list_accounts` RPC. Why: users can edit their own profile row, and e-mails live outside the public tables.

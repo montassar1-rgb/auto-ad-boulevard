@@ -71,6 +71,20 @@
       "when": 1797792872634,
       "tag": "0009_new_car_dealership_assignment",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797795440695,
+      "tag": "0010_admin_listing_moderation_and_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797795721894,
+      "tag": "0011_suspended_account_listing_guards",
+      "breakpoints": true
     }
   ]
 }

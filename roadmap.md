@@ -1,5 +1,8 @@
 # Travail en cours
 
+- [x] Validation des annonces d’occasion par l’administrateur (en attente → en ligne ou refusée), modification et suppression.
+- [x] Gestion des comptes particuliers et professionnels : consultation, modification, suspension et réactivation.
+
 - [x] Renommer « Marques » en « Recherche par marque » dans le menu des voitures neuves.
 - [x] Ajouter « Recherche par concessionnaires » : liste Auto Plus Tunisie, recherche par nom ou marque et liens vers le catalogue.
 - [x] Remplacer les fiches externes par les voitures rattachées localement au concessionnaire et rendre son choix obligatoire à l’ajout.

@@ -11,9 +11,23 @@ import {
 import { OTHER, modelsForBrand } from "@/lib/vehicle-models";
 
 /** Brand and model fields of a form: the model list follows the chosen brand. */
-export function BrandModelFields({ idPrefix, brands }: { idPrefix: string; brands: string[] }) {
-  const [brand, setBrand] = useState("");
-  const [model, setModel] = useState("");
+export function BrandModelFields({
+  idPrefix,
+  brands,
+  defaultBrand = "",
+  defaultModel = "",
+}: {
+  idPrefix: string;
+  brands: string[];
+  defaultBrand?: string;
+  defaultModel?: string;
+}) {
+  const [brand, setBrand] = useState(defaultBrand);
+  const [model, setModel] = useState(() => {
+    const known = modelsForBrand(defaultBrand);
+    if (!defaultModel || known.length === 0) return "";
+    return known.includes(defaultModel) ? defaultModel : OTHER;
+  });
   const models = modelsForBrand(brand);
   const freeText = brand !== "" && (models.length === 0 || model === OTHER);
 
@@ -74,6 +88,7 @@ export function BrandModelFields({ idPrefix, brands }: { idPrefix: string; brand
             maxLength={60}
             aria-label={models.length > 0 ? "Précisez le modèle" : undefined}
             placeholder="Précisez le modèle"
+            defaultValue={brand === defaultBrand && model !== defaultModel ? defaultModel : ""}
           />
         ) : null}
       </div>

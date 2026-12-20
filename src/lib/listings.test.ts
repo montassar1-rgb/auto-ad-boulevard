@@ -7,6 +7,7 @@ import {
   parseListingSearch,
   profileFormSchema,
   rankSimilarListings,
+  sellerCanToggleSold,
   type Listing,
 } from "./listings";
 
@@ -25,6 +26,14 @@ const valid = {
 };
 
 describe("annonces", () => {
+  it("laisse le vendeur basculer seulement une annonce validée entre en ligne et vendue", () => {
+    expect(sellerCanToggleSold("active")).toBe(true);
+    expect(sellerCanToggleSold("sold")).toBe(true);
+    expect(sellerCanToggleSold("pending")).toBe(false);
+    expect(sellerCanToggleSold("rejected")).toBe(false);
+    expect(sellerCanToggleSold("suspended")).toBe(false);
+  });
+
   it("accepte une annonce complète", () => {
     expect(listingFormSchema.safeParse(valid).success).toBe(true);
   });

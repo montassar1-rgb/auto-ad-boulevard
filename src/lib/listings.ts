@@ -59,6 +59,19 @@ export const SELLER_TYPES: Option[] = [
   { value: "garage", label: "Professionnel" },
 ];
 
+export const LISTING_STATUSES: Option[] = [
+  { value: "pending", label: "En attente de validation" },
+  { value: "active", label: "En ligne" },
+  { value: "sold", label: "Vendue" },
+  { value: "rejected", label: "Refusée" },
+  { value: "suspended", label: "Suspendue" },
+];
+
+// A seller only switches a validated listing between online and sold; the administrator decides the rest.
+export function sellerCanToggleSold(status: string): boolean {
+  return status === "active" || status === "sold";
+}
+
 export function optionLabel(options: Option[], value: string): string {
   return options.find((o) => o.value === value)?.label ?? value;
 }

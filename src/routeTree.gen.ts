@@ -24,6 +24,7 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as NeufIndexRouteImport } from './routes/neuf.index'
 import { Route as NeufSlugRouteImport } from './routes/neuf.$slug'
 import { Route as NeufSlugVersionRouteImport } from './routes/neuf.$slug_.$version'
+import { Route as AuthenticatedAdminAnnoncesIdRouteImport } from './routes/_authenticated/admin_.annonces.$id'
 import { Route as AuthenticatedAdminVersionsCarIdRouteImport } from './routes/_authenticated/admin_.versions.$carId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -101,6 +102,12 @@ const NeufSlugVersionRoute = NeufSlugVersionRouteImport.update({
   path: '/neuf/$slug/$version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminAnnoncesIdRoute =
+  AuthenticatedAdminAnnoncesIdRouteImport.update({
+    id: '/admin_/annonces/$id',
+    path: '/admin/annonces/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminVersionsCarIdRoute =
   AuthenticatedAdminVersionsCarIdRouteImport.update({
     id: '/admin_/versions/$carId',
@@ -123,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/neuf/': typeof NeufIndexRoute
   '/neuf/$slug/$version': typeof NeufSlugVersionRoute
+  '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/admin/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
 }
 export interface FileRoutesByTo {
@@ -140,6 +148,7 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/neuf': typeof NeufIndexRoute
   '/neuf/$slug/$version': typeof NeufSlugVersionRoute
+  '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/admin/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
 }
 export interface FileRoutesById {
@@ -159,6 +168,7 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/neuf/': typeof NeufIndexRoute
   '/neuf/$slug_/$version': typeof NeufSlugVersionRoute
+  '/_authenticated/admin_/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/_authenticated/admin_/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
 }
 export interface FileRouteTypes {
@@ -178,6 +188,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/neuf/'
     | '/neuf/$slug/$version'
+    | '/admin/annonces/$id'
     | '/admin/versions/$carId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -195,6 +206,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/neuf'
     | '/neuf/$slug/$version'
+    | '/admin/annonces/$id'
     | '/admin/versions/$carId'
   id:
     | '__root__'
@@ -213,6 +225,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/neuf/'
     | '/neuf/$slug_/$version'
+    | '/_authenticated/admin_/annonces/$id'
     | '/_authenticated/admin_/versions/$carId'
   fileRoutesById: FileRoutesById
 }
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NeufSlugVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin_/annonces/$id': {
+      id: '/_authenticated/admin_/annonces/$id'
+      path: '/admin/annonces/$id'
+      fullPath: '/admin/annonces/$id'
+      preLoaderRoute: typeof AuthenticatedAdminAnnoncesIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin_/versions/$carId': {
       id: '/_authenticated/admin_/versions/$carId'
       path: '/admin/versions/$carId'
@@ -352,6 +372,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDeposerRoute: typeof AuthenticatedDeposerRoute
   AuthenticatedMesAnnoncesRoute: typeof AuthenticatedMesAnnoncesRoute
+  AuthenticatedAdminAnnoncesIdRoute: typeof AuthenticatedAdminAnnoncesIdRoute
   AuthenticatedAdminVersionsCarIdRoute: typeof AuthenticatedAdminVersionsCarIdRoute
 }
 
@@ -359,6 +380,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDeposerRoute: AuthenticatedDeposerRoute,
   AuthenticatedMesAnnoncesRoute: AuthenticatedMesAnnoncesRoute,
+  AuthenticatedAdminAnnoncesIdRoute: AuthenticatedAdminAnnoncesIdRoute,
   AuthenticatedAdminVersionsCarIdRoute: AuthenticatedAdminVersionsCarIdRoute,
 }
 

@@ -1,0 +1,196 @@
+import { BrandModelFields } from "@/components/brand-model-fields";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  BRANDS,
+  FUELS,
+  GEARBOXES,
+  LISTING_DEFAULTS,
+  MAX_LISTING_YEAR,
+  USED_BODY_TYPES,
+  VEHICLE_COLORS,
+  type Listing,
+} from "@/lib/listings";
+
+/** The vehicle part of a listing form; `defaults` prefills it when an existing listing is edited. */
+export function VehicleFields({ defaults: d }: { defaults?: Listing }) {
+  return (
+    <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
+      <h2 className="text-lg font-bold">Le véhicule</h2>
+      <div className="grid gap-1.5">
+        <Label htmlFor="title">Titre de l'annonce</Label>
+        <Input
+          id="title"
+          name="title"
+          required
+          minLength={5}
+          maxLength={100}
+          placeholder="Peugeot 208 Active, première main"
+          defaultValue={d?.title ?? ""}
+        />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <BrandModelFields
+          idPrefix=""
+          brands={BRANDS}
+          {...(d ? { defaultBrand: d.brand, defaultModel: d.model } : {})}
+        />
+        <div className="grid gap-1.5">
+          <Label htmlFor="year">Année</Label>
+          <Input
+            id="year"
+            name="year"
+            type="number"
+            required
+            min={1950}
+            max={MAX_LISTING_YEAR}
+            inputMode="numeric"
+            placeholder="2019"
+            defaultValue={d?.year ?? ""}
+          />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="mileage">Kilométrage (km)</Label>
+          <Input
+            id="mileage"
+            name="mileage"
+            type="number"
+            required
+            min={0}
+            inputMode="numeric"
+            placeholder="68000"
+            defaultValue={d?.mileage ?? ""}
+          />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="fuel">Carburant</Label>
+          <Select name="fuel" defaultValue={d?.fuel ?? LISTING_DEFAULTS.fuel}>
+            <SelectTrigger id="fuel" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {FUELS.map((f) => (
+                <SelectItem key={f.value} value={f.value}>
+                  {f.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="gearbox">Boîte de vitesses</Label>
+          <Select name="gearbox" defaultValue={d?.gearbox ?? LISTING_DEFAULTS.gearbox}>
+            <SelectTrigger id="gearbox" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {GEARBOXES.map((g) => (
+                <SelectItem key={g.value} value={g.value}>
+                  {g.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        {[
+          { name: "color", label: "Couleur du véhicule", options: VEHICLE_COLORS, value: d?.color },
+          {
+            name: "body_type",
+            label: "Type de carrosserie",
+            options: USED_BODY_TYPES,
+            value: d?.body_type,
+          },
+        ].map(({ name, label, options, value }) => (
+          <div key={name} className="grid gap-1.5">
+            <Label htmlFor={name}>{label}</Label>
+            <Select name={name} {...(value ? { defaultValue: value } : {})}>
+              <SelectTrigger id={name} className="w-full">
+                <SelectValue placeholder="Non renseigné" />
+              </SelectTrigger>
+              <SelectContent>
+                {options.map((o) => (
+                  <SelectItem key={o.value} value={o.value}>
+                    {o.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        ))}
+        {[
+          { name: "engine_cc", label: "Cylindrée (cm³)", max: 20000, value: d?.engine_cc },
+          { name: "fiscal_hp", label: "Puissance fiscale (CV)", max: 200, value: d?.fiscal_hp },
+        ].map(({ name, label, max, value }) => (
+          <div key={name} className="grid gap-1.5">
+            <Label htmlFor={name}>{label}</Label>
+            <Input
+              id={name}
+              name={name}
+              type="number"
+              min={1}
+              max={max}
+              step={1}
+              placeholder="Non renseigné"
+              defaultValue={value ?? ""}
+            />
+          </div>
+        ))}
+      </div>
+      <p className="text-sm text-muted-foreground">
+        La couleur, la carrosserie, la cylindrée et la puissance fiscale sont facultatives.
+        Renseignez-les pour faciliter la recherche.
+      </p>
+      <div className="grid gap-1.5">
+        <Label htmlFor="price">Prix (DT)</Label>
+        <Input
+          id="price"
+          name="price"
+          type="number"
+          required
+          min={1}
+          step={1}
+          inputMode="numeric"
+          placeholder="42500"
+          defaultValue={d?.price ?? ""}
+        />
+      </div>
+      <div className="grid gap-1.5">
+        <Label htmlFor="description">Description</Label>
+        <Textarea
+          id="description"
+          name="description"
+          rows={6}
+          maxLength={3000}
+          placeholder="État général, entretien, options, raison de la vente…"
+          defaultValue={d?.description ?? ""}
+        />
+      </div>
+    </section>
+  );
+}
+
+export function ContactFields({ city, phone }: { city: string; phone: string }) {
+  return (
+    <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
+      <h2 className="text-lg font-bold">Contact</h2>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-1.5">
+          <Label htmlFor="city">Ville</Label>
+          <Input id="city" name="city" required maxLength={60} defaultValue={city} />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="phone">Téléphone (visible sur l'annonce)</Label>
+          <Input id="phone" name="phone" type="tel" required maxLength={20} defaultValue={phone} />
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,306 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { SellerBadge } from "@/components/seller-badge";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
+import { SELLER_TYPES, firstError, formatDate, profileFormSchema } from "@/lib/listings";
+
+type Account = Database["public"]["Functions"]["admin_list_accounts"]["Returns"][number];
+
+/** The administrator's view of seller accounts: edit a profile, suspend or reactivate an account. */
+export function AccountsAdmin({ adminId }: { adminId: string }) {
+  const queryClient = useQueryClient();
+  const [search, setSearch] = useState("");
+  const [type, setType] = useState("all");
+  const [editing, setEditing] = useState<Account | null>(null);
+
+  const accounts = useQuery({
+    queryKey: ["admin", "accounts", search, type],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("admin_list_accounts", {
+        _search: search,
+        _type: type === "all" ? "" : type,
+      });
+      if (error) throw new Error(error.message);
+      return data;
+    },
+  });
+
+  async function refresh() {
+    await queryClient.invalidateQueries({ queryKey: ["admin"] });
+    await queryClient.invalidateQueries({ queryKey: ["listings"] });
+    await queryClient.invalidateQueries({ queryKey: ["profile"] });
+  }
+
+  const save = useMutation({
+    mutationFn: async (input: { id: string; form: FormData }) => {
+      const parsed = profileFormSchema.safeParse(Object.fromEntries(input.form));
+      if (!parsed.success) throw new Error(firstError(parsed.error));
+      const { data, error } = await supabase
+        .from("profiles")
+        .update(parsed.data)
+        .eq("id", input.id)
+        .select("id");
+      if (error || data.length === 0) throw new Error("L'enregistrement a échoué. Réessayez.");
+    },
+    onSuccess: async () => {
+      toast.success("Compte mis à jour.");
+      setEditing(null);
+      await refresh();
+    },
+    onError: (e) => toast.error(e.message),
+  });
+
+  const suspend = useMutation({
+    mutationFn: async (input: { id: string; suspended: boolean }) => {
+      const result = input.suspended
+        ? await supabase.from("suspended_accounts").insert({ user_id: input.id })
+        : await supabase.from("suspended_accounts").delete().eq("user_id", input.id);
+      if (result.error) throw new Error("La modification a échoué. Réessayez.");
+      return input.suspended;
+    },
+    onSuccess: async (suspended) => {
+      toast.success(suspended ? "Compte suspendu." : "Compte réactivé.");
+      await refresh();
+    },
+    onError: (e) => toast.error(e.message),
+  });
+
+  return (
+    <section>
+      <h2 className="text-xl font-bold">Comptes utilisateurs</h2>
+      <p className="text-sm text-muted-foreground">
+        Un compte suspendu ne peut plus publier et ses annonces en ligne sont masquées.
+      </p>
+      <form
+        className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem_auto] sm:items-end"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const value = String(new FormData(e.currentTarget).get("q") ?? "");
+          setSearch(value.replace(/[%_]/g, "").trim().slice(0, 60));
+        }}
+      >
+        <div className="grid gap-1.5">
+          <Label htmlFor="account-search">Nom, e-mail, téléphone ou ville</Label>
+          <Input id="account-search" name="q" type="search" maxLength={60} />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="account-type-filter">Type de compte</Label>
+          <Select value={type} onValueChange={setType}>
+            <SelectTrigger id="account-type-filter" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Tous les comptes</SelectItem>
+              {SELLER_TYPES.map((o) => (
+                <SelectItem key={o.value} value={o.value}>
+                  {o.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <Button type="submit" variant="outline">
+          Rechercher
+        </Button>
+      </form>
+
+      {accounts.isPending ? (
+        <p className="mt-4 text-muted-foreground">Chargement…</p>
+      ) : accounts.isError ? (
+        <p className="mt-4 text-muted-foreground">Les comptes n'ont pas pu être chargés.</p>
+      ) : accounts.data.length === 0 ? (
+        <p className="mt-4 text-muted-foreground">Aucun compte ne correspond.</p>
+      ) : (
+        <>
+          <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
+            {accounts.data.length} compte{accounts.data.length > 1 ? "s" : ""}
+            {accounts.data.length === 500 ? " (les 500 plus récents ; affinez la recherche)" : ""}
+          </p>
+          <ul className="mt-2 grid gap-2">
+            {accounts.data.map((a) => (
+              <li
+                key={a.id}
+                className="grid gap-3 rounded-xl border border-border bg-card px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="truncate font-semibold">{a.display_name}</span>
+                    <SellerBadge type={a.account_type} />
+                    {a.suspended ? (
+                      <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
+                        Suspendu
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="truncate text-sm text-muted-foreground">
+                    {a.email || "E-mail inconnu"} · {a.phone} · {a.city}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Inscrit le {formatDate(a.created_at)} · {a.listings_count} annonce
+                    {a.listings_count > 1 ? "s" : ""}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    aria-label={`Modifier le compte ${a.display_name}`}
+                    onClick={() => setEditing(a)}
+                  >
+                    Modifier
+                  </Button>
+                  {a.suspended ? (
+                    <Button
+                      size="sm"
+                      disabled={suspend.isPending}
+                      aria-label={`Réactiver le compte ${a.display_name}`}
+                      onClick={() => suspend.mutate({ id: a.id, suspended: false })}
+                    >
+                      Réactiver
+                    </Button>
+                  ) : a.id !== adminId ? (
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          aria-label={`Suspendre le compte ${a.display_name}`}
+                        >
+                          Suspendre
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Suspendre « {a.display_name} » ?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Ce compte ne pourra plus publier et ses annonces en ligne seront
+                            masquées. Vous pourrez le réactiver à tout moment.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Annuler</AlertDialogCancel>
+                          <AlertDialogAction
+                            onClick={() => suspend.mutate({ id: a.id, suspended: true })}
+                          >
+                            Suspendre
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <Dialog open={editing !== null} onOpenChange={(open) => (open ? null : setEditing(null))}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Modifier le compte</DialogTitle>
+            <DialogDescription>
+              {editing?.email || "Compte vendeur"} — le nom et le type sont repris sur ses annonces.
+            </DialogDescription>
+          </DialogHeader>
+          {editing ? (
+            <form
+              key={editing.id}
+              className="grid gap-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                save.mutate({ id: editing.id, form: new FormData(e.currentTarget) });
+              }}
+            >
+              <div className="grid gap-1.5">
+                <Label htmlFor="account-type">Type de compte</Label>
+                <Select name="account_type" defaultValue={editing.account_type}>
+                  <SelectTrigger id="account-type" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {SELLER_TYPES.map((o) => (
+                      <SelectItem key={o.value} value={o.value}>
+                        {o.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="account-name">Nom affiché</Label>
+                <Input
+                  id="account-name"
+                  name="display_name"
+                  required
+                  maxLength={80}
+                  defaultValue={editing.display_name}
+                />
+              </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="account-phone">Téléphone</Label>
+                <Input
+                  id="account-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  maxLength={20}
+                  defaultValue={editing.phone}
+                />
+              </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="account-city">Ville</Label>
+                <Input
+                  id="account-city"
+                  name="city"
+                  required
+                  maxLength={60}
+                  defaultValue={editing.city}
+                />
+              </div>
+              <DialogFooter>
+                <Button type="button" variant="outline" onClick={() => setEditing(null)}>
+                  Annuler
+                </Button>
+                <Button type="submit" disabled={save.isPending}>
+                  Enregistrer
+                </Button>
+              </DialogFooter>
+            </form>
+          ) : null}
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}

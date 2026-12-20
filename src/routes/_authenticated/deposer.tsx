@@ -3,31 +3,14 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ImagePlus, X } from "lucide-react";
 import { toast } from "sonner";
-import { BrandModelFields } from "@/components/brand-model-fields";
+import { ContactFields, VehicleFields } from "@/components/listing-fields";
 import { ProfileForm } from "@/components/profile-form";
 import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  BRANDS,
-  FUELS,
-  GEARBOXES,
-  VEHICLE_COLORS,
-  USED_BODY_TYPES,
   MAX_PHOTOS,
   MAX_PHOTO_BYTES,
-  MAX_LISTING_YEAR,
-  LISTING_DEFAULTS,
   firstError,
   listingFormSchema,
   type Profile,
@@ -71,10 +54,31 @@ function PostListingPage() {
     },
   });
 
+  const suspended = useQuery({
+    queryKey: ["suspended", user.id],
+    queryFn: async (): Promise<boolean> => {
+      const { data, error } = await supabase
+        .from("suspended_accounts")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      return data !== null;
+    },
+  });
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-3xl font-extrabold sm:text-4xl">Déposer une annonce</h1>
-      {profile.isPending ? (
+      {suspended.data ? (
+        <div className="mt-6 rounded-xl border border-border bg-card p-6">
+          <h2 className="text-lg font-bold">Compte suspendu</h2>
+          <p className="mt-2 text-muted-foreground">
+            Votre compte a été suspendu par l'administrateur du site. Vous ne pouvez plus publier
+            d'annonce et vos annonces en ligne sont masquées.
+          </p>
+        </div>
+      ) : profile.isPending ? (
         <p className="mt-6 text-muted-foreground">Chargement…</p>
       ) : profile.isError ? (
         <p className="mt-6 text-muted-foreground">
@@ -125,26 +129,21 @@ function ListingForm({ profile }: { profile: Profile }) {
       const parsed = listingFormSchema.safeParse(Object.fromEntries(form));
       if (!parsed.success) throw new Error(firstError(parsed.error));
       const images = await uploadListingPhotos(profile.id, files);
-      const { data, error } = await supabase
-        .from("listings")
-        .insert({
-          ...parsed.data,
-          images,
-          user_id: profile.id,
-          // The database replaces these two with the values of the seller's profile.
-          seller_type: profile.account_type,
-          seller_name: profile.display_name,
-        })
-        .select("id")
-        .single();
+      const { error } = await supabase.from("listings").insert({
+        ...parsed.data,
+        images,
+        user_id: profile.id,
+        // The database replaces these two with the values of the seller's profile.
+        seller_type: profile.account_type,
+        seller_name: profile.display_name,
+      });
       if (error) throw new Error("L'annonce n'a pas pu être publiée. Réessayez.");
-      return data.id;
     },
-    onSuccess: async (id) => {
+    onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["listings"] });
       await queryClient.invalidateQueries({ queryKey: ["my-listings"] });
-      toast.success("Votre annonce est en ligne.");
-      void navigate({ to: "/annonces/$id", params: { id } });
+      toast.success("Annonce envoyée. Elle sera visible dès sa validation par l'administrateur.");
+      void navigate({ to: "/mes-annonces" });
     },
     onError: (e) => toast.error(e.message),
   });
@@ -162,142 +161,7 @@ function ListingForm({ profile }: { profile: Profile }) {
         <span className="font-semibold text-foreground">{profile.display_name}</span>
       </p>
 
-      <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
-        <h2 className="text-lg font-bold">Le véhicule</h2>
-        <div className="grid gap-1.5">
-          <Label htmlFor="title">Titre de l'annonce</Label>
-          <Input
-            id="title"
-            name="title"
-            required
-            minLength={5}
-            maxLength={100}
-            placeholder="Peugeot 208 Active, première main"
-          />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <BrandModelFields idPrefix="" brands={BRANDS} />
-          <div className="grid gap-1.5">
-            <Label htmlFor="year">Année</Label>
-            <Input
-              id="year"
-              name="year"
-              type="number"
-              required
-              min={1950}
-              max={MAX_LISTING_YEAR}
-              inputMode="numeric"
-              placeholder="2019"
-            />
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor="mileage">Kilométrage (km)</Label>
-            <Input
-              id="mileage"
-              name="mileage"
-              type="number"
-              required
-              min={0}
-              inputMode="numeric"
-              placeholder="68000"
-            />
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor="fuel">Carburant</Label>
-            <Select name="fuel" defaultValue={LISTING_DEFAULTS.fuel}>
-              <SelectTrigger id="fuel" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {FUELS.map((f) => (
-                  <SelectItem key={f.value} value={f.value}>
-                    {f.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor="gearbox">Boîte de vitesses</Label>
-            <Select name="gearbox" defaultValue={LISTING_DEFAULTS.gearbox}>
-              <SelectTrigger id="gearbox" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {GEARBOXES.map((g) => (
-                  <SelectItem key={g.value} value={g.value}>
-                    {g.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          {[
-            { name: "color", label: "Couleur du véhicule", options: VEHICLE_COLORS },
-            { name: "body_type", label: "Type de carrosserie", options: USED_BODY_TYPES },
-          ].map(({ name, label, options }) => (
-            <div key={name} className="grid gap-1.5">
-              <Label htmlFor={name}>{label}</Label>
-              <Select name={name}>
-                <SelectTrigger id={name} className="w-full">
-                  <SelectValue placeholder="Non renseigné" />
-                </SelectTrigger>
-                <SelectContent>
-                  {options.map((o) => (
-                    <SelectItem key={o.value} value={o.value}>
-                      {o.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          ))}
-          {[
-            { name: "engine_cc", label: "Cylindrée (cm³)", max: 20000 },
-            { name: "fiscal_hp", label: "Puissance fiscale (CV)", max: 200 },
-          ].map(({ name, label, max }) => (
-            <div key={name} className="grid gap-1.5">
-              <Label htmlFor={name}>{label}</Label>
-              <Input
-                id={name}
-                name={name}
-                type="number"
-                min={1}
-                max={max}
-                step={1}
-                placeholder="Non renseigné"
-              />
-            </div>
-          ))}
-        </div>
-        <p className="text-sm text-muted-foreground">
-          La couleur, la carrosserie, la cylindrée et la puissance fiscale sont facultatives.
-          Renseignez-les pour faciliter la recherche.
-        </p>
-        <div className="grid gap-1.5">
-          <Label htmlFor="price">Prix (DT)</Label>
-          <Input
-            id="price"
-            name="price"
-            type="number"
-            required
-            min={1}
-            step={1}
-            inputMode="numeric"
-            placeholder="42500"
-          />
-        </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor="description">Description</Label>
-          <Textarea
-            id="description"
-            name="description"
-            rows={6}
-            maxLength={3000}
-            placeholder="État général, entretien, options, raison de la vente…"
-          />
-        </div>
-      </section>
+      <VehicleFields />
 
       <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
         <div>
@@ -340,29 +204,10 @@ function ListingForm({ profile }: { profile: Profile }) {
         </div>
       </section>
 
-      <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
-        <h2 className="text-lg font-bold">Contact</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="grid gap-1.5">
-            <Label htmlFor="city">Ville</Label>
-            <Input id="city" name="city" required maxLength={60} defaultValue={profile.city} />
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor="phone">Téléphone (visible sur l'annonce)</Label>
-            <Input
-              id="phone"
-              name="phone"
-              type="tel"
-              required
-              maxLength={20}
-              defaultValue={profile.phone}
-            />
-          </div>
-        </div>
-      </section>
+      <ContactFields city={profile.city} phone={profile.phone} />
 
       <Button type="submit" size="lg" variant="highlight" disabled={publish.isPending}>
-        {publish.isPending ? "Publication…" : "Publier l'annonce"}
+        {publish.isPending ? "Envoi…" : "Envoyer l'annonce pour validation"}
       </Button>
     </form>
   );

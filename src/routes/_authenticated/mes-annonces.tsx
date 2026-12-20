@@ -15,7 +15,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { formatDate, formatPrice, type Listing } from "@/lib/listings";
+import { ListingStatusBadge } from "@/components/listing-status-badge";
+import { formatDate, formatPrice, sellerCanToggleSold, type Listing } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
 
 export const Route = createFileRoute("/_authenticated/mes-annonces")({
@@ -56,6 +57,19 @@ function MyListingsPage() {
         .limit(200);
       if (error) throw new Error(error.message);
       return data;
+    },
+  });
+
+  const suspended = useQuery({
+    queryKey: ["suspended", user.id],
+    queryFn: async (): Promise<boolean> => {
+      const { data, error } = await supabase
+        .from("suspended_accounts")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      return data !== null;
     },
   });
 
@@ -136,15 +150,7 @@ function MyListingsPage() {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <span
-                    className={
-                      sold
-                        ? "rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground"
-                        : "rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground"
-                    }
-                  >
-                    {sold ? "Vendue" : "En ligne"}
-                  </span>
+                  <ListingStatusBadge status={l.status} />
                   <Link
                     to="/annonces/$id"
                     params={{ id: l.id }}
@@ -153,39 +159,58 @@ function MyListingsPage() {
                     {l.title}
                   </Link>
                   <p className="text-sm text-muted-foreground">
-                    {formatPrice(l.price)} · publiée le {formatDate(l.created_at)}
+                    {formatPrice(l.price)} · déposée le {formatDate(l.created_at)}
                   </p>
+                  {l.status === "pending" ? (
+                    <p className="text-sm text-muted-foreground">
+                      Elle sera visible sur le site dès sa validation par l'administrateur.
+                    </p>
+                  ) : l.status === "rejected" ? (
+                    <p className="text-sm text-muted-foreground">
+                      Cette annonce n'a pas été acceptée par l'administrateur.
+                    </p>
+                  ) : l.status === "suspended" ? (
+                    <p className="text-sm text-muted-foreground">
+                      Votre compte est suspendu : cette annonce est masquée.
+                    </p>
+                  ) : null}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={setStatus.isPending}
-                    onClick={() => setStatus.mutate({ id: l.id, status: sold ? "active" : "sold" })}
-                  >
-                    {sold ? "Remettre en ligne" : "Marquer vendue"}
-                  </Button>
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button variant="destructive" size="sm">
-                        Supprimer
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Supprimer cette annonce ?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          « {l.title} » sera définitivement retirée du site.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Annuler</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => remove.mutate(l.id)}>
+                  {sellerCanToggleSold(l.status) && !suspended.data ? (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={setStatus.isPending}
+                      onClick={() =>
+                        setStatus.mutate({ id: l.id, status: sold ? "active" : "sold" })
+                      }
+                    >
+                      {sold ? "Remettre en ligne" : "Marquer vendue"}
+                    </Button>
+                  ) : null}
+                  {suspended.data ? null : (
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="destructive" size="sm">
                           Supprimer
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Supprimer cette annonce ?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            « {l.title} » sera définitivement retirée du site.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Annuler</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => remove.mutate(l.id)}>
+                            Supprimer
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  )}
                 </div>
               </li>
             );

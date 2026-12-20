@@ -1,7 +1,9 @@
 import { BrandModelFields } from "@/components/brand-model-fields";
 import { DEALERS } from "@/lib/dealers";
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { AccountsAdmin } from "@/components/admin-accounts";
+import { ListingsAdmin } from "@/components/admin-listings";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { DeleteButton } from "@/components/delete-button";
@@ -40,15 +42,26 @@ import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos, uploadListingPhotos } from "@
 
 const TITLE = "Gestion du site — Sayara";
 
+const TABS = ["articles", "neuf", "annonces", "comptes"];
+
 export const Route = createFileRoute("/_authenticated/admin")({
+  validateSearch: (search: Record<string, unknown>): { onglet?: string } => {
+    const tab = search["onglet"];
+    return typeof tab === "string" && TABS.includes(tab) && tab !== "articles"
+      ? { onglet: tab }
+      : {};
+  },
   head: () => ({
     meta: [
       { title: TITLE },
-      { name: "description", content: "Publiez les articles du blog et les voitures neuves." },
+      {
+        name: "description",
+        content: "Gérez les articles, les voitures neuves, les annonces d'occasion et les comptes.",
+      },
       { property: "og:title", content: TITLE },
       {
         property: "og:description",
-        content: "Publiez les articles du blog et les voitures neuves.",
+        content: "Gérez les articles, les voitures neuves, les annonces d'occasion et les comptes.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -61,6 +74,8 @@ export const Route = createFileRoute("/_authenticated/admin")({
 function AdminPage() {
   const { user } = Route.useRouteContext();
   const admin = useQuery(isAdminQueryOptions(user.id));
+  const { onglet } = Route.useSearch();
+  const navigate = useNavigate();
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
@@ -82,11 +97,25 @@ function AdminPage() {
           </Button>
         </div>
       ) : (
-        <Tabs defaultValue="articles" className="mt-6">
-          <TabsList>
+        <Tabs
+          value={onglet ?? "articles"}
+          onValueChange={(tab) =>
+            void navigate({ to: "/admin", search: tab === "articles" ? {} : { onglet: tab } })
+          }
+          className="mt-6"
+        >
+          <TabsList className="h-auto flex-wrap justify-start">
             <TabsTrigger value="articles">Articles du blog</TabsTrigger>
             <TabsTrigger value="neuf">Voitures neuves</TabsTrigger>
+            <TabsTrigger value="annonces">Annonces d'occasion</TabsTrigger>
+            <TabsTrigger value="comptes">Comptes</TabsTrigger>
           </TabsList>
+          <TabsContent value="annonces" className="mt-6">
+            <ListingsAdmin />
+          </TabsContent>
+          <TabsContent value="comptes" className="mt-6">
+            <AccountsAdmin adminId={user.id} />
+          </TabsContent>
           <TabsContent value="articles" className="mt-6">
             <PostsAdmin userId={user.id} />
           </TabsContent>
