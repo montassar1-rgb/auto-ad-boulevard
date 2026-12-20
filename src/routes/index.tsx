@@ -1,23 +1,209 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowRight, Search, User, Wrench } from "lucide-react";
+import heroAsset from "@/assets/cars/hero.jpg.asset.json";
+import { ListingCard } from "@/components/listing-card";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { BRANDS, latestListingsQueryOptions, type ListingSearch } from "@/lib/listings";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Karhba — Annonces auto entre particuliers et garages";
+const DESCRIPTION =
+  "Trouvez votre prochaine voiture d'occasion ou vendez la vôtre : annonces publiées par des particuliers et des garages professionnels.";
+
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(latestListingsQueryOptions),
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
+  errorComponent: () => (
+    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">
+      Les annonces n'ont pas pu être chargées. Rechargez la page pour réessayer.
+    </p>
+  ),
+  notFoundComponent: () => (
+    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page introuvable.</p>
+  ),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { data: listings } = useSuspenseQuery(latestListingsQueryOptions);
+  const navigate = useNavigate();
+  const [marque, setMarque] = useState("tous");
+  const [vendeur, setVendeur] = useState("tous");
+
+  function handleSearch(event: React.FormEvent) {
+    event.preventDefault();
+    const search: ListingSearch = {};
+    if (marque !== "tous") search.marque = marque;
+    if (vendeur !== "tous") search.vendeur = vendeur;
+    void navigate({ to: "/annonces", search });
+  }
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <>
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-14 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
+        <div>
+          <p className="mb-4 inline-flex rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground">
+            Particuliers & garages, au même endroit
+          </p>
+          <h1 className="text-4xl leading-[1.05] font-extrabold text-balance sm:text-5xl lg:text-6xl">
+            La bonne voiture, <span className="text-primary">au bon vendeur.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+            Parcourez les annonces de voitures d'occasion publiées par des particuliers et des
+            garages professionnels, ou déposez la vôtre en quelques minutes.
+          </p>
+
+          <form
+            onSubmit={handleSearch}
+            className="mt-8 grid gap-3 rounded-2xl border border-border bg-card p-4 shadow-card sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+          >
+            <div className="grid gap-1.5">
+              <Label htmlFor="home-marque">Marque</Label>
+              <Select value={marque} onValueChange={setMarque}>
+                <SelectTrigger id="home-marque" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="tous">Toutes les marques</SelectItem>
+                  {BRANDS.map((b) => (
+                    <SelectItem key={b} value={b}>
+                      {b}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid gap-1.5">
+              <Label htmlFor="home-vendeur">Vendeur</Label>
+              <Select value={vendeur} onValueChange={setVendeur}>
+                <SelectTrigger id="home-vendeur" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="tous">Tous les vendeurs</SelectItem>
+                  <SelectItem value="particulier">Particuliers</SelectItem>
+                  <SelectItem value="garage">Garages</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <Button type="submit" size="lg" className="px-6">
+              <Search /> Rechercher
+            </Button>
+          </form>
+        </div>
+
+        <div className="relative">
+          <img
+            src={heroAsset.url}
+            alt="Citadine bleue garée dans une ruelle ensoleillée du bord de mer"
+            width={1200}
+            height={900}
+            fetchPriority="high"
+            className="aspect-[4/3] w-full rounded-3xl object-cover shadow-card"
+          />
+          <div className="absolute -bottom-5 left-5 rounded-2xl bg-highlight px-5 py-3 text-highlight-foreground shadow-card">
+            <p className="font-display text-2xl leading-none font-extrabold">Gratuit</p>
+            <p className="text-sm font-medium">pour déposer une annonce</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-2">
+        <SellerIntro
+          icon={<User className="size-5" aria-hidden="true" />}
+          title="Vous êtes un particulier"
+          text="Vendez votre voiture directement à un acheteur : photos, prix, description, et vos coordonnées pour être contacté."
+          vendeur="particulier"
+          cta="Voir les annonces de particuliers"
+        />
+        <SellerIntro
+          icon={<Wrench className="size-5" aria-hidden="true" />}
+          title="Vous êtes un garage"
+          text="Présentez votre stock sous le nom de votre garage. Vos annonces portent le badge « Garage » pour rassurer les acheteurs."
+          vendeur="garage"
+          cta="Voir les annonces de garages"
+        />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-16">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <h2 className="text-2xl font-bold sm:text-3xl">Dernières annonces</h2>
+          <Link
+            to="/annonces"
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          >
+            Tout voir <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        {listings.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-border p-10 text-center text-muted-foreground">
+            Aucune annonce pour le moment. Soyez le premier à en déposer une.
+          </p>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {listings.map((l) => (
+              <ListingCard key={l.id} listing={l} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-16">
+        <div className="flex flex-col items-start gap-5 rounded-3xl bg-primary p-8 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div>
+            <h2 className="text-2xl font-bold sm:text-3xl">Une voiture à vendre ?</h2>
+            <p className="mt-2 max-w-lg text-primary-foreground/80">
+              Créez votre compte particulier ou garage et publiez votre annonce gratuitement.
+            </p>
+          </div>
+          <Button asChild variant="highlight" size="lg">
+            <Link to="/deposer">Déposer une annonce</Link>
+          </Button>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function SellerIntro(props: {
+  icon: React.ReactNode;
+  title: string;
+  text: string;
+  vendeur: string;
+  cta: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-6">
+      <div className="mb-3 inline-flex size-10 items-center justify-center rounded-full bg-accent text-accent-foreground">
+        {props.icon}
+      </div>
+      <h2 className="text-xl font-bold">{props.title}</h2>
+      <p className="mt-2 text-muted-foreground">{props.text}</p>
+      <Link
+        to="/annonces"
+        search={{ vendeur: props.vendeur }}
+        className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+      >
+        {props.cta} <ArrowRight className="size-4" aria-hidden="true" />
+      </Link>
     </div>
   );
 }

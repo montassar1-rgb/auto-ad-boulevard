@@ -1,0 +1,108 @@
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { User, Wrench } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { supabase } from "@/integrations/supabase/client";
+import { firstError, profileFormSchema } from "@/lib/listings";
+
+const TYPES = [
+  {
+    value: "particulier",
+    label: "Particulier",
+    text: "Je vends ma propre voiture.",
+    icon: User,
+  },
+  {
+    value: "garage",
+    label: "Garage",
+    text: "Je suis un professionnel et je vends plusieurs véhicules.",
+    icon: Wrench,
+  },
+];
+
+export function ProfileForm({ userId }: { userId: string }) {
+  const queryClient = useQueryClient();
+  const [type, setType] = useState("particulier");
+
+  const save = useMutation({
+    mutationFn: async (form: FormData) => {
+      const parsed = profileFormSchema.safeParse(Object.fromEntries(form));
+      if (!parsed.success) throw new Error(firstError(parsed.error));
+      const { error } = await supabase.from("profiles").insert({ id: userId, ...parsed.data });
+      if (error) throw new Error("Votre profil n'a pas pu être enregistré. Réessayez.");
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["profile", userId] }),
+    onError: (e) => toast.error(e.message),
+  });
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        save.mutate(new FormData(e.currentTarget));
+      }}
+      className="grid gap-5 rounded-2xl border border-border bg-card p-6 shadow-card"
+    >
+      <fieldset>
+        <legend className="mb-2 text-sm font-medium">Vous êtes…</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {TYPES.map((t) => (
+            <label
+              key={t.value}
+              className="flex cursor-pointer gap-3 rounded-xl border-2 border-border p-4 transition-colors has-checked:border-primary has-checked:bg-accent"
+            >
+              <input
+                type="radio"
+                name="account_type"
+                value={t.value}
+                checked={type === t.value}
+                onChange={() => setType(t.value)}
+                className="sr-only"
+              />
+              <t.icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+              <span>
+                <span className="block font-semibold">{t.label}</span>
+                <span className="block text-sm text-muted-foreground">{t.text}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="grid gap-1.5">
+        <Label htmlFor="display_name">
+          {type === "garage" ? "Nom du garage" : "Votre nom (affiché sur vos annonces)"}
+        </Label>
+        <Input
+          id="display_name"
+          name="display_name"
+          required
+          maxLength={80}
+          placeholder={type === "garage" ? "Garage du Centre" : "Sami B."}
+        />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-1.5">
+          <Label htmlFor="profile-phone">Téléphone</Label>
+          <Input
+            id="profile-phone"
+            name="phone"
+            type="tel"
+            required
+            maxLength={20}
+            placeholder="+216 20 000 000"
+          />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="profile-city">Ville</Label>
+          <Input id="profile-city" name="city" required maxLength={60} placeholder="Tunis" />
+        </div>
+      </div>
+      <Button type="submit" size="lg" disabled={save.isPending}>
+        Continuer
+      </Button>
+    </form>
+  );
+}

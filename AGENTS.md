@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Listings, profiles and photos are read and written from the browser Supabase client under RLS; no server functions. Why: every rule is enforced in the database, so one path stays simple.
+- A listing's seller type and name are set by a database trigger from the seller's profile, never trusted from the client. Why: a private seller must not pass as a garage.
+- Listing photos live in the private `listing-photos` bucket and listings store long-lived signed URLs. Why: the workspace blocks public buckets.
+- All user-facing copy is in French.

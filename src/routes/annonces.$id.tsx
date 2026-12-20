@@ -1,0 +1,182 @@
+import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowLeft, Calendar, Car, Fuel, Gauge, MapPin, Phone, Settings2 } from "lucide-react";
+import { SellerBadge } from "@/components/seller-badge";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import {
+  FUELS,
+  GEARBOXES,
+  formatDate,
+  formatKm,
+  formatPrice,
+  listingQueryOptions,
+  optionLabel,
+} from "@/lib/listings";
+
+export const Route = createFileRoute("/annonces/$id")({
+  loader: ({ context, params }) =>
+    context.queryClient.ensureQueryData(listingQueryOptions(params.id)),
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return {
+        meta: [{ title: "Annonce — Karhba" }, { name: "robots", content: "noindex" }],
+      };
+    }
+    const title = `${loaderData.title} — ${formatPrice(loaderData.price)} | Karhba`;
+    const description = `${loaderData.brand} ${loaderData.model} ${loaderData.year}, ${formatKm(loaderData.mileage)}, à ${loaderData.city}. Vendu par ${loaderData.seller_name}.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
+  component: ListingPage,
+  errorComponent: () => (
+    <Missing text="Cette annonce n'a pas pu être chargée. Rechargez la page pour réessayer." />
+  ),
+  notFoundComponent: () => <Missing text="Cette annonce n'existe pas ou n'est plus en ligne." />,
+});
+
+function Missing({ text }: { text: string }) {
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-20 text-center">
+      <h1 className="text-2xl font-bold">Annonce introuvable</h1>
+      <p className="mt-2 text-muted-foreground">{text}</p>
+      <Button asChild className="mt-6">
+        <Link to="/annonces">Voir toutes les annonces</Link>
+      </Button>
+    </div>
+  );
+}
+
+function ListingPage() {
+  const { id } = Route.useParams();
+  const { data: listing } = useSuspenseQuery(listingQueryOptions(id));
+  const [current, setCurrent] = useState(0);
+  const [showPhone, setShowPhone] = useState(false);
+  const image = listing.images[current] ?? listing.images[0];
+  const garage = listing.seller_type === "garage";
+
+  const specs = [
+    { icon: Calendar, label: "Année", value: String(listing.year) },
+    { icon: Gauge, label: "Kilométrage", value: formatKm(listing.mileage) },
+    { icon: Fuel, label: "Carburant", value: optionLabel(FUELS, listing.fuel) },
+    { icon: Settings2, label: "Boîte", value: optionLabel(GEARBOXES, listing.gearbox) },
+  ];
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-6">
+      <Link
+        to="/annonces"
+        className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" /> Retour aux annonces
+      </Link>
+
+      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+            {image ? (
+              <img
+                src={image}
+                alt={listing.title}
+                fetchPriority="high"
+                className="size-full object-cover"
+              />
+            ) : (
+              <div className="flex size-full items-center justify-center text-muted-foreground">
+                <Car className="size-16" aria-hidden="true" />
+              </div>
+            )}
+          </div>
+          {listing.images.length > 1 ? (
+            <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+              {listing.images.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setCurrent(i)}
+                  aria-label={`Photo ${i + 1}`}
+                  aria-pressed={i === current}
+                  className={cn(
+                    "size-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2",
+                    i === current ? "border-primary" : "border-transparent opacity-70",
+                  )}
+                >
+                  <img src={src} alt="" loading="lazy" className="size-full object-cover" />
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {specs.map((s) => (
+              <div key={s.label} className="rounded-xl border border-border bg-card p-4">
+                <s.icon className="size-5 text-primary" aria-hidden="true" />
+                <p className="mt-2 text-xs text-muted-foreground">{s.label}</p>
+                <p className="font-semibold">{s.value}</p>
+              </div>
+            ))}
+          </div>
+
+          <h2 className="mt-8 text-xl font-bold">Description</h2>
+          <p className="mt-3 leading-relaxed whitespace-pre-line text-muted-foreground">
+            {listing.description || "Le vendeur n'a pas ajouté de description."}
+          </p>
+        </div>
+
+        <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+            {listing.status === "sold" ? (
+              <p className="mb-3 inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold">
+                Vendue
+              </p>
+            ) : null}
+            <h1 className="text-2xl leading-tight font-bold">{listing.title}</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {listing.brand} {listing.model}
+            </p>
+            <p className="mt-4 font-display text-4xl font-extrabold text-primary">
+              {formatPrice(listing.price)}
+            </p>
+            <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
+              <MapPin className="size-4" aria-hidden="true" /> {listing.city} · publiée le{" "}
+              {formatDate(listing.created_at)}
+            </p>
+
+            <div className="mt-6 border-t border-border pt-5">
+              <SellerBadge type={listing.seller_type} />
+              <p className="mt-2 text-lg font-semibold">{listing.seller_name}</p>
+              <p className="text-sm text-muted-foreground">
+                {garage ? "Vendeur professionnel" : "Vente entre particuliers"}
+              </p>
+              {showPhone ? (
+                <Button asChild size="lg" className="mt-4 w-full">
+                  <a href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}>
+                    <Phone /> {listing.phone}
+                  </a>
+                </Button>
+              ) : (
+                <Button
+                  size="lg"
+                  variant="highlight"
+                  className="mt-4 w-full"
+                  onClick={() => setShowPhone(true)}
+                >
+                  <Phone /> Afficher le numéro
+                </Button>
+              )}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
