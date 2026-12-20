@@ -14,6 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
+      blog_posts: {
+        Row: {
+          author_id: string | null
+          category: string
+          content: string
+          cover_url: string
+          excerpt: string
+          id: string
+          published_at: string
+          slug: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          category: string
+          content: string
+          cover_url?: string
+          excerpt: string
+          id?: string
+          published_at?: string
+          slug: string
+          title: string
+        }
+        Update: {
+          author_id?: string | null
+          category?: string
+          content?: string
+          cover_url?: string
+          excerpt?: string
+          id?: string
+          published_at?: string
+          slug?: string
+          title?: string
+        }
+        Relationships: []
+      }
       listings: {
         Row: {
           brand: string
@@ -78,6 +115,58 @@ export type Database = {
         }
         Relationships: []
       }
+      new_cars: {
+        Row: {
+          body_type: string
+          brand: string
+          created_at: string
+          description: string
+          engine: string
+          fuel: string
+          gearbox: string
+          id: string
+          image_url: string
+          model: string
+          power_hp: number | null
+          price_from: number
+          slug: string
+          versions: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          body_type: string
+          brand: string
+          created_at?: string
+          description?: string
+          engine?: string
+          fuel: string
+          gearbox: string
+          id?: string
+          image_url?: string
+          model: string
+          power_hp?: number | null
+          price_from: number
+          slug: string
+          versions?: NonNullable<Json>
+        }
+        Update: {
+          body_type?: string
+          brand?: string
+          created_at?: string
+          description?: string
+          engine?: string
+          fuel?: string
+          gearbox?: string
+          id?: string
+          image_url?: string
+          model?: string
+          power_hp?: number | null
+          price_from?: number
+          slug?: string
+          versions?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           account_type: string
@@ -106,15 +195,40 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -241,6 +355,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

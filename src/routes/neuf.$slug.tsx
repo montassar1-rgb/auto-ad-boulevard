@@ -1,0 +1,159 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowLeft, ArrowRight, Car } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { BODY_TYPES, newCarQueryOptions, readVersions } from "@/lib/catalog";
+import { BRANDS, FUELS, GEARBOXES, formatPrice, optionLabel } from "@/lib/listings";
+
+export const Route = createFileRoute("/neuf/$slug")({
+  loader: ({ context, params }) =>
+    context.queryClient.ensureQueryData(newCarQueryOptions(params.slug)),
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return {
+        meta: [{ title: "Voiture neuve — Karhba" }, { name: "robots", content: "noindex" }],
+      };
+    }
+    const name = `${loaderData.brand} ${loaderData.model}`;
+    const title = `${name} neuve : prix à partir de ${formatPrice(loaderData.price_from)} | Karhba`;
+    const description = `Prix, motorisation et versions de la ${name} neuve, à partir de ${formatPrice(loaderData.price_from)}.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(loaderData.image_url.startsWith("https://")
+          ? [
+              { property: "og:image", content: loaderData.image_url },
+              { name: "twitter:image", content: loaderData.image_url },
+            ]
+          : []),
+      ],
+    };
+  },
+  component: NewCarPage,
+  errorComponent: () => (
+    <Missing text="Cette fiche n'a pas pu être chargée. Rechargez la page pour réessayer." />
+  ),
+  notFoundComponent: () => <Missing text="Ce modèle n'est pas ou plus au catalogue." />,
+});
+
+function Missing({ text }: { text: string }) {
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-20 text-center">
+      <h1 className="text-2xl font-bold">Modèle introuvable</h1>
+      <p className="mt-2 text-muted-foreground">{text}</p>
+      <Button asChild className="mt-6">
+        <Link to="/neuf">Voir les voitures neuves</Link>
+      </Button>
+    </div>
+  );
+}
+
+function NewCarPage() {
+  const { slug } = Route.useParams();
+  const { data: car } = useSuspenseQuery(newCarQueryOptions(slug));
+  const name = `${car.brand} ${car.model}`;
+  const versions = readVersions(car.versions);
+
+  const specs = [
+    { label: "Catégorie", value: optionLabel(BODY_TYPES, car.body_type) },
+    { label: "Carburant", value: optionLabel(FUELS, car.fuel) },
+    { label: "Boîte", value: optionLabel(GEARBOXES, car.gearbox) },
+    ...(car.engine ? [{ label: "Moteur", value: car.engine }] : []),
+    ...(car.power_hp ? [{ label: "Puissance", value: `${car.power_hp} ch` }] : []),
+  ];
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-6">
+      <Link
+        to="/neuf"
+        className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" /> Toutes les voitures neuves
+      </Link>
+
+      <div className="mt-4 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
+        <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+          {car.image_url ? (
+            <img
+              src={car.image_url}
+              alt={name}
+              fetchPriority="high"
+              className="size-full object-cover"
+            />
+          ) : (
+            <div className="flex size-full items-center justify-center text-muted-foreground">
+              <Car className="size-14" aria-hidden="true" />
+            </div>
+          )}
+        </div>
+
+        <div>
+          <span className="inline-flex rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground">
+            Neuf
+          </span>
+          <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">{name}</h1>
+          <p className="mt-3 text-muted-foreground">
+            à partir de{" "}
+            <span className="font-display text-3xl font-extrabold text-primary">
+              {formatPrice(car.price_from)}
+            </span>
+          </p>
+
+          <dl className="mt-6 grid grid-cols-2 gap-3">
+            {specs.map((s) => (
+              <div key={s.label} className="rounded-xl border border-border bg-card p-3">
+                <dt className="text-xs text-muted-foreground">{s.label}</dt>
+                <dd className="font-semibold">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {BRANDS.includes(car.brand) ? (
+            <Link
+              to="/annonces"
+              search={{ marque: car.brand }}
+              className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            >
+              Voir les {car.brand} d'occasion <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          ) : null}
+        </div>
+      </div>
+
+      {car.description ? (
+        <section className="mt-10 max-w-3xl">
+          <h2 className="text-xl font-bold">Présentation</h2>
+          <p className="mt-3 leading-relaxed whitespace-pre-line text-muted-foreground">
+            {car.description}
+          </p>
+        </section>
+      ) : null}
+
+      {versions.length > 0 ? (
+        <section className="mt-10 max-w-3xl">
+          <h2 className="text-xl font-bold">Versions et prix</h2>
+          <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
+            {versions.map((v) => (
+              <li
+                key={`${v.name}-${v.price}`}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3"
+              >
+                <span className="min-w-0 font-medium">{v.name}</span>
+                <span className="font-display font-bold text-primary">{formatPrice(v.price)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <p className="mt-8 text-sm text-muted-foreground">
+        Prix indicatifs, à confirmer auprès du concessionnaire.
+      </p>
+    </div>
+  );
+}

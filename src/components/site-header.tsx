@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, Plus, Rows3, UserRound } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { LogOut, Plus, Rows3, Settings, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,6 +12,25 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { isAdminQueryOptions } from "@/lib/catalog";
+
+const navLink = "text-sm font-medium text-muted-foreground hover:text-foreground";
+
+function NavLinks() {
+  return (
+    <>
+      <Link to="/annonces" className={navLink} activeProps={{ className: "text-foreground" }}>
+        Occasion
+      </Link>
+      <Link to="/neuf" className={navLink} activeProps={{ className: "text-foreground" }}>
+        Neuf
+      </Link>
+      <Link to="/blog" className={navLink} activeProps={{ className: "text-foreground" }}>
+        Blog
+      </Link>
+    </>
+  );
+}
 
 export function LogoMark() {
   return (
@@ -33,6 +52,7 @@ export function SiteHeader() {
   const { user, loading } = useAuth();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const admin = useQuery({ ...isAdminQueryOptions(user?.id ?? ""), enabled: user !== null });
 
   async function handleSignOut() {
     await queryClient.cancelQueries();
@@ -48,14 +68,8 @@ export function SiteHeader() {
           <LogoMark />
           <span className="font-display text-xl font-extrabold tracking-tight">Karhba</span>
         </Link>
-        <nav className="ml-4 hidden sm:block">
-          <Link
-            to="/annonces"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground"
-            activeProps={{ className: "text-foreground" }}
-          >
-            Annonces
-          </Link>
+        <nav className="ml-4 hidden items-center gap-5 sm:flex" aria-label="Rubriques">
+          <NavLinks />
         </nav>
         <div className="ml-auto flex items-center gap-2">
           {loading ? null : user ? (
@@ -75,6 +89,13 @@ export function SiteHeader() {
                     <Rows3 /> Mes annonces
                   </Link>
                 </DropdownMenuItem>
+                {admin.data ? (
+                  <DropdownMenuItem asChild>
+                    <Link to="/admin">
+                      <Settings /> Gestion du site
+                    </Link>
+                  </DropdownMenuItem>
+                ) : null}
                 <DropdownMenuItem onSelect={() => void handleSignOut()}>
                   <LogOut /> Se déconnecter
                 </DropdownMenuItem>
@@ -93,6 +114,12 @@ export function SiteHeader() {
           </Button>
         </div>
       </div>
+      <nav
+        className="flex items-center justify-center gap-8 border-t border-border py-2.5 sm:hidden"
+        aria-label="Rubriques"
+      >
+        <NavLinks />
+      </nav>
     </header>
   );
 }

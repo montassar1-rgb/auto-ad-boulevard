@@ -1,0 +1,102 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { BLOG_CATEGORIES, blogPostQueryOptions } from "@/lib/catalog";
+import { formatDate, optionLabel } from "@/lib/listings";
+
+export const Route = createFileRoute("/blog/$slug")({
+  loader: ({ context, params }) =>
+    context.queryClient.ensureQueryData(blogPostQueryOptions(params.slug)),
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return { meta: [{ title: "Article — Karhba" }, { name: "robots", content: "noindex" }] };
+    }
+    const title = `${loaderData.title} | Karhba`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: loaderData.excerpt },
+        { property: "og:title", content: title },
+        { property: "og:description", content: loaderData.excerpt },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(loaderData.cover_url.startsWith("https://")
+          ? [
+              { property: "og:image", content: loaderData.cover_url },
+              { name: "twitter:image", content: loaderData.cover_url },
+            ]
+          : []),
+      ],
+    };
+  },
+  component: PostPage,
+  errorComponent: () => (
+    <Missing text="Cet article n'a pas pu être chargé. Rechargez la page pour réessayer." />
+  ),
+  notFoundComponent: () => <Missing text="Cet article n'existe pas ou a été retiré." />,
+});
+
+function Missing({ text }: { text: string }) {
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-20 text-center">
+      <h1 className="text-2xl font-bold">Article introuvable</h1>
+      <p className="mt-2 text-muted-foreground">{text}</p>
+      <Button asChild className="mt-6">
+        <Link to="/blog">Voir tous les articles</Link>
+      </Button>
+    </div>
+  );
+}
+
+function PostPage() {
+  const { slug } = Route.useParams();
+  const { data: post } = useSuspenseQuery(blogPostQueryOptions(slug));
+  // Blank lines separate paragraphs; a paragraph starting with "## " is a subheading.
+  const blocks = post.content
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-6">
+      <Link
+        to="/blog"
+        className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" /> Tous les articles
+      </Link>
+      <p className="mt-6 text-xs font-semibold tracking-wide text-primary uppercase">
+        {optionLabel(BLOG_CATEGORIES, post.category)}
+      </p>
+      <h1 className="mt-2 text-3xl leading-tight font-extrabold text-balance sm:text-4xl">
+        {post.title}
+      </h1>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Publié le {formatDate(post.published_at)}
+      </p>
+      {post.cover_url ? (
+        <img
+          src={post.cover_url}
+          alt=""
+          fetchPriority="high"
+          className="mt-6 aspect-[16/9] w-full rounded-2xl object-cover"
+        />
+      ) : null}
+      <p className="mt-6 text-lg font-medium">{post.excerpt}</p>
+      <div className="mt-6 space-y-5 text-[1.05rem] leading-relaxed">
+        {blocks.map((block, i) =>
+          block.startsWith("## ") ? (
+            <h2 key={i} className="pt-3 text-2xl font-bold">
+              {block.slice(3)}
+            </h2>
+          ) : (
+            <p key={i} className="whitespace-pre-line text-foreground/85">
+              {block}
+            </p>
+          ),
+        )}
+      </div>
+    </article>
+  );
+}

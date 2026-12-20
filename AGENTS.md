@@ -34,4 +34,5 @@ use the editor.
 - Listings, profiles and photos are read and written from the browser Supabase client under RLS; no server functions. Why: every rule is enforced in the database, so one path stays simple.
 - A listing's seller type and name are set by a database trigger from the seller's profile, never trusted from the client. Why: a private seller must not pass as a garage.
 - Listing photos live in the private `listing-photos` bucket and listings store long-lived signed URLs. Why: the workspace blocks public buckets.
+- Blog posts and new-car pages are public to read; only users with the `admin` role in `user_roles` (checked by `has_role` in RLS) can write them. Why: the site owner alone publishes this content.
 - All user-facing copy is in French.

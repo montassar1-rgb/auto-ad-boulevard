@@ -8,9 +8,15 @@ export function SiteFooter() {
           <span className="font-display font-bold text-foreground">Karhba</span> — annonces auto
           entre particuliers et garages.
         </p>
-        <nav className="flex gap-5">
+        <nav className="flex flex-wrap gap-x-5 gap-y-2">
           <Link to="/annonces" className="hover:text-foreground">
             Toutes les annonces
+          </Link>
+          <Link to="/neuf" className="hover:text-foreground">
+            Voitures neuves
+          </Link>
+          <Link to="/blog" className="hover:text-foreground">
+            Blog
           </Link>
           <Link to="/deposer" className="hover:text-foreground">
             Déposer une annonce

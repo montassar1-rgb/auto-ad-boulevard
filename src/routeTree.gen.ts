@@ -13,10 +13,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDeposerRouteImport } from './routes/_authenticated/deposer'
 import { Route as AuthenticatedMesAnnoncesRouteImport } from './routes/_authenticated/mes-annonces'
 import { Route as AnnoncesIndexRouteImport } from './routes/annonces.index'
 import { Route as AnnoncesIdRouteImport } from './routes/annonces.$id'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as NeufIndexRouteImport } from './routes/neuf.index'
+import { Route as NeufSlugRouteImport } from './routes/neuf.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,6 +41,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDeposerRoute = AuthenticatedDeposerRouteImport.update({
   id: '/deposer',
@@ -58,24 +68,54 @@ const AnnoncesIdRoute = AnnoncesIdRouteImport.update({
   path: '/annonces/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeufIndexRoute = NeufIndexRouteImport.update({
+  id: '/neuf/',
+  path: '/neuf/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeufSlugRoute = NeufSlugRouteImport.update({
+  id: '/neuf/$slug',
+  path: '/neuf/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
   '/annonces/$id': typeof AnnoncesIdRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/neuf/$slug': typeof NeufSlugRoute
   '/annonces/': typeof AnnoncesIndexRoute
+  '/blog/': typeof BlogIndexRoute
+  '/neuf/': typeof NeufIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
   '/annonces/$id': typeof AnnoncesIdRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/neuf/$slug': typeof NeufSlugRoute
   '/annonces': typeof AnnoncesIndexRoute
+  '/blog': typeof BlogIndexRoute
+  '/neuf': typeof NeufIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -83,10 +123,15 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/deposer': typeof AuthenticatedDeposerRoute
   '/_authenticated/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
   '/annonces/$id': typeof AnnoncesIdRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/neuf/$slug': typeof NeufSlugRoute
   '/annonces/': typeof AnnoncesIndexRoute
+  '/blog/': typeof BlogIndexRoute
+  '/neuf/': typeof NeufIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -94,29 +139,44 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/admin'
     | '/deposer'
     | '/mes-annonces'
     | '/annonces/$id'
+    | '/blog/$slug'
+    | '/neuf/$slug'
     | '/annonces/'
+    | '/blog/'
+    | '/neuf/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/admin'
     | '/deposer'
     | '/mes-annonces'
     | '/annonces/$id'
+    | '/blog/$slug'
+    | '/neuf/$slug'
     | '/annonces'
+    | '/blog'
+    | '/neuf'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/admin'
     | '/_authenticated/deposer'
     | '/_authenticated/mes-annonces'
     | '/annonces/$id'
+    | '/blog/$slug'
+    | '/neuf/$slug'
     | '/annonces/'
+    | '/blog/'
+    | '/neuf/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -125,7 +185,11 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   AnnoncesIdRoute: typeof AnnoncesIdRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  NeufSlugRoute: typeof NeufSlugRoute
   AnnoncesIndexRoute: typeof AnnoncesIndexRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  NeufIndexRoute: typeof NeufIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -158,6 +222,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/deposer': {
       id: '/_authenticated/deposer'
       path: '/deposer'
@@ -186,15 +257,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnnoncesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neuf/': {
+      id: '/neuf/'
+      path: '/neuf'
+      fullPath: '/neuf/'
+      preLoaderRoute: typeof NeufIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neuf/$slug': {
+      id: '/neuf/$slug'
+      path: '/neuf/$slug'
+      fullPath: '/neuf/$slug'
+      preLoaderRoute: typeof NeufSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDeposerRoute: typeof AuthenticatedDeposerRoute
   AuthenticatedMesAnnoncesRoute: typeof AuthenticatedMesAnnoncesRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDeposerRoute: AuthenticatedDeposerRoute,
   AuthenticatedMesAnnoncesRoute: AuthenticatedMesAnnoncesRoute,
 }
@@ -208,7 +309,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   AnnoncesIdRoute: AnnoncesIdRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  NeufSlugRoute: NeufSlugRoute,
   AnnoncesIndexRoute: AnnoncesIndexRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  NeufIndexRoute: NeufIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

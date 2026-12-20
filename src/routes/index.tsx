@@ -4,6 +4,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Search, User, Wrench } from "lucide-react";
 import heroAsset from "@/assets/cars/hero.jpg.asset.json";
 import { ListingCard } from "@/components/listing-card";
+import { NewCarCard } from "@/components/new-car-card";
+import { PostCard } from "@/components/post-card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -13,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { featuredNewCarsQueryOptions, latestPostsQueryOptions } from "@/lib/catalog";
 import { BRANDS, latestListingsQueryOptions, type ListingSearch } from "@/lib/listings";
 
 const TITLE = "Karhba — Annonces auto entre particuliers et garages";
@@ -20,7 +23,12 @@ const DESCRIPTION =
   "Trouvez votre prochaine voiture d'occasion ou vendez la vôtre : annonces publiées par des particuliers et des garages professionnels.";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(latestListingsQueryOptions),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(latestListingsQueryOptions),
+      context.queryClient.ensureQueryData(featuredNewCarsQueryOptions),
+      context.queryClient.ensureQueryData(latestPostsQueryOptions),
+    ]),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -44,6 +52,8 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { data: listings } = useSuspenseQuery(latestListingsQueryOptions);
+  const { data: newCars } = useSuspenseQuery(featuredNewCarsQueryOptions);
+  const { data: posts } = useSuspenseQuery(latestPostsQueryOptions);
   const navigate = useNavigate();
   const [marque, setMarque] = useState("tous");
   const [vendeur, setVendeur] = useState("tous");
@@ -165,6 +175,44 @@ function Index() {
           </div>
         )}
       </section>
+
+      {newCars.length > 0 ? (
+        <section className="mx-auto max-w-6xl px-4 pt-16">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 className="text-2xl font-bold sm:text-3xl">Voitures neuves</h2>
+            <Link
+              to="/neuf"
+              className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            >
+              Tous les modèles <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {newCars.map((car) => (
+              <NewCarCard key={car.id} car={car} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {posts.length > 0 ? (
+        <section className="mx-auto max-w-6xl px-4 pt-16">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 className="text-2xl font-bold sm:text-3xl">Le blog auto</h2>
+            <Link
+              to="/blog"
+              className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            >
+              Tous les articles <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <div className="flex flex-col items-start gap-5 rounded-3xl bg-primary p-8 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:p-10">

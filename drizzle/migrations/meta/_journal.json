@@ -8,6 +8,13 @@
       "when": 1797750493688,
       "tag": "0000_create_profiles_and_listings",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797752096852,
+      "tag": "0001_blog_and_new_cars",
+      "breakpoints": true
     }
   ]
 }
