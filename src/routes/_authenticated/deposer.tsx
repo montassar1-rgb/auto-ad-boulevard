@@ -1,21 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ImagePlus, X } from "lucide-react";
 import { toast } from "sonner";
 import { ContactFields, VehicleFields } from "@/components/listing-fields";
+import { ListingPhotoPicker } from "@/components/listing-photo-picker";
 import { ProfileForm } from "@/components/profile-form";
 import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  MAX_PHOTOS,
-  MAX_PHOTO_BYTES,
-  firstError,
-  listingFormSchema,
-  type Profile,
-} from "@/lib/listings";
-import { ACCEPTED_PHOTO_TYPES, uploadListingPhotos } from "@/lib/photos";
+import { firstError, listingFormSchema, type Profile } from "@/lib/listings";
+import { uploadListingPhotos } from "@/lib/photos";
 
 export const Route = createFileRoute("/_authenticated/deposer")({
   head: () => ({
@@ -103,27 +97,6 @@ function ListingForm({ profile }: { profile: Profile }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [files, setFiles] = useState<File[]>([]);
-  const previews = useMemo(() => files.map((f) => URL.createObjectURL(f)), [files]);
-  useEffect(() => () => previews.forEach((u) => URL.revokeObjectURL(u)), [previews]);
-
-  function addFiles(list: FileList | null) {
-    if (!list) return;
-    const next = [...files];
-    for (const file of Array.from(list)) {
-      if (!ACCEPTED_PHOTO_TYPES.includes(file.type)) {
-        toast.error(`${file.name} : format non accepté (JPG, PNG ou WebP).`);
-      } else if (file.size > MAX_PHOTO_BYTES) {
-        toast.error(`${file.name} dépasse 5 Mo.`);
-      } else if (next.length >= MAX_PHOTOS) {
-        toast.error(`${MAX_PHOTOS} photos maximum.`);
-        break;
-      } else {
-        next.push(file);
-      }
-    }
-    setFiles(next);
-  }
-
   const publish = useMutation({
     mutationFn: async (form: FormData) => {
       const parsed = listingFormSchema.safeParse(Object.fromEntries(form));
@@ -163,46 +136,7 @@ function ListingForm({ profile }: { profile: Profile }) {
 
       <VehicleFields />
 
-      <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
-        <div>
-          <h2 className="text-lg font-bold">Photos</h2>
-          <p className="text-sm text-muted-foreground">
-            Jusqu'à {MAX_PHOTOS} photos (JPG, PNG ou WebP, 5 Mo max chacune). La première sert de
-            photo principale.
-          </p>
-        </div>
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-          {previews.map((src, i) => (
-            <div key={src} className="relative aspect-square overflow-hidden rounded-lg bg-muted">
-              <img src={src} alt={`Photo ${i + 1}`} className="size-full object-cover" />
-              <button
-                type="button"
-                aria-label={`Retirer la photo ${i + 1}`}
-                onClick={() => setFiles(files.filter((_, j) => j !== i))}
-                className="absolute top-1 right-1 cursor-pointer rounded-full bg-foreground/80 p-1 text-background"
-              >
-                <X className="size-3.5" />
-              </button>
-            </div>
-          ))}
-          {files.length < MAX_PHOTOS ? (
-            <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground hover:border-primary hover:text-primary">
-              <ImagePlus className="size-6" aria-hidden="true" />
-              Ajouter
-              <input
-                type="file"
-                multiple
-                accept={ACCEPTED_PHOTO_TYPES.join(",")}
-                className="sr-only"
-                onChange={(e) => {
-                  addFiles(e.currentTarget.files);
-                  e.currentTarget.value = "";
-                }}
-              />
-            </label>
-          ) : null}
-        </div>
-      </section>
+      <ListingPhotoPicker files={files} onFilesChange={setFiles} />
 
       <ContactFields city={profile.city} phone={profile.phone} />
 

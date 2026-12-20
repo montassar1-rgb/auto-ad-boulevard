@@ -1,5 +1,8 @@
 # Travail en cours
 
+- [x] Modification de ses annonces par le vendeur (retour en attente de validation).
+- [x] Page « Mon compte » : nom et prénom, téléphone, ville, adresse e-mail et mot de passe.
+
 - [x] Validation des annonces d’occasion par l’administrateur (en attente → en ligne ou refusée), modification et suppression.
 - [x] Gestion des comptes particuliers et professionnels : consultation, modification, suspension et réactivation.
 

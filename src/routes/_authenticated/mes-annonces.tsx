@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Car, Plus } from "lucide-react";
+import { Car, Pencil, Plus } from "lucide-react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -25,12 +25,12 @@ export const Route = createFileRoute("/_authenticated/mes-annonces")({
       { title: "Mes annonces — Sayara" },
       {
         name: "description",
-        content: "Gérez vos annonces auto : marquez-les comme vendues ou supprimez-les.",
+        content: "Gérez vos annonces auto : modifiez-les, marquez-les comme vendues ou supprimez-les.",
       },
       { property: "og:title", content: "Mes annonces — Sayara" },
       {
         property: "og:description",
-        content: "Gérez vos annonces auto : marquez-les comme vendues ou supprimez-les.",
+        content: "Gérez vos annonces auto : modifiez-les, marquez-les comme vendues ou supprimez-les.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -188,6 +188,13 @@ function MyListingsPage() {
                       {sold ? "Remettre en ligne" : "Marquer vendue"}
                     </Button>
                   ) : null}
+                  {suspended.data ? null : (
+                    <Button asChild variant="outline" size="sm">
+                      <Link to="/mes-annonces/$id" params={{ id: l.id }}>
+                        <Pencil /> Modifier
+                      </Link>
+                    </Button>
+                  )}
                   {suspended.data ? null : (
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
