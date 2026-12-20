@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  LISTING_DEFAULTS,
+  MAX_LISTING_YEAR,
   formatPrice,
   listingFormSchema,
   parseListingSearch,
@@ -25,6 +27,20 @@ const valid = {
 describe("annonces", () => {
   it("accepte une annonce complète", () => {
     expect(listingFormSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it("applique les valeurs par défaut sans accepter une année trop future", () => {
+    expect(
+      listingFormSchema.parse({
+        ...valid,
+        fuel: undefined,
+        gearbox: undefined,
+        year: String(MAX_LISTING_YEAR),
+      }),
+    ).toMatchObject({ ...LISTING_DEFAULTS, year: MAX_LISTING_YEAR });
+    expect(
+      listingFormSchema.safeParse({ ...valid, year: String(MAX_LISTING_YEAR + 1) }).success,
+    ).toBe(false);
   });
 
   it("refuse un prix nul ou une marque inconnue", () => {

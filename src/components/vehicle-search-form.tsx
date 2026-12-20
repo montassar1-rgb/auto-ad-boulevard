@@ -150,10 +150,15 @@ export function VehicleSearchForm({
               {input("kmMax", "Kilométrage max (km)")}
             </>
           ) : null}
-          {select("tri", "Trier par", [
-            { value: "prix-croissant", label: "Prix croissant" },
-            { value: "prix-decroissant", label: "Prix décroissant" },
-          ])}
+          {select(
+            "tri",
+            "Trier par",
+            [
+              { value: "prix-croissant", label: "Prix croissant" },
+              { value: "prix-decroissant", label: "Prix décroissant" },
+            ],
+            { empty: "Plus récentes" },
+          )}
         </div>
       </details>
     </form>

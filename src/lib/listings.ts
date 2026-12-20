@@ -334,6 +334,11 @@ const city = z.string().trim().min(2, "Indiquez la ville").max(60, "Ville trop l
 
 export const MAX_PHOTOS = 6;
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+export const MAX_LISTING_YEAR = new Date().getFullYear() + 1;
+export const LISTING_DEFAULTS = {
+  fuel: "diesel",
+  gearbox: "manuelle",
+} as const;
 
 export const listingFormSchema = z.object({
   title: z
@@ -347,16 +352,20 @@ export const listingFormSchema = z.object({
     .number("Année invalide")
     .int("Année invalide")
     .min(1950, "Année invalide")
-    .max(2100, "Année invalide"),
+    .max(MAX_LISTING_YEAR, `L'année ne peut pas dépasser ${MAX_LISTING_YEAR}`),
   mileage: z.coerce
     .number("Kilométrage invalide")
     .int("Kilométrage invalide")
     .min(0, "Kilométrage invalide")
     .max(2_000_000, "Kilométrage invalide"),
-  fuel: z.string().refine((f) => FUELS.some((o) => o.value === f), "Choisissez le carburant"),
+  fuel: z
+    .string()
+    .refine((f) => FUELS.some((o) => o.value === f), "Choisissez le carburant")
+    .default(LISTING_DEFAULTS.fuel),
   gearbox: z
     .string()
-    .refine((g) => GEARBOXES.some((o) => o.value === g), "Choisissez la boîte de vitesses"),
+    .refine((g) => GEARBOXES.some((o) => o.value === g), "Choisissez la boîte de vitesses")
+    .default(LISTING_DEFAULTS.gearbox),
   color: z
     .string()
     .refine((v) => v === "" || VEHICLE_COLORS.some((o) => o.value === v), "Choisissez une couleur")

@@ -26,6 +26,8 @@ import {
   USED_BODY_TYPES,
   MAX_PHOTOS,
   MAX_PHOTO_BYTES,
+  MAX_LISTING_YEAR,
+  LISTING_DEFAULTS,
   firstError,
   listingFormSchema,
   type Profile,
@@ -183,7 +185,7 @@ function ListingForm({ profile }: { profile: Profile }) {
               type="number"
               required
               min={1950}
-              max={2100}
+              max={MAX_LISTING_YEAR}
               inputMode="numeric"
               placeholder="2019"
             />
@@ -202,7 +204,7 @@ function ListingForm({ profile }: { profile: Profile }) {
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="fuel">Carburant</Label>
-            <Select name="fuel" defaultValue="essence">
+            <Select name="fuel" defaultValue={LISTING_DEFAULTS.fuel}>
               <SelectTrigger id="fuel" className="w-full">
                 <SelectValue />
               </SelectTrigger>
@@ -217,7 +219,7 @@ function ListingForm({ profile }: { profile: Profile }) {
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="gearbox">Boîte de vitesses</Label>
-            <Select name="gearbox" defaultValue="manuelle">
+            <Select name="gearbox" defaultValue={LISTING_DEFAULTS.gearbox}>
               <SelectTrigger id="gearbox" className="w-full">
                 <SelectValue />
               </SelectTrigger>
