@@ -1,13 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Car } from "lucide-react";
+import { ArrowLeft, ArrowRight, Car, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BODY_TYPES, newCarQueryOptions, readVersions } from "@/lib/catalog";
+import { BODY_TYPES, carVersionsQueryOptions, newCarQueryOptions } from "@/lib/catalog";
 import { BRANDS, FUELS, GEARBOXES, formatPrice, optionLabel } from "@/lib/listings";
 
 export const Route = createFileRoute("/neuf/$slug")({
-  loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(newCarQueryOptions(params.slug)),
+  loader: async ({ context, params }) => {
+    const car = await context.queryClient.ensureQueryData(newCarQueryOptions(params.slug));
+    await context.queryClient.ensureQueryData(carVersionsQueryOptions(car.id));
+    return car;
+  },
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
@@ -57,7 +60,7 @@ function NewCarPage() {
   const { slug } = Route.useParams();
   const { data: car } = useSuspenseQuery(newCarQueryOptions(slug));
   const name = `${car.brand} ${car.model}`;
-  const versions = readVersions(car.versions);
+  const { data: versions } = useSuspenseQuery(carVersionsQueryOptions(car.id));
 
   const specs = [
     { label: "Catégorie", value: optionLabel(BODY_TYPES, car.body_type) },
@@ -137,14 +140,24 @@ function NewCarPage() {
       {versions.length > 0 ? (
         <section className="mt-10 max-w-3xl">
           <h2 className="text-xl font-bold">Versions et prix</h2>
-          <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
+          <p className="mt-1 text-sm text-muted-foreground">
+            Choisissez une version pour voir sa fiche technique complète.
+          </p>
+          <ul className="mt-3 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
             {versions.map((v) => (
-              <li
-                key={`${v.name}-${v.price}`}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3"
-              >
-                <span className="min-w-0 font-medium">{v.name}</span>
-                <span className="font-display font-bold text-primary">{formatPrice(v.price)}</span>
+              <li key={v.id}>
+                <Link
+                  to="/neuf/$slug/$version"
+                  params={{ slug: car.slug, version: v.slug }}
+                  className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 px-4 py-3 hover:bg-muted focus-visible:bg-muted focus-visible:outline-hidden"
+                >
+                  <span className="min-w-0">
+                    <span className="block font-medium">{v.name}</span>
+                    <span className="block text-sm text-primary">Voir la fiche technique</span>
+                  </span>
+                  <span className="font-display font-bold text-primary">{formatPrice(v.price)}</span>
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                </Link>
               </li>
             ))}
           </ul>

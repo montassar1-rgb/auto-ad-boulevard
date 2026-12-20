@@ -2,17 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { DeleteButton } from "@/components/delete-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -116,28 +106,6 @@ async function uploadOptionalPhoto(userId: string, value: FormDataEntryValue | n
 
 function saveError(code: string, duplicate: string): Error {
   return new Error(code === "23505" ? duplicate : "L'enregistrement a échoué. Réessayez.");
-}
-
-function DeleteButton(props: { label: string; onConfirm: () => void }) {
-  return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="outline" size="sm" aria-label={`Supprimer ${props.label}`}>
-          Supprimer
-        </Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Supprimer « {props.label} » ?</AlertDialogTitle>
-          <AlertDialogDescription>Cette action est définitive.</AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Annuler</AlertDialogCancel>
-          <AlertDialogAction onClick={props.onConfirm}>Supprimer</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  );
 }
 
 const row =
@@ -323,21 +291,36 @@ function CarsAdmin({ userId }: { userId: string }) {
       const slug = slugify(`${car.brand} ${car.model}`);
       if (!slug) throw new Error("Le modèle doit contenir des lettres ou des chiffres.");
       const image_url = await uploadOptionalPhoto(userId, form.get("photo"));
-      const { error } = await supabase.from("new_cars").insert({
-        ...car,
-        slug,
-        image_url,
-        versions,
-        power_hp: power_hp ? Number(power_hp) : null,
-      });
+      const { data: created, error } = await supabase
+        .from("new_cars")
+        .insert({ ...car, slug, image_url, power_hp: power_hp ? Number(power_hp) : null })
+        .select("id")
+        .single();
       if (error) throw saveError(error.code, "Ce modèle est déjà au catalogue.");
+      if (versions.length > 0) {
+        const { error: versionsError } = await supabase.from("new_car_versions").insert(
+          versions.map((v) => ({
+            car_id: created.id,
+            name: v.name,
+            price: v.price,
+            slug: slugify(v.name),
+          })),
+        );
+        if (versionsError)
+          throw new Error(
+            "La voiture est ajoutée, mais ses versions n'ont pas pu être enregistrées. Ajoutez-les avec le bouton « Versions ».",
+          );
+      }
     },
     onSuccess: async () => {
       toast.success("Voiture ajoutée au catalogue.");
       setFormKey((k) => k + 1);
       await refresh();
     },
-    onError: (e) => toast.error(e.message),
+    onError: async (e) => {
+      toast.error(e.message);
+      await refresh();
+    },
   });
 
   const remove = useMutation({
@@ -466,7 +449,8 @@ function CarsAdmin({ userId }: { userId: string }) {
             placeholder={"1.6 T-GDI Style ; 149900\n1.6 T-GDI GT Line ; 169900"}
           />
           <p className="text-sm text-muted-foreground">
-            Une version par ligne, écrite « Nom ; prix ».
+            Une version par ligne, écrite « Nom ; prix ». Vous compléterez ensuite la fiche de
+            chaque version avec le bouton « Versions ».
           </p>
         </div>
         <Button type="submit" disabled={add.isPending} className="justify-self-start">
@@ -498,10 +482,21 @@ function CarsAdmin({ userId }: { userId: string }) {
                     à partir de {formatPrice(c.price_from)}
                   </p>
                 </div>
-                <DeleteButton
-                  label={`${c.brand} ${c.model}`}
-                  onConfirm={() => remove.mutate(c.id)}
-                />
+                <div className="flex shrink-0 gap-2">
+                  <Button asChild variant="outline" size="sm">
+                    <Link
+                      to="/admin/versions/$carId"
+                      params={{ carId: c.id }}
+                      aria-label={`Versions de ${c.brand} ${c.model}`}
+                    >
+                      Versions
+                    </Link>
+                  </Button>
+                  <DeleteButton
+                    label={`${c.brand} ${c.model}`}
+                    onConfirm={() => remove.mutate(c.id)}
+                  />
+                </div>
               </li>
             ))}
           </ul>

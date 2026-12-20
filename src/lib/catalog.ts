@@ -16,6 +16,7 @@ export type BlogPostSummary = Pick<
   "id" | "slug" | "title" | "excerpt" | "category" | "cover_url" | "published_at"
 >;
 export type CarVersion = { name: string; price: number };
+export type CarVersionRow = Tables<"new_car_versions">;
 
 type Option = { value: string; label: string };
 
@@ -33,6 +34,75 @@ export const BLOG_CATEGORIES: Option[] = [
   { value: "nouveautes", label: "Nouveautés" },
   { value: "essais", label: "Essais" },
   { value: "conseils", label: "Conseils" },
+];
+
+type SpecField = { key: string; label: string; unit?: string };
+
+// The lines of a version's spec sheet, in display order. Values are stored without their unit.
+export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
+  {
+    title: "Caractéristiques",
+    fields: [
+      { key: "places", label: "Nombre de places" },
+      { key: "portes", label: "Nombre de portes" },
+      { key: "garantie", label: "Garantie" },
+    ],
+  },
+  {
+    title: "Motorisation",
+    fields: [
+      { key: "energie", label: "Énergie" },
+      { key: "moteur", label: "Moteur" },
+      { key: "cylindree", label: "Cylindrée", unit: "cm³" },
+      { key: "cylindres", label: "Nombre de cylindres" },
+      { key: "puissance", label: "Puissance", unit: "ch" },
+      { key: "puissance_fiscale", label: "Puissance fiscale", unit: "CV" },
+      { key: "couple", label: "Couple", unit: "Nm" },
+    ],
+  },
+  {
+    title: "Transmission",
+    fields: [
+      { key: "boite", label: "Boîte de vitesses" },
+      { key: "rapports", label: "Rapports" },
+      { key: "transmission", label: "Transmission" },
+    ],
+  },
+  {
+    title: "Performances",
+    fields: [
+      { key: "acceleration", label: "0 à 100 km/h", unit: "s" },
+      { key: "vitesse_max", label: "Vitesse maximale", unit: "km/h" },
+    ],
+  },
+  {
+    title: "Consommation",
+    fields: [
+      { key: "conso_urbaine", label: "En ville", unit: "l/100 km" },
+      { key: "conso_extra_urbaine", label: "Sur route", unit: "l/100 km" },
+      { key: "conso_mixte", label: "Mixte", unit: "l/100 km" },
+      { key: "co2", label: "Émissions de CO₂", unit: "g/km" },
+    ],
+  },
+  {
+    title: "Dimensions",
+    fields: [
+      { key: "longueur", label: "Longueur", unit: "mm" },
+      { key: "largeur", label: "Largeur", unit: "mm" },
+      { key: "hauteur", label: "Hauteur", unit: "mm" },
+      { key: "empattement", label: "Empattement", unit: "mm" },
+      { key: "coffre", label: "Volume du coffre", unit: "l" },
+      { key: "reservoir", label: "Réservoir", unit: "l" },
+      { key: "poids", label: "Poids à vide", unit: "kg" },
+    ],
+  },
+];
+
+export const EQUIPMENT_GROUPS: Option[] = [
+  { value: "securite", label: "Sécurité" },
+  { value: "confort", label: "Confort et intérieur" },
+  { value: "exterieur", label: "Extérieur" },
+  { value: "multimedia", label: "Multimédia et aides à la conduite" },
 ];
 
 const CAR_COLUMNS = "id,slug,brand,model,body_type,fuel,gearbox,price_from,image_url";
@@ -54,13 +124,6 @@ export function slugify(text: string): string {
     .replace(/-+$/, "");
 }
 
-const versionsSchema = z.array(z.object({ name: z.string(), price: z.number() }));
-
-export function readVersions(value: unknown): CarVersion[] {
-  const parsed = versionsSchema.safeParse(value);
-  return parsed.success ? parsed.data : [];
-}
-
 // One version per line, written "Nom de la version ; prix".
 export function parseVersionLines(text: string): CarVersion[] {
   const versions: CarVersion[] = [];
@@ -77,6 +140,81 @@ export function parseVersionLines(text: string): CarVersion[] {
   }
   if (versions.length > 30) throw new Error("30 versions maximum.");
   return versions;
+}
+
+const specsSchema = z.record(z.string(), z.string());
+const equipmentSchema = z.record(z.string(), z.array(z.string()));
+
+export function readSpecs(value: unknown): Record<string, string> {
+  const parsed = specsSchema.safeParse(value);
+  return parsed.success ? parsed.data : {};
+}
+
+export function readEquipment(value: unknown): Record<string, string[]> {
+  const parsed = equipmentSchema.safeParse(value);
+  return parsed.success ? parsed.data : {};
+}
+
+// The filled-in lines of a spec sheet, with units; empty lines and empty sections are left out.
+export function filledSpecSections(specsValue: unknown) {
+  const specs = readSpecs(specsValue);
+  return SPEC_SECTIONS.map((section) => ({
+    title: section.title,
+    rows: section.fields.flatMap((f) => {
+      const value = specs[f.key];
+      return value ? [{ key: f.key, label: f.label, value: f.unit ? `${value} ${f.unit}` : value }] : [];
+    }),
+  })).filter((section) => section.rows.length > 0);
+}
+
+export function filledEquipmentGroups(equipmentValue: unknown) {
+  const equipment = readEquipment(equipmentValue);
+  return EQUIPMENT_GROUPS.map((g) => ({
+    key: g.value,
+    label: g.label,
+    items: equipment[g.value] ?? [],
+  })).filter((g) => g.items.length > 0);
+}
+
+// Reads the version form: "name", "price", one "spec_<key>" field per spec line and one
+// "equip_<group>" text per equipment group, with one piece of equipment per line.
+export function parseVersionForm(form: Record<string, unknown>) {
+  const text = (key: string) => {
+    const value = form[key];
+    return typeof value === "string" ? value.trim() : "";
+  };
+  const name = text("name");
+  if (!name) throw new Error("Indiquez le nom de la version.");
+  if (name.length > 80) throw new Error("Nom de version trop long (80 caractères max).");
+  const slug = slugify(name);
+  if (!slug) throw new Error("Le nom doit contenir des lettres ou des chiffres.");
+  const price = Number(text("price").replace(/\s/g, ""));
+  if (!Number.isInteger(price) || price <= 0 || price > 99_999_999)
+    throw new Error("Indiquez un prix valide, en nombre entier.");
+
+  const specs: Record<string, string> = {};
+  for (const section of SPEC_SECTIONS) {
+    for (const field of section.fields) {
+      const value = text(`spec_${field.key}`);
+      if (!value) continue;
+      if (value.length > 60) throw new Error(`« ${field.label} » est trop long (60 caractères max).`);
+      specs[field.key] = value;
+    }
+  }
+
+  const equipment: Record<string, string[]> = {};
+  for (const group of EQUIPMENT_GROUPS) {
+    const items = text(`equip_${group.value}`)
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (items.length === 0) continue;
+    if (items.length > 40) throw new Error(`« ${group.label} » : 40 équipements maximum.`);
+    if (items.some((item) => item.length > 100))
+      throw new Error(`« ${group.label} » : un équipement est trop long (100 caractères max).`);
+    equipment[group.value] = items;
+  }
+  return { name, slug, price, specs, equipment };
 }
 
 export type NewCarSearch = { marque?: string; page?: number };
@@ -152,6 +290,23 @@ export function newCarQueryOptions(slug: string) {
         .maybeSingle();
       if (error) throw new Error(error.message);
       if (!data) throw notFound();
+      return data;
+    },
+  });
+}
+
+export function carVersionsQueryOptions(carId: string) {
+  return queryOptions({
+    queryKey: ["new-cars", "versions", carId],
+    queryFn: async (): Promise<CarVersionRow[]> => {
+      const { data, error } = await supabase
+        .from("new_car_versions")
+        .select("*")
+        .eq("car_id", carId)
+        .order("price")
+        .order("id")
+        .limit(50);
+      if (error) throw new Error(error.message);
       return data;
     },
   });

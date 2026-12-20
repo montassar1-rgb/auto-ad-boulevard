@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { blogFormSchema, newCarFormSchema, parseVersionLines, slugify } from "./catalog";
+import {
+  blogFormSchema,
+  filledSpecSections,
+  newCarFormSchema,
+  parseVersionForm,
+  parseVersionLines,
+  slugify,
+} from "./catalog";
 
 describe("voitures neuves et blog", () => {
   it("fabrique une adresse lisible à partir d'un nom", () => {
@@ -43,5 +50,38 @@ describe("voitures neuves et blog", () => {
     };
     expect(blogFormSchema.safeParse(post).success).toBe(true);
     expect(blogFormSchema.safeParse({ ...post, category: "sport" }).success).toBe(false);
+  });
+
+  it("lit la fiche complète d'une version", () => {
+    const version = parseVersionForm({
+      name: " 1.0 L Style ",
+      price: "53 500",
+      spec_puissance: "67",
+      spec_boite: " Manuelle ",
+      spec_couple: "",
+      equip_securite: "ABS\n\n  Airbags frontaux \n",
+      equip_confort: "",
+    });
+    expect(version).toEqual({
+      name: "1.0 L Style",
+      slug: "1-0-l-style",
+      price: 53500,
+      specs: { puissance: "67", boite: "Manuelle" },
+      equipment: { securite: ["ABS", "Airbags frontaux"] },
+    });
+    expect(() => parseVersionForm({ name: "", price: "53500" })).toThrow();
+    expect(() => parseVersionForm({ name: "Style", price: "0" })).toThrow();
+    expect(() => parseVersionForm({ name: "Style", price: "gratuit" })).toThrow();
+  });
+
+  it("n'affiche que les lignes renseignées, avec leur unité", () => {
+    expect(filledSpecSections({ puissance: "67", boite: "Manuelle", inconnu: "x" })).toEqual([
+      { title: "Motorisation", rows: [{ key: "puissance", label: "Puissance", value: "67 ch" }] },
+      {
+        title: "Transmission",
+        rows: [{ key: "boite", label: "Boîte de vitesses", value: "Manuelle" }],
+      },
+    ]);
+    expect(filledSpecSections(null)).toEqual([]);
   });
 });

@@ -15,6 +15,20 @@
       "when": 1797752096852,
       "tag": "0001_blog_and_new_cars",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797752972736,
+      "tag": "0002_new_car_versions",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797753018709,
+      "tag": "0003_new_car_versions_policy_speed",
+      "breakpoints": true
     }
   ]
 }

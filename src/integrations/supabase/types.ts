@@ -115,6 +115,48 @@ export type Database = {
         }
         Relationships: []
       }
+      new_car_versions: {
+        Row: {
+          car_id: string
+          created_at: string
+          equipment: NonNullable<Json>
+          id: string
+          name: string
+          price: number
+          slug: string
+          specs: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          car_id: string
+          created_at?: string
+          equipment?: NonNullable<Json>
+          id?: string
+          name: string
+          price: number
+          slug: string
+          specs?: NonNullable<Json>
+        }
+        Update: {
+          car_id?: string
+          created_at?: string
+          equipment?: NonNullable<Json>
+          id?: string
+          name?: string
+          price?: number
+          slug?: string
+          specs?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_car_versions_car_id_fkey"
+            columns: ["car_id"]
+            isOneToOne: false
+            referencedRelation: "new_cars"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       new_cars: {
         Row: {
           body_type: string

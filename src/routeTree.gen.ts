@@ -22,6 +22,8 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as NeufIndexRouteImport } from './routes/neuf.index'
 import { Route as NeufSlugRouteImport } from './routes/neuf.$slug'
+import { Route as NeufSlugVersionRouteImport } from './routes/neuf.$slug_.$version'
+import { Route as AuthenticatedAdminVersionsCarIdRouteImport } from './routes/_authenticated/admin_.versions.$carId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -88,6 +90,17 @@ const NeufSlugRoute = NeufSlugRouteImport.update({
   path: '/neuf/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NeufSlugVersionRoute = NeufSlugVersionRouteImport.update({
+  id: '/neuf/$slug_/$version',
+  path: '/neuf/$slug/$version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminVersionsCarIdRoute =
+  AuthenticatedAdminVersionsCarIdRouteImport.update({
+    id: '/admin_/versions/$carId',
+    path: '/admin/versions/$carId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -102,6 +115,8 @@ export interface FileRoutesByFullPath {
   '/annonces/': typeof AnnoncesIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/neuf/': typeof NeufIndexRoute
+  '/neuf/$slug/$version': typeof NeufSlugVersionRoute
+  '/admin/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -116,6 +131,8 @@ export interface FileRoutesByTo {
   '/annonces': typeof AnnoncesIndexRoute
   '/blog': typeof BlogIndexRoute
   '/neuf': typeof NeufIndexRoute
+  '/neuf/$slug/$version': typeof NeufSlugVersionRoute
+  '/admin/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -132,6 +149,8 @@ export interface FileRoutesById {
   '/annonces/': typeof AnnoncesIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/neuf/': typeof NeufIndexRoute
+  '/neuf/$slug_/$version': typeof NeufSlugVersionRoute
+  '/_authenticated/admin_/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -148,6 +167,8 @@ export interface FileRouteTypes {
     | '/annonces/'
     | '/blog/'
     | '/neuf/'
+    | '/neuf/$slug/$version'
+    | '/admin/versions/$carId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -162,6 +183,8 @@ export interface FileRouteTypes {
     | '/annonces'
     | '/blog'
     | '/neuf'
+    | '/neuf/$slug/$version'
+    | '/admin/versions/$carId'
   id:
     | '__root__'
     | '/'
@@ -177,6 +200,8 @@ export interface FileRouteTypes {
     | '/annonces/'
     | '/blog/'
     | '/neuf/'
+    | '/neuf/$slug_/$version'
+    | '/_authenticated/admin_/versions/$carId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -190,6 +215,7 @@ export interface RootRouteChildren {
   AnnoncesIndexRoute: typeof AnnoncesIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   NeufIndexRoute: typeof NeufIndexRoute
+  NeufSlugVersionRoute: typeof NeufSlugVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -285,6 +311,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NeufSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/neuf/$slug_/$version': {
+      id: '/neuf/$slug_/$version'
+      path: '/neuf/$slug/$version'
+      fullPath: '/neuf/$slug/$version'
+      preLoaderRoute: typeof NeufSlugVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin_/versions/$carId': {
+      id: '/_authenticated/admin_/versions/$carId'
+      path: '/admin/versions/$carId'
+      fullPath: '/admin/versions/$carId'
+      preLoaderRoute: typeof AuthenticatedAdminVersionsCarIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -292,12 +332,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDeposerRoute: typeof AuthenticatedDeposerRoute
   AuthenticatedMesAnnoncesRoute: typeof AuthenticatedMesAnnoncesRoute
+  AuthenticatedAdminVersionsCarIdRoute: typeof AuthenticatedAdminVersionsCarIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDeposerRoute: AuthenticatedDeposerRoute,
   AuthenticatedMesAnnoncesRoute: AuthenticatedMesAnnoncesRoute,
+  AuthenticatedAdminVersionsCarIdRoute: AuthenticatedAdminVersionsCarIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -314,6 +356,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnnoncesIndexRoute: AnnoncesIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   NeufIndexRoute: NeufIndexRoute,
+  NeufSlugVersionRoute: NeufSlugVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
