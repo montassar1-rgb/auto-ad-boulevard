@@ -24,6 +24,8 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as NeufIndexRouteImport } from './routes/neuf.index'
 import { Route as NeufSlugRouteImport } from './routes/neuf.$slug'
+import { Route as ProfessionnelsIndexRouteImport } from './routes/professionnels.index'
+import { Route as ProfessionnelsIdRouteImport } from './routes/professionnels.$id'
 import { Route as AuthenticatedMesAnnoncesIdRouteImport } from './routes/_authenticated/mes-annonces_.$id'
 import { Route as NeufSlugVersionRouteImport } from './routes/neuf.$slug_.$version'
 import { Route as AuthenticatedAdminAnnoncesIdRouteImport } from './routes/_authenticated/admin_.annonces.$id'
@@ -104,6 +106,16 @@ const NeufSlugRoute = NeufSlugRouteImport.update({
   path: '/neuf/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfessionnelsIndexRoute = ProfessionnelsIndexRouteImport.update({
+  id: '/professionnels/',
+  path: '/professionnels/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfessionnelsIdRoute = ProfessionnelsIdRouteImport.update({
+  id: '/professionnels/$id',
+  path: '/professionnels/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedMesAnnoncesIdRoute =
   AuthenticatedMesAnnoncesIdRouteImport.update({
     id: '/mes-annonces_/$id',
@@ -140,9 +152,11 @@ export interface FileRoutesByFullPath {
   '/annonces/$id': typeof AnnoncesIdRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/neuf/$slug': typeof NeufSlugRoute
+  '/professionnels/$id': typeof ProfessionnelsIdRoute
   '/annonces/': typeof AnnoncesIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/neuf/': typeof NeufIndexRoute
+  '/professionnels/': typeof ProfessionnelsIndexRoute
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/neuf/$slug/$version': typeof NeufSlugVersionRoute
   '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
@@ -160,9 +174,11 @@ export interface FileRoutesByTo {
   '/annonces/$id': typeof AnnoncesIdRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/neuf/$slug': typeof NeufSlugRoute
+  '/professionnels/$id': typeof ProfessionnelsIdRoute
   '/annonces': typeof AnnoncesIndexRoute
   '/blog': typeof BlogIndexRoute
   '/neuf': typeof NeufIndexRoute
+  '/professionnels': typeof ProfessionnelsIndexRoute
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/neuf/$slug/$version': typeof NeufSlugVersionRoute
   '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
@@ -182,9 +198,11 @@ export interface FileRoutesById {
   '/annonces/$id': typeof AnnoncesIdRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/neuf/$slug': typeof NeufSlugRoute
+  '/professionnels/$id': typeof ProfessionnelsIdRoute
   '/annonces/': typeof AnnoncesIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/neuf/': typeof NeufIndexRoute
+  '/professionnels/': typeof ProfessionnelsIndexRoute
   '/_authenticated/mes-annonces_/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/neuf/$slug_/$version': typeof NeufSlugVersionRoute
   '/_authenticated/admin_/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
@@ -204,9 +222,11 @@ export interface FileRouteTypes {
     | '/annonces/$id'
     | '/blog/$slug'
     | '/neuf/$slug'
+    | '/professionnels/$id'
     | '/annonces/'
     | '/blog/'
     | '/neuf/'
+    | '/professionnels/'
     | '/mes-annonces/$id'
     | '/neuf/$slug/$version'
     | '/admin/annonces/$id'
@@ -224,9 +244,11 @@ export interface FileRouteTypes {
     | '/annonces/$id'
     | '/blog/$slug'
     | '/neuf/$slug'
+    | '/professionnels/$id'
     | '/annonces'
     | '/blog'
     | '/neuf'
+    | '/professionnels'
     | '/mes-annonces/$id'
     | '/neuf/$slug/$version'
     | '/admin/annonces/$id'
@@ -245,9 +267,11 @@ export interface FileRouteTypes {
     | '/annonces/$id'
     | '/blog/$slug'
     | '/neuf/$slug'
+    | '/professionnels/$id'
     | '/annonces/'
     | '/blog/'
     | '/neuf/'
+    | '/professionnels/'
     | '/_authenticated/mes-annonces_/$id'
     | '/neuf/$slug_/$version'
     | '/_authenticated/admin_/annonces/$id'
@@ -263,9 +287,11 @@ export interface RootRouteChildren {
   AnnoncesIdRoute: typeof AnnoncesIdRoute
   BlogSlugRoute: typeof BlogSlugRoute
   NeufSlugRoute: typeof NeufSlugRoute
+  ProfessionnelsIdRoute: typeof ProfessionnelsIdRoute
   AnnoncesIndexRoute: typeof AnnoncesIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   NeufIndexRoute: typeof NeufIndexRoute
+  ProfessionnelsIndexRoute: typeof ProfessionnelsIndexRoute
   NeufSlugVersionRoute: typeof NeufSlugVersionRoute
 }
 
@@ -376,6 +402,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NeufSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/professionnels/': {
+      id: '/professionnels/'
+      path: '/professionnels'
+      fullPath: '/professionnels/'
+      preLoaderRoute: typeof ProfessionnelsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professionnels/$id': {
+      id: '/professionnels/$id'
+      path: '/professionnels/$id'
+      fullPath: '/professionnels/$id'
+      preLoaderRoute: typeof ProfessionnelsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/mes-annonces_/$id': {
       id: '/_authenticated/mes-annonces_/$id'
       path: '/mes-annonces/$id'
@@ -439,9 +479,11 @@ const rootRouteChildren: RootRouteChildren = {
   AnnoncesIdRoute: AnnoncesIdRoute,
   BlogSlugRoute: BlogSlugRoute,
   NeufSlugRoute: NeufSlugRoute,
+  ProfessionnelsIdRoute: ProfessionnelsIdRoute,
   AnnoncesIndexRoute: AnnoncesIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   NeufIndexRoute: NeufIndexRoute,
+  ProfessionnelsIndexRoute: ProfessionnelsIndexRoute,
   NeufSlugVersionRoute: NeufSlugVersionRoute,
 }
 export const routeTree = rootRouteImport

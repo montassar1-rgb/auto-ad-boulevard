@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Calendar, Car, Fuel, Gauge, MapPin, Phone, Settings2 } from "lucide-react";
+import { ListingProfessional } from "@/components/listing-professional";
 import { ListingStatusBadge } from "@/components/listing-status-badge";
 import { SimilarListings } from "@/components/similar-listings";
 import { SellerBadge } from "@/components/seller-badge";
@@ -176,6 +177,7 @@ function ListingPage() {
               <p className="text-sm text-muted-foreground">
                 {garage ? "Vendeur professionnel" : "Vente entre particuliers"}
               </p>
+              {garage ? <ListingProfessional userId={listing.user_id} /> : null}
               {showPhone ? (
                 <Button asChild size="lg" className="mt-4 w-full">
                   <a href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}>

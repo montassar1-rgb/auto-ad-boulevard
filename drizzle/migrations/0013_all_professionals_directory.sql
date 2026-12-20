@@ -1,0 +1,8 @@
+ALTER TABLE public.profiles DROP CONSTRAINT professional_directory_complete;
+COMMENT ON COLUMN public.profiles.directory_visible IS 'DEPRECATED: all non-suspended professional accounts appear automatically';
+CREATE OR REPLACE FUNCTION public.public_professionals(_id uuid DEFAULT NULL, _search text DEFAULT '', _city text DEFAULT '', _offset integer DEFAULT 0) RETURNS TABLE (id uuid, display_name text, city text, phone text, full_address text, logo_path text, listings_count bigint, total_count bigint) LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+ SELECT p.id,p.display_name,p.city,p.phone,p.full_address,p.logo_path,(SELECT count(*) FROM public.listings l WHERE l.user_id=p.id AND l.status='active'),count(*) OVER()
+ FROM public.profiles p WHERE p.account_type='garage' AND NOT EXISTS (SELECT 1 FROM public.suspended_accounts s WHERE s.user_id=p.id) AND (_id IS NULL OR p.id=_id) AND (coalesce(_search,'')='' OR position(lower(left(_search,80)) in lower(p.display_name))>0) AND (coalesce(_city,'')='' OR position(lower(left(_city,60)) in lower(p.city))>0)
+ ORDER BY p.display_name,p.id LIMIT 12 OFFSET greatest(0,least(coalesce(_offset,0),100000)); $$;
+CREATE OR REPLACE FUNCTION public.public_professional_logo(_path text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS (SELECT 1 FROM public.profiles p WHERE p.logo_path=_path AND p.account_type='garage' AND NOT EXISTS (SELECT 1 FROM public.suspended_accounts s WHERE s.user_id=p.id)); $$;
+CREATE INDEX profiles_all_professionals_idx ON public.profiles(display_name,id) WHERE account_type='garage';

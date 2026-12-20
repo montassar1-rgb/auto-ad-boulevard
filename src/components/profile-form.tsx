@@ -34,7 +34,10 @@ export function ProfileForm({ userId }: { userId: string }) {
       const { error } = await supabase.from("profiles").insert({ id: userId, ...parsed.data });
       if (error) throw new Error("Votre profil n'a pas pu être enregistré. Réessayez.");
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["profile", userId] }),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["profile", userId] });
+      await queryClient.invalidateQueries({ queryKey: ["professionals"] });
+    },
     onError: (e) => toast.error(e.message),
   });
 
@@ -100,6 +103,13 @@ export function ProfileForm({ userId }: { userId: string }) {
           <Input id="profile-city" name="city" required maxLength={60} placeholder="Tunis" />
         </div>
       </div>
+      {type === "garage" ? (
+        <p className="text-sm text-muted-foreground">
+          Votre entreprise apparaîtra dans l’annuaire public des professionnels avec son nom, sa
+          ville et son téléphone. Vous pourrez ajouter son logo et son adresse complète dans « Mon
+          compte ».
+        </p>
+      ) : null}
       <Button type="submit" size="lg" disabled={save.isPending}>
         Continuer
       </Button>

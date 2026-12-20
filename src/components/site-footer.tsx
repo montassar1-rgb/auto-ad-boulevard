@@ -33,6 +33,9 @@ export function SiteFooter() {
           <Link to="/annonces" search={{ vendeur: "particulier" }} className={link}>
             Annonces de particuliers
           </Link>
+          <Link to="/professionnels" search={{}} className={link}>
+            Annuaire des professionnels
+          </Link>
           <Link to="/annonces" search={{ vendeur: "garage" }} className={link}>
             Annonces de professionnels
           </Link>

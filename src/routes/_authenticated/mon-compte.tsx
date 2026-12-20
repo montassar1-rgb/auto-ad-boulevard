@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { ProfessionalProfileForm } from "@/components/professional-profile-form";
 import { ProfileForm } from "@/components/profile-form";
 import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
@@ -67,7 +68,12 @@ function AccountPage() {
             Votre profil n'a pas pu être chargé. Rechargez la page pour réessayer.
           </p>
         ) : profile.data ? (
-          <DetailsForm profile={profile.data} />
+          <>
+            <DetailsForm profile={profile.data} />
+            {profile.data.account_type === "garage" ? (
+              <ProfessionalProfileForm key={profile.data.logo_path} profile={profile.data} />
+            ) : null}
+          </>
         ) : (
           <div>
             <p className="mb-4 text-muted-foreground">
@@ -115,6 +121,7 @@ function DetailsForm({ profile }: { profile: Profile }) {
       // The seller name shown on the listings follows the profile.
       await queryClient.invalidateQueries({ queryKey: ["listings"] });
       await queryClient.invalidateQueries({ queryKey: ["my-listings"] });
+      await queryClient.invalidateQueries({ queryKey: ["professionals"] });
       toast.success("Informations enregistrées.");
     },
     onError: (e) => toast.error(e.message),

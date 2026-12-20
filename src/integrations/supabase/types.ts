@@ -265,8 +265,11 @@ export type Database = {
           account_type: string
           city: string
           created_at: string
+          directory_visible: boolean
           display_name: string
+          full_address: string
           id: string
+          logo_path: string
           phone: string
         }
         ComputedFields: never
@@ -274,16 +277,22 @@ export type Database = {
           account_type: string
           city: string
           created_at?: string
+          directory_visible?: boolean
           display_name: string
+          full_address?: string
           id: string
+          logo_path?: string
           phone: string
         }
         Update: {
           account_type?: string
           city?: string
           created_at?: string
+          directory_visible?: boolean
           display_name?: string
+          full_address?: string
           id?: string
+          logo_path?: string
           phone?: string
         }
         Relationships: []
@@ -356,6 +365,25 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      public_professional_logo: { Args: { _path: string }; Returns: boolean }
+      public_professionals: {
+        Args: {
+          _city?: string
+          _id?: string
+          _offset?: number
+          _search?: string
+        }
+        Returns: {
+          city: string
+          display_name: string
+          full_address: string
+          id: string
+          listings_count: number
+          logo_path: string
+          phone: string
+          total_count: number
+        }[]
       }
     }
     Enums: {

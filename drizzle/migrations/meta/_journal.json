@@ -85,6 +85,20 @@
       "when": 1797795721894,
       "tag": "0011_suspended_account_listing_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797807137359,
+      "tag": "0012_professional_directory",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797807239796,
+      "tag": "0013_all_professionals_directory",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,16 @@
+ALTER TABLE public.profiles ADD COLUMN full_address text NOT NULL DEFAULT '', ADD COLUMN logo_path text NOT NULL DEFAULT '', ADD COLUMN directory_visible boolean NOT NULL DEFAULT false;
+ALTER TABLE public.profiles ADD CONSTRAINT professional_address_length CHECK (length(full_address)<=300), ADD CONSTRAINT professional_logo_owner CHECK (logo_path='' OR (logo_path LIKE id::text || '/%' AND logo_path !~ '\.\.')), ADD CONSTRAINT professional_directory_complete CHECK (NOT directory_visible OR (account_type='garage' AND length(trim(full_address))>=5));
+CREATE INDEX profiles_directory_idx ON public.profiles (display_name,id) WHERE account_type='garage' AND directory_visible;
+CREATE FUNCTION public.public_professionals(_id uuid DEFAULT NULL, _search text DEFAULT '', _city text DEFAULT '', _offset integer DEFAULT 0) RETURNS TABLE (id uuid, display_name text, city text, phone text, full_address text, logo_path text, listings_count bigint, total_count bigint) LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+ SELECT p.id,p.display_name,p.city,p.phone,p.full_address,p.logo_path,(SELECT count(*) FROM public.listings l WHERE l.user_id=p.id AND l.status='active'),count(*) OVER()
+ FROM public.profiles p WHERE p.account_type='garage' AND p.directory_visible AND NOT EXISTS (SELECT 1 FROM public.suspended_accounts s WHERE s.user_id=p.id) AND (_id IS NULL OR p.id=_id) AND (coalesce(_search,'')='' OR position(lower(left(_search,80)) in lower(p.display_name))>0) AND (coalesce(_city,'')='' OR position(lower(left(_city,60)) in lower(p.city))>0)
+ ORDER BY p.display_name,p.id LIMIT 12 OFFSET greatest(0,least(coalesce(_offset,0),100000)); $$;
+REVOKE ALL ON FUNCTION public.public_professionals(uuid,text,text,integer) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.public_professionals(uuid,text,text,integer) TO anon,authenticated,service_role;
+CREATE FUNCTION public.public_professional_logo(_path text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS (SELECT 1 FROM public.profiles p WHERE p.logo_path=_path AND p.account_type='garage' AND p.directory_visible AND NOT EXISTS (SELECT 1 FROM public.suspended_accounts s WHERE s.user_id=p.id)); $$;
+REVOKE ALL ON FUNCTION public.public_professional_logo(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.public_professional_logo(text) TO anon,authenticated,service_role;
+CREATE POLICY "Published professional logos" ON storage.objects FOR SELECT TO anon,authenticated USING (bucket_id='professional-logos' AND public.public_professional_logo(name));
+CREATE POLICY "Owners read professional logos" ON storage.objects FOR SELECT TO authenticated USING (bucket_id='professional-logos' AND (storage.foldername(name))[1]=auth.uid()::text);
+CREATE POLICY "Professionals upload own logos" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id='professional-logos' AND (storage.foldername(name))[1]=auth.uid()::text AND EXISTS (SELECT 1 FROM public.profiles p WHERE p.id=auth.uid() AND p.account_type='garage') AND NOT EXISTS (SELECT 1 FROM public.suspended_accounts s WHERE s.user_id=auth.uid()));
+CREATE POLICY "Owners delete professional logos" ON storage.objects FOR DELETE TO authenticated USING (bucket_id='professional-logos' AND (storage.foldername(name))[1]=auth.uid()::text);

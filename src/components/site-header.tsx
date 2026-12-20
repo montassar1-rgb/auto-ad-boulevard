@@ -54,6 +54,14 @@ function NavLinks() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      <Link
+        to="/professionnels"
+        search={{}}
+        className={navLink}
+        activeProps={{ className: "text-primary" }}
+      >
+        Professionnels
+      </Link>
       <Link to="/blog" className={navLink} activeProps={{ className: "text-primary" }}>
         Blog
       </Link>
@@ -87,7 +95,7 @@ export function SiteHeader() {
             className="h-8 w-auto max-w-[32vw] object-contain object-left sm:h-10 sm:max-w-none"
           />
         </Link>
-        <nav className="ml-4 hidden items-center gap-5 lg:flex" aria-label="Rubriques">
+        <nav className="ml-4 hidden items-center gap-3 lg:flex" aria-label="Rubriques">
           <NavLinks />
         </nav>
         <div className="ml-auto flex items-center gap-2">

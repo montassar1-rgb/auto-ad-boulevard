@@ -21,3 +21,8 @@
 
 - [x] Ajouter les critères d’occasion au dépôt, à la fiche et à la recherche : saisie et filtres combinés vérifiés.
 - [x] Ajouter et vérifier le carrousel des annonces similaires : navigation, liens et affichage mobile testés.
+
+- [x] Ajouter le logo et l’adresse complète dans le compte professionnel.
+- [x] Créer l’annuaire des professionnels et leurs fiches avec annonces.
+- [x] Vérifier la publication, les permissions et l’affichage sur téléphone.
+- [x] Afficher automatiquement tous les professionnels non suspendus (choix confirmé).
