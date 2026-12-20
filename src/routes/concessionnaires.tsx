@@ -1,0 +1,136 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { BRANDS } from "@/lib/listings";
+import { DEALERS_SOURCE, searchDealers } from "@/lib/dealers";
+
+const TITLE = "Recherche par concessionnaires — Sayara";
+const DESCRIPTION =
+  "Trouvez un concessionnaire automobile en Tunisie par son nom ou ses marques et consultez notre catalogue de voitures neuves.";
+
+export const Route = createFileRoute("/concessionnaires")({
+  validateSearch: (s: Record<string, unknown>): { q?: string } =>
+    typeof s["q"] === "string" && s["q"].trim() ? { q: s["q"].trim() } : {},
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: DealersPage,
+});
+
+function DealersPage() {
+  const { q = "" } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const dealers = searchDealers(q);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8">
+      <header className="rounded-3xl bg-primary p-8 text-primary-foreground sm:p-10">
+        <p className="text-sm font-semibold uppercase tracking-widest">Le guide du neuf · Sayara</p>
+        <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">Recherche par concessionnaires</h1>
+        <p className="mt-4 max-w-2xl text-primary-foreground/80">
+          Trouvez un concessionnaire par son nom ou ses marques. Choisissez ensuite une marque pour
+          découvrir les voitures neuves disponibles dans notre catalogue.
+        </p>
+      </header>
+      <form
+        key={q}
+        className="mt-6 grid items-end gap-3 rounded-2xl border border-border bg-card p-5 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const value = new FormData(e.currentTarget).get("q");
+          const query = typeof value === "string" ? value.trim() : "";
+          void navigate({ to: ".", search: query ? { q: query } : {} });
+        }}
+      >
+        <div className="grid min-w-0 gap-2">
+          <Label htmlFor="dealer-search">Nom du concessionnaire ou marque</Label>
+          <Input
+            id="dealer-search"
+            name="q"
+            defaultValue={q}
+            placeholder="Ex. Ennakl, Kia, Renault…"
+          />
+        </div>
+        <Button type="submit">Rechercher</Button>
+        {q ? (
+          <Button asChild variant="outline">
+            <Link to="/concessionnaires" search={{}}>
+              Effacer la recherche
+            </Link>
+          </Button>
+        ) : null}
+      </form>
+      <p className="mt-6 text-sm text-muted-foreground">
+        Liste issue d’
+        <a
+          href={DEALERS_SOURCE}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-primary underline"
+        >
+          Auto Plus Tunisie
+        </a>
+        , consultée le 20 décembre 2026. Les marques distribuées sont à confirmer auprès des
+        concessionnaires. Les liens ci-dessous affichent notre catalogue par marque, pas le stock
+        des concessionnaires.
+      </p>
+      <h2 className="mt-8 text-2xl font-bold" aria-live="polite">
+        {dealers.length} concessionnaire{dealers.length > 1 ? "s" : ""}
+      </h2>
+      {dealers.length === 0 ? (
+        <p className="mt-6 rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">
+          Aucun concessionnaire ne correspond à votre recherche.
+        </p>
+      ) : (
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {dealers.map((dealer) => (
+            <article
+              key={dealer.sourceUrl}
+              className="min-w-0 rounded-2xl border border-border bg-card p-5"
+            >
+              <h3 className="text-lg font-bold">{dealer.name}</h3>
+              <p className="mt-3 text-sm text-muted-foreground">Marques indiquées par la source</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {dealer.brands.map((brand) =>
+                  BRANDS.includes(brand) ? (
+                    <Link
+                      key={brand}
+                      to="/neuf"
+                      search={{ marque: brand }}
+                      className="rounded-full border border-border px-3 py-1.5 text-sm font-semibold text-primary hover:bg-accent"
+                    >
+                      {brand}
+                    </Link>
+                  ) : (
+                    <span
+                      key={brand}
+                      className="rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground"
+                    >
+                      {brand}
+                    </span>
+                  ),
+                )}
+              </div>
+              <a
+                href={dealer.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-block text-sm font-semibold text-primary underline"
+              >
+                Voir la fiche sur Auto Plus Tunisie
+              </a>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

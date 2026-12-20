@@ -19,7 +19,9 @@ const navLink = "text-sm font-medium text-muted-foreground hover:text-primary";
 
 function NavLinks() {
   const matchRoute = useMatchRoute();
-  const isNewCars = Boolean(matchRoute({ to: "/neuf", fuzzy: true }));
+  const isNewCars = Boolean(
+    matchRoute({ to: "/neuf", fuzzy: true }) || matchRoute({ to: "/concessionnaires" }),
+  );
   return (
     <>
       <Link to="/annonces" className={navLink} activeProps={{ className: "text-primary" }}>
@@ -38,6 +40,11 @@ function NavLinks() {
           <DropdownMenuItem asChild>
             <Link to="/neuf" search={{}} hash="marques">
               Recherche par marque
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link to="/concessionnaires" search={{}}>
+              Recherche par concessionnaires
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
