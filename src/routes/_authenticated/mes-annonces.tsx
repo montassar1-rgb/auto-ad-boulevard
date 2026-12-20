@@ -25,12 +25,14 @@ export const Route = createFileRoute("/_authenticated/mes-annonces")({
       { title: "Mes annonces — Sayara" },
       {
         name: "description",
-        content: "Gérez vos annonces auto : modifiez-les, marquez-les comme vendues ou supprimez-les.",
+        content:
+          "Gérez vos annonces auto : modifiez-les, marquez-les comme vendues ou supprimez-les.",
       },
       { property: "og:title", content: "Mes annonces — Sayara" },
       {
         property: "og:description",
-        content: "Gérez vos annonces auto : modifiez-les, marquez-les comme vendues ou supprimez-les.",
+        content:
+          "Gérez vos annonces auto : modifiez-les, marquez-les comme vendues ou supprimez-les.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -9,7 +9,7 @@ import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { firstError, listingFormSchema, type Profile } from "@/lib/listings";
-import { uploadListingPhotos } from "@/lib/photos";
+import { removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
 export const Route = createFileRoute("/_authenticated/deposer")({
   head: () => ({
@@ -110,7 +110,11 @@ function ListingForm({ profile }: { profile: Profile }) {
         seller_type: profile.account_type,
         seller_name: profile.display_name,
       });
-      if (error) throw new Error("L'annonce n'a pas pu être publiée. Réessayez.");
+      if (error) {
+        // The photos belong to no listing: they are withdrawn straight away.
+        await removeStoredPhotos(images).catch(() => undefined);
+        throw new Error("L'annonce n'a pas pu être publiée. Réessayez.");
+      }
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["listings"] });

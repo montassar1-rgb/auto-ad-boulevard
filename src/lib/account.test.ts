@@ -9,7 +9,11 @@ describe("modification du compte", () => {
       city: "Tunis",
       account_type: "garage",
     });
-    expect(parsed).toEqual({ display_name: "Sami Ben Ali", phone: "+216 20 000 000", city: "Tunis" });
+    expect(parsed).toEqual({
+      display_name: "Sami Ben Ali",
+      phone: "+216 20 000 000",
+      city: "Tunis",
+    });
   });
 
   it("refuse un téléphone invalide", () => {
@@ -26,10 +30,13 @@ describe("modification du compte", () => {
   it("exige 8 caractères, la confirmation et un mot de passe différent de l'actuel", () => {
     const ok = { current: "ancien-secret", password: "nouveau-secret", confirm: "nouveau-secret" };
     expect(passwordChangeSchema.safeParse(ok).success).toBe(true);
-    expect(passwordChangeSchema.safeParse({ ...ok, password: "court", confirm: "court" }).success).toBe(false);
+    expect(
+      passwordChangeSchema.safeParse({ ...ok, password: "court", confirm: "court" }).success,
+    ).toBe(false);
     expect(passwordChangeSchema.safeParse({ ...ok, confirm: "autre-secret" }).success).toBe(false);
     expect(
-      passwordChangeSchema.safeParse({ ...ok, password: "ancien-secret", confirm: "ancien-secret" }).success,
+      passwordChangeSchema.safeParse({ ...ok, password: "ancien-secret", confirm: "ancien-secret" })
+        .success,
     ).toBe(false);
     expect(passwordChangeSchema.safeParse({ ...ok, current: "" }).success).toBe(false);
   });

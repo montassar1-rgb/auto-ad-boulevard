@@ -8,12 +8,7 @@ import { ListingPhotoPicker } from "@/components/listing-photo-picker";
 import { ListingStatusBadge } from "@/components/listing-status-badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  firstError,
-  listingFormSchema,
-  listingQueryOptions,
-  type Listing,
-} from "@/lib/listings";
+import { firstError, listingFormSchema, listingQueryOptions, type Listing } from "@/lib/listings";
 import { removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
 const TITLE = "Modifier mon annonce — Sayara";
@@ -102,7 +97,10 @@ function EditForm({ listing }: { listing: Listing }) {
         throw new Error("L'enregistrement a échoué. Réessayez.");
       }
       // Removed photos are deleted once the listing no longer shows them.
-      await removeStoredPhotos(listing.images.filter((url) => !kept.includes(url)));
+      // The listing is saved by now, so a failed clean-up must not report the save as failed.
+      await removeStoredPhotos(listing.images.filter((url) => !kept.includes(url))).catch(
+        () => undefined,
+      );
       return saved.status;
     },
     onSuccess: async (status) => {
