@@ -1,6 +1,6 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useMatchRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { LogOut, Plus, Rows3, Settings, UserRound } from "lucide-react";
+import { ChevronDown, LogOut, Plus, Rows3, Settings, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -18,14 +18,35 @@ import logoLight from "@/assets/brand/sayara-logo-on-light.png.asset.json";
 const navLink = "text-sm font-medium text-muted-foreground hover:text-primary";
 
 function NavLinks() {
+  const matchRoute = useMatchRoute();
+  const isNewCars = Boolean(matchRoute({ to: "/neuf", fuzzy: true }));
   return (
     <>
       <Link to="/annonces" className={navLink} activeProps={{ className: "text-primary" }}>
-        Occasion
+        Voitures d'occasion
       </Link>
-      <Link to="/neuf" className={navLink} activeProps={{ className: "text-primary" }}>
-        Neuf
-      </Link>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            className={`${navLink} flex items-center gap-1 rounded-sm py-2 focus-visible:outline-2 focus-visible:outline-ring ${isNewCars ? "text-primary" : ""}`}
+          >
+            Voitures Neuves <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="w-56">
+          <DropdownMenuItem asChild>
+            <Link to="/neuf" search={{}} hash="marques">
+              Marques
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link to="/neuf" search={{ carburant: "electrique" }}>
+              Voitures électriques
+            </Link>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
       <Link to="/blog" className={navLink} activeProps={{ className: "text-primary" }}>
         Blog
       </Link>
@@ -56,10 +77,10 @@ export function SiteHeader() {
             width={886}
             height={160}
             fetchPriority="high"
-            className="h-8 w-auto max-w-[40vw] object-contain object-left sm:h-10 sm:max-w-none"
+            className="h-8 w-auto max-w-[32vw] object-contain object-left sm:h-10 sm:max-w-none"
           />
         </Link>
-        <nav className="ml-4 hidden items-center gap-5 sm:flex" aria-label="Rubriques">
+        <nav className="ml-4 hidden items-center gap-5 lg:flex" aria-label="Rubriques">
           <NavLinks />
         </nav>
         <div className="ml-auto flex items-center gap-2">
@@ -93,11 +114,11 @@ export function SiteHeader() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button asChild variant="ghost">
+            <Button asChild variant="ghost" className="px-2 sm:px-4">
               <Link to="/auth">Connexion</Link>
             </Button>
           )}
-          <Button asChild variant="highlight">
+          <Button asChild variant="highlight" className="px-2 sm:px-4">
             <Link to="/deposer">
               <Plus /> <span className="hidden sm:inline">Déposer une annonce</span>
               <span className="sm:hidden">Déposer</span>
@@ -106,7 +127,7 @@ export function SiteHeader() {
         </div>
       </div>
       <nav
-        className="flex items-center justify-center gap-8 border-t border-border py-2.5 sm:hidden"
+        className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-border px-3 py-1.5 lg:hidden"
         aria-label="Rubriques"
       >
         <NavLinks />

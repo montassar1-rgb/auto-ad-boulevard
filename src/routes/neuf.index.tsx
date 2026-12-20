@@ -76,7 +76,7 @@ function NewCarsPage() {
           découvrez chaque version en détail.
         </p>
       </header>
-      <section className="mt-8" aria-label="Choisir une marque">
+      <section id="marques" className="mt-8 scroll-mt-32" aria-label="Choisir une marque">
         <h2 className="text-xl font-bold">Les voitures neuves par marque</h2>
         <nav
           className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6"
