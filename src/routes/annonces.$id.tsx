@@ -163,7 +163,7 @@ function ListingPage() {
             <p className="mt-1 text-sm text-muted-foreground">
               {listing.brand} {listing.model}
             </p>
-            <p className="mt-4 font-display text-4xl font-extrabold text-primary">
+            <p className="mt-4 font-display text-4xl font-extrabold text-price">
               {formatPrice(listing.price)}
             </p>
             <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">

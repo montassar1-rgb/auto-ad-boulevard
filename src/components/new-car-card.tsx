@@ -42,7 +42,7 @@ export function NewCarCard({ car, eager = false }: { car: NewCarSummary; eager?:
         </p>
         <p className="mt-auto pt-2 text-sm text-muted-foreground">
           à partir de{" "}
-          <span className="font-display text-xl font-bold text-primary">
+          <span className="font-display text-xl font-bold text-price">
             {formatPrice(car.price_from)}
           </span>
         </p>

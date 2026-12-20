@@ -96,7 +96,7 @@ function VersionPage() {
           <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">
             {carName} <span className="text-primary">{version.name}</span>
           </h1>
-          <p className="mt-3 font-display text-3xl font-extrabold text-primary">
+          <p className="mt-3 font-display text-3xl font-extrabold text-price">
             {formatPrice(version.price)}
           </p>
         </div>
@@ -167,7 +167,7 @@ function VersionPage() {
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 hover:bg-muted focus-visible:bg-muted focus-visible:outline-hidden"
                 >
                   <span className="min-w-0 font-medium">{v.name}</span>
-                  <span className="font-display font-bold text-primary">
+                  <span className="font-display font-bold text-price">
                     {formatPrice(v.price)}
                   </span>
                 </Link>

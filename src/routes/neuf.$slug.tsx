@@ -91,7 +91,7 @@ function NewCarPage() {
           <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">{name}</h1>
           <p className="mt-3 text-muted-foreground">
             à partir de{" "}
-            <span className="font-display text-3xl font-extrabold text-primary">
+            <span className="font-display text-3xl font-extrabold text-price">
               {formatPrice(car.price_from)}
             </span>
           </p>
@@ -144,7 +144,7 @@ function NewCarPage() {
                     <span className="block font-medium">{v.name}</span>
                     <span className="block text-sm text-primary">Voir la fiche technique</span>
                   </span>
-                  <span className="font-display font-bold text-primary">
+                  <span className="font-display font-bold text-price">
                     {formatPrice(v.price)}
                   </span>
                   <ChevronRight
