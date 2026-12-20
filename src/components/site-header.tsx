@@ -56,15 +56,7 @@ export function SiteHeader() {
             width={886}
             height={160}
             fetchPriority="high"
-            className="hidden h-10 w-auto sm:block"
-          />
-          <img
-            src="/favicon.png"
-            alt=""
-            width={64}
-            height={64}
-            fetchPriority="high"
-            className="size-9 sm:hidden"
+            className="h-8 w-auto max-w-[40vw] object-contain object-left sm:h-10 sm:max-w-none"
           />
         </Link>
         <nav className="ml-4 hidden items-center gap-5 sm:flex" aria-label="Rubriques">
