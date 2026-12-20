@@ -126,9 +126,9 @@ function ListingsPage() {
           Aucune annonce ne correspond à votre recherche.
         </p>
       ) : (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {data.items.map((l, i) => (
-            <ListingCard key={l.id} listing={l} eager={i < 3} />
+            <ListingCard key={l.id} listing={l} eager={i < 4} />
           ))}
         </div>
       )}
