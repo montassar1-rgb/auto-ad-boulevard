@@ -216,6 +216,17 @@ describe("marques et modèles", () => {
     for (const brand of BRANDS.filter((b) => b !== "Autre"))
       expect(modelsForBrand(brand).length, brand).toBeGreaterThan(0);
   });
+  it("inclut les modèles tunisiens ajoutés et leurs marques", async () => {
+    const { modelsForBrand } = await import("./vehicle-models");
+    expect(modelsForBrand("Peugeot")).toContain("Traveller");
+    expect(modelsForBrand("Toyota")).toContain("bZ4X");
+    expect(modelsForBrand("Volkswagen")).toContain("Golf 8");
+    expect(modelsForBrand("Chery")).toContain("Tiggo 9 PHEV");
+    expect(modelsForBrand("Xpeng")).toContain("P7+");
+    expect(modelsForBrand("Abarth")).toEqual(["500"]);
+    expect(modelsForBrand("Hummer")).toEqual(["H3"]);
+    expect(modelsForBrand("Soueast")).toEqual(["DX3"]);
+  });
   it("ne filtre pas sur le modèle quand « Tous » est choisi", () => {
     expect(parseListingSearch({ marque: "Peugeot", modele: "tous" })).toEqual({
       marque: "Peugeot",
