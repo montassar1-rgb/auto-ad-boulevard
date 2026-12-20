@@ -50,6 +50,13 @@
       "when": 1797760760952,
       "tag": "0006_new_car_photo_gallery",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797761347949,
+      "tag": "0007_used_car_vehicle_criteria",
+      "breakpoints": true
     }
   ]
 }

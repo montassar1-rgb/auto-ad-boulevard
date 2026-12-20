@@ -2,12 +2,14 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Calendar, Car, Fuel, Gauge, MapPin, Phone, Settings2 } from "lucide-react";
+import { SimilarListings } from "@/components/similar-listings";
 import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   FUELS,
   GEARBOXES,
+  USED_BODY_TYPES,
   formatDate,
   formatKm,
   formatPrice,
@@ -65,6 +67,24 @@ function ListingPage() {
   const garage = listing.seller_type === "garage";
 
   const specs = [
+    { icon: Car, label: "Marque", value: listing.brand },
+    { icon: Car, label: "Modèle", value: listing.model },
+    { icon: Car, label: "Couleur du véhicule", value: listing.color || "Non renseignée" },
+    {
+      icon: Car,
+      label: "Type de carrosserie",
+      value: listing.body_type ? optionLabel(USED_BODY_TYPES, listing.body_type) : "Non renseigné",
+    },
+    {
+      icon: Settings2,
+      label: "Cylindrée",
+      value: listing.engine_cc ? `${listing.engine_cc} cm³` : "Non renseignée",
+    },
+    {
+      icon: Gauge,
+      label: "Puissance fiscale",
+      value: listing.fiscal_hp ? `${listing.fiscal_hp} CV` : "Non renseignée",
+    },
     { icon: Calendar, label: "Année", value: String(listing.year) },
     { icon: Gauge, label: "Kilométrage", value: formatKm(listing.mileage) },
     { icon: Fuel, label: "Carburant", value: optionLabel(FUELS, listing.fuel) },
@@ -177,6 +197,7 @@ function ListingPage() {
           </div>
         </aside>
       </div>
+      <SimilarListings key={listing.id} listing={listing} />
     </div>
   );
 }

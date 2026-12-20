@@ -1,0 +1,4 @@
+ALTER TABLE public.listings ADD COLUMN color text, ADD COLUMN engine_cc integer, ADD COLUMN fiscal_hp integer, ADD COLUMN body_type text;
+ALTER TABLE public.listings ADD CONSTRAINT listings_color_length CHECK (color IS NULL OR length(color) <= 40), ADD CONSTRAINT listings_engine_cc_valid CHECK (engine_cc IS NULL OR engine_cc BETWEEN 1 AND 20000), ADD CONSTRAINT listings_fiscal_hp_valid CHECK (fiscal_hp IS NULL OR fiscal_hp BETWEEN 1 AND 200), ADD CONSTRAINT listings_body_type_valid CHECK (body_type IS NULL OR body_type IN ('citadine','berline','suv','break','coupe','cabriolet','monospace','utilitaire','pick-up','autre'));
+CREATE INDEX listings_active_brand_model_idx ON public.listings(brand,model) WHERE status='active';
+CREATE INDEX listings_active_body_type_idx ON public.listings(body_type) WHERE status='active';

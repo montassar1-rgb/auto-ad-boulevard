@@ -53,10 +53,14 @@ export type Database = {
       }
       listings: {
         Row: {
+          body_type: string | null
           brand: string
           city: string
+          color: string | null
           created_at: string
           description: string
+          engine_cc: number | null
+          fiscal_hp: number | null
           fuel: string
           gearbox: string
           id: string
@@ -74,10 +78,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          body_type?: string | null
           brand: string
           city: string
+          color?: string | null
           created_at?: string
           description?: string
+          engine_cc?: number | null
+          fiscal_hp?: number | null
           fuel: string
           gearbox: string
           id?: string
@@ -94,10 +102,14 @@ export type Database = {
           year: number
         }
         Update: {
+          body_type?: string | null
           brand?: string
           city?: string
+          color?: string | null
           created_at?: string
           description?: string
+          engine_cc?: number | null
+          fiscal_hp?: number | null
           fuel?: string
           gearbox?: string
           id?: string

@@ -21,6 +21,8 @@ import {
   BRANDS,
   FUELS,
   GEARBOXES,
+  VEHICLE_COLORS,
+  USED_BODY_TYPES,
   MAX_PHOTOS,
   MAX_PHOTO_BYTES,
   firstError,
@@ -245,7 +247,48 @@ function ListingForm({ profile }: { profile: Profile }) {
               </SelectContent>
             </Select>
           </div>
+          {[
+            { name: "color", label: "Couleur du véhicule", options: VEHICLE_COLORS },
+            { name: "body_type", label: "Type de carrosserie", options: USED_BODY_TYPES },
+          ].map(({ name, label, options }) => (
+            <div key={name} className="grid gap-1.5">
+              <Label htmlFor={name}>{label}</Label>
+              <Select name={name}>
+                <SelectTrigger id={name} className="w-full">
+                  <SelectValue placeholder="Non renseigné" />
+                </SelectTrigger>
+                <SelectContent>
+                  {options.map((o) => (
+                    <SelectItem key={o.value} value={o.value}>
+                      {o.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          ))}
+          {[
+            { name: "engine_cc", label: "Cylindrée (cm³)", max: 20000 },
+            { name: "fiscal_hp", label: "Puissance fiscale (CV)", max: 200 },
+          ].map(({ name, label, max }) => (
+            <div key={name} className="grid gap-1.5">
+              <Label htmlFor={name}>{label}</Label>
+              <Input
+                id={name}
+                name={name}
+                type="number"
+                min={1}
+                max={max}
+                step={1}
+                placeholder="Non renseigné"
+              />
+            </div>
+          ))}
         </div>
+        <p className="text-sm text-muted-foreground">
+          La couleur, la carrosserie, la cylindrée et la puissance fiscale sont facultatives.
+          Renseignez-les pour faciliter la recherche.
+        </p>
         <div className="grid gap-1.5">
           <Label htmlFor="price">Prix (DT)</Label>
           <Input

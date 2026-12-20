@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatPrice, listingFormSchema, parseListingSearch, profileFormSchema } from "./listings";
+import {
+  formatPrice,
+  listingFormSchema,
+  parseListingSearch,
+  profileFormSchema,
+  rankSimilarListings,
+  type Listing,
+} from "./listings";
 
 const valid = {
   title: "Peugeot 208 Active",
@@ -67,5 +74,133 @@ describe("annonces", () => {
     expect(
       parseListingSearch({ boite: "inconnue", kmMax: "-2", prixMin: "abc", tri: "inconnu" }),
     ).toEqual({});
+  });
+});
+
+describe("critères d’occasion", () => {
+  it("enregistre les nouveaux critères sans inventer les valeurs absentes", () => {
+    const parsed = listingFormSchema.parse({
+      ...valid,
+      color: "Bleu",
+      body_type: "berline",
+      engine_cc: "1598",
+      fiscal_hp: "7",
+    });
+    expect(parsed).toMatchObject({
+      color: "Bleu",
+      body_type: "berline",
+      engine_cc: 1598,
+      fiscal_hp: 7,
+    });
+    expect(listingFormSchema.parse(valid)).toMatchObject({
+      color: null,
+      body_type: null,
+      engine_cc: null,
+      fiscal_hp: null,
+    });
+  });
+  it("refuse les valeurs mécaniques invalides et les options inconnues", () => {
+    for (const values of [
+      { engine_cc: "-1" },
+      { engine_cc: "1.5" },
+      { fiscal_hp: "201" },
+      { color: "inconnue" },
+      { body_type: "inconnue" },
+    ]) {
+      expect(listingFormSchema.safeParse({ ...valid, ...values }).success).toBe(false);
+    }
+  });
+  it("conserve modèle, couleur, carrosserie et intervalles dans l’adresse", () => {
+    expect(
+      parseListingSearch({
+        modele: " 208 ",
+        couleur: "Bleu",
+        carrosserie: "berline",
+        anneeMax: "2024",
+        kmMin: "20000",
+        cylindreeMin: "1000",
+        cylindreeMax: "2000",
+        puissanceMin: "4",
+        puissanceMax: "8",
+      }),
+    ).toEqual({
+      modele: "208",
+      couleur: "Bleu",
+      carrosserie: "berline",
+      anneeMax: 2024,
+      kmMin: 20000,
+      cylindreeMin: 1000,
+      cylindreeMax: 2000,
+      puissanceMin: 4,
+      puissanceMax: 8,
+    });
+    expect(
+      parseListingSearch({
+        couleur: "inconnue",
+        carrosserie: "inconnue",
+        cylindreeMin: -1,
+        puissanceMax: "abc",
+      }),
+    ).toEqual({});
+  });
+});
+
+describe("annonces similaires", () => {
+  const base: Listing = {
+    id: "current",
+    user_id: "seller",
+    seller_type: "particulier",
+    seller_name: "Test",
+    phone: "71000000",
+    city: "Tunis",
+    title: "Peugeot 208",
+    brand: "Peugeot",
+    model: "208",
+    year: 2020,
+    mileage: 50000,
+    fuel: "essence",
+    gearbox: "manuelle",
+    price: 40000,
+    description: "",
+    images: [],
+    status: "active",
+    created_at: "2026-01-01",
+    color: null,
+    body_type: "citadine",
+    engine_cc: null,
+    fiscal_hp: null,
+  };
+  it("privilégie le même modèle puis les voitures proches sans doublons ni annonces vendues", () => {
+    const same = { ...base, id: "same", price: 45000 };
+    const brand = { ...base, id: "brand", model: "308", body_type: "berline" };
+    const nearby = { ...base, id: "nearby", brand: "Renault", model: "Clio" };
+    const unrelated = {
+      ...base,
+      id: "unrelated",
+      brand: "BMW",
+      model: "X5",
+      body_type: "suv",
+      price: 100000,
+    };
+    expect(
+      rankSimilarListings(base, [
+        base,
+        nearby,
+        brand,
+        same,
+        same,
+        unrelated,
+        { ...same, id: "sold", status: "sold" },
+      ]).map((i) => i.id),
+    ).toEqual(["same", "brand", "nearby"]);
+  });
+  it("limite le carrousel à huit résultats et accepte l’absence de correspondance", () => {
+    expect(
+      rankSimilarListings(
+        base,
+        Array.from({ length: 12 }, (_, i) => ({ ...base, id: String(i) })),
+      ),
+    ).toHaveLength(8);
+    expect(rankSimilarListings(base, [])).toEqual([]);
   });
 });

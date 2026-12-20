@@ -8,3 +8,6 @@
 - [ ] Photos réelles du neuf : ajout par le propriétaire de ses images autorisées attendu.
 - [ ] Remplacer les 8 annonces d’exemple : annonces et coordonnées de vendeurs autorisés attendues.
 - [x] Vérifier l’affichage : catalogue, 12 fiches de versions, sources, prix, accueil et retrait des anciens exemples testés.
+
+- [x] Ajouter les critères d’occasion au dépôt, à la fiche et à la recherche : saisie et filtres combinés vérifiés.
+- [x] Ajouter et vérifier le carrousel des annonces similaires : navigation, liens et affichage mobile testés.

@@ -10,7 +10,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BRANDS, FUELS, GEARBOXES, SELLER_TYPES } from "@/lib/listings";
+import {
+  BRANDS,
+  FUELS,
+  GEARBOXES,
+  SELLER_TYPES,
+  VEHICLE_COLORS,
+  USED_BODY_TYPES,
+} from "@/lib/listings";
 import { BODY_TYPES } from "@/lib/catalog";
 
 export function VehicleSearchForm({
@@ -89,7 +96,16 @@ export function VehicleSearchForm({
           {input("prixMin", "Prix min (DT)")}
           {mode === "occasion" ? (
             <>
-              {input("q", "Modèle ou mot-clé", "text", "208, Clio…")}
+              {input("modele", "Modèle", "text", "208, Clio…")}
+              {input("q", "Mot-clé", "text")}
+              {select("couleur", "Couleur du véhicule", VEHICLE_COLORS)}
+              {select("carrosserie", "Type de carrosserie", USED_BODY_TYPES)}
+              {input("cylindreeMin", "Cylindrée min (cm³)")}
+              {input("cylindreeMax", "Cylindrée max (cm³)")}
+              {input("puissanceMin", "Puissance fiscale min (CV)")}
+              {input("puissanceMax", "Puissance fiscale max (CV)")}
+              {input("anneeMax", "Année max")}
+              {input("kmMin", "Kilométrage min (km)")}
               {input("ville", "Ville", "text", "Tunis…")}
               {input("anneeMin", "Année min")}
               {input("kmMax", "Kilométrage max (km)")}

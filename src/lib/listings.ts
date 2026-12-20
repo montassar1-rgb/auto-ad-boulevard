@@ -47,6 +47,35 @@ export const GEARBOXES: Option[] = [
   { value: "automatique", label: "Automatique" },
 ];
 
+export const VEHICLE_COLORS: Option[] = [
+  "Blanc",
+  "Noir",
+  "Gris",
+  "Argent",
+  "Bleu",
+  "Rouge",
+  "Vert",
+  "Beige",
+  "Marron",
+  "Jaune",
+  "Orange",
+  "Violet",
+  "Autre",
+].map((value) => ({ value, label: value }));
+
+export const USED_BODY_TYPES: Option[] = [
+  { value: "citadine", label: "Citadine" },
+  { value: "berline", label: "Berline" },
+  { value: "suv", label: "SUV / 4×4" },
+  { value: "break", label: "Break" },
+  { value: "coupe", label: "Coupé" },
+  { value: "cabriolet", label: "Cabriolet" },
+  { value: "monospace", label: "Monospace" },
+  { value: "utilitaire", label: "Utilitaire" },
+  { value: "pick-up", label: "Pick-up" },
+  { value: "autre", label: "Autre" },
+];
+
 export const SELLER_TYPES: Option[] = [
   { value: "particulier", label: "Particulier" },
   { value: "garage", label: "Professionnel" },
@@ -92,6 +121,15 @@ export type ListingSearch = {
   prixMax?: number;
   boite?: string;
   anneeMin?: number;
+  anneeMax?: number;
+  kmMin?: number;
+  modele?: string;
+  couleur?: string;
+  carrosserie?: string;
+  cylindreeMin?: number;
+  cylindreeMax?: number;
+  puissanceMin?: number;
+  puissanceMax?: number;
   kmMax?: number;
   ville?: string;
   tri?: string;
@@ -114,9 +152,28 @@ export function parseListingSearch(s: Record<string, unknown>): ListingSearch {
   if (typeof boite === "string" && GEARBOXES.some((o) => o.value === boite)) out.boite = boite;
   const ville = s["ville"];
   if (typeof ville === "string" && ville.trim()) out.ville = ville.trim().slice(0, 60);
+  const modele = s["modele"];
+  if (typeof modele === "string" && modele.trim()) out.modele = modele.trim().slice(0, 60);
+  for (const [key, options] of [
+    ["couleur", VEHICLE_COLORS],
+    ["carrosserie", USED_BODY_TYPES],
+  ] as const) {
+    const value = s[key];
+    if (typeof value === "string" && options.some((o) => o.value === value)) out[key] = value;
+  }
   const tri = s["tri"];
   if (tri === "prix-croissant" || tri === "prix-decroissant") out.tri = tri;
-  for (const key of ["prixMin", "anneeMin", "kmMax"] as const) {
+  for (const key of [
+    "prixMin",
+    "anneeMin",
+    "anneeMax",
+    "kmMin",
+    "kmMax",
+    "cylindreeMin",
+    "cylindreeMax",
+    "puissanceMin",
+    "puissanceMax",
+  ] as const) {
     const value = Number(s[key]);
     if (Number.isFinite(value) && value > 0) out[key] = Math.floor(value);
   }
@@ -137,6 +194,15 @@ export function listingsQueryOptions(search: ListingSearch) {
       if (search.vendeur) query = query.eq("seller_type", search.vendeur);
       if (search.carburant) query = query.eq("fuel", search.carburant);
       if (search.boite) query = query.eq("gearbox", search.boite);
+      if (search.modele) query = query.ilike("model", search.modele.replace(/[%_]/g, ""));
+      if (search.couleur) query = query.eq("color", search.couleur);
+      if (search.carrosserie) query = query.eq("body_type", search.carrosserie);
+      if (search.anneeMax) query = query.lte("year", search.anneeMax);
+      if (search.kmMin) query = query.gte("mileage", search.kmMin);
+      if (search.cylindreeMin) query = query.gte("engine_cc", search.cylindreeMin);
+      if (search.cylindreeMax) query = query.lte("engine_cc", search.cylindreeMax);
+      if (search.puissanceMin) query = query.gte("fiscal_hp", search.puissanceMin);
+      if (search.puissanceMax) query = query.lte("fiscal_hp", search.puissanceMax);
       if (search.anneeMin) query = query.gte("year", search.anneeMin);
       if (search.kmMax) query = query.lte("mileage", search.kmMax);
       if (search.ville) query = query.ilike("city", search.ville.replace(/[%_]/g, ""));
@@ -198,6 +264,88 @@ export function listingQueryOptions(id: string) {
   });
 }
 
+export function rankSimilarListings(current: Listing, candidates: Listing[]): Listing[] {
+  const score = (item: Listing) =>
+    (item.brand === current.brand ? 8 : 0) +
+    (item.brand === current.brand && item.model.toLowerCase() === current.model.toLowerCase()
+      ? 8
+      : 0) +
+    (current.body_type && item.body_type === current.body_type ? 4 : 0) +
+    (Math.abs(item.price - current.price) <= current.price * 0.25 ? 2 : 0) +
+    (item.fuel === current.fuel ? 1 : 0);
+  return [...new Map(candidates.map((item) => [item.id, item])).values()]
+    .filter(
+      (item) =>
+        item.id !== current.id &&
+        item.status === "active" &&
+        (item.brand === current.brand ||
+          (current.body_type && item.body_type === current.body_type) ||
+          Math.abs(item.price - current.price) <= current.price * 0.25),
+    )
+    .sort(
+      (a, b) =>
+        score(b) - score(a) ||
+        Math.abs(a.price - current.price) - Math.abs(b.price - current.price) ||
+        a.id.localeCompare(b.id),
+    )
+    .slice(0, 8);
+}
+
+export function similarListingsQueryOptions(listing: Listing) {
+  return queryOptions({
+    queryKey: ["listings", "similar", listing],
+    queryFn: async () => {
+      const base = () =>
+        supabase.from("listings").select("*").eq("status", "active").neq("id", listing.id);
+      const queries = [
+        base()
+          .eq("brand", listing.brand)
+          .eq("model", listing.model)
+          .order("created_at", { ascending: false })
+          .order("id")
+          .limit(8),
+        base()
+          .eq("brand", listing.brand)
+          .order("created_at", { ascending: false })
+          .order("id")
+          .limit(8),
+        base()
+          .gte("price", Math.ceil(listing.price * 0.75))
+          .lte("price", Math.floor(listing.price * 1.25))
+          .order("price")
+          .order("id")
+          .limit(8),
+      ];
+      if (listing.body_type)
+        queries.push(
+          base()
+            .eq("body_type", listing.body_type)
+            .order("created_at", { ascending: false })
+            .order("id")
+            .limit(8),
+        );
+      const results = await Promise.all(queries);
+      for (const result of results)
+        if (result.error) throw new Error("Les annonces similaires n’ont pas pu être chargées.");
+      return rankSimilarListings(
+        listing,
+        results.flatMap((result) => result.data ?? []),
+      );
+    },
+  });
+}
+
+const optionalPositive = (max: number) =>
+  z.preprocess(
+    (value) => (value === "" || value == null ? null : value),
+    z.coerce
+      .number()
+      .int("Indiquez un nombre entier")
+      .min(1, "La valeur doit être positive")
+      .max(max, "Valeur trop élevée")
+      .nullable(),
+  );
+
 const phone = z
   .string()
   .trim()
@@ -229,6 +377,21 @@ export const listingFormSchema = z.object({
   gearbox: z
     .string()
     .refine((g) => GEARBOXES.some((o) => o.value === g), "Choisissez la boîte de vitesses"),
+  color: z
+    .string()
+    .refine((v) => v === "" || VEHICLE_COLORS.some((o) => o.value === v), "Choisissez une couleur")
+    .optional()
+    .transform((v) => v || null),
+  body_type: z
+    .string()
+    .refine(
+      (v) => v === "" || USED_BODY_TYPES.some((o) => o.value === v),
+      "Choisissez une carrosserie",
+    )
+    .optional()
+    .transform((v) => v || null),
+  engine_cc: optionalPositive(20000),
+  fiscal_hp: optionalPositive(200),
   price: z.coerce
     .number("Prix invalide")
     .int("Le prix doit être un nombre entier")
