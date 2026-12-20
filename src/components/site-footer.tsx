@@ -1,15 +1,23 @@
 import { Link } from "@tanstack/react-router";
+import logoDark from "@/assets/brand/sayara-logo-on-dark.png.asset.json";
 
-const link = "text-sm text-muted-foreground transition-colors hover:text-primary";
+const link =
+  "text-sm text-brand-ink-foreground/65 transition-colors hover:text-brand-ink-foreground";
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-border bg-secondary">
+    <footer className="mt-16 bg-brand-ink text-brand-ink-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Link to="/" className="font-display text-3xl font-extrabold text-primary">
-            Sayara
+          <Link to="/" className="block w-fit" aria-label="Sayara, accueil">
+            <img
+              src={logoDark.url}
+              alt=""
+              width={886}
+              height={160}
+              className="h-auto w-64 max-w-full"
+            />
           </Link>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-ink-foreground/65">
             Votre prochain véhicule, au même endroit. Voitures neuves, annonces d’occasion et
             conseils auto, entre particuliers et professionnels.
           </p>
@@ -60,7 +68,7 @@ export function SiteFooter() {
           </Link>
         </nav>
       </div>
-      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-border px-4 py-5 text-xs text-muted-foreground">
+      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-brand-ink-foreground/15 px-4 py-5 text-xs text-brand-ink-foreground/60">
         <p>© Sayara — Le rendez-vous automobile.</p>
         <p>Particuliers & professionnels</p>
       </div>

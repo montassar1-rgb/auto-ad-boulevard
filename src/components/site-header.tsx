@@ -13,38 +13,23 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { isAdminQueryOptions } from "@/lib/catalog";
+import logoLight from "@/assets/brand/sayara-logo-on-light.png.asset.json";
 
-const navLink = "text-sm font-medium text-muted-foreground hover:text-foreground";
+const navLink = "text-sm font-medium text-muted-foreground hover:text-primary";
 
 function NavLinks() {
   return (
     <>
-      <Link to="/annonces" className={navLink} activeProps={{ className: "text-foreground" }}>
+      <Link to="/annonces" className={navLink} activeProps={{ className: "text-primary" }}>
         Occasion
       </Link>
-      <Link to="/neuf" className={navLink} activeProps={{ className: "text-foreground" }}>
+      <Link to="/neuf" className={navLink} activeProps={{ className: "text-primary" }}>
         Neuf
       </Link>
-      <Link to="/blog" className={navLink} activeProps={{ className: "text-foreground" }}>
+      <Link to="/blog" className={navLink} activeProps={{ className: "text-primary" }}>
         Blog
       </Link>
     </>
-  );
-}
-
-export function LogoMark() {
-  return (
-    <svg viewBox="0 0 64 64" className="size-8 shrink-0" aria-hidden="true">
-      <rect width="64" height="64" rx="14" className="fill-primary" />
-      <circle cx="32" cy="32" r="17" fill="none" strokeWidth="6" className="stroke-highlight" />
-      <circle cx="32" cy="32" r="5" className="fill-highlight" />
-      <path
-        d="M32 37v12M16 30l11 1M48 30l-11 1"
-        strokeWidth="5"
-        strokeLinecap="round"
-        className="stroke-highlight"
-      />
-    </svg>
   );
 }
 
@@ -64,9 +49,23 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
-        <Link to="/" className="flex items-center gap-2" aria-label="Sayara, accueil">
-          <LogoMark />
-          <span className="font-display text-xl font-extrabold tracking-tight">Sayara</span>
+        <Link to="/" className="flex shrink-0 items-center" aria-label="Sayara, accueil">
+          <img
+            src={logoLight.url}
+            alt=""
+            width={886}
+            height={160}
+            fetchPriority="high"
+            className="hidden h-10 w-auto sm:block"
+          />
+          <img
+            src="/favicon.png"
+            alt=""
+            width={64}
+            height={64}
+            fetchPriority="high"
+            className="size-9 sm:hidden"
+          />
         </Link>
         <nav className="ml-4 hidden items-center gap-5 sm:flex" aria-label="Rubriques">
           <NavLinks />

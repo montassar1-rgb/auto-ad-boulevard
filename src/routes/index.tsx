@@ -217,10 +217,10 @@ function Index() {
       ) : null}
 
       <section className="mx-auto max-w-6xl px-4 pt-16">
-        <div className="flex flex-col items-start gap-5 rounded-3xl bg-primary p-8 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div className="flex flex-col items-start gap-5 rounded-3xl bg-brand-ink p-8 text-brand-ink-foreground sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">Une voiture à vendre ?</h2>
-            <p className="mt-2 max-w-lg text-primary-foreground/80">
+            <p className="mt-2 max-w-lg text-brand-ink-foreground/75">
               Créez votre compte particulier ou professionnel et publiez votre annonce gratuitement.
             </p>
           </div>
