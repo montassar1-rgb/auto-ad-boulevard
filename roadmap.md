@@ -1,5 +1,8 @@
 # Travail en cours
 
+- [x] Renommer « Marques » en « Recherche par marque » dans le menu des voitures neuves.
+- [ ] Ajouter « Recherche par concessionnaires » : choix de la liste attendu du propriétaire.
+
 - [x] Remplacer le catalogue fictif : 5 modèles et 12 versions issus des sites officiels tunisiens, sources et date visibles ; chiffres non vérifiés retirés.
 - [x] Vérifier les tarifs et les caractéristiques importés.
 - [x] Permettre au propriétaire de compléter lui-même les fiches de chaque version, avec un accès « Fiches et photos ».

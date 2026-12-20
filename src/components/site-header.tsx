@@ -34,10 +34,10 @@ function NavLinks() {
             Voitures Neuves <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-56">
+        <DropdownMenuContent align="start" className="w-72">
           <DropdownMenuItem asChild>
             <Link to="/neuf" search={{}} hash="marques">
-              Marques
+              Recherche par marque
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
