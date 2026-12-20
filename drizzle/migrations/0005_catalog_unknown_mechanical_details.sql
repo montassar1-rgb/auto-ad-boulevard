@@ -1,0 +1,1 @@
+ALTER TABLE public.new_cars DROP CONSTRAINT new_cars_fuel_check, DROP CONSTRAINT new_cars_gearbox_check; ALTER TABLE public.new_cars ADD CONSTRAINT new_cars_fuel_check CHECK (fuel IN ('','essence','diesel','hybride','electrique','gpl')), ADD CONSTRAINT new_cars_gearbox_check CHECK (gearbox IN ('','manuelle','automatique'));

@@ -113,7 +113,7 @@ function VersionsEditor({
       if (draft.editId) {
         const { data, error } = await supabase
           .from("new_car_versions")
-          .update(version)
+          .update({ ...version, source_url: null, source_checked_at: null })
           .eq("id", draft.editId)
           .select("id");
         if (error) throw new Error(error.code === "23505" ? duplicate : failed);

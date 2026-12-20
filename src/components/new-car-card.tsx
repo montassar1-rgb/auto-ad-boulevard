@@ -20,8 +20,9 @@ export function NewCarCard({ car, eager = false }: { car: NewCarSummary; eager?:
             className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex size-full items-center justify-center text-muted-foreground">
+          <div className="flex size-full flex-col items-center justify-center gap-2 text-muted-foreground">
             <Car className="size-10" aria-hidden="true" />
+            <span className="text-xs">Photo officielle à venir</span>
           </div>
         )}
         <span className="absolute top-3 left-3 rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground shadow-sm">
@@ -31,8 +32,13 @@ export function NewCarCard({ car, eager = false }: { car: NewCarSummary; eager?:
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         <h3 className="text-base leading-snug font-semibold">{name}</h3>
         <p className="text-sm text-muted-foreground">
-          {optionLabel(BODY_TYPES, car.body_type)} · {optionLabel(FUELS, car.fuel)} ·{" "}
-          {optionLabel(GEARBOXES, car.gearbox)}
+          {[
+            optionLabel(BODY_TYPES, car.body_type),
+            car.fuel ? optionLabel(FUELS, car.fuel) : "",
+            car.gearbox ? optionLabel(GEARBOXES, car.gearbox) : "",
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </p>
         <p className="mt-auto pt-2 text-sm text-muted-foreground">
           à partir de{" "}

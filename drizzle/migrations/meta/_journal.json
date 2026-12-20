@@ -29,6 +29,20 @@
       "when": 1797753018709,
       "tag": "0003_new_car_versions_policy_speed",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797759625857,
+      "tag": "0004_catalog_official_sources",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797759671772,
+      "tag": "0005_catalog_unknown_mechanical_details",
+      "breakpoints": true
     }
   ]
 }

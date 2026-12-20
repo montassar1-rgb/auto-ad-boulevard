@@ -1,0 +1,1 @@
+ALTER TABLE public.new_cars ADD COLUMN source_url text, ADD COLUMN source_checked_at date; ALTER TABLE public.new_car_versions ADD COLUMN source_url text, ADD COLUMN source_checked_at date;

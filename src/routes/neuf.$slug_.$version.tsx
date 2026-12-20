@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CatalogSource } from "@/components/catalog-source";
 import {
   carVersionsQueryOptions,
   filledEquipmentGroups,
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/neuf/$slug_/$version")({
     const { car, version } = loaderData;
     const name = `${car.brand} ${car.model} ${version.name}`;
     const title = `${name} : fiche technique et prix | Sayara`;
-    const description = `Fiche technique complète, équipements et prix de la ${name} neuve : ${formatPrice(version.price)}.`;
+    const description = `Caractéristiques disponibles et prix de la ${name} neuve : ${formatPrice(version.price)}.`;
     return {
       meta: [
         { title },
@@ -184,6 +185,7 @@ function VersionPage() {
         </section>
       ) : null}
 
+      <CatalogSource url={version.source_url} checkedAt={version.source_checked_at} />
       <p className="mt-8 text-sm text-muted-foreground">
         Prix et caractéristiques indicatifs, à confirmer auprès du concessionnaire.
       </p>

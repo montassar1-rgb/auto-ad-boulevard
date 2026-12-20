@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Car, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CatalogSource } from "@/components/catalog-source";
 import { BODY_TYPES, carVersionsQueryOptions, newCarQueryOptions } from "@/lib/catalog";
 import { BRANDS, FUELS, GEARBOXES, formatPrice, optionLabel } from "@/lib/listings";
 
@@ -64,8 +65,8 @@ function NewCarPage() {
 
   const specs = [
     { label: "Catégorie", value: optionLabel(BODY_TYPES, car.body_type) },
-    { label: "Carburant", value: optionLabel(FUELS, car.fuel) },
-    { label: "Boîte", value: optionLabel(GEARBOXES, car.gearbox) },
+    ...(car.fuel ? [{ label: "Carburant", value: optionLabel(FUELS, car.fuel) }] : []),
+    ...(car.gearbox ? [{ label: "Boîte", value: optionLabel(GEARBOXES, car.gearbox) }] : []),
     ...(car.engine ? [{ label: "Moteur", value: car.engine }] : []),
     ...(car.power_hp ? [{ label: "Puissance", value: `${car.power_hp} ch` }] : []),
   ];
@@ -89,8 +90,9 @@ function NewCarPage() {
               className="size-full object-cover"
             />
           ) : (
-            <div className="flex size-full items-center justify-center text-muted-foreground">
+            <div className="flex size-full flex-col items-center justify-center gap-3 text-muted-foreground">
               <Car className="size-14" aria-hidden="true" />
+              <p className="text-sm">Photo officielle à venir</p>
             </div>
           )}
         </div>
@@ -141,7 +143,7 @@ function NewCarPage() {
         <section className="mt-10 max-w-3xl">
           <h2 className="text-xl font-bold">Versions et prix</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Choisissez une version pour voir sa fiche technique complète.
+            Choisissez une version pour voir les caractéristiques disponibles.
           </p>
           <ul className="mt-3 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
             {versions.map((v) => (
@@ -167,8 +169,13 @@ function NewCarPage() {
             ))}
           </ul>
         </section>
-      ) : null}
+      ) : (
+        <p className="mt-8 text-sm text-muted-foreground">
+          Les tarifs détaillés par version restent à confirmer auprès du concessionnaire.
+        </p>
+      )}
 
+      <CatalogSource url={car.source_url} checkedAt={car.source_checked_at} />
       <p className="mt-8 text-sm text-muted-foreground">
         Prix indicatifs, à confirmer auprès du concessionnaire.
       </p>

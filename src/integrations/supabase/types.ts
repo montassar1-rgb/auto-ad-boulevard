@@ -124,6 +124,8 @@ export type Database = {
           name: string
           price: number
           slug: string
+          source_checked_at: string | null
+          source_url: string | null
           specs: NonNullable<Json>
         }
         ComputedFields: never
@@ -135,6 +137,8 @@ export type Database = {
           name: string
           price: number
           slug: string
+          source_checked_at?: string | null
+          source_url?: string | null
           specs?: NonNullable<Json>
         }
         Update: {
@@ -145,6 +149,8 @@ export type Database = {
           name?: string
           price?: number
           slug?: string
+          source_checked_at?: string | null
+          source_url?: string | null
           specs?: NonNullable<Json>
         }
         Relationships: [
@@ -172,6 +178,8 @@ export type Database = {
           power_hp: number | null
           price_from: number
           slug: string
+          source_checked_at: string | null
+          source_url: string | null
           versions: NonNullable<Json>
         }
         ComputedFields: never
@@ -189,6 +197,8 @@ export type Database = {
           power_hp?: number | null
           price_from: number
           slug: string
+          source_checked_at?: string | null
+          source_url?: string | null
           versions?: NonNullable<Json>
         }
         Update: {
@@ -205,6 +215,8 @@ export type Database = {
           power_hp?: number | null
           price_from?: number
           slug?: string
+          source_checked_at?: string | null
+          source_url?: string | null
           versions?: NonNullable<Json>
         }
         Relationships: []
