@@ -204,3 +204,29 @@ describe("annonces similaires", () => {
     expect(rankSimilarListings(base, [])).toEqual([]);
   });
 });
+
+describe("marques et modèles", () => {
+  it("propose les modèles de la marque choisie, et seulement ceux-là", async () => {
+    const { BRANDS, modelsForBrand } = await import("./vehicle-models");
+    expect(modelsForBrand("Peugeot")).toContain("208");
+    expect(modelsForBrand("Peugeot")).not.toContain("Clio");
+    expect(modelsForBrand("Renault")).toContain("Clio");
+    expect(modelsForBrand("Autre")).toEqual([]);
+    expect(modelsForBrand(undefined)).toEqual([]);
+    for (const brand of BRANDS.filter((b) => b !== "Autre"))
+      expect(modelsForBrand(brand).length, brand).toBeGreaterThan(0);
+  });
+  it("ne filtre pas sur le modèle quand « Tous » est choisi", () => {
+    expect(parseListingSearch({ marque: "Peugeot", modele: "tous" })).toEqual({
+      marque: "Peugeot",
+    });
+    expect(parseListingSearch({ marque: "Peugeot", modele: 208 })).toEqual({
+      marque: "Peugeot",
+      modele: "208",
+    });
+    expect(parseListingSearch({ marque: "Peugeot", modele: "208" })).toEqual({
+      marque: "Peugeot",
+      modele: "208",
+    });
+  });
+});

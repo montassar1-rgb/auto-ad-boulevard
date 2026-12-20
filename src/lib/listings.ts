@@ -3,36 +3,14 @@ import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { BRANDS } from "@/lib/vehicle-models";
+
+export { BRANDS };
 
 export type Listing = Tables<"listings">;
 export type Profile = Tables<"profiles">;
 
 type Option = { value: string; label: string };
-
-export const BRANDS = [
-  "Audi",
-  "BMW",
-  "Chery",
-  "Citroën",
-  "Dacia",
-  "Fiat",
-  "Ford",
-  "Hyundai",
-  "Isuzu",
-  "Kia",
-  "Mercedes-Benz",
-  "MG",
-  "Nissan",
-  "Opel",
-  "Peugeot",
-  "Renault",
-  "Seat",
-  "Skoda",
-  "Suzuki",
-  "Toyota",
-  "Volkswagen",
-  "Autre",
-];
 
 export const FUELS: Option[] = [
   { value: "essence", label: "Essence" },
@@ -152,8 +130,10 @@ export function parseListingSearch(s: Record<string, unknown>): ListingSearch {
   if (typeof boite === "string" && GEARBOXES.some((o) => o.value === boite)) out.boite = boite;
   const ville = s["ville"];
   if (typeof ville === "string" && ville.trim()) out.ville = ville.trim().slice(0, 60);
-  const modele = s["modele"];
-  if (typeof modele === "string" && modele.trim()) out.modele = modele.trim().slice(0, 60);
+  // Models such as 208 arrive from the address as numbers.
+  const modele = typeof s["modele"] === "number" ? String(s["modele"]) : s["modele"];
+  if (typeof modele === "string" && modele.trim() && modele !== "tous")
+    out.modele = modele.trim().slice(0, 60);
   for (const [key, options] of [
     ["couleur", VEHICLE_COLORS],
     ["carrosserie", USED_BODY_TYPES],

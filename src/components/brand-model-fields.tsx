@@ -1,0 +1,82 @@
+import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { OTHER, modelsForBrand } from "@/lib/vehicle-models";
+
+/** Brand and model fields of a form: the model list follows the chosen brand. */
+export function BrandModelFields({ idPrefix, brands }: { idPrefix: string; brands: string[] }) {
+  const [brand, setBrand] = useState("");
+  const [model, setModel] = useState("");
+  const models = modelsForBrand(brand);
+  const freeText = brand !== "" && (models.length === 0 || model === OTHER);
+
+  return (
+    <>
+      <div className="grid gap-1.5">
+        <Label htmlFor={`${idPrefix}brand`}>Marque</Label>
+        <Select
+          name="brand"
+          required
+          value={brand}
+          onValueChange={(value) => {
+            setBrand(value);
+            setModel("");
+          }}
+        >
+          <SelectTrigger id={`${idPrefix}brand`} className="w-full">
+            <SelectValue placeholder="Choisir" />
+          </SelectTrigger>
+          <SelectContent>
+            {brands.map((b) => (
+              <SelectItem key={b} value={b}>
+                {b}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="grid gap-1.5">
+        <Label htmlFor={`${idPrefix}model`}>Modèle</Label>
+        {models.length > 0 || brand === "" ? (
+          <Select
+            key={brand}
+            {...(freeText ? {} : { name: "model" })}
+            required
+            disabled={brand === ""}
+            value={model}
+            onValueChange={setModel}
+          >
+            <SelectTrigger id={`${idPrefix}model`} className="w-full">
+              <SelectValue placeholder={brand ? "Choisir" : "Choisissez d'abord la marque"} />
+            </SelectTrigger>
+            <SelectContent>
+              {models.map((m) => (
+                <SelectItem key={m} value={m}>
+                  {m}
+                </SelectItem>
+              ))}
+              <SelectItem value={OTHER}>Autre modèle</SelectItem>
+            </SelectContent>
+          </Select>
+        ) : null}
+        {freeText ? (
+          <Input
+            id={models.length > 0 ? `${idPrefix}model-other` : `${idPrefix}model`}
+            name="model"
+            required
+            maxLength={60}
+            aria-label={models.length > 0 ? "Précisez le modèle" : undefined}
+            placeholder="Précisez le modèle"
+          />
+        ) : null}
+      </div>
+    </>
+  );
+}

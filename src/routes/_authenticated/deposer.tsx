@@ -3,6 +3,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ImagePlus, X } from "lucide-react";
 import { toast } from "sonner";
+import { BrandModelFields } from "@/components/brand-model-fields";
 import { ProfileForm } from "@/components/profile-form";
 import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
@@ -173,25 +174,7 @@ function ListingForm({ profile }: { profile: Profile }) {
           />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="grid gap-1.5">
-            <Label htmlFor="brand">Marque</Label>
-            <Select name="brand" required>
-              <SelectTrigger id="brand" className="w-full">
-                <SelectValue placeholder="Choisir" />
-              </SelectTrigger>
-              <SelectContent>
-                {BRANDS.map((b) => (
-                  <SelectItem key={b} value={b}>
-                    {b}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor="model">Modèle</Label>
-            <Input id="model" name="model" required maxLength={60} placeholder="208" />
-          </div>
+          <BrandModelFields idPrefix="" brands={BRANDS} />
           <div className="grid gap-1.5">
             <Label htmlFor="year">Année</Label>
             <Input

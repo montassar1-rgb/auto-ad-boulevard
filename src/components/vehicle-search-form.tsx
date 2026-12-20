@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +19,7 @@ import {
   USED_BODY_TYPES,
 } from "@/lib/listings";
 import { BODY_TYPES } from "@/lib/catalog";
+import { modelsForBrand } from "@/lib/vehicle-models";
 
 export function VehicleSearchForm({
   mode = "occasion",
@@ -30,15 +31,37 @@ export function VehicleSearchForm({
   onSearch: (values: Record<string, unknown>) => void;
 }) {
   const id = useId();
-  const select = (name: string, label: string, options: { value: string; label: string }[]) => (
+  const initialBrand = String(search["marque"] ?? "tous");
+  const [brand, setBrand] = useState(initialBrand);
+  const currentModel = search["modele"] === undefined ? undefined : String(search["modele"]);
+  // The model list follows the chosen brand; a model typed in the address stays selectable.
+  const models = modelsForBrand(brand);
+  const modelOptions =
+    currentModel && brand === initialBrand && !models.includes(currentModel)
+      ? [currentModel, ...models]
+      : models;
+  const select = (
+    name: string,
+    label: string,
+    options: { value: string; label: string }[],
+    extra: { onValueChange?: (value: string) => void; disabled?: boolean; empty?: string } = {},
+  ) => (
     <div className="grid min-w-0 gap-1.5">
       <Label htmlFor={`${id}-${name}`}>{label}</Label>
-      <Select name={name} defaultValue={String(search[name] ?? "tous")}>
+      <Select
+        key={name === "modele" ? brand : name}
+        name={name}
+        defaultValue={
+          name === "modele" && brand !== initialBrand ? "tous" : String(search[name] ?? "tous")
+        }
+        {...(extra.onValueChange ? { onValueChange: extra.onValueChange } : {})}
+        disabled={extra.disabled ?? false}
+      >
         <SelectTrigger id={`${id}-${name}`} className="w-full">
-          <SelectValue placeholder="Tous" />
+          <SelectValue placeholder={extra.empty ?? "Tous"} />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="tous">Tous</SelectItem>
+          <SelectItem value="tous">{extra.empty ?? "Tous"}</SelectItem>
           {options.map((o) => (
             <SelectItem key={o.value} value={o.value}>
               {o.label}
@@ -72,12 +95,29 @@ export function VehicleSearchForm({
       }}
       className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-card"
     >
-      <div className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div
+        className={
+          mode === "occasion"
+            ? "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
+            : "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        }
+      >
         {select(
           "marque",
           "Marque",
           BRANDS.map((b) => ({ value: b, label: b })),
+          { onValueChange: setBrand },
         )}
+        {mode === "occasion"
+          ? select(
+              "modele",
+              "Modèle",
+              modelOptions.map((m) => ({ value: m, label: m })),
+              modelOptions.length > 0
+                ? {}
+                : { disabled: true, empty: "Choisissez d'abord la marque" },
+            )
+          : null}
         {mode === "occasion"
           ? select("vendeur", "Vendeur", SELLER_TYPES)
           : select("categorie", "Catégorie", BODY_TYPES)}
@@ -96,7 +136,6 @@ export function VehicleSearchForm({
           {input("prixMin", "Prix min (DT)")}
           {mode === "occasion" ? (
             <>
-              {input("modele", "Modèle", "text", "208, Clio…")}
               {input("q", "Mot-clé", "text")}
               {select("couleur", "Couleur du véhicule", VEHICLE_COLORS)}
               {select("carrosserie", "Type de carrosserie", USED_BODY_TYPES)}

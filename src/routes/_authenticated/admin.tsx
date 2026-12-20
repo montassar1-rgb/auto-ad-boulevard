@@ -1,3 +1,4 @@
+import { BrandModelFields } from "@/components/brand-model-fields";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -350,25 +351,7 @@ function CarsAdmin({ userId }: { userId: string }) {
       >
         <h2 className="text-xl font-bold">Nouvelle voiture neuve</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="grid gap-1.5">
-            <Label htmlFor="car-brand">Marque</Label>
-            <Select name="brand" required>
-              <SelectTrigger id="car-brand" className="w-full">
-                <SelectValue placeholder="Choisir" />
-              </SelectTrigger>
-              <SelectContent>
-                {BRANDS.filter((b) => b !== "Autre").map((b) => (
-                  <SelectItem key={b} value={b}>
-                    {b}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor="car-model">Modèle</Label>
-            <Input id="car-model" name="model" required maxLength={60} placeholder="Sportage" />
-          </div>
+          <BrandModelFields idPrefix="car-" brands={BRANDS.filter((b) => b !== "Autre")} />
           <div className="grid gap-1.5">
             <Label htmlFor="car-body">Catégorie</Label>
             <Select name="body_type" defaultValue="citadine">
