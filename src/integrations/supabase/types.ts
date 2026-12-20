@@ -51,6 +51,19 @@ export type Database = {
         }
         Relationships: []
       }
+      dealerships: {
+        Row: {
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          name: string
+        }
+        Update: {
+          name?: string
+        }
+        Relationships: []
+      }
       listings: {
         Row: {
           body_type: string | null
@@ -180,6 +193,7 @@ export type Database = {
           body_type: string
           brand: string
           created_at: string
+          dealer_name: string | null
           description: string
           engine: string
           fuel: string
@@ -200,6 +214,7 @@ export type Database = {
           body_type: string
           brand: string
           created_at?: string
+          dealer_name?: string | null
           description?: string
           engine?: string
           fuel: string
@@ -219,6 +234,7 @@ export type Database = {
           body_type?: string
           brand?: string
           created_at?: string
+          dealer_name?: string | null
           description?: string
           engine?: string
           fuel?: string
@@ -234,7 +250,15 @@ export type Database = {
           source_url?: string | null
           versions?: NonNullable<Json>
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "new_cars_dealer_name_fkey"
+            columns: ["dealer_name"]
+            isOneToOne: false
+            referencedRelation: "dealerships"
+            referencedColumns: ["name"]
+          },
+        ]
       }
       profiles: {
         Row: {

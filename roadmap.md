@@ -2,6 +2,7 @@
 
 - [x] Renommer « Marques » en « Recherche par marque » dans le menu des voitures neuves.
 - [x] Ajouter « Recherche par concessionnaires » : liste Auto Plus Tunisie, recherche par nom ou marque et liens vers le catalogue.
+- [x] Remplacer les fiches externes par les voitures rattachées localement au concessionnaire et rendre son choix obligatoire à l’ajout.
 
 - [x] Remplacer le catalogue fictif : 5 modèles et 12 versions issus des sites officiels tunisiens, sources et date visibles ; chiffres non vérifiés retirés.
 - [x] Vérifier les tarifs et les caractéristiques importés.

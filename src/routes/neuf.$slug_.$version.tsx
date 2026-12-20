@@ -99,6 +99,15 @@ function VersionPage() {
           <p className="mt-3 font-display text-3xl font-extrabold text-price">
             {formatPrice(version.price)}
           </p>
+          {car.dealer_name ? (
+            <Link
+              to="/neuf"
+              search={{ concessionnaire: car.dealer_name }}
+              className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
+            >
+              Concessionnaire : {car.dealer_name}
+            </Link>
+          ) : null}
         </div>
         <CarGallery name={carName} cover={car.image_url} photos={car.gallery_images} />
       </header>
@@ -167,9 +176,7 @@ function VersionPage() {
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 hover:bg-muted focus-visible:bg-muted focus-visible:outline-hidden"
                 >
                   <span className="min-w-0 font-medium">{v.name}</span>
-                  <span className="font-display font-bold text-price">
-                    {formatPrice(v.price)}
-                  </span>
+                  <span className="font-display font-bold text-price">{formatPrice(v.price)}</span>
                 </Link>
               </li>
             ))}

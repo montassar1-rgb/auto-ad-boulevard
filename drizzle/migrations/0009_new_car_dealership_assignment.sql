@@ -1,0 +1,11 @@
+CREATE TABLE public.dealerships (name text PRIMARY KEY);
+GRANT SELECT ON public.dealerships TO anon, authenticated;
+GRANT ALL ON public.dealerships TO service_role;
+ALTER TABLE public.dealerships ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Anyone reads dealerships" ON public.dealerships FOR SELECT TO anon, authenticated USING (true);
+INSERT INTO public.dealerships(name) VALUES ('Auto Hall'),('TLM MOTORS'),('Universal Motors SARL'),('Hyacinth Automotive'),('BAKO MOTORS'),('Asian Auto'),('SOMACOM'),('Société Tunisienne de l’Automobile'),('BYD Tunisie - Helios'),('Wallys Protocols'),('Wallys Motors'),('Italcar'),('CLH Motors'),('BEIJING MOTORS'),('XP Cars Tunisia'),('Ulysse Car Trading'),('STAFIM PEUGEOT'),('City Car'),('ALPHA FORD'),('ARTES RENAULT Tunisie'),('Alpha Hyundai Motor'),('Le Moteur S.A'),('Ennakl Automobiles'),('Ben Jemâa Motors S.A.'),('WallysCar'),('ATLAS AUTO'),('Car Pro'),('OIS Motors'),('BSB Toyota'),('AURES AUTO'),('Alpha International'),('Afrique Auto'),('NIMR Tunisie'),('ADEV'),('Japanese Motors Company'),('Sam tunisie'),('Sotudis');
+ALTER TABLE public.new_cars ADD COLUMN dealer_name text REFERENCES public.dealerships(name);
+UPDATE public.new_cars SET dealer_name = CASE brand WHEN 'Hyundai' THEN 'Alpha Hyundai Motor' WHEN 'Kia' THEN 'City Car' WHEN 'Renault' THEN 'ARTES RENAULT Tunisie' WHEN 'Toyota' THEN 'BSB Toyota' WHEN 'Volkswagen' THEN 'Ennakl Automobiles' END WHERE brand IN ('Hyundai','Kia','Renault','Toyota','Volkswagen');
+ALTER TABLE public.new_cars ADD CONSTRAINT new_cars_dealer_required CHECK (dealer_name IS NOT NULL) NOT VALID;
+CREATE INDEX new_cars_dealer_name_idx ON public.new_cars(dealer_name);
+COMMENT ON COLUMN public.new_cars.dealer_name IS 'Concessionnaire choisi par l’administrateur ; obligatoire pour tout ajout ou modification.';

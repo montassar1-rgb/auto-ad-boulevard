@@ -89,6 +89,15 @@ function NewCarPage() {
             Neuf
           </span>
           <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">{name}</h1>
+          {car.dealer_name ? (
+            <Link
+              to="/neuf"
+              search={{ concessionnaire: car.dealer_name }}
+              className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
+            >
+              Concessionnaire : {car.dealer_name}
+            </Link>
+          ) : null}
           <p className="mt-3 text-muted-foreground">
             à partir de{" "}
             <span className="font-display text-3xl font-extrabold text-price">
@@ -144,9 +153,7 @@ function NewCarPage() {
                     <span className="block font-medium">{v.name}</span>
                     <span className="block text-sm text-primary">Voir la fiche technique</span>
                   </span>
-                  <span className="font-display font-bold text-price">
-                    {formatPrice(v.price)}
-                  </span>
+                  <span className="font-display font-bold text-price">{formatPrice(v.price)}</span>
                   <ChevronRight
                     className="size-4 shrink-0 text-muted-foreground"
                     aria-hidden="true"

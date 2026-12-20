@@ -71,6 +71,9 @@ function NewCarsPage() {
         <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">
           Voitures neuves{search.marque ? ` ${search.marque}` : ""}
         </h1>
+        {search.concessionnaire ? (
+          <p className="mt-4 text-xl font-bold">Concessionnaire : {search.concessionnaire}</p>
+        ) : null}
         <p className="mt-4 max-w-2xl text-primary-foreground/80">
           Toutes les marques, les prix et les fiches techniques. Trouvez votre modèle, puis
           découvrez chaque version en détail.
@@ -108,7 +111,12 @@ function NewCarsPage() {
       <VehicleSearchForm
         mode="neuf"
         search={search}
-        onSearch={(values) => void navigate({ to: ".", search: parseNewCarSearch(values) })}
+        onSearch={(values) =>
+          void navigate({
+            to: ".",
+            search: parseNewCarSearch({ ...values, concessionnaire: search.concessionnaire }),
+          })
+        }
       />
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-bold">
@@ -123,7 +131,9 @@ function NewCarsPage() {
 
       {data.items.length === 0 ? (
         <p className="mt-8 rounded-xl border border-dashed border-border p-12 text-center text-muted-foreground">
-          Aucun modèle neuf {search.marque ? `${search.marque} ` : ""}au catalogue pour le moment.
+          Aucun modèle neuf {search.marque ? `${search.marque} ` : ""}
+          {search.concessionnaire ? `rattaché à ${search.concessionnaire} ` : ""}au catalogue pour
+          le moment.
         </p>
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

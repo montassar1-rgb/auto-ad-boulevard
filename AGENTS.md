@@ -36,3 +36,4 @@ use the editor.
 - Listing photos live in the private `listing-photos` bucket and listings store long-lived signed URLs. Why: the workspace blocks public buckets.
 - Blog posts and new-car pages are public to read; only users with the `admin` role in `user_roles` (checked by `has_role` in RLS) can write them. Why: the site owner alone publishes this content.
 - All user-facing copy is in French.
+- New cars reference the protected dealerships directory by name; require an explicit dealership on insert and filter by the stored association, never infer it from the brand at read time. Why: a dealership's catalog must match the administrator's assignment.

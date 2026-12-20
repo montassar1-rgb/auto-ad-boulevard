@@ -1,4 +1,5 @@
 import { BrandModelFields } from "@/components/brand-model-fields";
+import { DEALERS } from "@/lib/dealers";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -271,7 +272,7 @@ function CarsAdmin({ userId }: { userId: string }) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("new_cars")
-        .select("id,slug,brand,model,price_from")
+        .select("id,slug,brand,model,price_from,dealer_name")
         .order("brand")
         .order("model")
         .order("id")
@@ -359,6 +360,23 @@ function CarsAdmin({ userId }: { userId: string }) {
         <h2 className="text-xl font-bold">Nouvelle voiture neuve</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <BrandModelFields idPrefix="car-" brands={BRANDS.filter((b) => b !== "Autre")} />
+          <div className="grid gap-1.5">
+            <Label htmlFor="car-dealer">Concessionnaire</Label>
+            <Select name="dealer_name" required>
+              <SelectTrigger id="car-dealer" className="w-full">
+                <SelectValue placeholder="Choisissez un concessionnaire" />
+              </SelectTrigger>
+              <SelectContent>
+                {[...DEALERS]
+                  .sort((a, b) => a.name.localeCompare(b.name, "fr"))
+                  .map((dealer) => (
+                    <SelectItem key={dealer.name} value={dealer.name}>
+                      {dealer.name}
+                    </SelectItem>
+                  ))}
+              </SelectContent>
+            </Select>
+          </div>
           <div className="grid gap-1.5">
             <Label htmlFor="car-body">Catégorie</Label>
             <Select name="body_type" defaultValue="citadine">
@@ -474,6 +492,7 @@ function CarsAdmin({ userId }: { userId: string }) {
                   <p className="text-sm text-muted-foreground">
                     à partir de {formatPrice(c.price_from)}
                   </p>
+                  <p className="text-sm text-muted-foreground">{c.dealer_name}</p>
                 </div>
                 <div className="flex shrink-0 gap-2">
                   <Button asChild variant="outline" size="sm">

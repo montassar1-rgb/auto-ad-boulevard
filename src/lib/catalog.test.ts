@@ -10,6 +10,12 @@ import {
 } from "./catalog";
 
 describe("voitures neuves et blog", () => {
+  it("conserve le concessionnaire avec les autres filtres", () => {
+    expect(
+      parseNewCarSearch({ concessionnaire: "City Car", marque: "Kia", carburant: "essence" }),
+    ).toEqual({ concessionnaire: "City Car", marque: "Kia", carburant: "essence" });
+    expect(parseNewCarSearch({ concessionnaire: "Inconnu" })).toEqual({});
+  });
   it("conserve les filtres du neuf sans les critères d’occasion", () => {
     expect(
       parseNewCarSearch({
@@ -51,6 +57,7 @@ describe("voitures neuves et blog", () => {
 
   it("refuse une voiture neuve sans prix ou de marque inconnue", () => {
     const car = {
+      dealer_name: "City Car",
       brand: "Kia",
       model: "Picanto",
       body_type: "citadine",
@@ -65,6 +72,8 @@ describe("voitures neuves et blog", () => {
     expect(newCarFormSchema.safeParse(car).success).toBe(true);
     expect(newCarFormSchema.safeParse({ ...car, price_from: "0" }).success).toBe(false);
     expect(newCarFormSchema.safeParse({ ...car, brand: "Inconnue" }).success).toBe(false);
+    expect(newCarFormSchema.safeParse({ ...car, dealer_name: "" }).success).toBe(false);
+    expect(newCarFormSchema.safeParse({ ...car, dealer_name: "Inconnu" }).success).toBe(false);
   });
 
   it("refuse un article sans rubrique connue", () => {

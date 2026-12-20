@@ -36,8 +36,8 @@ function DealersPage() {
         <p className="text-sm font-semibold uppercase tracking-widest">Le guide du neuf · Sayara</p>
         <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">Recherche par concessionnaires</h1>
         <p className="mt-4 max-w-2xl text-primary-foreground/80">
-          Trouvez un concessionnaire par son nom ou ses marques. Choisissez ensuite une marque pour
-          découvrir les voitures neuves disponibles dans notre catalogue.
+          Trouvez un concessionnaire par son nom ou ses marques, puis consultez les voitures neuves
+          qui lui sont rattachées dans Sayara.
         </p>
       </header>
       <form
@@ -79,8 +79,8 @@ function DealersPage() {
           Auto Plus Tunisie
         </a>
         , consultée le 20 décembre 2026. Les marques distribuées sont à confirmer auprès des
-        concessionnaires. Les liens ci-dessous affichent notre catalogue par marque, pas le stock
-        des concessionnaires.
+        concessionnaires. Les voitures affichées sont celles rattachées par l’administrateur dans
+        Sayara, sans indication de stock en temps réel.
       </p>
       <h2 className="mt-8 text-2xl font-bold" aria-live="polite">
         {dealers.length} concessionnaire{dealers.length > 1 ? "s" : ""}
@@ -104,7 +104,7 @@ function DealersPage() {
                     <Link
                       key={brand}
                       to="/neuf"
-                      search={{ marque: brand }}
+                      search={{ marque: brand, concessionnaire: dealer.name }}
                       className="rounded-full border border-border px-3 py-1.5 text-sm font-semibold text-primary hover:bg-accent"
                     >
                       {brand}
@@ -119,14 +119,14 @@ function DealersPage() {
                   ),
                 )}
               </div>
-              <a
-                href={dealer.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/neuf"
+                search={{ concessionnaire: dealer.name }}
                 className="mt-5 inline-block text-sm font-semibold text-primary underline"
+                aria-label={`Voir les voitures de ${dealer.name}`}
               >
-                Voir la fiche sur Auto Plus Tunisie
-              </a>
+                Voir les voitures neuves
+              </Link>
             </article>
           ))}
         </div>

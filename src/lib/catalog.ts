@@ -4,6 +4,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { BRANDS, FUELS, GEARBOXES, parseListingSearch } from "@/lib/listings";
+import { DEALERS } from "@/lib/dealers";
 
 export type NewCar = Tables<"new_cars">;
 export type BlogPost = Tables<"blog_posts">;
@@ -221,6 +222,7 @@ export function parseVersionForm(form: Record<string, unknown>) {
 }
 
 export type NewCarSearch = {
+  concessionnaire?: string;
   marque?: string;
   page?: number;
   carburant?: string;
@@ -240,6 +242,9 @@ function readPage(value: unknown): number | undefined {
 export function parseNewCarSearch(s: Record<string, unknown>): NewCarSearch {
   const parsed = parseListingSearch(s);
   const out: NewCarSearch = {};
+  const dealer = s["concessionnaire"];
+  if (typeof dealer === "string" && DEALERS.some((d) => d.name === dealer))
+    out.concessionnaire = dealer;
   for (const key of ["marque", "carburant", "boite", "tri"] as const) {
     const value = parsed[key];
     if (value) out[key] = value;
@@ -270,6 +275,7 @@ export function newCarsQueryOptions(search: NewCarSearch) {
     queryFn: async (): Promise<{ items: NewCarSummary[]; count: number }> => {
       const page = search.page ?? 1;
       let query = supabase.from("new_cars").select(CAR_COLUMNS, { count: "exact" });
+      if (search.concessionnaire) query = query.eq("dealer_name", search.concessionnaire);
       if (search.marque) query = query.eq("brand", search.marque);
       if (search.carburant) query = query.eq("fuel", search.carburant);
       if (search.boite) query = query.eq("gearbox", search.boite);
@@ -406,6 +412,9 @@ export function isAdminQueryOptions(userId: string) {
 }
 
 export const newCarFormSchema = z.object({
+  dealer_name: z
+    .string("Choisissez un concessionnaire")
+    .refine((name) => DEALERS.some((d) => d.name === name), "Choisissez un concessionnaire"),
   brand: z.string().refine((b) => BRANDS.includes(b), "Choisissez une marque"),
   model: z.string().trim().min(1, "Indiquez le modèle").max(60, "Modèle trop long"),
   body_type: z
