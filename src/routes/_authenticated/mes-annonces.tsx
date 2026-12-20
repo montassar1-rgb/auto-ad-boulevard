@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate, formatPrice, type Listing } from "@/lib/listings";
+import { removeStoredPhotos } from "@/lib/photos";
 
 export const Route = createFileRoute("/_authenticated/mes-annonces")({
   head: () => ({
@@ -77,6 +78,10 @@ function MyListingsPage() {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
+      const listing = await supabase.from("listings").select("images").eq("id", id).maybeSingle();
+      if (listing.error) throw new Error("La suppression a échoué. Réessayez.");
+      // The photo files go first: their links must stop working once the listing is removed.
+      if (listing.data) await removeStoredPhotos(listing.data.images);
       const { error } = await supabase.from("listings").delete().eq("id", id);
       if (error) throw new Error("La suppression a échoué. Réessayez.");
     },

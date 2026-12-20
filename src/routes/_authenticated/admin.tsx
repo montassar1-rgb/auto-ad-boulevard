@@ -35,7 +35,7 @@ import {
   formatDate,
   formatPrice,
 } from "@/lib/listings";
-import { ACCEPTED_PHOTO_TYPES, uploadListingPhotos } from "@/lib/photos";
+import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
 const TITLE = "Gestion du site — Sayara";
 
@@ -329,6 +329,13 @@ function CarsAdmin({ userId }: { userId: string }) {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
+      const car = await supabase
+        .from("new_cars")
+        .select("image_url, gallery_images")
+        .eq("id", id)
+        .maybeSingle();
+      if (car.error) throw new Error("La suppression a échoué. Réessayez.");
+      if (car.data) await removeStoredPhotos([car.data.image_url, ...car.data.gallery_images]);
       const { error } = await supabase.from("new_cars").delete().eq("id", id);
       if (error) throw new Error("La suppression a échoué. Réessayez.");
     },

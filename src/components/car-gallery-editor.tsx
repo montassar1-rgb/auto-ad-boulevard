@@ -11,7 +11,7 @@ import {
   uploadCarGalleryPhotos,
   validateGalleryFiles,
 } from "@/lib/car-gallery";
-import { ACCEPTED_PHOTO_TYPES } from "@/lib/photos";
+import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos } from "@/lib/photos";
 
 export function CarGalleryEditor({
   car,
@@ -26,6 +26,8 @@ export function CarGalleryEditor({
     mutationFn: async ({ next, add = false }: { next: string[]; add?: boolean }) => {
       const selected = add ? files : [];
       validateGalleryFiles(selected, next.length);
+      // A removed photo's file is deleted first, so its link stops working even if the save fails.
+      await removeStoredPhotos(images.filter((url) => !next.includes(url)));
       const uploaded = await uploadCarGalleryPhotos(selected);
       const gallery = [...next, ...uploaded];
       const { data, error } = await supabase

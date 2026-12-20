@@ -57,6 +57,13 @@
       "when": 1797761347949,
       "tag": "0007_used_car_vehicle_criteria",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797786630477,
+      "tag": "0008_has_role_own_account_only",
+      "breakpoints": true
     }
   ]
 }

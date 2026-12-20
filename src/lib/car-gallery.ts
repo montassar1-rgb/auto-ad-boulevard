@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { MAX_PHOTO_BYTES } from "@/lib/listings";
-import { ACCEPTED_PHOTO_TYPES } from "@/lib/photos";
+import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos } from "@/lib/photos";
 
 export const MAX_GALLERY_PHOTOS = 12;
 
@@ -18,12 +18,9 @@ export function carGalleryImages(cover: string, photos: string[]): string[] {
   return [...new Set([cover, ...photos].filter(Boolean))];
 }
 
+// Best-effort cleanup of photos uploaded for a save that then failed.
 export async function discardUploadedCarPhotos(urls: string[]) {
-  const paths = urls.flatMap((url) => {
-    const path = new URL(url).pathname.split("/object/sign/new-car-photos/")[1];
-    return path ? [decodeURIComponent(path)] : [];
-  });
-  if (paths.length) await supabase.storage.from("new-car-photos").remove(paths);
+  await removeStoredPhotos(urls).catch(() => undefined);
 }
 
 export async function uploadCarGalleryPhotos(files: File[]): Promise<string[]> {

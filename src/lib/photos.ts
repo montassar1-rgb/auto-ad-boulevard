@@ -1,7 +1,11 @@
 import { supabase } from "@/integrations/supabase/client";
 
 const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
-const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+const EXT: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
 
 export const ACCEPTED_PHOTO_TYPES = Object.keys(EXT);
 
@@ -21,4 +25,27 @@ export async function uploadListingPhotos(userId: string, files: File[]): Promis
     urls.push(signed.data.signedUrl);
   }
   return urls;
+}
+
+const STORED_PHOTO = /\/object\/sign\/(listing-photos|new-car-photos)\/([^?#]+)/;
+
+// Groups the photos this site stores by bucket; links to anything else (official or bundled images) are ignored.
+export function storedPhotoPaths(urls: string[]): Record<string, string[]> {
+  const byBucket: Record<string, string[]> = {};
+  for (const url of urls) {
+    const match = STORED_PHOTO.exec(url);
+    const bucket = match?.[1];
+    const path = match?.[2];
+    if (!bucket || !path) continue;
+    (byBucket[bucket] ??= []).push(decodeURIComponent(path));
+  }
+  return byBucket;
+}
+
+// Deleting the file is what withdraws a photo: its long-lived link stops working at once.
+export async function removeStoredPhotos(urls: string[]) {
+  for (const [bucket, paths] of Object.entries(storedPhotoPaths(urls))) {
+    const { error } = await supabase.storage.from(bucket).remove(paths);
+    if (error) throw new Error("Les photos n'ont pas pu être supprimées. Réessayez.");
+  }
 }
