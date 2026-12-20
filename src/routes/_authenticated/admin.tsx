@@ -492,7 +492,7 @@ function CarsAdmin({ userId }: { userId: string }) {
                       params={{ carId: c.id }}
                       aria-label={`Versions de ${c.brand} ${c.model}`}
                     >
-                      Versions
+                      Fiches et photos
                     </Link>
                   </Button>
                   <DeleteButton

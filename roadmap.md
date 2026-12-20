@@ -2,7 +2,9 @@
 
 - [x] Remplacer le catalogue fictif : 5 modèles et 12 versions issus des sites officiels tunisiens, sources et date visibles ; chiffres non vérifiés retirés.
 - [x] Vérifier les tarifs et les caractéristiques importés.
-- [ ] Compléter les fiches techniques manquantes et réintroduire C3, 208 et Classe C : documents officiels vérifiables attendus.
-- [ ] Ajouter les photos réelles du neuf : images et autorisation de publication attendues ; images fictives retirées.
+- [x] Permettre au propriétaire de compléter lui-même les fiches de chaque version, avec un accès « Fiches et photos ».
+- [x] Ajouter une galerie par modèle, partagée avec ses versions : ajout, retrait, photo principale et agrandissement.
+- [ ] Contenu des fiches techniques et réintroduction C3, 208 et Classe C : saisie par le propriétaire attendue.
+- [ ] Photos réelles du neuf : ajout par le propriétaire de ses images autorisées attendu.
 - [ ] Remplacer les 8 annonces d’exemple : annonces et coordonnées de vendeurs autorisés attendues.
 - [x] Vérifier l’affichage : catalogue, 12 fiches de versions, sources, prix, accueil et retrait des anciens exemples testés.

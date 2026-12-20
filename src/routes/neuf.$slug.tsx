@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Car, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
+import { CarGallery } from "@/components/car-gallery";
 import { Button } from "@/components/ui/button";
 import { CatalogSource } from "@/components/catalog-source";
 import { BODY_TYPES, carVersionsQueryOptions, newCarQueryOptions } from "@/lib/catalog";
@@ -81,21 +82,7 @@ function NewCarPage() {
       </Link>
 
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
-        <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-          {car.image_url ? (
-            <img
-              src={car.image_url}
-              alt={name}
-              fetchPriority="high"
-              className="size-full object-cover"
-            />
-          ) : (
-            <div className="flex size-full flex-col items-center justify-center gap-3 text-muted-foreground">
-              <Car className="size-14" aria-hidden="true" />
-              <p className="text-sm">Photo officielle à venir</p>
-            </div>
-          )}
-        </div>
+        <CarGallery name={name} cover={car.image_url} photos={car.gallery_images} />
 
         <div>
           <span className="inline-flex rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground">

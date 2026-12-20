@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CatalogSource } from "@/components/catalog-source";
+import { CarGallery } from "@/components/car-gallery";
 import {
   carVersionsQueryOptions,
   filledEquipmentGroups,
@@ -99,16 +100,7 @@ function VersionPage() {
             {formatPrice(version.price)}
           </p>
         </div>
-        {car.image_url ? (
-          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-            <img
-              src={car.image_url}
-              alt={carName}
-              fetchPriority="high"
-              className="size-full object-cover"
-            />
-          </div>
-        ) : null}
+        <CarGallery name={carName} cover={car.image_url} photos={car.gallery_images} />
       </header>
 
       {sections.length === 0 && equipment.length === 0 ? (

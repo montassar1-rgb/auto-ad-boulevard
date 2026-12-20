@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { DeleteButton } from "@/components/delete-button";
+import { CarGalleryEditor } from "@/components/car-gallery-editor";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -49,7 +50,7 @@ function VersionsAdminPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("new_cars")
-        .select("id,slug,brand,model")
+        .select("id,slug,brand,model,image_url,gallery_images")
         .eq("id", carId)
         .maybeSingle();
       if (error) throw new Error(error.message);
@@ -92,7 +93,14 @@ type Draft = { key: number; source: CarVersionRow | null; editId: string | null 
 function VersionsEditor({
   car,
 }: {
-  car: { id: string; slug: string; brand: string; model: string };
+  car: {
+    id: string;
+    slug: string;
+    brand: string;
+    model: string;
+    image_url: string;
+    gallery_images: string[];
+  };
 }) {
   const queryClient = useQueryClient();
   const formRef = useRef<HTMLFormElement>(null);
@@ -154,7 +162,11 @@ function VersionsEditor({
   return (
     <div className="mt-4 grid gap-8">
       <div>
-        <h1 className="text-3xl font-extrabold sm:text-4xl">Versions — {carName}</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Fiches et photos — {carName}</h1>
+        <p className="mt-2 text-muted-foreground">
+          Ajoutez vos photos, puis cliquez sur « Modifier » pour remplir la fiche technique d’une
+          version.
+        </p>
         <Link
           to="/neuf/$slug"
           params={{ slug: car.slug }}
@@ -163,6 +175,8 @@ function VersionsEditor({
           Voir la page du modèle
         </Link>
       </div>
+
+      <CarGalleryEditor car={car} />
 
       <section>
         <h2 className="text-xl font-bold">Versions en ligne</h2>

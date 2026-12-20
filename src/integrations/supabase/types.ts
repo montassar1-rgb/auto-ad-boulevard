@@ -171,6 +171,7 @@ export type Database = {
           description: string
           engine: string
           fuel: string
+          gallery_images: string[]
           gearbox: string
           id: string
           image_url: string
@@ -190,6 +191,7 @@ export type Database = {
           description?: string
           engine?: string
           fuel: string
+          gallery_images?: string[]
           gearbox: string
           id?: string
           image_url?: string
@@ -208,6 +210,7 @@ export type Database = {
           description?: string
           engine?: string
           fuel?: string
+          gallery_images?: string[]
           gearbox?: string
           id?: string
           image_url?: string

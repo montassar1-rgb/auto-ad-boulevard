@@ -43,6 +43,13 @@
       "when": 1797759671772,
       "tag": "0005_catalog_unknown_mechanical_details",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797760760952,
+      "tag": "0006_new_car_photo_gallery",
+      "breakpoints": true
     }
   ]
 }

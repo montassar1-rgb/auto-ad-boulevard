@@ -1,0 +1,4 @@
+ALTER TABLE public.new_cars ADD COLUMN gallery_images text[] NOT NULL DEFAULT '{}'::text[];
+CREATE POLICY "Admins read new car photos" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'new-car-photos' AND (SELECT public.has_role((SELECT auth.uid()), 'admin')));
+CREATE POLICY "Admins upload new car photos" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'new-car-photos' AND (SELECT public.has_role((SELECT auth.uid()), 'admin')));
+CREATE POLICY "Admins delete new car photos" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'new-car-photos' AND (SELECT public.has_role((SELECT auth.uid()), 'admin')));
