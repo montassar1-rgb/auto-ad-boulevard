@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 import { NEW_CARS_PAGE_SIZE, newCarsQueryOptions, parseNewCarSearch } from "@/lib/catalog";
 import { VehicleSearchForm } from "@/components/vehicle-search-form";
 import { BRANDS } from "@/lib/listings";
+import { BRAND_LOGOS } from "@/lib/brand-logos";
+import { LayoutGrid } from "lucide-react";
 
 const TITLE = "Voitures neuves : prix et versions — Sayara";
 const DESCRIPTION =
@@ -88,22 +90,35 @@ function NewCarsPage() {
           <Link
             to="/neuf"
             search={allBrandsSearch}
-            className={cn(chip, "rounded-xl py-4 text-center", search.marque ? chipOff : chipOn)}
+            className={cn(chip, "flex flex-col items-center justify-center gap-3 rounded-xl py-4 text-center", search.marque ? chipOff : chipOn)}
           >
-            Toutes les marques
+            <span className="flex h-16 w-24 items-center justify-center">
+              <LayoutGrid className="size-8" aria-hidden="true" />
+            </span>
+            <span>Toutes les marques</span>
           </Link>
-          {brands.map((b) => (
+          {brands.map((b, index) => (
             <Link
               key={b}
               to="/neuf"
               search={{ ...search, marque: b, page: 1 }}
               className={cn(
                 chip,
-                "rounded-xl py-4 text-center",
+                "flex flex-col items-center justify-center gap-3 rounded-xl py-4 text-center",
                 search.marque === b ? chipOn : chipOff,
               )}
             >
-              {b}
+              <span className="flex h-16 w-24 items-center justify-center rounded-lg bg-card p-2">
+                <img
+                  src={BRAND_LOGOS[b]}
+                  alt=""
+                  width={80}
+                  height={48}
+                  loading={index < 12 ? "eager" : "lazy"}
+                  className="h-12 w-20 object-contain"
+                />
+              </span>
+              <span>{b}</span>
             </Link>
           ))}
         </nav>
