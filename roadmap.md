@@ -1,5 +1,4 @@
 # Travail en cours
-- [x] Renommer le projet et le site Sayara, afficher Professionnel.
-- [x] Enrichir la recherche, l’accueil et le pied de page.
-- [x] Repenser l’entrée du catalogue neuf d’après https://www.automobile.tn/fr/neuf.
-- [x] Vérifier les parcours et enregistrer les changements.
+- [ ] Remplacer les 8 voitures neuves et leurs versions : source réelle à confirmer, photos autorisées attendues.
+- [ ] Remplacer les 8 annonces d’exemple : annonces et coordonnées de vendeurs autorisés attendues.
+- [ ] Vérifier les contenus importés et leur affichage après réception des sources.
