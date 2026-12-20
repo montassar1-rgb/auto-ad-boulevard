@@ -1,0 +1,106 @@
+import { useId } from "react";
+import { Search, SlidersHorizontal } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { BRANDS, FUELS, GEARBOXES, SELLER_TYPES } from "@/lib/listings";
+import { BODY_TYPES } from "@/lib/catalog";
+
+export function VehicleSearchForm({
+  mode = "occasion",
+  search = {},
+  onSearch,
+}: {
+  mode?: "occasion" | "neuf";
+  search?: { [key: string]: string | number };
+  onSearch: (values: Record<string, unknown>) => void;
+}) {
+  const id = useId();
+  const select = (name: string, label: string, options: { value: string; label: string }[]) => (
+    <div className="grid min-w-0 gap-1.5">
+      <Label htmlFor={`${id}-${name}`}>{label}</Label>
+      <Select name={name} defaultValue={String(search[name] ?? "tous")}>
+        <SelectTrigger id={`${id}-${name}`} className="w-full">
+          <SelectValue placeholder="Tous" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="tous">Tous</SelectItem>
+          {options.map((o) => (
+            <SelectItem key={o.value} value={o.value}>
+              {o.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+  const input = (name: string, label: string, type = "number", placeholder = "") => (
+    <div className="grid min-w-0 gap-1.5">
+      <Label htmlFor={`${id}-${name}`}>{label}</Label>
+      <Input
+        id={`${id}-${name}`}
+        name={name}
+        type={type}
+        min={type === "number" ? 0 : undefined}
+        maxLength={type === "text" ? 60 : undefined}
+        placeholder={placeholder}
+        defaultValue={search[name] ?? ""}
+      />
+    </div>
+  );
+  return (
+    <form
+      key={JSON.stringify(search)}
+      aria-label="Recherche de véhicules"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSearch(Object.fromEntries(new FormData(e.currentTarget)));
+      }}
+      className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-card"
+    >
+      <div className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {select(
+          "marque",
+          "Marque",
+          BRANDS.map((b) => ({ value: b, label: b })),
+        )}
+        {mode === "occasion"
+          ? select("vendeur", "Vendeur", SELLER_TYPES)
+          : select("categorie", "Catégorie", BODY_TYPES)}
+        {input("prixMax", "Budget max (DT)", "number", "Votre budget")}
+        <Button type="submit">
+          <Search aria-hidden="true" /> Rechercher
+        </Button>
+      </div>
+      <details className="mt-4 border-t border-border pt-3">
+        <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary">
+          <SlidersHorizontal className="size-4" aria-hidden="true" /> Plus de filtres
+        </summary>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {select("carburant", "Carburant", FUELS)}
+          {select("boite", "Boîte de vitesses", GEARBOXES)}
+          {input("prixMin", "Prix min (DT)")}
+          {mode === "occasion" ? (
+            <>
+              {input("q", "Modèle ou mot-clé", "text", "208, Clio…")}
+              {input("ville", "Ville", "text", "Tunis…")}
+              {input("anneeMin", "Année min")}
+              {input("kmMax", "Kilométrage max (km)")}
+            </>
+          ) : null}
+          {select("tri", "Trier par", [
+            { value: "prix-croissant", label: "Prix croissant" },
+            { value: "prix-decroissant", label: "Prix décroissant" },
+          ])}
+        </div>
+      </details>
+    </form>
+  );
+}

@@ -32,10 +32,18 @@ import { ACCEPTED_PHOTO_TYPES, uploadListingPhotos } from "@/lib/photos";
 export const Route = createFileRoute("/_authenticated/deposer")({
   head: () => ({
     meta: [
-      { title: "Déposer une annonce — Karhba" },
-      { name: "description", content: "Publiez gratuitement votre annonce de voiture, en tant que particulier ou garage." },
-      { property: "og:title", content: "Déposer une annonce — Karhba" },
-      { property: "og:description", content: "Publiez gratuitement votre annonce de voiture, en tant que particulier ou garage." },
+      { title: "Déposer une annonce — Sayara" },
+      {
+        name: "description",
+        content:
+          "Publiez gratuitement votre annonce de voiture, en tant que particulier ou professionnel.",
+      },
+      { property: "og:title", content: "Déposer une annonce — Sayara" },
+      {
+        property: "og:description",
+        content:
+          "Publiez gratuitement votre annonce de voiture, en tant que particulier ou professionnel.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

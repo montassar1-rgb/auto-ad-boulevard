@@ -11,10 +11,16 @@ export const Route = createFileRoute("/reset-password")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Nouveau mot de passe — Karhba" },
-      { name: "description", content: "Choisissez un nouveau mot de passe pour votre compte Karhba." },
-      { property: "og:title", content: "Nouveau mot de passe — Karhba" },
-      { property: "og:description", content: "Choisissez un nouveau mot de passe pour votre compte Karhba." },
+      { title: "Nouveau mot de passe — Sayara" },
+      {
+        name: "description",
+        content: "Choisissez un nouveau mot de passe pour votre compte Sayara.",
+      },
+      { property: "og:title", content: "Nouveau mot de passe — Sayara" },
+      {
+        property: "og:description",
+        content: "Choisissez un nouveau mot de passe pour votre compte Sayara.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

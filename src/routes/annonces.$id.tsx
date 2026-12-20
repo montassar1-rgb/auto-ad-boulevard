@@ -21,10 +21,10 @@ export const Route = createFileRoute("/annonces/$id")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Annonce — Karhba" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Annonce — Sayara" }, { name: "robots", content: "noindex" }],
       };
     }
-    const title = `${loaderData.title} — ${formatPrice(loaderData.price)} | Karhba`;
+    const title = `${loaderData.title} — ${formatPrice(loaderData.price)} | Sayara`;
     const description = `${loaderData.brand} ${loaderData.model} ${loaderData.year}, ${formatKm(loaderData.mileage)}, à ${loaderData.city}. Vendu par ${loaderData.seller_name}.`;
     return {
       meta: [

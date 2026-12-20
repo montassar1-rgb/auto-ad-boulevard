@@ -1,26 +1,18 @@
-import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Search, User, Wrench } from "lucide-react";
+import { ArrowRight, User, Wrench } from "lucide-react";
 import heroAsset from "@/assets/cars/hero.jpg.asset.json";
 import { ListingCard } from "@/components/listing-card";
 import { NewCarCard } from "@/components/new-car-card";
 import { PostCard } from "@/components/post-card";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { VehicleSearchForm } from "@/components/vehicle-search-form";
 import { featuredNewCarsQueryOptions, latestPostsQueryOptions } from "@/lib/catalog";
-import { BRANDS, latestListingsQueryOptions, type ListingSearch } from "@/lib/listings";
+import { latestListingsQueryOptions, parseListingSearch } from "@/lib/listings";
 
-const TITLE = "Karhba — Annonces auto entre particuliers et garages";
+const TITLE = "Sayara — Annonces auto entre particuliers et professionnels";
 const DESCRIPTION =
-  "Trouvez votre prochaine voiture d'occasion ou vendez la vôtre : annonces publiées par des particuliers et des garages professionnels.";
+  "Trouvez votre prochaine voiture d'occasion ou vendez la vôtre : annonces publiées par des particuliers et des professionnels.";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) =>
@@ -55,69 +47,32 @@ function Index() {
   const { data: newCars } = useSuspenseQuery(featuredNewCarsQueryOptions);
   const { data: posts } = useSuspenseQuery(latestPostsQueryOptions);
   const navigate = useNavigate();
-  const [marque, setMarque] = useState("tous");
-  const [vendeur, setVendeur] = useState("tous");
-
-  function handleSearch(event: React.FormEvent) {
-    event.preventDefault();
-    const search: ListingSearch = {};
-    if (marque !== "tous") search.marque = marque;
-    if (vendeur !== "tous") search.vendeur = vendeur;
-    void navigate({ to: "/annonces", search });
-  }
 
   return (
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-14 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
         <div>
           <p className="mb-4 inline-flex rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground">
-            Particuliers & garages, au même endroit
+            Particuliers & professionnels, au même endroit
           </p>
           <h1 className="text-4xl leading-[1.05] font-extrabold text-balance sm:text-5xl lg:text-6xl">
             La bonne voiture, <span className="text-primary">au bon vendeur.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
             Parcourez les annonces de voitures d'occasion publiées par des particuliers et des
-            garages professionnels, ou déposez la vôtre en quelques minutes.
+            professionnels, ou déposez la vôtre en quelques minutes.
           </p>
 
-          <form
-            onSubmit={handleSearch}
-            className="mt-8 grid gap-3 rounded-2xl border border-border bg-card p-4 shadow-card sm:grid-cols-[1fr_1fr_auto] sm:items-end"
-          >
-            <div className="grid gap-1.5">
-              <Label htmlFor="home-marque">Marque</Label>
-              <Select value={marque} onValueChange={setMarque}>
-                <SelectTrigger id="home-marque" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="tous">Toutes les marques</SelectItem>
-                  {BRANDS.map((b) => (
-                    <SelectItem key={b} value={b}>
-                      {b}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor="home-vendeur">Vendeur</Label>
-              <Select value={vendeur} onValueChange={setVendeur}>
-                <SelectTrigger id="home-vendeur" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="tous">Tous les vendeurs</SelectItem>
-                  <SelectItem value="particulier">Particuliers</SelectItem>
-                  <SelectItem value="garage">Garages</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <Button type="submit" size="lg" className="px-6">
-              <Search /> Rechercher
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button asChild variant="outline">
+              <Link to="/neuf">Explorer les voitures neuves</Link>
             </Button>
-          </form>
+            <Button asChild variant="ghost">
+              <Link to="/annonces">
+                Trouver une occasion <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
 
         <div className="relative">
@@ -136,6 +91,15 @@ function Index() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pb-10" aria-label="Trouver votre voiture">
+        <h2 className="text-2xl font-bold">Trouvez l’occasion qui vous correspond</h2>
+        <VehicleSearchForm
+          onSearch={(values) =>
+            void navigate({ to: "/annonces", search: parseListingSearch(values) })
+          }
+        />
+      </section>
+
       <section className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-2">
         <SellerIntro
           icon={<User className="size-5" aria-hidden="true" />}
@@ -146,12 +110,31 @@ function Index() {
         />
         <SellerIntro
           icon={<Wrench className="size-5" aria-hidden="true" />}
-          title="Vous êtes un garage"
-          text="Présentez votre stock sous le nom de votre garage. Vos annonces portent le badge « Garage » pour rassurer les acheteurs."
+          title="Vous êtes un professionnel"
+          text="Présentez votre stock sous le nom de votre entreprise. Vos annonces portent le badge « Professionnel » pour rassurer les acheteurs."
           vendeur="garage"
-          cta="Voir les annonces de garages"
+          cta="Voir les annonces de professionnels"
         />
       </section>
+
+      {newCars.length > 0 ? (
+        <section className="mx-auto max-w-6xl px-4 pt-16">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 className="text-2xl font-bold sm:text-3xl">Voitures neuves</h2>
+            <Link
+              to="/neuf"
+              className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            >
+              Tous les modèles <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {newCars.map((car) => (
+              <NewCarCard key={car.id} car={car} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <div className="mb-6 flex items-end justify-between gap-4">
@@ -176,24 +159,43 @@ function Index() {
         )}
       </section>
 
-      {newCars.length > 0 ? (
-        <section className="mx-auto max-w-6xl px-4 pt-16">
-          <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-bold sm:text-3xl">Voitures neuves</h2>
-            <Link
-              to="/neuf"
-              className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
-            >
-              Tous les modèles <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {newCars.map((car) => (
-              <NewCarCard key={car.id} car={car} />
-            ))}
-          </div>
-        </section>
-      ) : null}
+      <section className="mx-auto max-w-6xl px-4 pt-16">
+        <h2 className="text-2xl font-bold sm:text-3xl">Votre prochain départ commence ici</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <Link
+            to="/neuf"
+            className="rounded-2xl border border-border bg-accent p-6 transition-shadow hover:shadow-card"
+          >
+            <span className="text-sm font-semibold text-primary">01 · Choisir</span>
+            <h3 className="mt-3 text-xl font-bold">Neuf, prix et versions</h3>
+            <p className="mt-2 text-muted-foreground">
+              Explorez les modèles et consultez les fiches techniques de chaque version.
+            </p>
+          </Link>
+          <Link
+            to="/annonces"
+            search={{ vendeur: "garage" }}
+            className="rounded-2xl border border-border bg-card p-6 transition-shadow hover:shadow-card"
+          >
+            <span className="text-sm font-semibold text-primary">02 · Trouver</span>
+            <h3 className="mt-3 text-xl font-bold">Les offres des professionnels</h3>
+            <p className="mt-2 text-muted-foreground">
+              Découvrez leurs véhicules et contactez directement le vendeur.
+            </p>
+          </Link>
+          <Link
+            to="/blog"
+            search={{ rubrique: "conseils" }}
+            className="rounded-2xl border border-border bg-secondary p-6 transition-shadow hover:shadow-card"
+          >
+            <span className="text-sm font-semibold text-primary">03 · S’informer</span>
+            <h3 className="mt-3 text-xl font-bold">Les conseils auto</h3>
+            <p className="mt-2 text-muted-foreground">
+              Préparez votre achat ou votre vente avec les articles du blog.
+            </p>
+          </Link>
+        </div>
+      </section>
 
       {posts.length > 0 ? (
         <section className="mx-auto max-w-6xl px-4 pt-16">
@@ -219,7 +221,7 @@ function Index() {
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">Une voiture à vendre ?</h2>
             <p className="mt-2 max-w-lg text-primary-foreground/80">
-              Créez votre compte particulier ou garage et publiez votre annonce gratuitement.
+              Créez votre compte particulier ou professionnel et publiez votre annonce gratuitement.
             </p>
           </div>
           <Button asChild variant="highlight" size="lg">

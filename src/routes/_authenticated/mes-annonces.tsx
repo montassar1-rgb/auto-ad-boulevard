@@ -20,10 +20,16 @@ import { formatDate, formatPrice, type Listing } from "@/lib/listings";
 export const Route = createFileRoute("/_authenticated/mes-annonces")({
   head: () => ({
     meta: [
-      { title: "Mes annonces — Karhba" },
-      { name: "description", content: "Gérez vos annonces auto : marquez-les comme vendues ou supprimez-les." },
-      { property: "og:title", content: "Mes annonces — Karhba" },
-      { property: "og:description", content: "Gérez vos annonces auto : marquez-les comme vendues ou supprimez-les." },
+      { title: "Mes annonces — Sayara" },
+      {
+        name: "description",
+        content: "Gérez vos annonces auto : marquez-les comme vendues ou supprimez-les.",
+      },
+      { property: "og:title", content: "Mes annonces — Sayara" },
+      {
+        property: "og:description",
+        content: "Gérez vos annonces auto : marquez-les comme vendues ou supprimez-les.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

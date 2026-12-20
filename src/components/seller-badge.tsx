@@ -15,7 +15,7 @@ export function SellerBadge({ type, className }: { type: string; className?: str
       )}
     >
       <Icon className="size-3" aria-hidden="true" />
-      {garage ? "Garage" : "Particulier"}
+      {garage ? "Professionnel" : "Particulier"}
     </span>
   );
 }

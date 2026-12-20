@@ -36,7 +36,7 @@ import {
 } from "@/lib/listings";
 import { ACCEPTED_PHOTO_TYPES, uploadListingPhotos } from "@/lib/photos";
 
-const TITLE = "Gestion du site — Karhba";
+const TITLE = "Gestion du site — Sayara";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -44,7 +44,10 @@ export const Route = createFileRoute("/_authenticated/admin")({
       { title: TITLE },
       { name: "description", content: "Publiez les articles du blog et les voitures neuves." },
       { property: "og:title", content: TITLE },
-      { property: "og:description", content: "Publiez les articles du blog et les voitures neuves." },
+      {
+        property: "og:description",
+        content: "Publiez les articles du blog et les voitures neuves.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

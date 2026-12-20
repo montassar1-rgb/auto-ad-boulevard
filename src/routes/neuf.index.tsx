@@ -4,9 +4,10 @@ import { NewCarCard } from "@/components/new-car-card";
 import { Pager } from "@/components/pager";
 import { cn } from "@/lib/utils";
 import { NEW_CARS_PAGE_SIZE, newCarsQueryOptions, parseNewCarSearch } from "@/lib/catalog";
+import { VehicleSearchForm } from "@/components/vehicle-search-form";
 import { BRANDS } from "@/lib/listings";
 
-const TITLE = "Voitures neuves : prix et versions — Karhba";
+const TITLE = "Voitures neuves : prix et versions — Sayara";
 const DESCRIPTION =
   "Le catalogue des voitures neuves par marque : prix à partir de, motorisations et versions de chaque modèle.";
 
@@ -47,42 +48,78 @@ function NewCarsPage() {
   const page = search.page ?? 1;
   const pageCount = Math.max(1, Math.ceil(data.count / NEW_CARS_PAGE_SIZE));
   const brands = BRANDS.filter((b) => b !== "Autre");
+  const allBrandsSearch = { ...search };
+  delete allBrandsSearch.marque;
+  delete allBrandsSearch.page;
 
   function setPage(p: number) {
     void navigate({
       to: ".",
       search: {
-        ...(search.marque ? { marque: search.marque } : {}),
-        ...(p > 1 ? { page: p } : {}),
+        ...search,
+        page: p,
       },
     });
   }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold sm:text-4xl">
-        Voitures neuves{search.marque ? ` ${search.marque}` : ""}
-      </h1>
-      <p className="mt-2 text-muted-foreground">
-        {data.count} modèle{data.count > 1 ? "s" : ""} au catalogue. Choisissez une marque pour voir
-        ses prix.
-      </p>
-
-      <nav className="mt-6 flex flex-wrap gap-2" aria-label="Marques">
-        <Link to="/neuf" className={cn(chip, search.marque ? chipOff : chipOn)}>
-          Toutes
-        </Link>
-        {brands.map((b) => (
+      <header className="rounded-3xl bg-primary p-8 text-primary-foreground sm:p-10">
+        <p className="text-sm font-semibold tracking-widest uppercase text-primary-foreground/75">
+          Le guide du neuf · Sayara
+        </p>
+        <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">
+          Voitures neuves{search.marque ? ` ${search.marque}` : ""}
+        </h1>
+        <p className="mt-4 max-w-2xl text-primary-foreground/80">
+          Toutes les marques, les prix et les fiches techniques. Trouvez votre modèle, puis
+          découvrez chaque version en détail.
+        </p>
+      </header>
+      <section className="mt-8" aria-label="Choisir une marque">
+        <h2 className="text-xl font-bold">Les voitures neuves par marque</h2>
+        <nav
+          className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6"
+          aria-label="Marques"
+        >
           <Link
-            key={b}
             to="/neuf"
-            search={{ marque: b }}
-            className={cn(chip, search.marque === b ? chipOn : chipOff)}
+            search={allBrandsSearch}
+            className={cn(chip, "rounded-xl py-4 text-center", search.marque ? chipOff : chipOn)}
           >
-            {b}
+            Toutes les marques
           </Link>
-        ))}
-      </nav>
+          {brands.map((b) => (
+            <Link
+              key={b}
+              to="/neuf"
+              search={{ ...search, marque: b, page: 1 }}
+              className={cn(
+                chip,
+                "rounded-xl py-4 text-center",
+                search.marque === b ? chipOn : chipOff,
+              )}
+            >
+              {b}
+            </Link>
+          ))}
+        </nav>
+      </section>
+      <VehicleSearchForm
+        mode="neuf"
+        search={search}
+        onSearch={(values) => void navigate({ to: ".", search: parseNewCarSearch(values) })}
+      />
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-bold">
+          {data.count} modèle{data.count > 1 ? "s" : ""} au catalogue
+        </h2>
+        {Object.keys(search).some((key) => key !== "page") ? (
+          <Link to="/neuf" className="text-sm font-semibold text-primary hover:underline">
+            Effacer les filtres
+          </Link>
+        ) : null}
+      </div>
 
       {data.items.length === 0 ? (
         <p className="mt-8 rounded-xl border border-dashed border-border p-12 text-center text-muted-foreground">

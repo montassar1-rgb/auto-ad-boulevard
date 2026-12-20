@@ -21,12 +21,12 @@ export const Route = createFileRoute("/neuf/$slug_/$version")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Fiche technique — Karhba" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Fiche technique — Sayara" }, { name: "robots", content: "noindex" }],
       };
     }
     const { car, version } = loaderData;
     const name = `${car.brand} ${car.model} ${version.name}`;
-    const title = `${name} : fiche technique et prix | Karhba`;
+    const title = `${name} : fiche technique et prix | Sayara`;
     const description = `Fiche technique complète, équipements et prix de la ${name} neuve : ${formatPrice(version.price)}.`;
     return {
       meta: [
@@ -174,7 +174,9 @@ function VersionPage() {
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 hover:bg-muted focus-visible:bg-muted focus-visible:outline-hidden"
                 >
                   <span className="min-w-0 font-medium">{v.name}</span>
-                  <span className="font-display font-bold text-primary">{formatPrice(v.price)}</span>
+                  <span className="font-display font-bold text-primary">
+                    {formatPrice(v.price)}
+                  </span>
                 </Link>
               </li>
             ))}

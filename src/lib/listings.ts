@@ -49,7 +49,7 @@ export const GEARBOXES: Option[] = [
 
 export const SELLER_TYPES: Option[] = [
   { value: "particulier", label: "Particulier" },
-  { value: "garage", label: "Garage" },
+  { value: "garage", label: "Professionnel" },
 ];
 
 export function optionLabel(options: Option[], value: string): string {
@@ -88,7 +88,13 @@ export type ListingSearch = {
   marque?: string;
   vendeur?: string;
   carburant?: string;
+  prixMin?: number;
   prixMax?: number;
+  boite?: string;
+  anneeMin?: number;
+  kmMax?: number;
+  ville?: string;
+  tri?: string;
   page?: number;
 };
 
@@ -104,6 +110,16 @@ export function parseListingSearch(s: Record<string, unknown>): ListingSearch {
   const carburant = s["carburant"];
   if (typeof carburant === "string" && FUELS.some((o) => o.value === carburant))
     out.carburant = carburant;
+  const boite = s["boite"];
+  if (typeof boite === "string" && GEARBOXES.some((o) => o.value === boite)) out.boite = boite;
+  const ville = s["ville"];
+  if (typeof ville === "string" && ville.trim()) out.ville = ville.trim().slice(0, 60);
+  const tri = s["tri"];
+  if (tri === "prix-croissant" || tri === "prix-decroissant") out.tri = tri;
+  for (const key of ["prixMin", "anneeMin", "kmMax"] as const) {
+    const value = Number(s[key]);
+    if (Number.isFinite(value) && value > 0) out[key] = Math.floor(value);
+  }
   const prixMax = Number(s["prixMax"]);
   if (Number.isFinite(prixMax) && prixMax > 0) out.prixMax = Math.floor(prixMax);
   const page = Number(s["page"]);
@@ -116,13 +132,15 @@ export function listingsQueryOptions(search: ListingSearch) {
     queryKey: ["listings", "list", search],
     queryFn: async (): Promise<{ items: Listing[]; count: number }> => {
       const page = search.page ?? 1;
-      let query = supabase
-        .from("listings")
-        .select("*", { count: "exact" })
-        .eq("status", "active");
+      let query = supabase.from("listings").select("*", { count: "exact" }).eq("status", "active");
       if (search.marque) query = query.eq("brand", search.marque);
       if (search.vendeur) query = query.eq("seller_type", search.vendeur);
       if (search.carburant) query = query.eq("fuel", search.carburant);
+      if (search.boite) query = query.eq("gearbox", search.boite);
+      if (search.anneeMin) query = query.gte("year", search.anneeMin);
+      if (search.kmMax) query = query.lte("mileage", search.kmMax);
+      if (search.ville) query = query.ilike("city", search.ville.replace(/[%_]/g, ""));
+      if (search.prixMin) query = query.gte("price", search.prixMin);
       if (search.prixMax) query = query.lte("price", search.prixMax);
       if (search.q) {
         const term = search.q.replace(/[^\p{L}\p{N} -]/gu, " ").trim();
@@ -133,7 +151,7 @@ export function listingsQueryOptions(search: ListingSearch) {
         }
       }
       const { data, error, count } = await query
-        .order("created_at", { ascending: false })
+        .order(search.tri ? "price" : "created_at", { ascending: search.tri === "prix-croissant" })
         .order("id")
         .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
       if (error) {
@@ -168,7 +186,11 @@ export function listingQueryOptions(id: string) {
     queryKey: ["listings", "detail", id],
     queryFn: async (): Promise<Listing> => {
       if (!UUID.test(id)) throw notFound();
-      const { data, error } = await supabase.from("listings").select("*").eq("id", id).maybeSingle();
+      const { data, error } = await supabase
+        .from("listings")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
       if (error) throw new Error(error.message);
       if (!data) throw notFound();
       return data;

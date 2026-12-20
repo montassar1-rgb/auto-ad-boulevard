@@ -1,30 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Search } from "lucide-react";
+import { VehicleSearchForm } from "@/components/vehicle-search-form";
 import { ListingCard } from "@/components/listing-card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import {
-  BRANDS,
-  FUELS,
   PAGE_SIZE,
   listingsQueryOptions,
   parseListingSearch,
   type ListingSearch,
 } from "@/lib/listings";
 
-const TITLE = "Annonces de voitures d'occasion — Karhba";
+const TITLE = "Annonces de voitures d'occasion — Sayara";
 const DESCRIPTION =
-  "Toutes les annonces de voitures d'occasion de particuliers et de garages : filtrez par marque, carburant, prix et type de vendeur.";
+  "Toutes les annonces de voitures d'occasion de particuliers et de professionnels : filtrez par marque, carburant, prix et type de vendeur.";
 
 export const Route = createFileRoute("/annonces/")({
   validateSearch: parseListingSearch,
@@ -56,7 +45,7 @@ type FilterKey = "marque" | "vendeur" | "carburant";
 const SELLER_TABS = [
   { value: "tous", label: "Tous" },
   { value: "particulier", label: "Particuliers" },
-  { value: "garage", label: "Garages" },
+  { value: "garage", label: "Professionnels" },
 ];
 
 function ListingsPage() {
@@ -82,20 +71,6 @@ function ListingsPage() {
     const next: ListingSearch = { ...search };
     if (p > 1) next.page = p;
     else delete next.page;
-    go(next);
-  }
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const next: ListingSearch = { ...search };
-    delete next.page;
-    const q = String(form.get("q") ?? "").trim();
-    if (q) next.q = q;
-    else delete next.q;
-    const prixMax = Number(form.get("prixMax"));
-    if (Number.isFinite(prixMax) && prixMax > 0) next.prixMax = Math.floor(prixMax);
-    else delete next.prixMax;
     go(next);
   }
 
@@ -135,73 +110,7 @@ function ListingsPage() {
         })}
       </div>
 
-      <form
-        key={`${search.q ?? ""}|${search.prixMax ?? ""}`}
-        onSubmit={handleSubmit}
-        className="mt-4 grid gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:items-end"
-      >
-        <div className="grid gap-1.5">
-          <Label htmlFor="q">Recherche</Label>
-          <Input
-            id="q"
-            name="q"
-            placeholder="Modèle, ville…"
-            defaultValue={search.q ?? ""}
-            maxLength={60}
-          />
-        </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor="marque">Marque</Label>
-          <Select value={search.marque ?? "tous"} onValueChange={(v) => setFilter("marque", v)}>
-            <SelectTrigger id="marque" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="tous">Toutes</SelectItem>
-              {BRANDS.map((b) => (
-                <SelectItem key={b} value={b}>
-                  {b}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor="carburant">Carburant</Label>
-          <Select
-            value={search.carburant ?? "tous"}
-            onValueChange={(v) => setFilter("carburant", v)}
-          >
-            <SelectTrigger id="carburant" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="tous">Tous</SelectItem>
-              {FUELS.map((f) => (
-                <SelectItem key={f.value} value={f.value}>
-                  {f.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor="prixMax">Prix max (DT)</Label>
-          <Input
-            id="prixMax"
-            name="prixMax"
-            type="number"
-            min={0}
-            step={500}
-            inputMode="numeric"
-            placeholder="50000"
-            defaultValue={search.prixMax ?? ""}
-          />
-        </div>
-        <Button type="submit">
-          <Search /> Rechercher
-        </Button>
-      </form>
+      <VehicleSearchForm search={search} onSearch={(values) => go(parseListingSearch(values))} />
 
       {hasFilters ? (
         <Link

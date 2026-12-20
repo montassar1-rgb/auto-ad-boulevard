@@ -14,11 +14,11 @@ export const Route = createFileRoute("/neuf/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Voiture neuve — Karhba" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Voiture neuve — Sayara" }, { name: "robots", content: "noindex" }],
       };
     }
     const name = `${loaderData.brand} ${loaderData.model}`;
-    const title = `${name} neuve : prix à partir de ${formatPrice(loaderData.price_from)} | Karhba`;
+    const title = `${name} neuve : prix à partir de ${formatPrice(loaderData.price_from)} | Sayara`;
     const description = `Prix, motorisation et versions de la ${name} neuve, à partir de ${formatPrice(loaderData.price_from)}.`;
     return {
       meta: [
@@ -155,8 +155,13 @@ function NewCarPage() {
                     <span className="block font-medium">{v.name}</span>
                     <span className="block text-sm text-primary">Voir la fiche technique</span>
                   </span>
-                  <span className="font-display font-bold text-primary">{formatPrice(v.price)}</span>
-                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <span className="font-display font-bold text-primary">
+                    {formatPrice(v.price)}
+                  </span>
+                  <ChevronRight
+                    className="size-4 shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
                 </Link>
               </li>
             ))}

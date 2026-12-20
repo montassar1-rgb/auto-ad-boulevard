@@ -17,7 +17,7 @@ const TYPES = [
   },
   {
     value: "garage",
-    label: "Garage",
+    label: "Professionnel",
     text: "Je suis un professionnel et je vends plusieurs véhicules.",
     icon: Wrench,
   },
@@ -73,14 +73,14 @@ export function ProfileForm({ userId }: { userId: string }) {
       </fieldset>
       <div className="grid gap-1.5">
         <Label htmlFor="display_name">
-          {type === "garage" ? "Nom du garage" : "Votre nom (affiché sur vos annonces)"}
+          {type === "garage" ? "Nom de l’entreprise" : "Votre nom (affiché sur vos annonces)"}
         </Label>
         <Input
           id="display_name"
           name="display_name"
           required
           maxLength={80}
-          placeholder={type === "garage" ? "Garage du Centre" : "Sami B."}
+          placeholder={type === "garage" ? "Professionnel du Centre" : "Sami B."}
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">

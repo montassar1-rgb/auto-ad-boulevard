@@ -10,7 +10,7 @@ import {
   parseBlogSearch,
 } from "@/lib/catalog";
 
-const TITLE = "Blog auto : actualités, essais et conseils — Karhba";
+const TITLE = "Blog auto : actualités, essais et conseils — Sayara";
 const DESCRIPTION =
   "Actualités automobiles, nouveautés, essais et conseils pour bien acheter ou vendre votre voiture.";
 

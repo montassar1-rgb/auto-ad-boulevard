@@ -86,11 +86,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Karhba — Annonces auto entre particuliers et garages" },
-      { name: "description", content: "Achetez et vendez votre voiture d'occasion : annonces de particuliers et de garages professionnels." },
-      { name: "author", content: "Karhba" },
-      { property: "og:title", content: "Karhba — Annonces auto entre particuliers et garages" },
-      { property: "og:description", content: "Achetez et vendez votre voiture d'occasion : annonces de particuliers et de garages professionnels." },
+      { title: "Sayara — Annonces auto entre particuliers et professionnels" },
+      {
+        name: "description",
+        content:
+          "Achetez et vendez votre voiture d'occasion : annonces de particuliers et de professionnels.",
+      },
+      { name: "author", content: "Sayara" },
+      {
+        property: "og:title",
+        content: "Sayara — Annonces auto entre particuliers et professionnels",
+      },
+      {
+        property: "og:description",
+        content:
+          "Achetez et vendez votre voiture d'occasion : annonces de particuliers et de professionnels.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

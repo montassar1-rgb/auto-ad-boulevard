@@ -1,27 +1,68 @@
 import { Link } from "@tanstack/react-router";
 
+const link = "text-sm text-muted-foreground transition-colors hover:text-primary";
 export function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-border bg-secondary">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          <span className="font-display font-bold text-foreground">Karhba</span> — annonces auto
-          entre particuliers et garages.
-        </p>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2">
-          <Link to="/annonces" className="hover:text-foreground">
-            Toutes les annonces
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <Link to="/" className="font-display text-3xl font-extrabold text-primary">
+            Sayara
           </Link>
-          <Link to="/neuf" className="hover:text-foreground">
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+            Votre prochain véhicule, au même endroit. Voitures neuves, annonces d’occasion et
+            conseils auto, entre particuliers et professionnels.
+          </p>
+        </div>
+        <nav aria-label="Acheter une voiture" className="flex flex-col gap-3">
+          <h2 className="font-bold">Acheter une voiture</h2>
+          <Link to="/neuf" className={link}>
             Voitures neuves
           </Link>
-          <Link to="/blog" className="hover:text-foreground">
-            Blog
+          <Link to="/annonces" className={link}>
+            Voitures d’occasion
           </Link>
-          <Link to="/deposer" className="hover:text-foreground">
-            Déposer une annonce
+          <Link to="/annonces" search={{ vendeur: "particulier" }} className={link}>
+            Annonces de particuliers
+          </Link>
+          <Link to="/annonces" search={{ vendeur: "garage" }} className={link}>
+            Annonces de professionnels
           </Link>
         </nav>
+        <nav aria-label="Le magazine auto" className="flex flex-col gap-3">
+          <h2 className="font-bold">Le magazine auto</h2>
+          <Link to="/blog" className={link}>
+            Tous les articles
+          </Link>
+          <Link to="/blog" search={{ rubrique: "actualites" }} className={link}>
+            Actualités automobiles
+          </Link>
+          <Link to="/blog" search={{ rubrique: "essais" }} className={link}>
+            Essais auto
+          </Link>
+          <Link to="/blog" search={{ rubrique: "conseils" }} className={link}>
+            Conseils d’achat et de vente
+          </Link>
+        </nav>
+        <nav aria-label="Vendre sur Sayara" className="flex flex-col gap-3">
+          <h2 className="font-bold">Vendre sur Sayara</h2>
+          <Link to="/deposer" className={link}>
+            Déposer une annonce
+          </Link>
+          <Link to="/mes-annonces" className={link}>
+            Gérer mes annonces
+          </Link>
+          <Link to="/auth" className={link}>
+            Connexion / Inscription
+          </Link>
+          <Link to="/" className={link}>
+            Accueil
+          </Link>
+        </nav>
+      </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-border px-4 py-5 text-xs text-muted-foreground">
+        <p>© Sayara — Le rendez-vous automobile.</p>
+        <p>Particuliers & professionnels</p>
       </div>
     </footer>
   );

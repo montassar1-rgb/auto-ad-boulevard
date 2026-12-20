@@ -10,9 +10,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 
-const TITLE = "Connexion ou inscription — Karhba";
+const TITLE = "Connexion ou inscription — Sayara";
 const DESCRIPTION =
-  "Connectez-vous ou créez votre compte particulier ou garage pour déposer et gérer vos annonces auto.";
+  "Connectez-vous ou créez votre compte particulier ou professionnel pour déposer et gérer vos annonces auto.";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -115,7 +115,7 @@ function AuthPage() {
     <div className="mx-auto max-w-md px-4 py-12">
       <h1 className="text-3xl font-extrabold">Votre compte vendeur</h1>
       <p className="mt-2 text-muted-foreground">
-        Particulier ou garage : connectez-vous pour déposer et gérer vos annonces.
+        Particulier ou professionnel : connectez-vous pour déposer et gérer vos annonces.
       </p>
 
       <div className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-card">
@@ -183,8 +183,8 @@ function AuthPage() {
                 Créer mon compte
               </Button>
               <p className="text-xs text-muted-foreground">
-                Vous choisirez « Particulier » ou « Garage » juste après, avant votre première
-                annonce.
+                Vous choisirez « Particulier » ou « Professionnel » juste après, avant votre
+                première annonce.
               </p>
             </form>
           </TabsContent>

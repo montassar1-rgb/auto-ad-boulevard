@@ -10,9 +10,9 @@ export const Route = createFileRoute("/blog/$slug")({
     context.queryClient.ensureQueryData(blogPostQueryOptions(params.slug)),
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Article — Karhba" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Article — Sayara" }, { name: "robots", content: "noindex" }] };
     }
-    const title = `${loaderData.title} | Karhba`;
+    const title = `${loaderData.title} | Sayara`;
     return {
       meta: [
         { title },

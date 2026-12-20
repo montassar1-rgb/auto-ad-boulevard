@@ -3,15 +3,41 @@ import {
   blogFormSchema,
   filledSpecSections,
   newCarFormSchema,
+  parseNewCarSearch,
   parseVersionForm,
   parseVersionLines,
   slugify,
 } from "./catalog";
 
 describe("voitures neuves et blog", () => {
+  it("conserve les filtres du neuf sans les critères d’occasion", () => {
+    expect(
+      parseNewCarSearch({
+        marque: "Kia",
+        categorie: "citadine",
+        carburant: "essence",
+        boite: "manuelle",
+        prixMin: "50000",
+        prixMax: "70000",
+        tri: "prix-decroissant",
+        ville: "Tunis",
+      }),
+    ).toEqual({
+      marque: "Kia",
+      categorie: "citadine",
+      carburant: "essence",
+      boite: "manuelle",
+      prixMin: 50000,
+      prixMax: 70000,
+      tri: "prix-decroissant",
+    });
+    expect(parseNewCarSearch({ categorie: "inconnue", prixMax: "-1" })).toEqual({});
+  });
   it("fabrique une adresse lisible à partir d'un nom", () => {
     expect(slugify("Citroën C3 Aircross")).toBe("citroen-c3-aircross");
-    expect(slugify("  Neuf ou occasion : comment choisir ?")).toBe("neuf-ou-occasion-comment-choisir");
+    expect(slugify("  Neuf ou occasion : comment choisir ?")).toBe(
+      "neuf-ou-occasion-comment-choisir",
+    );
   });
 
   it("lit les versions écrites « Nom ; prix »", () => {

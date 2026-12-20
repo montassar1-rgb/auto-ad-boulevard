@@ -21,7 +21,7 @@ import {
 } from "@/lib/catalog";
 import { formatPrice } from "@/lib/listings";
 
-const TITLE = "Versions d'une voiture neuve — Karhba";
+const TITLE = "Versions d'une voiture neuve — Sayara";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const Route = createFileRoute("/_authenticated/admin_/versions/$carId")({
@@ -89,7 +89,11 @@ function VersionsAdminPage() {
 
 type Draft = { key: number; source: CarVersionRow | null; editId: string | null };
 
-function VersionsEditor({ car }: { car: { id: string; slug: string; brand: string; model: string } }) {
+function VersionsEditor({
+  car,
+}: {
+  car: { id: string; slug: string; brand: string; model: string };
+}) {
   const queryClient = useQueryClient();
   const formRef = useRef<HTMLFormElement>(null);
   const [draft, setDraft] = useState<Draft>({ key: 0, source: null, editId: null });

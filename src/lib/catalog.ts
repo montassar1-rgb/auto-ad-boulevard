@@ -3,7 +3,7 @@ import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
-import { BRANDS, FUELS, GEARBOXES } from "@/lib/listings";
+import { BRANDS, FUELS, GEARBOXES, parseListingSearch } from "@/lib/listings";
 
 export type NewCar = Tables<"new_cars">;
 export type BlogPost = Tables<"blog_posts">;
@@ -162,7 +162,9 @@ export function filledSpecSections(specsValue: unknown) {
     title: section.title,
     rows: section.fields.flatMap((f) => {
       const value = specs[f.key];
-      return value ? [{ key: f.key, label: f.label, value: f.unit ? `${value} ${f.unit}` : value }] : [];
+      return value
+        ? [{ key: f.key, label: f.label, value: f.unit ? `${value} ${f.unit}` : value }]
+        : [];
     }),
   })).filter((section) => section.rows.length > 0);
 }
@@ -197,7 +199,8 @@ export function parseVersionForm(form: Record<string, unknown>) {
     for (const field of section.fields) {
       const value = text(`spec_${field.key}`);
       if (!value) continue;
-      if (value.length > 60) throw new Error(`« ${field.label} » est trop long (60 caractères max).`);
+      if (value.length > 60)
+        throw new Error(`« ${field.label} » est trop long (60 caractères max).`);
       specs[field.key] = value;
     }
   }
@@ -217,7 +220,16 @@ export function parseVersionForm(form: Record<string, unknown>) {
   return { name, slug, price, specs, equipment };
 }
 
-export type NewCarSearch = { marque?: string; page?: number };
+export type NewCarSearch = {
+  marque?: string;
+  page?: number;
+  carburant?: string;
+  boite?: string;
+  categorie?: string;
+  prixMin?: number;
+  prixMax?: number;
+  tri?: string;
+};
 export type BlogSearch = { rubrique?: string; page?: number };
 
 function readPage(value: unknown): number | undefined {
@@ -226,11 +238,19 @@ function readPage(value: unknown): number | undefined {
 }
 
 export function parseNewCarSearch(s: Record<string, unknown>): NewCarSearch {
+  const parsed = parseListingSearch(s);
   const out: NewCarSearch = {};
-  const marque = s["marque"];
-  if (typeof marque === "string" && BRANDS.includes(marque)) out.marque = marque;
-  const page = readPage(s["page"]);
-  if (page) out.page = page;
+  for (const key of ["marque", "carburant", "boite", "tri"] as const) {
+    const value = parsed[key];
+    if (value) out[key] = value;
+  }
+  for (const key of ["prixMin", "prixMax", "page"] as const) {
+    const value = parsed[key];
+    if (value) out[key] = value;
+  }
+  const categorie = s["categorie"];
+  if (typeof categorie === "string" && BODY_TYPES.some((o) => o.value === categorie))
+    out.categorie = categorie;
   return out;
 }
 
@@ -251,8 +271,13 @@ export function newCarsQueryOptions(search: NewCarSearch) {
       const page = search.page ?? 1;
       let query = supabase.from("new_cars").select(CAR_COLUMNS, { count: "exact" });
       if (search.marque) query = query.eq("brand", search.marque);
+      if (search.carburant) query = query.eq("fuel", search.carburant);
+      if (search.boite) query = query.eq("gearbox", search.boite);
+      if (search.categorie) query = query.eq("body_type", search.categorie);
+      if (search.prixMin) query = query.gte("price_from", search.prixMin);
+      if (search.prixMax) query = query.lte("price_from", search.prixMax);
       const { data, error, count } = await query
-        .order("price_from")
+        .order("price_from", { ascending: search.tri !== "prix-decroissant" })
         .order("id")
         .range((page - 1) * NEW_CARS_PAGE_SIZE, page * NEW_CARS_PAGE_SIZE - 1);
       if (error) {
