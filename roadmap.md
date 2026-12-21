@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Réorganiser les fiches techniques du neuf en douze rubriques et retirer les limites de caractères ; enregistrement, réouverture et affichage public des textes longs vérifiés sur ordinateur et téléphone avec un compte de test.
+
 - [x] Remplacer les champs ville par les 24 gouvernorats tunisiens dans les annonces, comptes et recherches ; sélection et effacement du filtre vérifiés sur ordinateur et téléphone.
 
 - [x] Modification de ses annonces par le vendeur (retour en attente de validation).

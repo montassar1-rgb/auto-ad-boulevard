@@ -93,7 +93,7 @@ function VersionPage() {
           <span className="inline-flex rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground">
             Fiche technique
           </span>
-          <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">
+          <h1 className="mt-3 [overflow-wrap:anywhere] text-3xl font-extrabold sm:text-4xl">
             {carName} <span className="text-primary">{version.name}</span>
           </h1>
           <p className="mt-3 font-display text-3xl font-extrabold text-price">
@@ -118,13 +118,13 @@ function VersionPage() {
         </p>
       ) : null}
 
-      {sections.length > 0 ? (
+      {sections.length > 0 || equipment.length > 0 ? (
         <div className="mt-8 grid items-start gap-4 md:grid-cols-2">
           {sections.map((section) => (
             <section
               key={section.title}
               aria-label={section.title}
-              className="overflow-hidden rounded-2xl border border-border bg-card"
+              className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card"
             >
               <h2 className="px-4 pt-4 text-lg font-bold">{section.title}</h2>
               <dl className="mt-2 divide-y divide-border">
@@ -134,34 +134,35 @@ function VersionPage() {
                     className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 px-4 py-2.5 text-sm"
                   >
                     <dt className="text-muted-foreground">{r.label}</dt>
-                    <dd className="text-right font-semibold">{r.value}</dd>
+                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line text-right font-semibold">
+                      {r.value}
+                    </dd>
                   </div>
                 ))}
               </dl>
             </section>
           ))}
+          {equipment.map((group) => (
+            <section
+              key={group.key}
+              aria-label={group.label}
+              className="min-w-0 rounded-2xl border border-border bg-card p-4"
+            >
+              <h2 className="text-lg font-bold">{group.label}</h2>
+              <ul className="mt-2 grid gap-1.5 text-sm">
+                {group.items.map((item, index) => (
+                  <li
+                    key={`${index}-${item}`}
+                    className="grid grid-cols-[auto_minmax(0,1fr)] gap-2"
+                  >
+                    <Check className="mt-0.5 size-4 text-primary" aria-hidden="true" />
+                    <span className="[overflow-wrap:anywhere]">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
-      ) : null}
-
-      {equipment.length > 0 ? (
-        <section className="mt-10">
-          <h2 className="text-xl font-bold">Équipements</h2>
-          <div className="mt-3 grid items-start gap-4 md:grid-cols-2">
-            {equipment.map((group) => (
-              <div key={group.key} className="rounded-2xl border border-border bg-card p-4">
-                <h3 className="font-bold">{group.label}</h3>
-                <ul className="mt-2 grid gap-1.5 text-sm">
-                  {group.items.map((item) => (
-                    <li key={item} className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
-                      <Check className="mt-0.5 size-4 text-primary" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
       ) : null}
 
       {others.length > 0 ? (
@@ -175,7 +176,7 @@ function VersionPage() {
                   params={{ slug: car.slug, version: v.slug }}
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 hover:bg-muted focus-visible:bg-muted focus-visible:outline-hidden"
                 >
-                  <span className="min-w-0 font-medium">{v.name}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere] font-medium">{v.name}</span>
                   <span className="font-display font-bold text-price">{formatPrice(v.price)}</span>
                 </Link>
               </li>

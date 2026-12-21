@@ -194,7 +194,7 @@ function VersionsEditor({
             {versions.data.map((v) => (
               <li key={v.id} className="rounded-xl border border-border bg-card px-4 py-3">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3">
-                  <p className="min-w-0 font-semibold">{v.name}</p>
+                  <p className="min-w-0 [overflow-wrap:anywhere] font-semibold">{v.name}</p>
                   <p className="text-sm text-muted-foreground">{formatPrice(v.price)}</p>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -248,7 +248,6 @@ function VersionsEditor({
               id="version-name"
               name="name"
               required
-              maxLength={80}
               placeholder="1.6 T-GDI GT Line"
               defaultValue={editing ? (draft.source?.name ?? "") : ""}
             />
@@ -269,7 +268,7 @@ function VersionsEditor({
         </div>
 
         {specSectionsForEnergy(energy, car.fuel).map((section) => (
-          <fieldset key={section.title} className="grid gap-3">
+          <fieldset key={section.title} className="grid min-w-0 gap-3">
             <legend className="mb-3 font-bold">{section.title}</legend>
             <div className="grid gap-4 sm:grid-cols-2">
               {section.fields.map((f) => (
@@ -278,14 +277,14 @@ function VersionsEditor({
                     {f.label}
                     {f.unit ? ` (${f.unit})` : ""}
                   </Label>
-                  <Input
+                  <Textarea
                     id={`spec-${f.key}`}
                     name={`spec_${f.key}`}
-                    maxLength={60}
+                    rows={2}
                     {...(f.key === "energie"
                       ? {
                           value: energy,
-                          onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+                          onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) =>
                             setEnergy(e.target.value),
                         }
                       : { defaultValue: specs[f.key] ?? "" })}
@@ -296,23 +295,21 @@ function VersionsEditor({
           </fieldset>
         ))}
 
-        <fieldset className="grid gap-3">
-          <legend className="mb-1 font-bold">Équipements</legend>
-          <p className="text-sm text-muted-foreground">Un équipement par ligne.</p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {EQUIPMENT_GROUPS.map((g) => (
-              <div key={g.value} className="grid gap-1.5">
-                <Label htmlFor={`equip-${g.value}`}>{g.label}</Label>
-                <Textarea
-                  id={`equip-${g.value}`}
-                  name={`equip_${g.value}`}
-                  rows={5}
-                  defaultValue={(equipment[g.value] ?? []).join("\n")}
-                />
-              </div>
-            ))}
-          </div>
-        </fieldset>
+        {EQUIPMENT_GROUPS.map((g) => (
+          <fieldset key={g.value} className="grid min-w-0 gap-3">
+            <legend className="mb-1 font-bold">{g.label}</legend>
+            <Label htmlFor={`equip-${g.value}`} className="text-sm text-muted-foreground">
+              Un équipement par ligne ; vous pouvez préciser ses caractéristiques après son nom.
+            </Label>
+            <Textarea
+              id={`equip-${g.value}`}
+              name={`equip_${g.value}`}
+              aria-label={g.label}
+              rows={5}
+              defaultValue={(equipment[g.value] ?? []).join("\n")}
+            />
+          </fieldset>
+        ))}
 
         <div className="flex flex-wrap gap-2">
           <Button type="submit" disabled={save.isPending}>

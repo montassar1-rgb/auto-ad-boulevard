@@ -44,6 +44,8 @@ export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
   {
     title: "Caractéristiques",
     fields: [
+      { key: "disponibilite", label: "Disponibilité" },
+      { key: "carrosserie", label: "Carrosserie" },
       { key: "places", label: "Nombre de places" },
       { key: "portes", label: "Nombre de portes" },
       { key: "garantie", label: "Garantie" },
@@ -72,6 +74,19 @@ export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
     ],
   },
   {
+    title: "Dimensions",
+    fields: [
+      { key: "longueur", label: "Longueur", unit: "mm" },
+      { key: "largeur", label: "Largeur", unit: "mm" },
+      { key: "hauteur", label: "Hauteur", unit: "mm" },
+      { key: "empattement", label: "Empattement", unit: "mm" },
+      { key: "coffre", label: "Volume du coffre", unit: "l" },
+      { key: "coffre_max", label: "Volume du coffre maximal", unit: "l" },
+      { key: "reservoir", label: "Réservoir", unit: "l" },
+      { key: "poids", label: "Poids à vide", unit: "kg" },
+    ],
+  },
+  {
     title: "Performances",
     fields: [
       { key: "acceleration", label: "0 à 100 km/h", unit: "s" },
@@ -87,25 +102,15 @@ export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
       { key: "co2", label: "Émissions de CO₂", unit: "g/km" },
     ],
   },
-  {
-    title: "Dimensions",
-    fields: [
-      { key: "longueur", label: "Longueur", unit: "mm" },
-      { key: "largeur", label: "Largeur", unit: "mm" },
-      { key: "hauteur", label: "Hauteur", unit: "mm" },
-      { key: "empattement", label: "Empattement", unit: "mm" },
-      { key: "coffre", label: "Volume du coffre", unit: "l" },
-      { key: "reservoir", label: "Réservoir", unit: "l" },
-      { key: "poids", label: "Poids à vide", unit: "kg" },
-    ],
-  },
 ];
 
 export const EQUIPMENT_GROUPS: Option[] = [
-  { value: "securite", label: "Sécurité" },
-  { value: "confort", label: "Confort et intérieur" },
-  { value: "exterieur", label: "Extérieur" },
-  { value: "multimedia", label: "Multimédia et aides à la conduite" },
+  { value: "securite", label: "Équipements de sécurité" },
+  { value: "conduite", label: "Aides à la conduite" },
+  { value: "exterieur", label: "Équipements extérieurs" },
+  { value: "multimedia", label: "Audio et communication" },
+  { value: "confort", label: "Équipements intérieurs" },
+  { value: "fonctionnels", label: "Équipements fonctionnels" },
 ];
 
 const CAR_COLUMNS = "id,slug,brand,model,body_type,fuel,gearbox,price_from,image_url";
@@ -136,7 +141,7 @@ export function parseVersionLines(text: string): CarVersion[] {
     const cut = line.lastIndexOf(";");
     const name = cut > 0 ? line.slice(0, cut).trim() : "";
     const price = cut > 0 ? Number(line.slice(cut + 1).replace(/\s/g, "")) : NaN;
-    if (!name || name.length > 80 || !Number.isInteger(price) || price <= 0 || price > 99_999_999) {
+    if (!name || !Number.isInteger(price) || price <= 0 || price > 99_999_999) {
       throw new Error(`Version illisible : « ${line} ». Écrivez « Nom ; prix ».`);
     }
     versions.push({ name, price });
@@ -209,7 +214,6 @@ export function parseVersionForm(form: Record<string, unknown>, fuel?: string | 
   };
   const name = text("name");
   if (!name) throw new Error("Indiquez le nom de la version.");
-  if (name.length > 80) throw new Error("Nom de version trop long (80 caractères max).");
   const slug = slugify(name);
   if (!slug) throw new Error("Le nom doit contenir des lettres ou des chiffres.");
   const price = Number(text("price").replace(/\s/g, ""));
@@ -221,8 +225,6 @@ export function parseVersionForm(form: Record<string, unknown>, fuel?: string | 
     for (const field of section.fields) {
       const value = text(`spec_${field.key}`);
       if (!value) continue;
-      if (value.length > 60)
-        throw new Error(`« ${field.label} » est trop long (60 caractères max).`);
       specs[field.key] = value;
     }
   }
@@ -235,8 +237,6 @@ export function parseVersionForm(form: Record<string, unknown>, fuel?: string | 
       .filter(Boolean);
     if (items.length === 0) continue;
     if (items.length > 40) throw new Error(`« ${group.label} » : 40 équipements maximum.`);
-    if (items.some((item) => item.length > 100))
-      throw new Error(`« ${group.label} » : un équipement est trop long (100 caractères max).`);
     equipment[group.value] = items;
   }
   return { name, slug, price, specs, equipment };

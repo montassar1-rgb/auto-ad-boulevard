@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   blogFormSchema,
+  EQUIPMENT_GROUPS,
+  SPEC_SECTIONS,
+  filledEquipmentGroups,
   filledSpecSections,
   newCarFormSchema,
   parseNewCarSearch,
@@ -11,6 +14,62 @@ import {
 } from "./catalog";
 
 describe("voitures neuves et blog", () => {
+  it("organise les douze rubriques dans l’ordre demandé", () => {
+    expect([...SPEC_SECTIONS.map((s) => s.title), ...EQUIPMENT_GROUPS.map((g) => g.label)]).toEqual(
+      [
+        "Caractéristiques",
+        "Motorisation",
+        "Transmission",
+        "Dimensions",
+        "Performances",
+        "Consommation",
+        "Équipements de sécurité",
+        "Aides à la conduite",
+        "Équipements extérieurs",
+        "Audio et communication",
+        "Équipements intérieurs",
+        "Équipements fonctionnels",
+      ],
+    );
+  });
+
+  it("accepte les longs noms, caractéristiques et équipements sans tronquer leur contenu", () => {
+    const longText = "Description détaillée ".repeat(200);
+    const version = parseVersionForm({
+      name: longText,
+      price: "120000",
+      spec_garantie: longText,
+      ...Object.fromEntries(EQUIPMENT_GROUPS.map((g) => [`equip_${g.value}`, longText])),
+    });
+    expect(version.name).toBe(longText.trim());
+    expect(version.specs["garantie"]).toBe(longText.trim());
+    expect(filledSpecSections(version.specs)[0]?.rows[0]?.value).toBe(longText.trim());
+    expect(filledEquipmentGroups(version.equipment).map((g) => g.items)).toEqual(
+      EQUIPMENT_GROUPS.map(() => [longText.trim()]),
+    );
+    expect(parseVersionLines(`${longText};120000`)[0]?.name).toBe(longText.trim());
+  });
+
+  it("conserve les équipements déjà enregistrés dans les anciennes rubriques", () => {
+    expect(
+      filledEquipmentGroups({
+        securite: ["ABS"],
+        confort: ["Sellerie tissu"],
+        exterieur: ["Jantes aluminium"],
+        multimedia: ["Bluetooth", "Caméra de recul"],
+      }),
+    ).toEqual([
+      { key: "securite", label: "Équipements de sécurité", items: ["ABS"] },
+      { key: "exterieur", label: "Équipements extérieurs", items: ["Jantes aluminium"] },
+      {
+        key: "multimedia",
+        label: "Audio et communication",
+        items: ["Bluetooth", "Caméra de recul"],
+      },
+      { key: "confort", label: "Équipements intérieurs", items: ["Sellerie tissu"] },
+    ]);
+  });
+
   it("remplace la consommation par les temps de recharge uniquement en électrique", () => {
     for (const energy of ["Électrique", "electrique", " ÉLECTRIQUE "]) {
       expect(
