@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BRANDS } from "@/lib/listings";
 import { DEALERS_SOURCE, searchDealers } from "@/lib/dealers";
+import { BRAND_LOGOS } from "@/lib/brand-logos";
 
 const TITLE = "Recherche par concessionnaires — Sayara";
 const DESCRIPTION =
@@ -99,25 +100,41 @@ function DealersPage() {
               <h3 className="text-lg font-bold">{dealer.name}</h3>
               <p className="mt-3 text-sm text-muted-foreground">Marques indiquées par la source</p>
               <div className="mt-2 flex flex-wrap gap-2">
-                {dealer.brands.map((brand) =>
-                  BRANDS.includes(brand) ? (
+                {dealer.brands.map((brand) => {
+                  const logo = BRAND_LOGOS[brand];
+                  const content = (
+                    <>
+                      {logo ? (
+                        <img
+                          src={logo}
+                          alt=""
+                          width={48}
+                          height={32}
+                          loading="lazy"
+                          className="h-8 w-12 shrink-0 object-contain"
+                        />
+                      ) : null}
+                      <span>{brand}</span>
+                    </>
+                  );
+                  return BRANDS.includes(brand) ? (
                     <Link
                       key={brand}
                       to="/neuf"
                       search={{ marque: brand, concessionnaire: dealer.name }}
-                      className="rounded-full border border-border px-3 py-1.5 text-sm font-semibold text-primary hover:bg-accent"
+                      className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-semibold text-primary hover:bg-accent"
                     >
-                      {brand}
+                      {content}
                     </Link>
                   ) : (
                     <span
                       key={brand}
-                      className="rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground"
+                      className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm text-muted-foreground"
                     >
-                      {brand}
+                      {content}
                     </span>
-                  ),
-                )}
+                  );
+                })}
               </div>
               <Link
                 to="/neuf"
