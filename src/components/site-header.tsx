@@ -19,14 +19,37 @@ const navLink = "text-sm font-medium text-muted-foreground hover:text-primary";
 
 function NavLinks() {
   const matchRoute = useMatchRoute();
+  const isUsedCars = Boolean(
+    matchRoute({ to: "/annonces", fuzzy: true }) ||
+    matchRoute({ to: "/professionnels", fuzzy: true }),
+  );
   const isNewCars = Boolean(
     matchRoute({ to: "/neuf", fuzzy: true }) || matchRoute({ to: "/concessionnaires" }),
   );
   return (
     <>
-      <Link to="/annonces" className={navLink} activeProps={{ className: "text-primary" }}>
-        Voitures d'occasion
-      </Link>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            className={`${navLink} flex items-center gap-1 rounded-sm py-2 focus-visible:outline-2 focus-visible:outline-ring ${isUsedCars ? "text-primary" : ""}`}
+          >
+            Voitures d'occasion <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="w-72">
+          <DropdownMenuItem asChild>
+            <Link to="/annonces" search={{}}>
+              Toutes les annonces
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link to="/professionnels" search={{}}>
+              Showrooms
+            </Link>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button
@@ -54,14 +77,6 @@ function NavLinks() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <Link
-        to="/professionnels"
-        search={{}}
-        className={navLink}
-        activeProps={{ className: "text-primary" }}
-      >
-        Professionnels
-      </Link>
       <Link to="/blog" className={navLink} activeProps={{ className: "text-primary" }}>
         Blog
       </Link>
