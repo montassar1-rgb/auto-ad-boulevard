@@ -30,3 +30,5 @@
 - [x] Créer l’annuaire des professionnels et leurs fiches avec annonces.
 - [x] Vérifier la publication, les permissions et l’affichage sur téléphone.
 - [x] Afficher automatiquement tous les professionnels non suspendus (choix confirmé).
+
+- [x] Ajouter les coordonnées de 36 concessionnaires depuis Automobile.tn ; cartes, recherche et liens téléphoniques vérifiés à 1280, 890 et 390 px. AURES AUTO absent de la source : absence de coordonnées signalée.

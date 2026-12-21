@@ -3,12 +3,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BRANDS } from "@/lib/listings";
-import { DEALERS_SOURCE, searchDealers } from "@/lib/dealers";
+import {
+  DEALERS_SOURCE,
+  DEALER_CONTACTS_SOURCE,
+  DEALER_CONTACTS_CHECKED,
+  searchDealers,
+} from "@/lib/dealers";
 import { BRAND_LOGOS } from "@/lib/brand-logos";
+import { MapPin, Phone } from "lucide-react";
 
 const TITLE = "Recherche par concessionnaires — Sayara";
 const DESCRIPTION =
-  "Trouvez un concessionnaire automobile en Tunisie par son nom ou ses marques et consultez notre catalogue de voitures neuves.";
+  "Trouvez un concessionnaire automobile en Tunisie, son adresse et son téléphone, puis consultez notre catalogue de voitures neuves.";
 
 export const Route = createFileRoute("/concessionnaires")({
   validateSearch: (s: Record<string, unknown>): { q?: string } =>
@@ -83,6 +89,18 @@ function DealersPage() {
         concessionnaires. Les voitures affichées sont celles rattachées par l’administrateur dans
         Sayara, sans indication de stock en temps réel.
       </p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Adresses et téléphones issus d’
+        <a
+          href={DEALER_CONTACTS_SOURCE}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-primary underline"
+        >
+          Automobile.tn
+        </a>
+        , consultés le {DEALER_CONTACTS_CHECKED}. Coordonnées à confirmer avant votre déplacement.
+      </p>
       <h2 className="mt-8 text-2xl font-bold" aria-live="polite">
         {dealers.length} concessionnaire{dealers.length > 1 ? "s" : ""}
       </h2>
@@ -98,6 +116,47 @@ function DealersPage() {
               className="min-w-0 rounded-2xl border border-border bg-card p-5"
             >
               <h3 className="text-lg font-bold">{dealer.name}</h3>
+              <div className="mt-4 space-y-3 text-sm">
+                <div className="flex items-start gap-2">
+                  <MapPin
+                    className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-semibold">Adresse</p>
+                    <p className="whitespace-pre-line break-words text-muted-foreground">
+                      {dealer.address || "Adresse non disponible dans la source"}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Phone
+                    className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-semibold">Téléphone</p>
+                    {dealer.phones?.length ? (
+                      <ul className="space-y-1">
+                        {dealer.phones.map((phone) => (
+                          <li key={phone}>
+                            <a
+                              href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                              className="inline-block py-1 font-medium text-primary underline"
+                            >
+                              {phone}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-muted-foreground">
+                        Téléphone non disponible dans la source
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
               <p className="mt-3 text-sm text-muted-foreground">Marques indiquées par la source</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {dealer.brands.map((brand) => {
