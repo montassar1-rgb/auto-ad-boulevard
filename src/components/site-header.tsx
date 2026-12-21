@@ -76,13 +76,23 @@ function NavLinks() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <Link
-        to="/neuf"
-        search={{ carburant: "electrique" }}
-        className={`${navLink} ${isElectricCars ? "text-primary" : ""}`}
-      >
-        Voitures électriques
-      </Link>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            className={`${navLink} flex items-center gap-1 rounded-sm py-2 focus-visible:outline-2 focus-visible:outline-ring ${isElectricCars ? "text-primary" : ""}`}
+          >
+            Voitures électriques <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="w-72">
+          <DropdownMenuItem asChild>
+            <Link to="/neuf" search={{ carburant: "electrique" }} hash="marques">
+              Recherche par marque
+            </Link>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
       <Link to="/blog" className={navLink} activeProps={{ className: "text-primary" }}>
         Blog
       </Link>
