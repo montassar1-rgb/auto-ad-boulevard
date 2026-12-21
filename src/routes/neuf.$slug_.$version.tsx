@@ -38,10 +38,10 @@ export const Route = createFileRoute("/neuf/$slug_/$version")({
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
-        ...(car.image_url.startsWith("https://")
+        ...(version.image_url.startsWith("https://")
           ? [
-              { property: "og:image", content: car.image_url },
-              { name: "twitter:image", content: car.image_url },
+              { property: "og:image", content: version.image_url },
+              { name: "twitter:image", content: version.image_url },
             ]
           : []),
       ],
@@ -109,7 +109,11 @@ function VersionPage() {
             </Link>
           ) : null}
         </div>
-        <CarGallery name={carName} cover={car.image_url} photos={car.gallery_images} />
+        <CarGallery
+          name={`${carName} ${version.name}`}
+          cover={version.image_url}
+          photos={version.gallery_images}
+        />
       </header>
 
       {sections.length === 0 && equipment.length === 0 ? (

@@ -154,7 +154,9 @@ export type Database = {
           car_id: string
           created_at: string
           equipment: NonNullable<Json>
+          gallery_images: string[]
           id: string
+          image_url: string
           name: string
           price: number
           slug: string
@@ -167,7 +169,9 @@ export type Database = {
           car_id: string
           created_at?: string
           equipment?: NonNullable<Json>
+          gallery_images?: string[]
           id?: string
+          image_url?: string
           name: string
           price: number
           slug: string
@@ -179,7 +183,9 @@ export type Database = {
           car_id?: string
           created_at?: string
           equipment?: NonNullable<Json>
+          gallery_images?: string[]
           id?: string
+          image_url?: string
           name?: string
           price?: number
           slug?: string

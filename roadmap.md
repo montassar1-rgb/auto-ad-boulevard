@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Séparer les albums photo des modèles et des versions ; ajout, retrait, photo principale, réouverture et affichage indépendant vérifiés à 1280 et 390 px avec un compte temporaire. Photos et fiches de test retirées.
+
 - [x] Ajouter batterie et recharge AC/DC au dépôt, à la modification et à la fiche des occasions électriques ; dépôt, réouverture et retour en validation vérifiés avec un compte temporaire.
 - [x] Ajouter et vérifier les filtres batterie et recharge sur les occasions électriques, sans modifier le catalogue neuf ; filtres combinés et fiche publique vérifiés à 1280 et 390 px, données d’essai retirées.
 
@@ -20,7 +22,7 @@
 - [x] Remplacer le catalogue fictif : 5 modèles et 12 versions issus des sites officiels tunisiens, sources et date visibles ; chiffres non vérifiés retirés.
 - [x] Vérifier les tarifs et les caractéristiques importés.
 - [x] Permettre au propriétaire de compléter lui-même les fiches de chaque version, avec un accès « Fiches et photos ».
-- [x] Ajouter une galerie par modèle, partagée avec ses versions : ajout, retrait, photo principale et agrandissement.
+- [x] Ajouter une galerie par modèle : ajout, retrait, photo principale et agrandissement.
 - [ ] Contenu des fiches techniques et réintroduction C3, 208 et Classe C : saisie par le propriétaire attendue.
 - [ ] Photos réelles du neuf : ajout par le propriétaire de ses images autorisées attendu.
 - [ ] Remplacer les 8 annonces d’exemple : annonces et coordonnées de vendeurs autorisés attendues.

@@ -365,6 +365,12 @@ function CarsAdmin({ userId }: { userId: string }) {
         .eq("id", id)
         .maybeSingle();
       if (car.error) throw new Error("La suppression a échoué. Réessayez.");
+      const versions = await supabase
+        .from("new_car_versions")
+        .select("image_url,gallery_images")
+        .eq("car_id", id);
+      if (versions.error) throw new Error("La suppression a échoué. Réessayez.");
+      await removeStoredPhotos(versions.data.flatMap((v) => [v.image_url, ...v.gallery_images]));
       if (car.data) await removeStoredPhotos([car.data.image_url, ...car.data.gallery_images]);
       const { error } = await supabase.from("new_cars").delete().eq("id", id);
       if (error) throw new Error("La suppression a échoué. Réessayez.");

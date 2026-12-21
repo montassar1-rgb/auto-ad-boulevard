@@ -1,0 +1,1 @@
+ALTER TABLE public.new_car_versions ADD COLUMN image_url text NOT NULL DEFAULT '', ADD COLUMN gallery_images text[] NOT NULL DEFAULT '{}';

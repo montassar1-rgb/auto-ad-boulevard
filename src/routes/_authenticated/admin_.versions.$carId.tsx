@@ -21,6 +21,7 @@ import {
   readSpecs,
 } from "@/lib/catalog";
 import { formatPrice } from "@/lib/listings";
+import { removeStoredPhotos } from "@/lib/photos";
 
 const TITLE = "Versions d'une voiture neuve — Sayara";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -107,7 +108,9 @@ function VersionsEditor({
   const formRef = useRef<HTMLFormElement>(null);
   const [draft, setDraft] = useState<Draft>({ key: 0, source: null, editId: null });
   const [energy, setEnergy] = useState("");
+  const [albumId, setAlbumId] = useState<string | null>(null);
   const versions = useQuery(carVersionsQueryOptions(car.id));
+  const albumVersion = versions.data?.find((v) => v.id === albumId);
   const carName = `${car.brand} ${car.model}`;
 
   function open(source: CarVersionRow | null, editId: string | null) {
@@ -146,6 +149,13 @@ function VersionsEditor({
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
+      const { data: version, error: readError } = await supabase
+        .from("new_car_versions")
+        .select("image_url,gallery_images")
+        .eq("id", id)
+        .maybeSingle();
+      if (readError) throw new Error("La suppression a échoué. Réessayez.");
+      if (version) await removeStoredPhotos([version.image_url, ...version.gallery_images]);
       const { error } = await supabase.from("new_car_versions").delete().eq("id", id);
       if (error) throw new Error("La suppression a échoué. Réessayez.");
       return id;
@@ -153,6 +163,7 @@ function VersionsEditor({
     onSuccess: async (id) => {
       toast.success("Version supprimée.");
       if (draft.editId === id) open(null, null);
+      if (albumId === id) setAlbumId(null);
       await queryClient.invalidateQueries({ queryKey: ["new-cars"] });
     },
     onError: (e) => toast.error(e.message),
@@ -209,6 +220,14 @@ function VersionsEditor({
                   <Button
                     variant="outline"
                     size="sm"
+                    aria-label={`Album photo de ${v.name}`}
+                    onClick={() => setAlbumId(v.id)}
+                  >
+                    Album photo
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
                     aria-label={`Dupliquer ${v.name}`}
                     onClick={() => open(v, null)}
                   >
@@ -221,6 +240,24 @@ function VersionsEditor({
           </ul>
         )}
       </section>
+
+      {albumVersion ? (
+        <div className="grid gap-3">
+          <CarGalleryEditor
+            key={albumVersion.id}
+            car={albumVersion}
+            versionName={albumVersion.name}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            className="justify-self-start"
+            onClick={() => setAlbumId(null)}
+          >
+            Fermer l’album de la version
+          </Button>
+        </div>
+      ) : null}
 
       <form
         ref={formRef}

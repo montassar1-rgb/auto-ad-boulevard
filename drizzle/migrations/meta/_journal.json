@@ -113,6 +113,13 @@
       "when": 1797893111821,
       "tag": "0015_used_electric_battery_charging",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797894703413,
+      "tag": "0016_new_car_version_photo_albums",
+      "breakpoints": true
     }
   ]
 }

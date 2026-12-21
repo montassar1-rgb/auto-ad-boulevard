@@ -15,9 +15,14 @@ import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos } from "@/lib/photos";
 
 export function CarGalleryEditor({
   car,
+  versionName,
 }: {
   car: { id: string; image_url: string; gallery_images: string[] };
+  versionName?: string;
 }) {
+  const isVersion = versionName !== undefined;
+  const title = isVersion ? `Album photo — ${versionName}` : "Galerie photo du modèle";
+  const inputId = `gallery-photos-${car.id}`;
   const queryClient = useQueryClient();
   const [files, setFiles] = useState<File[]>([]);
   const [inputKey, setInputKey] = useState(0);
@@ -31,7 +36,7 @@ export function CarGalleryEditor({
       const uploaded = await uploadCarGalleryPhotos(selected);
       const gallery = [...next, ...uploaded];
       const { data, error } = await supabase
-        .from("new_cars")
+        .from(isVersion ? "new_car_versions" : "new_cars")
         .update({ gallery_images: gallery, image_url: gallery[0] ?? "" })
         .eq("id", car.id)
         .select("id");
@@ -54,12 +59,14 @@ export function CarGalleryEditor({
     onError: (e) => toast.error(e.message),
   });
   return (
-    <section className="grid gap-4 rounded-2xl border border-border bg-card p-5">
+    <section aria-label={title} className="grid gap-4 rounded-2xl border border-border bg-card p-5">
       <div>
-        <h2 className="text-xl font-bold">Galerie photo du modèle</h2>
+        <h2 className="text-xl font-bold">{title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Ces photos apparaissent sur le modèle et ses versions. La première est la photo
-          principale.
+          {isVersion
+            ? "Ces photos apparaissent uniquement sur cette version, indépendamment du modèle et des autres versions."
+            : "Ces photos apparaissent uniquement sur la page du modèle. Chaque version possède son propre album."}{" "}
+          La première est la photo principale.
         </p>
       </div>
       {images.length ? (
@@ -68,7 +75,7 @@ export function CarGalleryEditor({
             <li key={url} className="overflow-hidden rounded-xl border border-border">
               <img
                 src={url}
-                alt={`Photo ${i + 1} du modèle`}
+                alt={`Photo ${i + 1} ${isVersion ? `de ${versionName}` : "du modèle"}`}
                 width={400}
                 height={300}
                 loading="lazy"
@@ -114,10 +121,10 @@ export function CarGalleryEditor({
         }}
         className="grid gap-3"
       >
-        <Label htmlFor="gallery-photos">Ajouter des photos à la galerie</Label>
+        <Label htmlFor={inputId}>Ajouter des photos à la galerie</Label>
         <Input
           key={inputKey}
-          id="gallery-photos"
+          id={inputId}
           type="file"
           multiple
           accept={ACCEPTED_PHOTO_TYPES.join(",")}
