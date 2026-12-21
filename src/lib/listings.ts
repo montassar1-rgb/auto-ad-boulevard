@@ -43,6 +43,7 @@ export const VEHICLE_COLORS: Option[] = [
 
 export const USED_BODY_TYPES: Option[] = [
   { value: "citadine", label: "Citadine" },
+  { value: "compact", label: "Compact" },
   { value: "berline", label: "Berline" },
   { value: "suv", label: "SUV / 4×4" },
   { value: "break", label: "Break" },

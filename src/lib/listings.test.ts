@@ -115,6 +115,10 @@ describe("annonces", () => {
 });
 
 describe("critères d’occasion", () => {
+  it("accepte Compact à la saisie et dans la recherche de carrosserie", () => {
+    expect(listingFormSchema.parse({ ...valid, body_type: "compact" }).body_type).toBe("compact");
+    expect(parseListingSearch({ carrosserie: "compact" })).toEqual({ carrosserie: "compact" });
+  });
   it("enregistre les nouveaux critères sans inventer les valeurs absentes", () => {
     const parsed = listingFormSchema.parse({
       ...valid,

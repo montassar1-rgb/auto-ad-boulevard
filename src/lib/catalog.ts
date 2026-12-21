@@ -23,6 +23,7 @@ type Option = { value: string; label: string };
 
 export const BODY_TYPES: Option[] = [
   { value: "citadine", label: "Citadine" },
+  { value: "compact", label: "Compact" },
   { value: "berline", label: "Berline" },
   { value: "suv", label: "SUV" },
   { value: "pickup", label: "Pick-up" },

@@ -321,6 +321,8 @@ describe("voitures neuves et blog", () => {
       versions: "",
     };
     expect(newCarFormSchema.safeParse(car).success).toBe(true);
+    expect(newCarFormSchema.parse({ ...car, body_type: "compact" }).body_type).toBe("compact");
+    expect(parseNewCarSearch({ categorie: "compact" })).toEqual({ categorie: "compact" });
     expect(newCarFormSchema.safeParse({ ...car, price_from: "0" }).success).toBe(false);
     expect(newCarFormSchema.safeParse({ ...car, brand: "Inconnue" }).success).toBe(false);
     expect(newCarFormSchema.safeParse({ ...car, dealer_name: "" }).success).toBe(false);
