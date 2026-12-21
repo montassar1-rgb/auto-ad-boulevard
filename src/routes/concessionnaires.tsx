@@ -99,7 +99,8 @@ function DealersPage() {
         >
           Automobile.tn
         </a>
-        , consultés le {DEALER_CONTACTS_CHECKED}. Coordonnées à confirmer avant votre déplacement.
+        , consultés le {DEALER_CONTACTS_CHECKED}, sauf les coordonnées d’AURES AUTO, fournies par le
+        propriétaire du site. Coordonnées à confirmer avant votre déplacement.
       </p>
       <h2 className="mt-8 text-2xl font-bold" aria-live="polite">
         {dealers.length} concessionnaire{dealers.length > 1 ? "s" : ""}

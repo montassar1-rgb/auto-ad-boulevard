@@ -251,6 +251,8 @@ export const DEALERS: Dealer[] = [
   },
   {
     name: "AURES AUTO",
+    address: "28, rue 8600, La Charguia 2035 Tunis",
+    phones: ["(+216) 71 806 100", "(+216) 71 809 856"],
     sourceUrl: "https://www.auto-plus.tn/concessionnaire/AURES-AUTO",
     brands: ["Citroën"],
   },
