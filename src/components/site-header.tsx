@@ -19,12 +19,16 @@ const navLink = "text-sm font-medium text-muted-foreground hover:text-primary";
 
 function NavLinks() {
   const matchRoute = useMatchRoute();
+  const isElectricCars = Boolean(
+    matchRoute({ to: "/neuf", search: { carburant: "electrique" }, includeSearch: true, fuzzy: true }),
+  );
   const isUsedCars = Boolean(
     matchRoute({ to: "/annonces", fuzzy: true }) ||
     matchRoute({ to: "/professionnels", fuzzy: true }),
   );
   const isNewCars = Boolean(
-    matchRoute({ to: "/neuf", fuzzy: true }) || matchRoute({ to: "/concessionnaires" }),
+    (!isElectricCars && matchRoute({ to: "/neuf", fuzzy: true })) ||
+      matchRoute({ to: "/concessionnaires" }),
   );
   return (
     <>
@@ -70,13 +74,15 @@ function NavLinks() {
               Recherche par concessionnaires
             </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link to="/neuf" search={{ carburant: "electrique" }}>
-              Voitures électriques
-            </Link>
-          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      <Link
+        to="/neuf"
+        search={{ carburant: "electrique" }}
+        className={`${navLink} ${isElectricCars ? "text-primary" : ""}`}
+      >
+        Voitures électriques
+      </Link>
       <Link to="/blog" className={navLink} activeProps={{ className: "text-primary" }}>
         Blog
       </Link>
