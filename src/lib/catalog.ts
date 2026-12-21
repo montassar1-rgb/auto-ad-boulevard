@@ -49,12 +49,14 @@ export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
       { key: "places", label: "Nombre de places" },
       { key: "portes", label: "Nombre de portes" },
       { key: "garantie", label: "Garantie" },
+      { key: "garantie_batterie", label: "Garantie batterie", electricOnly: true },
     ],
   },
   {
     title: "Motorisation",
     fields: [
       { key: "energie", label: "Énergie" },
+      { key: "moteurs_electriques", label: "Nombre de moteurs électriques", electricOnly: true },
       { key: "batterie", label: "Batterie", electricOnly: true },
       { key: "type_batterie", label: "Type de batterie", electricOnly: true },
       { key: "moteur", label: "Moteur" },
@@ -91,6 +93,12 @@ export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
     fields: [
       { key: "acceleration", label: "0 à 100 km/h", unit: "s" },
       { key: "vitesse_max", label: "Vitesse maximale", unit: "km/h" },
+      {
+        key: "autonomie_electrique",
+        label: "Autonomie électrique (WLTP)",
+        unit: "km",
+        electricOnly: true,
+      },
     ],
   },
   {
@@ -174,6 +182,19 @@ export function specSectionsForEnergy(energy: string | undefined, fuel?: string 
     fields:
       section.title === "Consommation" && normalized === "electrique"
         ? [
+            { key: "borne_recharge", label: "Borne de recharge", electricOnly: true },
+            {
+              key: "conso_electrique",
+              label: "Consommation électrique (WLTP)",
+              unit: "kWh/100 km",
+              electricOnly: true,
+            },
+            {
+              key: "recharge_max_ac",
+              label: "Capacité de recharge maximale (AC)",
+              unit: "kW",
+              electricOnly: true,
+            },
             { key: "recharge_ac", label: "Temps de recharge normale (AC)", electricOnly: true },
             { key: "recharge_dc", label: "Temps de recharge rapide (DC)", electricOnly: true },
           ]

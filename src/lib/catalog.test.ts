@@ -75,6 +75,19 @@ describe("voitures neuves et blog", () => {
       expect(
         specSectionsForEnergy(energy).find((section) => section.title === "Consommation")?.fields,
       ).toEqual([
+        { key: "borne_recharge", label: "Borne de recharge", electricOnly: true },
+        {
+          key: "conso_electrique",
+          label: "Consommation électrique (WLTP)",
+          unit: "kWh/100 km",
+          electricOnly: true,
+        },
+        {
+          key: "recharge_max_ac",
+          label: "Capacité de recharge maximale (AC)",
+          unit: "kW",
+          electricOnly: true,
+        },
         { key: "recharge_ac", label: "Temps de recharge normale (AC)", electricOnly: true },
         { key: "recharge_dc", label: "Temps de recharge rapide (DC)", electricOnly: true },
       ]);
@@ -90,7 +103,57 @@ describe("voitures neuves et blog", () => {
       specSectionsForEnergy("", "electrique")
         .find((section) => section.title === "Consommation")
         ?.fields.map((field) => field.key),
-    ).toEqual(["recharge_ac", "recharge_dc"]);
+    ).toEqual([
+      "borne_recharge",
+      "conso_electrique",
+      "recharge_max_ac",
+      "recharge_ac",
+      "recharge_dc",
+    ]);
+  });
+
+  it("enregistre et affiche les informations spécifiques du neuf électrique sans limite de texte", () => {
+    const details = {
+      garantie_batterie: "8 ans ou 200.000 km",
+      moteurs_electriques: "1",
+      autonomie_electrique: "300",
+      borne_recharge: "Offerte",
+      conso_electrique: "13.5",
+      recharge_max_ac: "7",
+    };
+    const form = {
+      name: "38.88 KWH",
+      price: "51900",
+      spec_energie: "Électrique",
+      ...Object.fromEntries(Object.entries(details).map(([key, value]) => [`spec_${key}`, value])),
+    };
+    const version = parseVersionForm(form);
+    expect(version.specs).toEqual({ energie: "Électrique", ...details });
+    const rows = filledSpecSections(version.specs).flatMap((section) => section.rows);
+    expect(rows.map((row) => [row.key, row.value])).toEqual([
+      ["garantie_batterie", "8 ans ou 200.000 km"],
+      ["energie", "Électrique"],
+      ["moteurs_electriques", "1"],
+      ["autonomie_electrique", "300 km"],
+      ["borne_recharge", "Offerte"],
+      ["conso_electrique", "13.5 kWh/100 km"],
+      ["recharge_max_ac", "7 kW"],
+    ]);
+    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable"]) {
+      expect(parseVersionForm({ ...form, spec_energie: energy }).specs).toEqual({
+        energie: energy,
+      });
+      expect(
+        filledSpecSections({ ...version.specs, energie: energy })
+          .flatMap((s) => s.rows)
+          .map((r) => r.key),
+      ).toEqual(["energie"]);
+    }
+    const longText = "Garantie détaillée ".repeat(200).trim();
+    expect(
+      parseVersionForm({ ...form, spec_garantie_batterie: longText }).specs["garantie_batterie"],
+    ).toBe(longText);
+    expect(parseVersionForm({ ...form, spec_energie: "" }, "electrique").specs).toEqual(details);
   });
 
   it("enregistre et affiche les temps de recharge sans les anciennes consommations", () => {
