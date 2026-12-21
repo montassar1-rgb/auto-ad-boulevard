@@ -51,7 +51,6 @@ function NewCarsPage() {
   const pageCount = Math.max(1, Math.ceil(data.count / NEW_CARS_PAGE_SIZE));
   const brands = BRANDS.filter((b) => b !== "Autre");
   const allBrandsSearch = { ...search };
-  delete allBrandsSearch.marque;
   delete allBrandsSearch.page;
 
   function setPage(p: number) {
@@ -81,48 +80,54 @@ function NewCarsPage() {
           découvrez chaque version en détail.
         </p>
       </header>
-      <section id="marques" className="mt-8 scroll-mt-32" aria-label="Choisir une marque">
-        <h2 className="text-xl font-bold">Les voitures neuves par marque</h2>
-        <nav
-          className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6"
-          aria-label="Marques"
-        >
-          <Link
-            to="/neuf"
-            search={allBrandsSearch}
-            className={cn(chip, "flex flex-col items-center justify-center gap-3 rounded-xl py-4 text-center", search.marque ? chipOff : chipOn)}
+      {!search.marque ? (
+        <section id="marques" className="mt-8 scroll-mt-32" aria-label="Choisir une marque">
+          <h2 className="text-xl font-bold">Les voitures neuves par marque</h2>
+          <nav
+            className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6"
+            aria-label="Marques"
           >
-            <span className="flex h-16 w-24 items-center justify-center">
-              <LayoutGrid className="size-8" aria-hidden="true" />
-            </span>
-            <span>Toutes les marques</span>
-          </Link>
-          {brands.map((b, index) => (
             <Link
-              key={b}
               to="/neuf"
-              search={{ ...search, marque: b, page: 1 }}
+              search={allBrandsSearch}
               className={cn(
                 chip,
                 "flex flex-col items-center justify-center gap-3 rounded-xl py-4 text-center",
-                search.marque === b ? chipOn : chipOff,
+                chipOn,
               )}
             >
-              <span className="flex h-16 w-24 items-center justify-center rounded-lg bg-card p-2">
-                <img
-                  src={BRAND_LOGOS[b]}
-                  alt=""
-                  width={80}
-                  height={48}
-                  loading={index < 12 ? "eager" : "lazy"}
-                  className="h-12 w-20 object-contain"
-                />
+              <span className="flex h-16 w-24 items-center justify-center">
+                <LayoutGrid className="size-8" aria-hidden="true" />
               </span>
-              <span>{b}</span>
+              <span>Toutes les marques</span>
             </Link>
-          ))}
-        </nav>
-      </section>
+            {brands.map((b, index) => (
+              <Link
+                key={b}
+                to="/neuf"
+                search={{ ...search, marque: b, page: 1 }}
+                className={cn(
+                  chip,
+                  "flex flex-col items-center justify-center gap-3 rounded-xl py-4 text-center",
+                  chipOff,
+                )}
+              >
+                <span className="flex h-16 w-24 items-center justify-center rounded-lg bg-card p-2">
+                  <img
+                    src={BRAND_LOGOS[b]}
+                    alt=""
+                    width={80}
+                    height={48}
+                    loading={index < 12 ? "eager" : "lazy"}
+                    className="h-12 w-20 object-contain"
+                  />
+                </span>
+                <span>{b}</span>
+              </Link>
+            ))}
+          </nav>
+        </section>
+      ) : null}
       <VehicleSearchForm
         mode="neuf"
         search={search}
