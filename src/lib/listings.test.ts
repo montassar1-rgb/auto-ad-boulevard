@@ -26,6 +26,18 @@ const valid = {
 };
 
 describe("annonces", () => {
+  it("saisit batterie et recharge uniquement sur une occasion électrique", () => {
+    const details = { battery: " 60 kWh ", recharge_ac: "7 h 30", recharge_dc: "30 min (10 à 80 %)" };
+    expect(listingFormSchema.parse({ ...valid, ...details, fuel: "electrique" })).toMatchObject({ ...details, battery: "60 kWh" });
+    expect(listingFormSchema.parse({ ...valid, ...details })).toMatchObject({ battery: null, recharge_ac: null, recharge_dc: null });
+    expect(listingFormSchema.parse({ ...valid, fuel: "electrique" })).toMatchObject({ battery: null, recharge_ac: null, recharge_dc: null });
+  });
+  it("conserve les filtres électriques dans l’adresse sans les appliquer aux autres carburants", () => {
+    const details = { batterie: " 60 kWh ", recharge_ac: "7 h", recharge_dc: "30 min" };
+    expect(parseListingSearch({ ...details, carburant: "electrique", marque: "Renault" })).toEqual({ ...details, batterie: "60 kWh", carburant: "electrique", marque: "Renault" });
+    expect(parseListingSearch({ ...details, carburant: "essence" })).toEqual({ carburant: "essence" });
+    expect(parseListingSearch({ carburant: "electrique", batterie: " ", recharge_ac: 30 })).toEqual({ carburant: "electrique" });
+  });
   it("laisse le vendeur basculer seulement une annonce validée entre en ligne et vendue", () => {
     expect(sellerCanToggleSold("active")).toBe(true);
     expect(sellerCanToggleSold("sold")).toBe(true);
@@ -194,6 +206,9 @@ describe("annonces similaires", () => {
     body_type: "citadine",
     engine_cc: null,
     fiscal_hp: null,
+    battery: null,
+    recharge_ac: null,
+    recharge_dc: null,
   };
   it("privilégie le même modèle puis les voitures proches sans doublons ni annonces vendues", () => {
     const same = { ...base, id: "same", price: 45000 };

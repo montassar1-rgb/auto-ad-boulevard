@@ -16,6 +16,23 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: () => chain
 import { listingsQueryOptions } from "./listings";
 
 describe("filtres envoyés au catalogue d’occasion", () => {
+  it("combine batterie et recharge avec une recherche littérale avant pagination", async () => {
+    calls.length = 0;
+    const fn = listingsQueryOptions({ carburant: "electrique", batterie: "60 kWh", recharge_ac: "7 h", recharge_dc: "30 min (10 à 80 %)" }).queryFn;
+    if (typeof fn !== "function") throw new Error("Recherche absente");
+    await fn({} as Parameters<typeof fn>[0]);
+    expect(calls).toContainEqual(["eq", "fuel", "electrique"]);
+    expect(calls).toContainEqual(["ilike", "battery", "%60 kWh%"]);
+    expect(calls).toContainEqual(["ilike", "recharge_ac", "%7 h%"]);
+    expect(calls).toContainEqual(["ilike", "recharge_dc", "%30 min (10 à 80 \\%)%"]);
+  });
+  it("ignore les filtres électriques sur une autre énergie même si le code les reçoit", async () => {
+    calls.length = 0;
+    const fn = listingsQueryOptions({ carburant: "essence", batterie: "60 kWh" }).queryFn;
+    if (typeof fn !== "function") throw new Error("Recherche absente");
+    await fn({} as Parameters<typeof fn>[0]);
+    expect(calls.some((call) => call[1] === "battery")).toBe(false);
+  });
   it("applique tous les critères à la recherche", async () => {
     calls.length = 0;
     const options = listingsQueryOptions({

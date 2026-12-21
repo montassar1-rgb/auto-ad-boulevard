@@ -66,6 +66,7 @@ export type Database = {
       }
       listings: {
         Row: {
+          battery: string | null
           body_type: string | null
           brand: string
           city: string
@@ -82,6 +83,8 @@ export type Database = {
           model: string
           phone: string
           price: number
+          recharge_ac: string | null
+          recharge_dc: string | null
           seller_name: string
           seller_type: string
           status: string
@@ -91,6 +94,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          battery?: string | null
           body_type?: string | null
           brand: string
           city: string
@@ -107,6 +111,8 @@ export type Database = {
           model: string
           phone: string
           price: number
+          recharge_ac?: string | null
+          recharge_dc?: string | null
           seller_name: string
           seller_type: string
           status?: string
@@ -115,6 +121,7 @@ export type Database = {
           year: number
         }
         Update: {
+          battery?: string | null
           body_type?: string | null
           brand?: string
           city?: string
@@ -131,6 +138,8 @@ export type Database = {
           model?: string
           phone?: string
           price?: number
+          recharge_ac?: string | null
+          recharge_dc?: string | null
           seller_name?: string
           seller_type?: string
           status?: string

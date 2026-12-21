@@ -1,4 +1,5 @@
 import { BrandModelFields } from "@/components/brand-model-fields";
+import { useState } from "react";
 import { CitySelect } from "@/components/city-select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -23,6 +24,7 @@ import {
 
 /** The vehicle part of a listing form; `defaults` prefills it when an existing listing is edited. */
 export function VehicleFields({ defaults: d }: { defaults?: Listing }) {
+  const [fuel, setFuel] = useState(d?.fuel ?? LISTING_DEFAULTS.fuel);
   return (
     <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
       <h2 className="text-lg font-bold">Le véhicule</h2>
@@ -73,7 +75,7 @@ export function VehicleFields({ defaults: d }: { defaults?: Listing }) {
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="fuel">Carburant</Label>
-          <Select name="fuel" defaultValue={d?.fuel ?? LISTING_DEFAULTS.fuel}>
+          <Select name="fuel" defaultValue={d?.fuel ?? LISTING_DEFAULTS.fuel} onValueChange={setFuel}>
             <SelectTrigger id="fuel" className="w-full">
               <SelectValue />
             </SelectTrigger>
@@ -145,6 +147,20 @@ export function VehicleFields({ defaults: d }: { defaults?: Listing }) {
           </div>
         ))}
       </div>
+      {fuel === "electrique" ? (
+        <fieldset className="grid min-w-0 gap-4 rounded-xl border border-border p-4 sm:grid-cols-3">
+          <legend className="px-2 font-semibold">Batterie et recharge</legend>
+          {[{ name: "battery", label: "Batterie", value: d?.battery, placeholder: "Ex. : 60 kWh" },
+            { name: "recharge_ac", label: "Temps de recharge normale (AC)", value: d?.recharge_ac, placeholder: "Ex. : 7 h 30 (0 à 100 %)" },
+            { name: "recharge_dc", label: "Temps de recharge rapide (DC)", value: d?.recharge_dc, placeholder: "Ex. : 30 min (10 à 80 %)" }].map((field) => (
+            <div key={field.name} className="grid min-w-0 gap-1.5">
+              <Label htmlFor={field.name}>{field.label}</Label>
+              <Input id={field.name} name={field.name} defaultValue={field.value ?? ""} placeholder={field.placeholder} />
+            </div>
+          ))}
+          <p className="text-sm text-muted-foreground sm:col-span-3">Champs facultatifs. Précisez les conditions de recharge si elles sont connues.</p>
+        </fieldset>
+      ) : null}
       <p className="text-sm text-muted-foreground">
         La couleur, la carrosserie, la cylindrée et la puissance fiscale sont facultatives.
         Renseignez-les pour faciliter la recherche.

@@ -125,6 +125,9 @@ export type ListingSearch = {
   ville?: string;
   tri?: string;
   page?: number;
+  batterie?: string;
+  recharge_ac?: string;
+  recharge_dc?: string;
 };
 
 export function parseListingSearch(s: Record<string, unknown>): ListingSearch {
@@ -174,7 +177,17 @@ export function parseListingSearch(s: Record<string, unknown>): ListingSearch {
   if (Number.isFinite(prixMax) && prixMax > 0) out.prixMax = Math.floor(prixMax);
   const page = Number(s["page"]);
   if (Number.isInteger(page) && page > 1) out.page = page;
+  if (out.carburant === "electrique") {
+    for (const key of ["batterie", "recharge_ac", "recharge_dc"] as const) {
+      const value = s[key];
+      if (typeof value === "string" && value.trim()) out[key] = value.trim();
+    }
+  }
   return out;
+}
+
+export function electricSearchPattern(value: string) {
+  return `%${value.replace(/[\\%_]/g, "\\$&")}%`;
 }
 
 export function listingsQueryOptions(search: ListingSearch) {
@@ -186,6 +199,12 @@ export function listingsQueryOptions(search: ListingSearch) {
       if (search.marque) query = query.eq("brand", search.marque);
       if (search.vendeur) query = query.eq("seller_type", search.vendeur);
       if (search.carburant) query = query.eq("fuel", search.carburant);
+      if (search.carburant === "electrique") {
+        for (const [key, column] of [["batterie", "battery"], ["recharge_ac", "recharge_ac"], ["recharge_dc", "recharge_dc"]] as const) {
+          const value = search[key];
+          if (value) query = query.ilike(column, electricSearchPattern(value));
+        }
+      }
       if (search.boite) query = query.eq("gearbox", search.boite);
       if (search.modele) query = query.ilike("model", search.modele.replace(/[%_]/g, ""));
       if (search.couleur) query = query.eq("color", search.couleur);
@@ -394,6 +413,9 @@ export const listingFormSchema = z.object({
     .transform((v) => v || null),
   engine_cc: optionalPositive(20000),
   fiscal_hp: optionalPositive(200),
+  battery: z.string().trim().optional().transform((v) => v || null),
+  recharge_ac: z.string().trim().optional().transform((v) => v || null),
+  recharge_dc: z.string().trim().optional().transform((v) => v || null),
   price: z.coerce
     .number("Prix invalide")
     .int("Le prix doit être un nombre entier")
@@ -402,6 +424,8 @@ export const listingFormSchema = z.object({
   city,
   phone,
   description: z.string().trim().max(3000, "Description trop longue (3000 caractères max)"),
+}).transform((value) => value.fuel === "electrique" ? value : {
+  ...value, battery: null, recharge_ac: null, recharge_dc: null,
 });
 
 export const profileFormSchema = z.object({

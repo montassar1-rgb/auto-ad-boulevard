@@ -34,6 +34,7 @@ export function VehicleSearchForm({
   const id = useId();
   const initialBrand = String(search["marque"] ?? "tous");
   const [brand, setBrand] = useState(initialBrand);
+  const [fuel, setFuel] = useState(String(search["carburant"] ?? "tous"));
   const currentModel = search["modele"] === undefined ? undefined : String(search["modele"]);
   // The model list follows the chosen brand; a model typed in the address stays selectable.
   const models = modelsForBrand(brand);
@@ -51,7 +52,7 @@ export function VehicleSearchForm({
       <Label htmlFor={`${id}-${name}`}>{label}</Label>
       <Select
         key={name === "modele" ? brand : name}
-        name={name}
+        {...(name === "carburant" ? { value: fuel } : { name })}
         defaultValue={
           name === "modele" && brand !== initialBrand ? "tous" : String(search[name] ?? "tous")
         }
@@ -96,6 +97,7 @@ export function VehicleSearchForm({
       }}
       className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-card"
     >
+      <input type="hidden" name="carburant" value={fuel} />
       <div
         className={
           mode === "occasion"
@@ -127,14 +129,30 @@ export function VehicleSearchForm({
           <Search aria-hidden="true" /> Rechercher
         </Button>
       </div>
-      <details className="mt-4 border-t border-border pt-3">
+      <details open={mode === "occasion" && fuel === "electrique"} className="mt-4 border-t border-border pt-3">
         <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary">
           <SlidersHorizontal className="size-4" aria-hidden="true" /> Plus de filtres
         </summary>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {select("carburant", "Carburant", FUELS)}
+          {select("carburant", "Carburant", FUELS, { onValueChange: setFuel })}
           {select("boite", "Boîte de vitesses", GEARBOXES)}
           {input("prixMin", "Prix min (DT)")}
+          {mode === "occasion" && fuel === "electrique" ? (
+            <fieldset className="grid min-w-0 gap-4 rounded-xl border border-border p-4 sm:col-span-2 lg:col-span-3 sm:grid-cols-3">
+              <legend className="px-2 text-sm font-semibold">Batterie et recharge</legend>
+              {[{ name: "batterie", label: "Batterie", placeholder: "Ex. : 60 kWh" },
+                { name: "recharge_ac", label: "Temps de recharge normale (AC)", placeholder: "Ex. : 7 h" },
+                { name: "recharge_dc", label: "Temps de recharge rapide (DC)", placeholder: "Ex. : 30 min" }].map((field) => (
+                <div key={field.name} className="grid min-w-0 gap-1.5">
+                  <Label htmlFor={`${id}-${field.name}`}>{field.label}</Label>
+                  <Input id={`${id}-${field.name}`} name={field.name} placeholder={field.placeholder} defaultValue={search[field.name] ?? ""} />
+                </div>
+              ))}
+              <p className="text-sm text-muted-foreground sm:col-span-3">
+                Recherche par texte dans les informations de l’annonce. Tous les critères doivent correspondre ; les champs non renseignés sont exclus des résultats filtrés.
+              </p>
+            </fieldset>
+          ) : null}
           {mode === "occasion" ? (
             <>
               {input("q", "Mot-clé", "text")}

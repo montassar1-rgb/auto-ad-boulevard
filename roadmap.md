@@ -1,5 +1,8 @@
 # Travail en cours
 
+- [x] Ajouter batterie et recharge AC/DC au dépôt, à la modification et à la fiche des occasions électriques ; dépôt, réouverture et retour en validation vérifiés avec un compte temporaire.
+- [x] Ajouter et vérifier les filtres batterie et recharge sur les occasions électriques, sans modifier le catalogue neuf ; filtres combinés et fiche publique vérifiés à 1280 et 390 px, données d’essai retirées.
+
 - [x] Réorganiser les fiches techniques du neuf en douze rubriques et retirer les limites de caractères ; enregistrement, réouverture et affichage public des textes longs vérifiés sur ordinateur et téléphone avec un compte de test.
 
 - [x] Remplacer les champs ville par les 24 gouvernorats tunisiens dans les annonces, comptes et recherches ; sélection et effacement du filtre vérifiés sur ordinateur et téléphone.

@@ -90,6 +90,11 @@ function ListingPage() {
     { icon: Calendar, label: "Année", value: String(listing.year) },
     { icon: Gauge, label: "Kilométrage", value: formatKm(listing.mileage) },
     { icon: Fuel, label: "Carburant", value: optionLabel(FUELS, listing.fuel) },
+    ...(listing.fuel === "electrique" ? [
+      { icon: Fuel, label: "Batterie", value: listing.battery || "Non renseignée" },
+      { icon: Fuel, label: "Temps de recharge normale (AC)", value: listing.recharge_ac || "Non renseigné" },
+      { icon: Fuel, label: "Temps de recharge rapide (DC)", value: listing.recharge_dc || "Non renseigné" },
+    ] : []),
     { icon: Settings2, label: "Boîte", value: optionLabel(GEARBOXES, listing.gearbox) },
   ];
 
