@@ -11,6 +11,80 @@ import {
 } from "./catalog";
 
 describe("voitures neuves et blog", () => {
+  it("remplace la consommation par les temps de recharge uniquement en électrique", () => {
+    for (const energy of ["Électrique", "electrique", " ÉLECTRIQUE "]) {
+      expect(
+        specSectionsForEnergy(energy).find((section) => section.title === "Consommation")?.fields,
+      ).toEqual([
+        { key: "recharge_ac", label: "Temps de recharge normale (AC)", electricOnly: true },
+        { key: "recharge_dc", label: "Temps de recharge rapide (DC)", electricOnly: true },
+      ]);
+    }
+    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable", ""]) {
+      expect(
+        specSectionsForEnergy(energy)
+          .find((section) => section.title === "Consommation")
+          ?.fields.map((field) => field.key),
+      ).toEqual(["conso_urbaine", "conso_extra_urbaine", "conso_mixte", "co2"]);
+    }
+    expect(
+      specSectionsForEnergy("", "electrique")
+        .find((section) => section.title === "Consommation")
+        ?.fields.map((field) => field.key),
+    ).toEqual(["recharge_ac", "recharge_dc"]);
+  });
+
+  it("enregistre et affiche les temps de recharge sans les anciennes consommations", () => {
+    const form = {
+      name: "Version électrique",
+      price: "120000",
+      spec_energie: "Électrique",
+      spec_recharge_ac: " 7 h 30 ",
+      spec_recharge_dc: "30 min (10 à 80 %)",
+      spec_conso_urbaine: "5",
+      spec_conso_extra_urbaine: "4",
+      spec_conso_mixte: "4.5",
+      spec_co2: "100",
+    };
+    const version = parseVersionForm(form);
+    expect(version.specs).toEqual({
+      energie: "Électrique",
+      recharge_ac: "7 h 30",
+      recharge_dc: "30 min (10 à 80 %)",
+    });
+    const oldSpecs = {
+      conso_urbaine: "5",
+      conso_extra_urbaine: "4",
+      conso_mixte: "4.5",
+      co2: "100",
+    };
+    expect(
+      filledSpecSections({ ...version.specs, ...oldSpecs }).find(
+        (section) => section.title === "Consommation",
+      )?.rows,
+    ).toEqual([
+      { key: "recharge_ac", label: "Temps de recharge normale (AC)", value: "7 h 30" },
+      { key: "recharge_dc", label: "Temps de recharge rapide (DC)", value: "30 min (10 à 80 %)" },
+    ]);
+    expect(parseVersionForm({ ...form, spec_energie: "Diesel" }).specs).toEqual({
+      energie: "Diesel",
+      ...oldSpecs,
+    });
+    expect(
+      filledSpecSections({ ...version.specs, ...oldSpecs, energie: "Essence" })
+        .find((section) => section.title === "Consommation")
+        ?.rows.map((row) => row.key),
+    ).toEqual(Object.keys(oldSpecs));
+    expect(
+      filledSpecSections({
+        energie: "Électrique",
+        ...oldSpecs,
+        recharge_ac: "",
+        recharge_dc: "",
+      }).some((section) => section.title === "Consommation"),
+    ).toBe(false);
+  });
+
   it("réserve les champs batterie aux motorisations électriques", () => {
     for (const energy of ["Électrique", "electrique", " ÉLECTRIQUE "]) {
       const fields = specSectionsForEnergy(energy).flatMap((section) => section.fields);

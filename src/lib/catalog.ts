@@ -166,7 +166,13 @@ export function specSectionsForEnergy(energy: string | undefined, fuel?: string 
     .toLowerCase();
   return SPEC_SECTIONS.map((section) => ({
     ...section,
-    fields: section.fields.filter((field) => !field.electricOnly || normalized === "electrique"),
+    fields:
+      section.title === "Consommation" && normalized === "electrique"
+        ? [
+            { key: "recharge_ac", label: "Temps de recharge normale (AC)", electricOnly: true },
+            { key: "recharge_dc", label: "Temps de recharge rapide (DC)", electricOnly: true },
+          ]
+        : section.fields.filter((field) => !field.electricOnly || normalized === "electrique"),
   }));
 }
 
