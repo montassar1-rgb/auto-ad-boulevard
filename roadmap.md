@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Import d’une version automobile.tn par lien ou texte collé : lecture réelle, préremplissage, équipements, unités et affichage à 1280 et 390 px vérifiés ; enregistrement et réouverture simulés pour ne pas modifier le catalogue.
+
 - [x] Séparer les albums photo des modèles et des versions ; ajout, retrait, photo principale, réouverture et affichage indépendant vérifiés à 1280 et 390 px avec un compte temporaire. Photos et fiches de test retirées.
 
 - [x] Ajouter batterie et recharge AC/DC au dépôt, à la modification et à la fiche des occasions électriques ; dépôt, réouverture et retour en validation vérifiés avec un compte temporaire.

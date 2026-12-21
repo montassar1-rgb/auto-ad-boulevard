@@ -40,3 +40,5 @@ use the editor.
 - A listing's status (pending, active, sold, rejected, suspended) is governed by the `set_listing_seller` trigger: sellers always insert as pending and may only switch active/sold; the admin role decides everything else. Why: nothing reaches the public without the owner's validation.
 - Account suspension lives in `suspended_accounts` (admin-only writes), never on `profiles`; admin account listing goes through the `admin_list_accounts` RPC. Why: users can edit their own profile row, and e-mails live outside the public tables.
 - The professionals directory uses a narrowly scoped public RPC over profiles; private profiles stay owner/admin-only and suspended professionals are excluded. Why: public business contact details must not expose private seller accounts.
+
+- New-car URL imports use an authenticated admin-only server function, allow only automobile.tn version URLs with no redirects, and return a draft without writing data or importing photos. Why: external reading needs a server boundary while publication remains an explicit RLS-protected browser write.
