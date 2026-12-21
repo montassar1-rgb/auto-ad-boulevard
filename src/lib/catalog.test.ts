@@ -7,9 +7,64 @@ import {
   parseVersionForm,
   parseVersionLines,
   slugify,
+  specSectionsForEnergy,
 } from "./catalog";
 
 describe("voitures neuves et blog", () => {
+  it("réserve les champs batterie aux motorisations électriques", () => {
+    for (const energy of ["Électrique", "electrique", " ÉLECTRIQUE "]) {
+      const fields = specSectionsForEnergy(energy).flatMap((section) => section.fields);
+      expect(fields.map((field) => field.key)).toContain("batterie");
+      expect(fields.map((field) => field.key)).toContain("type_batterie");
+    }
+    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable", ""]) {
+      const fields = specSectionsForEnergy(energy).flatMap((section) => section.fields);
+      expect(fields.some((field) => field.electricOnly)).toBe(false);
+    }
+    expect(
+      specSectionsForEnergy("", "electrique")
+        .flatMap((s) => s.fields)
+        .some((f) => f.key === "batterie"),
+    ).toBe(true);
+    expect(
+      specSectionsForEnergy("Essence", "electrique")
+        .flatMap((s) => s.fields)
+        .some((f) => f.electricOnly),
+    ).toBe(false);
+  });
+
+  it("enregistre et affiche les batteries renseignées uniquement en électrique", () => {
+    const form = {
+      name: "Électrique",
+      price: "120000",
+      spec_energie: "Électrique",
+      spec_batterie: "60 kWh",
+      spec_type_batterie: "Lithium-ion",
+    };
+    const version = parseVersionForm(form);
+    expect(version.specs).toEqual({
+      energie: "Électrique",
+      batterie: "60 kWh",
+      type_batterie: "Lithium-ion",
+    });
+    expect(filledSpecSections(version.specs)[0]?.rows).toEqual([
+      { key: "energie", label: "Énergie", value: "Électrique" },
+      { key: "batterie", label: "Batterie", value: "60 kWh" },
+      { key: "type_batterie", label: "Type de batterie", value: "Lithium-ion" },
+    ]);
+    expect(parseVersionForm({ ...form, spec_energie: "Essence" }).specs).toEqual({
+      energie: "Essence",
+    });
+    expect(filledSpecSections({ ...version.specs, energie: "Diesel" })[0]?.rows).toEqual([
+      { key: "energie", label: "Énergie", value: "Diesel" },
+    ]);
+    expect(
+      filledSpecSections({ batterie: "60 kWh", type_batterie: "LFP" }, "electrique")[0]?.rows,
+    ).toHaveLength(2);
+    expect(
+      filledSpecSections({ energie: "Électrique", batterie: "", type_batterie: "" })[0]?.rows,
+    ).toHaveLength(1);
+  });
   it("conserve le concessionnaire avec les autres filtres", () => {
     expect(
       parseNewCarSearch({ concessionnaire: "City Car", marque: "Kia", carburant: "essence" }),

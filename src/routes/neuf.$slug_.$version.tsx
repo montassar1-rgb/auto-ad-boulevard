@@ -74,7 +74,7 @@ function VersionPage() {
   if (!version) throw notFound();
 
   const carName = `${car.brand} ${car.model}`;
-  const sections = filledSpecSections(version.specs);
+  const sections = filledSpecSections(version.specs, car.fuel);
   const equipment = filledEquipmentGroups(version.equipment);
   const others = versions.filter((v) => v.id !== version.id);
 

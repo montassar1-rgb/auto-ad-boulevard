@@ -37,7 +37,7 @@ export const BLOG_CATEGORIES: Option[] = [
   { value: "conseils", label: "Conseils" },
 ];
 
-type SpecField = { key: string; label: string; unit?: string };
+type SpecField = { key: string; label: string; unit?: string; electricOnly?: boolean };
 
 // The lines of a version's spec sheet, in display order. Values are stored without their unit.
 export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
@@ -53,6 +53,8 @@ export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
     title: "Motorisation",
     fields: [
       { key: "energie", label: "Énergie" },
+      { key: "batterie", label: "Batterie", electricOnly: true },
+      { key: "type_batterie", label: "Type de batterie", electricOnly: true },
       { key: "moteur", label: "Moteur" },
       { key: "cylindree", label: "Cylindrée", unit: "cm³" },
       { key: "cylindres", label: "Nombre de cylindres" },
@@ -157,17 +159,30 @@ export function readEquipment(value: unknown): Record<string, string[]> {
 }
 
 // The filled-in lines of a spec sheet, with units; empty lines and empty sections are left out.
-export function filledSpecSections(specsValue: unknown) {
-  const specs = readSpecs(specsValue);
+export function specSectionsForEnergy(energy: string | undefined, fuel?: string | null) {
+  const normalized = (energy?.trim() || fuel || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
   return SPEC_SECTIONS.map((section) => ({
-    title: section.title,
-    rows: section.fields.flatMap((f) => {
-      const value = specs[f.key];
-      return value
-        ? [{ key: f.key, label: f.label, value: f.unit ? `${value} ${f.unit}` : value }]
-        : [];
-    }),
-  })).filter((section) => section.rows.length > 0);
+    ...section,
+    fields: section.fields.filter((field) => !field.electricOnly || normalized === "electrique"),
+  }));
+}
+
+export function filledSpecSections(specsValue: unknown, fuel?: string | null) {
+  const specs = readSpecs(specsValue);
+  return specSectionsForEnergy(specs["energie"], fuel)
+    .map((section) => ({
+      title: section.title,
+      rows: section.fields.flatMap((f) => {
+        const value = specs[f.key];
+        return value
+          ? [{ key: f.key, label: f.label, value: f.unit ? `${value} ${f.unit}` : value }]
+          : [];
+      }),
+    }))
+    .filter((section) => section.rows.length > 0);
 }
 
 export function filledEquipmentGroups(equipmentValue: unknown) {
@@ -181,7 +196,7 @@ export function filledEquipmentGroups(equipmentValue: unknown) {
 
 // Reads the version form: "name", "price", one "spec_<key>" field per spec line and one
 // "equip_<group>" text per equipment group, with one piece of equipment per line.
-export function parseVersionForm(form: Record<string, unknown>) {
+export function parseVersionForm(form: Record<string, unknown>, fuel?: string | null) {
   const text = (key: string) => {
     const value = form[key];
     return typeof value === "string" ? value.trim() : "";
@@ -196,7 +211,7 @@ export function parseVersionForm(form: Record<string, unknown>) {
     throw new Error("Indiquez un prix valide, en nombre entier.");
 
   const specs: Record<string, string> = {};
-  for (const section of SPEC_SECTIONS) {
+  for (const section of specSectionsForEnergy(text("spec_energie"), fuel)) {
     for (const field of section.fields) {
       const value = text(`spec_${field.key}`);
       if (!value) continue;

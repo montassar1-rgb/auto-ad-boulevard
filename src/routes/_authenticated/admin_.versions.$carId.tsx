@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import {
   EQUIPMENT_GROUPS,
-  SPEC_SECTIONS,
+  specSectionsForEnergy,
   type CarVersionRow,
   carVersionsQueryOptions,
   isAdminQueryOptions,
@@ -50,7 +50,7 @@ function VersionsAdminPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("new_cars")
-        .select("id,slug,brand,model,image_url,gallery_images")
+        .select("id,slug,brand,model,fuel,image_url,gallery_images")
         .eq("id", carId)
         .maybeSingle();
       if (error) throw new Error(error.message);
@@ -98,6 +98,7 @@ function VersionsEditor({
     slug: string;
     brand: string;
     model: string;
+    fuel: string | null;
     image_url: string;
     gallery_images: string[];
   };
@@ -105,17 +106,19 @@ function VersionsEditor({
   const queryClient = useQueryClient();
   const formRef = useRef<HTMLFormElement>(null);
   const [draft, setDraft] = useState<Draft>({ key: 0, source: null, editId: null });
+  const [energy, setEnergy] = useState("");
   const versions = useQuery(carVersionsQueryOptions(car.id));
   const carName = `${car.brand} ${car.model}`;
 
   function open(source: CarVersionRow | null, editId: string | null) {
+    setEnergy(readSpecs(source?.specs)["energie"] ?? "");
     setDraft((d) => ({ key: d.key + 1, source, editId }));
     if (source) formRef.current?.scrollIntoView({ block: "start" });
   }
 
   const save = useMutation({
     mutationFn: async (form: FormData) => {
-      const version = parseVersionForm(Object.fromEntries(form));
+      const version = parseVersionForm(Object.fromEntries(form), car.fuel);
       const duplicate = "Une version porte déjà ce nom pour ce modèle.";
       const failed = "L'enregistrement a échoué. Réessayez.";
       if (draft.editId) {
@@ -265,7 +268,7 @@ function VersionsEditor({
           </div>
         </div>
 
-        {SPEC_SECTIONS.map((section) => (
+        {specSectionsForEnergy(energy, car.fuel).map((section) => (
           <fieldset key={section.title} className="grid gap-3">
             <legend className="mb-3 font-bold">{section.title}</legend>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -279,7 +282,13 @@ function VersionsEditor({
                     id={`spec-${f.key}`}
                     name={`spec_${f.key}`}
                     maxLength={60}
-                    defaultValue={specs[f.key] ?? ""}
+                    {...(f.key === "energie"
+                      ? {
+                          value: energy,
+                          onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+                            setEnergy(e.target.value),
+                        }
+                      : { defaultValue: specs[f.key] ?? "" })}
                   />
                 </div>
               ))}
