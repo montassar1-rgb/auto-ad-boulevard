@@ -125,7 +125,7 @@ function AdminPage() {
             <TabsTrigger value="annonces">Annonces occasion / Export</TabsTrigger>
             <TabsTrigger value="comptes">Comptes</TabsTrigger>
             <TabsTrigger value="bornes">Bornes de recharge</TabsTrigger>
-            <TabsTrigger value="avis">Avis</TabsTrigger>
+            <TabsTrigger value="avis">Commentaires</TabsTrigger>
           </TabsList>
           <TabsContent value="avis" className="mt-6">
             <ReviewsAdmin />

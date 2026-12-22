@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Commentaires sans étoiles et réponses : publication, modification et conservation vérifiées avec deux membres temporaires ; séparation modèle/version, protections contre les modifications d’autrui et réponses sur une mauvaise page, affichage téléphone et 88 tests vérifiés ; données temporaires retirées.
+
 - [x] Avis avec étoiles sur modèles et versions : publication directe, modification et suppression personnelles, moyennes séparées, signalement et modération administrateur vérifiés avec deux comptes temporaires ; protections entre membres, affichage ordinateur/téléphone et 87 tests vérifiés ; données d’essai retirées.
 
 - [x] Retirer la section carte et gérer les bornes dans l’administration : ajout, réouverture, modification, suppression, conservation publique, pagination et protections administrateur vérifiés avec un compte et des bornes temporaires ; affichage mobile vérifié.

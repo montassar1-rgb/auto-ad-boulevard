@@ -345,6 +345,7 @@ export type Database = {
           car_id: string
           created_at: string
           id: string
+          parent_id: string | null
           rating: number
           updated_at: string
           user_id: string
@@ -358,7 +359,8 @@ export type Database = {
           car_id: string
           created_at?: string
           id?: string
-          rating: number
+          parent_id?: string | null
+          rating?: number
           updated_at?: string
           user_id: string
           version_id?: string | null
@@ -370,6 +372,7 @@ export type Database = {
           car_id?: string
           created_at?: string
           id?: string
+          parent_id?: string | null
           rating?: number
           updated_at?: string
           user_id?: string
@@ -381,6 +384,13 @@ export type Database = {
             columns: ["car_id"]
             isOneToOne: false
             referencedRelation: "new_cars"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_car_reviews_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "new_car_reviews"
             referencedColumns: ["id"]
           },
           {

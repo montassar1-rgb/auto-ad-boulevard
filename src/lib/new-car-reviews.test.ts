@@ -1,19 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { reviewKey, reviewSchema } from "./new-car-reviews";
+import { replyParentId, reviewKey, reviewSchema } from "./new-car-reviews";
 
 describe("avis sur les voitures neuves", () => {
-  it("accepte une note entière de 1 à 5 avec un commentaire", () => {
-    for (const rating of [1, 2, 3, 4, 5])
-      expect(reviewSchema.parse({ rating, body: " Bon modèle " })).toEqual({
-        rating,
-        body: "Bon modèle",
-      });
-    for (const rating of [0, 6, 2.5])
-      expect(reviewSchema.safeParse({ rating, body: "Bon modèle" }).success).toBe(false);
+  it("publie un commentaire sans note ni étoiles", () => {
+    expect(reviewSchema.parse({ body: " Bon modèle " })).toEqual({ body: "Bon modèle" });
+    expect(reviewSchema.parse({ rating: 5, body: "Bon modèle" })).toEqual({ body: "Bon modèle" });
+  });
+  it("rattache les réponses au commentaire initial", () => {
+    expect(replyParentId({ id: "original", parent_id: null })).toBe("original");
+    expect(replyParentId({ id: "reponse", parent_id: "original" })).toBe("original");
   });
   it("refuse les commentaires vides et trop longs", () => {
-    expect(reviewSchema.safeParse({ rating: 4, body: " " }).success).toBe(false);
-    expect(reviewSchema.safeParse({ rating: 4, body: "a".repeat(2001) }).success).toBe(false);
+    expect(reviewSchema.safeParse({ body: " " }).success).toBe(false);
+    expect(reviewSchema.safeParse({ body: "a".repeat(2001) }).success).toBe(false);
   });
   it("refuse les liens et numéros de téléphone", () => {
     for (const body of [
@@ -23,10 +22,9 @@ describe("avis sur les voitures neuves", () => {
       "Appelez +216 50 22 28 20",
       "71 806 100",
     ])
-      expect(reviewSchema.safeParse({ rating: 4, body }).success).toBe(false);
+      expect(reviewSchema.safeParse({ body }).success).toBe(false);
     expect(
-      reviewSchema.safeParse({ rating: 4, body: "Autonomie annoncée de 300 km et 4 places." })
-        .success,
+      reviewSchema.safeParse({ body: "Autonomie annoncée de 300 km et 4 places." }).success,
     ).toBe(true);
   });
   it("sépare les avis du modèle de ceux de chaque version", () => {

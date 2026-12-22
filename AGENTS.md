@@ -48,4 +48,4 @@ use the editor.
 
 - Charging stations live in Lovable Cloud with public reads and admin-only RLS writes through the browser client. Why: the administrator edits the same data visitors see, without static copies.
 
-- New-car reviews use browser Cloud queries under RLS; author snapshots and immutable targets are enforced by a trigger, reports stay reporter/admin-only, and rating aggregates run under invoker rights. Why: public reviews must not expose private profiles or trust client-provided authors.
+- New-car reviews use browser Cloud queries under RLS; author snapshots and immutable targets are enforced by a trigger, reports stay reporter/admin-only, and replies must reference a root comment on the same model/version, enforced by the trigger; legacy ratings are unused. Why: public reviews must not expose private profiles or trust client-provided authors.

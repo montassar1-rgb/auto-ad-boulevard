@@ -22,7 +22,7 @@ export function ReviewsAdmin() {
         .order("created_at", { ascending: false })
         .order("id", { ascending: false })
         .range((avisPage - 1) * 10, avisPage * 10 - 1);
-      if (error) throw new Error("Les avis n’ont pas pu être chargés.");
+      if (error) throw new Error("Les commentaires n’ont pas pu être chargés.");
       return { items: data, count: count ?? 0 };
     },
   });
@@ -38,17 +38,19 @@ export function ReviewsAdmin() {
       await client.invalidateQueries({ queryKey: ["admin", "reviews"] });
       await client.invalidateQueries({ queryKey: ["new-car-reviews"] });
       toast.success(
-        variables.dismiss ? "Signalements traités ; l’avis est conservé." : "Avis supprimé.",
+        variables.dismiss
+          ? "Signalements traités ; le commentaire est conservé."
+          : "Commentaire supprimé.",
       );
     },
     onError: (error) => toast.error(error.message),
   });
   return (
     <section>
-      <h2 className="text-xl font-bold">Avis sur les voitures neuves</h2>
+      <h2 className="text-xl font-bold">Commentaires sur les voitures neuves</h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Les avis sont publiés directement. Vous pouvez supprimer un avis ou conserver un avis
-        signalé.
+        Les commentaires sont publiés directement. Vous pouvez supprimer un commentaire ou conserver
+        un commentaire signalé.
       </p>
       {reviews.isPending ? (
         <p className="mt-4">Chargement…</p>
@@ -61,14 +63,12 @@ export function ReviewsAdmin() {
         </div>
       ) : (
         <>
-          <p className="mt-4 text-sm">{reviews.data.count} avis</p>
+          <p className="mt-4 text-sm">{reviews.data.count} commentaires</p>
           <div className="mt-4 space-y-4">
             {reviews.data.items.map((review) => (
               <article key={review.id} className="rounded-xl border border-border bg-card p-4">
                 <div className="flex flex-wrap gap-2">
-                  <h3 className="font-bold">
-                    {review.author_name} · {review.rating} / 5
-                  </h3>
+                  <h3 className="font-bold">{review.author_name}</h3>
                   {review.new_car_review_reports.length ? (
                     <span className="rounded-full bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">
                       {review.new_car_review_reports.length} signalement(s)
@@ -95,10 +95,13 @@ export function ReviewsAdmin() {
                     )}
                   </p>
                 ) : null}
+                {review.parent_id ? (
+                  <p className="mt-2 text-sm text-muted-foreground">Réponse à un commentaire</p>
+                ) : null}
                 <p className="mt-3 whitespace-pre-line [overflow-wrap:anywhere]">{review.body}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <DeleteButton
-                    label={`l’avis de ${review.author_name}`}
+                    label={`le commentaire de ${review.author_name}`}
                     onConfirm={() => {
                       if (!action.isPending) action.mutate({ id: review.id, dismiss: false });
                     }}
