@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Globe, Search } from "lucide-react";
 import { ListingCard } from "@/components/listing-card";
+import { ExportDemoListings } from "@/components/export-demo-listings";
 import { Pager } from "@/components/pager";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -182,6 +183,8 @@ function ExportPage() {
           une fois la monnaie sélectionnée.
         </p>
       </form>
+
+      <ExportDemoListings />
 
       <p className="mt-6 text-muted-foreground">
         {data.count} voiture{data.count > 1 ? "s" : ""} export en ligne

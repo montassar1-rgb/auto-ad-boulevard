@@ -3,14 +3,19 @@ import { Car, MapPin } from "lucide-react";
 import { SellerBadge } from "@/components/seller-badge";
 import { FUELS, formatKm, formatPrice, optionLabel, type Listing } from "@/lib/listings";
 
-export function ListingCard({ listing, eager = false }: { listing: Listing; eager?: boolean }) {
+export type ListingCardData = Pick<Listing,
+  "id" | "images" | "seller_type" | "title" | "price" | "currency" | "year" | "condition" |
+  "mileage" | "fuel" | "city" | "origin_country" | "seller_name"
+>;
+
+export function ListingCard({ listing, eager = false, demonstration = false }: {
+  listing: ListingCardData;
+  eager?: boolean;
+  demonstration?: boolean;
+}) {
   const image = listing.images[0];
-  return (
-    <Link
-      to="/annonces/$id"
-      params={{ id: listing.id }}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
-    >
+  const content = (
+    <>
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         {image ? (
           <img
@@ -25,6 +30,11 @@ export function ListingCard({ listing, eager = false }: { listing: Listing; eage
           </div>
         )}
         <SellerBadge type={listing.seller_type} className="absolute top-3 left-3 shadow-sm" />
+        {demonstration ? (
+          <span className="absolute right-3 bottom-3 rounded-full bg-card px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm">
+            Exemple fictif
+          </span>
+        ) : null}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="line-clamp-2 text-base leading-snug font-semibold">{listing.title}</h3>
@@ -41,6 +51,12 @@ export function ListingCard({ listing, eager = false }: { listing: Listing; eage
           </span>
         </p>
       </div>
-    </Link>
+    </>
+  );
+  const className = "group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden";
+  return demonstration ? (
+    <article className={className} aria-label={`${listing.title} — exemple fictif`}>{content}</article>
+  ) : (
+    <Link to="/annonces/$id" params={{ id: listing.id }} className={className}>{content}</Link>
   );
 }
