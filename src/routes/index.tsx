@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Download, Smartphone, User, Wrench } from "lucide-react";
+import { ArrowRight, Smartphone, User, Wrench } from "lucide-react";
+import { AppStoreLogo } from "@/components/app-store-logo";
 import heroAsset from "@/assets/cars/hero.jpg.asset.json";
 import { ListingCard } from "@/components/listing-card";
 import { NewCarCard } from "@/components/new-car-card";
@@ -236,8 +237,8 @@ function Index() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {[
-              { name: "Android", store: "Google Play", url: appLinks.android_url },
-              { name: "iOS", store: "App Store", url: appLinks.ios_url },
+              { name: "Android", store: "Google Play" as const, url: appLinks.android_url },
+              { name: "iOS", store: "App Store" as const, url: appLinks.ios_url },
             ].map((platform) =>
               platform.url ? (
                 <Button
@@ -252,7 +253,7 @@ function Index() {
                     rel="noopener noreferrer"
                     aria-label={`Télécharger pour ${platform.name} sur ${platform.store}`}
                   >
-                    <Download className="size-5 shrink-0" aria-hidden="true" />
+                    <AppStoreLogo store={platform.store} />
                     <span className="text-left">
                       <span className="block text-xs font-normal">
                         Télécharger pour {platform.name}
@@ -264,12 +265,15 @@ function Index() {
               ) : (
                 <div
                   key={platform.name}
-                  className="rounded-xl border border-border bg-card px-5 py-3"
+                  className="flex items-center gap-3 rounded-xl border border-border bg-card px-5 py-3"
                 >
-                  <p className="font-semibold">
-                    {platform.name} · {platform.store}
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">Bientôt disponible</p>
+                  <AppStoreLogo store={platform.store} />
+                  <div className="min-w-0">
+                    <p className="font-semibold">
+                      {platform.name} · {platform.store}
+                    </p>
+                    <p className="mt-1 text-sm text-muted-foreground">Bientôt disponible</p>
+                  </div>
                 </div>
               ),
             )}
