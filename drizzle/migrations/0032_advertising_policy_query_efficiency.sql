@@ -1,0 +1,4 @@
+ALTER POLICY "Admin updates advertising configuration" ON public.advertising_settings USING ((select public.has_role((select auth.uid()), 'admin'))) WITH CHECK ((select public.has_role((select auth.uid()), 'admin')));
+ALTER POLICY "Read active advertisements" ON public.advertising_placements TO anon USING (enabled);
+ALTER POLICY "Admin reads all advertisement placements" ON public.advertising_placements USING (enabled OR (select public.has_role((select auth.uid()), 'admin')));
+ALTER POLICY "Admin updates advertisements" ON public.advertising_placements USING ((select public.has_role((select auth.uid()), 'admin'))) WITH CHECK ((select public.has_role((select auth.uid()), 'admin')));

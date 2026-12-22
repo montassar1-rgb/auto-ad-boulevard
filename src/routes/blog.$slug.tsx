@@ -1,3 +1,4 @@
+import { Advertisement } from "@/components/advertisement";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
@@ -97,6 +98,7 @@ function PostPage() {
           ),
         )}
       </div>
+      <Advertisement placement="blog" />
     </article>
   );
 }

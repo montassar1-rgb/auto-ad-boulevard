@@ -14,6 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      advertising_placements: {
+        Row: {
+          ad_slot: string
+          alt_text: string
+          enabled: boolean
+          image_url: string
+          placement: string
+          provider: string
+          target_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          ad_slot?: string
+          alt_text?: string
+          enabled?: boolean
+          image_url?: string
+          placement: string
+          provider?: string
+          target_url?: string
+        }
+        Update: {
+          ad_slot?: string
+          alt_text?: string
+          enabled?: boolean
+          image_url?: string
+          placement?: string
+          provider?: string
+          target_url?: string
+        }
+        Relationships: []
+      }
+      advertising_settings: {
+        Row: {
+          consent_published: boolean
+          id: boolean
+          publisher_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent_published?: boolean
+          id?: boolean
+          publisher_id?: string
+        }
+        Update: {
+          consent_published?: boolean
+          id?: boolean
+          publisher_id?: string
+        }
+        Relationships: []
+      }
       blog_posts: {
         Row: {
           author_id: string | null

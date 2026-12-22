@@ -1,5 +1,8 @@
 # Travail en cours
 
+- [x] Sept emplacements publicitaires et onglet Publicités : extraction des identifiants AdSense sans exécution de code, bannières partenaires HTTPS, activation indépendante, absence d’espace vide, contrôles administrateur/membre/anonyme et affichage ordinateur/téléphone vérifiés. Bannières et codes fictifs simulés uniquement dans le navigateur ; réglages réels restés vides et désactivés.
+- [ ] Diffusion AdSense réelle : codes du propriétaire, approbation Google et messages de consentement publiés attendus.
+
 - [x] Délégation facultative des annonces d’occasion : filtre dépendant de la ville, recherche combinée, conservation, remise à zéro, saisie au dépôt, modification administrateur et vendeur avec retour en validation, affichage ordinateur/téléphone et 94 tests vérifiés ; données temporaires retirées.
 
 - [x] Section de téléchargement sur l’accueil et gestion des liens Android/iOS : conservation, affichage ordinateur/téléphone et refus des modifications par un membre ordinaire vérifiés avec un compte temporaire. Liens de test retirés ; liens réels non encore disponibles, à renseigner par le propriétaire.

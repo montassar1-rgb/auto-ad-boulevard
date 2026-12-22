@@ -1,3 +1,4 @@
+import { Advertisement } from "@/components/advertisement";
 import { NewCarReviews } from "@/components/new-car-reviews";
 import { reviewsQueryOptions, reviewSummaryQueryOptions } from "@/lib/new-car-reviews";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -184,6 +185,7 @@ function NewCarPage() {
       <p className="mt-8 text-sm text-muted-foreground">
         Prix indicatifs, à confirmer auprès du concessionnaire.
       </p>
+      <Advertisement placement="model" />
       <NewCarReviews key={car.id} target={{ carId: car.id }} name={name} />
     </div>
   );

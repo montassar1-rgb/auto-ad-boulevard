@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { Advertisement } from "@/components/advertisement";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { VehicleSearchForm } from "@/components/vehicle-search-form";
@@ -134,7 +136,10 @@ function ListingsPage() {
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {data.items.map((l, i) => (
-            <ListingCard key={l.id} listing={l} eager={i < 4} />
+            <Fragment key={l.id}>
+              <ListingCard listing={l} eager={i < 4} />
+              {i === 3 ? <Advertisement placement="used_list" className="col-span-full" /> : null}
+            </Fragment>
           ))}
         </div>
       )}

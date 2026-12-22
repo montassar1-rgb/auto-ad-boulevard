@@ -1,3 +1,4 @@
+import { AdvertisingAdmin } from "@/components/admin-advertising";
 import { ReviewsAdmin } from "@/components/admin-reviews";
 import { MobileAppLinksAdmin } from "@/components/admin-mobile-app-links";
 import { ChargingStationsAdmin } from "@/components/admin-charging-stations";
@@ -45,7 +46,7 @@ import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos, uploadListingPhotos } from "@
 
 const TITLE = "Gestion du site — Sayara";
 
-const TABS = ["articles", "neuf", "electrique", "annonces", "comptes", "bornes", "avis", "applications"];
+const TABS = ["articles", "neuf", "electrique", "annonces", "comptes", "bornes", "avis", "applications", "publicites"];
 
 export const Route = createFileRoute("/_authenticated/admin")({
   validateSearch: (
@@ -128,7 +129,11 @@ function AdminPage() {
             <TabsTrigger value="bornes">Bornes de recharge</TabsTrigger>
             <TabsTrigger value="avis">Commentaires</TabsTrigger>
             <TabsTrigger value="applications">Applications</TabsTrigger>
+            <TabsTrigger value="publicites">Publicités</TabsTrigger>
           </TabsList>
+          <TabsContent value="publicites" className="mt-6">
+            <AdvertisingAdmin />
+          </TabsContent>
           <TabsContent value="applications" className="mt-6">
             <MobileAppLinksAdmin />
           </TabsContent>

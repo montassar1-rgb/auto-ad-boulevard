@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { Advertisement } from "@/components/advertisement";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Globe, Search } from "lucide-react";
@@ -208,7 +210,10 @@ function ExportPage() {
       ) : (
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {data.items.map((l, i) => (
-            <ListingCard key={l.id} listing={l} eager={i < 4} />
+            <Fragment key={l.id}>
+              <ListingCard listing={l} eager={i < 4} />
+              {i === 3 ? <Advertisement placement="export_list" className="col-span-full" /> : null}
+            </Fragment>
           ))}
         </div>
       )}

@@ -1,3 +1,4 @@
+import { GooglePrivacySettings } from "@/components/advertising-provider";
 import { Link } from "@tanstack/react-router";
 import logoDark from "@/assets/brand/sayara-logo-on-dark.png.asset.json";
 
@@ -73,6 +74,7 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-brand-ink-foreground/15 px-4 py-5 text-xs text-brand-ink-foreground/60">
         <p>© Sayara — Le rendez-vous automobile.</p>
+        <GooglePrivacySettings />
         <p>Particuliers & professionnels</p>
       </div>
     </footer>

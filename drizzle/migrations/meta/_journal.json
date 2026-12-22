@@ -218,6 +218,20 @@
       "when": 1797978192517,
       "tag": "0030_used_listing_delegation",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1797980743602,
+      "tag": "0031_advertising_placements",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1797980886027,
+      "tag": "0032_advertising_policy_query_efficiency",
+      "breakpoints": true
     }
   ]
 }

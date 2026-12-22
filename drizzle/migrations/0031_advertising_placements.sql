@@ -1,0 +1,17 @@
+CREATE TABLE public.advertising_settings (id boolean PRIMARY KEY DEFAULT true CHECK (id), publisher_id text NOT NULL DEFAULT '' CHECK (publisher_id = '' OR publisher_id ~ '^ca-pub-[0-9]{16}$'), consent_published boolean NOT NULL DEFAULT false, CHECK (NOT consent_published OR publisher_id <> ''));
+GRANT SELECT ON public.advertising_settings TO anon, authenticated;
+GRANT UPDATE ON public.advertising_settings TO authenticated;
+GRANT ALL ON public.advertising_settings TO service_role;
+ALTER TABLE public.advertising_settings ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read advertising configuration" ON public.advertising_settings FOR SELECT TO anon, authenticated USING (id = true);
+CREATE POLICY "Admin updates advertising configuration" ON public.advertising_settings FOR UPDATE TO authenticated USING (public.has_role(auth.uid(), 'admin')) WITH CHECK (public.has_role(auth.uid(), 'admin'));
+INSERT INTO public.advertising_settings (id) VALUES (true);
+CREATE TABLE public.advertising_placements (placement text PRIMARY KEY CHECK (placement IN ('home','used_list','new_list','export_list','model','version','blog')), enabled boolean NOT NULL DEFAULT false, provider text NOT NULL DEFAULT 'partner' CHECK (provider IN ('partner','adsense')), ad_slot text NOT NULL DEFAULT '' CHECK (ad_slot = '' OR ad_slot ~ '^[0-9]{1,20}$'), image_url text NOT NULL DEFAULT '' CHECK (length(image_url) <= 2000 AND (image_url = '' OR image_url ~ '^https://[^[:space:]]+$')), target_url text NOT NULL DEFAULT '' CHECK (length(target_url) <= 2000 AND (target_url = '' OR target_url ~ '^https://[^[:space:]]+$')), alt_text text NOT NULL DEFAULT '' CHECK (length(alt_text) <= 160), CHECK (NOT enabled OR (provider = 'adsense' AND ad_slot <> '') OR (provider = 'partner' AND image_url <> '' AND target_url <> '' AND length(trim(alt_text)) > 0)));
+GRANT SELECT ON public.advertising_placements TO anon, authenticated;
+GRANT UPDATE ON public.advertising_placements TO authenticated;
+GRANT ALL ON public.advertising_placements TO service_role;
+ALTER TABLE public.advertising_placements ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read active advertisements" ON public.advertising_placements FOR SELECT TO anon, authenticated USING (enabled);
+CREATE POLICY "Admin reads all advertisement placements" ON public.advertising_placements FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admin updates advertisements" ON public.advertising_placements FOR UPDATE TO authenticated USING (public.has_role(auth.uid(), 'admin')) WITH CHECK (public.has_role(auth.uid(), 'admin'));
+INSERT INTO public.advertising_placements (placement) VALUES ('home'), ('used_list'), ('new_list'), ('export_list'), ('model'), ('version'), ('blog');

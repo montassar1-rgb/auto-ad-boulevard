@@ -1,3 +1,4 @@
+import { Advertisement } from "@/components/advertisement";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Smartphone, User, Wrench } from "lucide-react";
@@ -140,6 +141,8 @@ function Index() {
           </div>
         </section>
       ) : null}
+
+      <div className="mx-auto max-w-6xl px-4"><Advertisement placement="home" /></div>
 
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <div className="mb-6 flex items-end justify-between gap-4">
