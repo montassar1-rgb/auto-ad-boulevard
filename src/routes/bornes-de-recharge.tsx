@@ -5,10 +5,11 @@ import { MapPin, Navigation, PlugZap, Search, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CHARGING_REGIONS, chargingDelegationsQueryOptions, chargingStationsQueryOptions } from "@/lib/charging-stations";
+import { chargingStationsQueryOptions } from "@/lib/charging-stations";
+import { delegationsOf, GOVERNORATE_NAMES } from "@/lib/governorates";
 
 const TITLE = "Bornes de recharge en Tunisie — Sayara";
-const DESCRIPTION = "Consultez la liste des bornes de recharge en Tunisie, recherchez un lieu par région et délégation et ouvrez son emplacement pour préparer votre trajet.";
+const DESCRIPTION = "Consultez la liste des bornes de recharge en Tunisie, recherchez un lieu par gouvernorat et délégation et ouvrez son emplacement pour préparer votre trajet.";
 
 export const Route = createFileRoute("/bornes-de-recharge")({
   validateSearch: (s: Record<string, unknown>): { q?: string; region?: string; delegation?: string; page?: number } => ({
@@ -19,10 +20,7 @@ export const Route = createFileRoute("/bornes-de-recharge")({
   }),
   loaderDeps: ({ search }) => ({ q: search.q ?? "", region: search.region ?? "", delegation: search.delegation ?? "", page: search.page ?? 1 }),
   loader: async ({ context, deps }) => {
-    await Promise.all([
-      context.queryClient.ensureQueryData(chargingStationsQueryOptions(deps.q, deps.region, deps.delegation, deps.page)),
-      context.queryClient.ensureQueryData(chargingDelegationsQueryOptions(deps.region)),
-    ]);
+    await context.queryClient.ensureQueryData(chargingStationsQueryOptions(deps.q, deps.region, deps.delegation, deps.page));
   },
   errorComponent: () => <p className="mx-auto max-w-6xl p-8">La liste des bornes n’a pas pu être chargée. Rechargez la page pour réessayer.</p>,
   notFoundComponent: () => <p className="p-8">Page introuvable.</p>,
@@ -39,10 +37,9 @@ function ChargingStationsPage() {
   const navigate = Route.useNavigate();
   const formRef = useRef<HTMLFormElement>(null);
   const { data } = useSuspenseQuery(chargingStationsQueryOptions(q, region, delegation, page));
-  const { data: delegationOptions } = useSuspenseQuery(chargingDelegationsQueryOptions(region));
   const stations = data.rows;
-  const regions = [...new Set([...CHARGING_REGIONS, ...(region ? [region] : [])])];
-  const delegations = [...new Set([...delegationOptions, ...(delegation ? [delegation] : [])])];
+  const regions = [...new Set([...GOVERNORATE_NAMES, ...(region ? [region] : [])])];
+  const delegations = [...new Set([...delegationsOf(region), ...(delegation ? [delegation] : [])])];
 
   function changeRegion(value: string) {
     const currentQuery = formRef.current ? new FormData(formRef.current).get("q") : q;
@@ -82,8 +79,8 @@ function ChargingStationsPage() {
         } });
       }}>
         <div className="grid min-w-0 gap-2"><Label htmlFor="charging-search">Nom ou emplacement</Label><Input id="charging-search" name="q" defaultValue={q} placeholder="Ex. Shell, La Marsa, hôtel…" /></div>
-        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-region">Région</Label><select id="charging-region" name="region" defaultValue={region || "all"} onChange={(event) => changeRegion(event.target.value)} className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">Toutes les régions</option>{regions.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
-        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-delegation">Délégation</Label><select id="charging-delegation" name="delegation" defaultValue={delegation || "all"} className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">Toutes les délégations</option>{delegations.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
+        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-region">Gouvernorat</Label><select id="charging-region" name="region" defaultValue={region || "all"} onChange={(event) => changeRegion(event.target.value)} className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">Tous les gouvernorats</option>{regions.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
+        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-delegation">Délégation</Label><select id="charging-delegation" name="delegation" defaultValue={delegation || "all"} disabled={!region} className="disabled:cursor-not-allowed disabled:opacity-60 h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">{region ? "Toutes les délégations" : "Choisissez un gouvernorat"}</option>{delegations.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
         <Button type="submit"><Search aria-hidden="true" /> Rechercher</Button>
         <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{}}>Réinitialiser</Link></Button>
       </form>
@@ -108,7 +105,7 @@ function ChargingStationsPage() {
             </article>
           ))}
         </div>
-      ) : <p className="mt-5 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">Aucun lieu ne correspond à votre recherche. Essayez une autre région, délégation ou un autre nom.</p>}
+      ) : <p className="mt-5 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">Aucun lieu ne correspond à votre recherche. Essayez un autre gouvernorat, une autre délégation ou un autre nom.</p>}
 
       <nav aria-label="Pagination des bornes" className="mt-6 flex items-center justify-center gap-4">
         {page > 1 ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, page: page - 1 }}>Précédent</Link></Button> : null}
