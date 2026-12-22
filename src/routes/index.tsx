@@ -94,6 +94,7 @@ function Index() {
       <section className="mx-auto max-w-6xl px-4 pb-10" aria-label="Trouver votre voiture">
         <h2 className="text-2xl font-bold">Trouvez l’occasion qui vous correspond</h2>
         <VehicleSearchForm
+          primaryFilter="ville"
           onSearch={(values) =>
             void navigate({ to: "/annonces", search: parseListingSearch(values) })
           }

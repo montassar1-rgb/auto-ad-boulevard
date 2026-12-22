@@ -24,10 +24,12 @@ import { modelsForBrand } from "@/lib/vehicle-models";
 
 export function VehicleSearchForm({
   mode = "occasion",
+  primaryFilter = "budget",
   search = {},
   onSearch,
 }: {
   mode?: "occasion" | "neuf";
+  primaryFilter?: "budget" | "ville";
   search?: { [key: string]: string | number };
   onSearch: (values: Record<string, unknown>) => void;
 }) {
@@ -124,7 +126,16 @@ export function VehicleSearchForm({
         {mode === "occasion"
           ? select("vendeur", "Vendeur", SELLER_TYPES)
           : select("categorie", "Catégorie", BODY_TYPES)}
-        {input("prixMax", "Budget max (DT)", "number", "Votre budget")}
+        {primaryFilter === "ville" ? (
+          <div className="grid min-w-0 gap-1.5">
+            <Label htmlFor={`${id}-ville`}>Ville</Label>
+            <CitySelect
+              id={`${id}-ville`}
+              name="ville"
+              defaultValue={String(search["ville"] ?? "")}
+            />
+          </div>
+        ) : input("prixMax", "Budget max (DT)", "number", "Votre budget")}
         <Button type="submit">
           <Search aria-hidden="true" /> Rechercher
         </Button>
@@ -164,14 +175,14 @@ export function VehicleSearchForm({
               {input("puissanceMax", "Puissance fiscale max (CV)")}
               {input("anneeMax", "Année max")}
               {input("kmMin", "Kilométrage min (km)")}
-              <div className="grid min-w-0 gap-1.5">
+              {primaryFilter !== "ville" ? <div className="grid min-w-0 gap-1.5">
                 <Label htmlFor={`${id}-ville`}>Ville</Label>
                 <CitySelect
                   id={`${id}-ville`}
                   name="ville"
                   defaultValue={String(search["ville"] ?? "")}
                 />
-              </div>
+              </div> : null}
               {input("anneeMin", "Année min")}
               {input("kmMax", "Kilométrage max (km)")}
             </>
