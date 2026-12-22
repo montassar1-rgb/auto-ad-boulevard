@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BornesDeRechargeRouteImport } from './routes/bornes-de-recharge'
 import { Route as ComparateurElectriqueRouteImport } from './routes/comparateur-electrique'
 import { Route as ComparateurThermiqueRouteImport } from './routes/comparateur-thermique'
 import { Route as ConcessionnairesRouteImport } from './routes/concessionnaires'
@@ -47,6 +48,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BornesDeRechargeRoute = BornesDeRechargeRouteImport.update({
+  id: '/bornes-de-recharge',
+  path: '/bornes-de-recharge',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComparateurElectriqueRoute = ComparateurElectriqueRouteImport.update({
@@ -167,6 +173,7 @@ const AuthenticatedAdminVersionsCarIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/bornes-de-recharge': typeof BornesDeRechargeRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
   '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
@@ -193,6 +200,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/bornes-de-recharge': typeof BornesDeRechargeRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
   '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
@@ -221,6 +229,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/bornes-de-recharge': typeof BornesDeRechargeRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
   '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/bornes-de-recharge'
     | '/comparateur-electrique'
     | '/comparateur-thermique'
     | '/concessionnaires'
@@ -275,6 +285,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/bornes-de-recharge'
     | '/comparateur-electrique'
     | '/comparateur-thermique'
     | '/concessionnaires'
@@ -302,6 +313,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/bornes-de-recharge'
     | '/comparateur-electrique'
     | '/comparateur-thermique'
     | '/concessionnaires'
@@ -330,6 +342,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BornesDeRechargeRoute: typeof BornesDeRechargeRoute
   ComparateurElectriqueRoute: typeof ComparateurElectriqueRoute
   ComparateurThermiqueRoute: typeof ComparateurThermiqueRoute
   ConcessionnairesRoute: typeof ConcessionnairesRoute
@@ -367,6 +380,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bornes-de-recharge': {
+      id: '/bornes-de-recharge'
+      path: '/bornes-de-recharge'
+      fullPath: '/bornes-de-recharge'
+      preLoaderRoute: typeof BornesDeRechargeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/comparateur-electrique': {
@@ -555,6 +575,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  BornesDeRechargeRoute: BornesDeRechargeRoute,
   ComparateurElectriqueRoute: ComparateurElectriqueRoute,
   ComparateurThermiqueRoute: ComparateurThermiqueRoute,
   ConcessionnairesRoute: ConcessionnairesRoute,

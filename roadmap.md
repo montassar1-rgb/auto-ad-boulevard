@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Ajouter « Listes des Bornes » au menu électrique : 28 lieux sourcés, recherche par nom/région, liens d’emplacement et carte ouverte sur le site source (intégration interdite par la source) ; menu, filtres combinés, rechargement et affichage à 1280 et 390 px vérifiés.
+
 - [x] Messagerie privée : bouton sous le téléphone, accès « Mes messages », envoi et réponses en direct, conservation après rechargement, affichage mobile et refus des lectures/envois par des tiers vérifiés avec des comptes temporaires ; données d’essai retirées.
 
 - [x] Ajouter une case à cocher pour afficher ou masquer le téléphone sur chaque annonce d’occasion ; dépôt, modification et fiche publique vérifiés sur ordinateur et téléphone.
