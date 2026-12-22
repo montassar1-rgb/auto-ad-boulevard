@@ -26,7 +26,7 @@ import { removeStoredPhotos } from "@/lib/photos";
 
 const PAGE_SIZE = 20;
 
-/** The administrator's view of every used-car listing: validate, refuse, edit or delete. */
+/** The administrator's view of every local and export listing: accept, refuse, edit or delete. */
 export function ListingsAdmin() {
   const queryClient = useQueryClient();
   const [status, setStatus] = useState("pending");
@@ -97,9 +97,10 @@ export function ListingsAdmin() {
     <section>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold">Annonces d'occasion</h2>
+          <h2 className="text-xl font-bold">Annonces d’occasion et Export</h2>
           <p className="text-sm text-muted-foreground">
-            Une annonce n'apparaît sur le site qu'après votre validation.
+            Acceptez les annonces en attente pour les publier dans leur rubrique : occasion ou Export.
+            Les exemples fictifs de la page Export ne sont pas des annonces à valider.
           </p>
         </div>
         <div className="grid gap-1.5">
@@ -163,10 +164,10 @@ export function ListingsAdmin() {
                     <Button
                       size="sm"
                       disabled={decide.isPending}
-                      aria-label={`Valider ${l.title}`}
+                      aria-label={`Accepter ${l.title}`}
                       onClick={() => decide.mutate({ id: l.id, status: "active" })}
                     >
-                      Valider
+                      Accepter
                     </Button>
                   ) : null}
                   {l.status === "pending" || l.status === "active" ? (

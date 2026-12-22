@@ -56,12 +56,12 @@ export const Route = createFileRoute("/_authenticated/admin")({
       { title: TITLE },
       {
         name: "description",
-        content: "Gérez les articles, les voitures neuves, les annonces d'occasion et les comptes.",
+        content: "Gérez les articles, les voitures neuves, les annonces d’occasion et Export et les comptes.",
       },
       { property: "og:title", content: TITLE },
       {
         property: "og:description",
-        content: "Gérez les articles, les voitures neuves, les annonces d'occasion et les comptes.",
+        content: "Gérez les articles, les voitures neuves, les annonces d’occasion et Export et les comptes.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -107,7 +107,7 @@ function AdminPage() {
           <TabsList className="h-auto flex-wrap justify-start">
             <TabsTrigger value="articles">Articles du blog</TabsTrigger>
             <TabsTrigger value="neuf">Voitures neuves</TabsTrigger>
-            <TabsTrigger value="annonces">Annonces d'occasion</TabsTrigger>
+            <TabsTrigger value="annonces">Annonces occasion / Export</TabsTrigger>
             <TabsTrigger value="comptes">Comptes</TabsTrigger>
           </TabsList>
           <TabsContent value="annonces" className="mt-6">
