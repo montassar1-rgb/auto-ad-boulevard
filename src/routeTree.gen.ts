@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ComparateurElectriqueRouteImport } from './routes/comparateur-electrique'
+import { Route as ComparateurThermiqueRouteImport } from './routes/comparateur-thermique'
 import { Route as ConcessionnairesRouteImport } from './routes/concessionnaires'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -49,6 +50,11 @@ const AuthRoute = AuthRouteImport.update({
 const ComparateurElectriqueRoute = ComparateurElectriqueRouteImport.update({
   id: '/comparateur-electrique',
   path: '/comparateur-electrique',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComparateurThermiqueRoute = ComparateurThermiqueRouteImport.update({
+  id: '/comparateur-thermique',
+  path: '/comparateur-thermique',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConcessionnairesRoute = ConcessionnairesRouteImport.update({
@@ -150,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
+  '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -173,6 +180,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
+  '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -198,6 +206,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
+  '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/comparateur-electrique'
+    | '/comparateur-thermique'
     | '/concessionnaires'
     | '/reset-password'
     | '/admin'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/comparateur-electrique'
+    | '/comparateur-thermique'
     | '/concessionnaires'
     | '/reset-password'
     | '/admin'
@@ -270,6 +281,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/comparateur-electrique'
+    | '/comparateur-thermique'
     | '/concessionnaires'
     | '/reset-password'
     | '/_authenticated/admin'
@@ -295,6 +307,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ComparateurElectriqueRoute: typeof ComparateurElectriqueRoute
+  ComparateurThermiqueRoute: typeof ComparateurThermiqueRoute
   ConcessionnairesRoute: typeof ConcessionnairesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   AnnoncesIdRoute: typeof AnnoncesIdRoute
@@ -336,6 +349,13 @@ declare module '@tanstack/react-router' {
       path: '/comparateur-electrique'
       fullPath: '/comparateur-electrique'
       preLoaderRoute: typeof ComparateurElectriqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comparateur-thermique': {
+      id: '/comparateur-thermique'
+      path: '/comparateur-thermique'
+      fullPath: '/comparateur-thermique'
+      preLoaderRoute: typeof ComparateurThermiqueRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/concessionnaires': {
@@ -495,6 +515,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ComparateurElectriqueRoute: ComparateurElectriqueRoute,
+  ComparateurThermiqueRoute: ComparateurThermiqueRoute,
   ConcessionnairesRoute: ConcessionnairesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   AnnoncesIdRoute: AnnoncesIdRoute,

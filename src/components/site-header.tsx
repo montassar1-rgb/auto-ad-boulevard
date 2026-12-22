@@ -29,7 +29,8 @@ function NavLinks() {
   );
   const isNewCars = Boolean(
     (!isElectricCars && matchRoute({ to: "/neuf", fuzzy: true })) ||
-      matchRoute({ to: "/concessionnaires" }),
+      matchRoute({ to: "/concessionnaires" }) ||
+      matchRoute({ to: "/comparateur-thermique", fuzzy: true }),
   );
   return (
     <>
@@ -74,6 +75,9 @@ function NavLinks() {
             <Link to="/concessionnaires" search={{}}>
               Recherche par concessionnaires
             </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link to="/comparateur-thermique">Comparateur thermique</Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
