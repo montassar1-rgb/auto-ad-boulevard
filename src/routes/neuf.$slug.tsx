@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { CarGallery } from "@/components/car-gallery";
 import { Button } from "@/components/ui/button";
 import { CatalogSource } from "@/components/catalog-source";
+import { NewCarCompareButton } from "@/components/new-car-compare-button";
 import { BODY_TYPES, carVersionsQueryOptions, newCarQueryOptions } from "@/lib/catalog";
 import { BRANDS, FUELS, GEARBOXES, formatPrice, optionLabel } from "@/lib/listings";
 
@@ -104,6 +105,10 @@ function NewCarPage() {
               {formatPrice(car.price_from)}
             </span>
           </p>
+
+          <div className="mt-5">
+            <NewCarCompareButton fuel={car.fuel} />
+          </div>
 
           <dl className="mt-6 grid grid-cols-2 gap-3">
             {specs.map((s) => (

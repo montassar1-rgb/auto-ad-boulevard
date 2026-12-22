@@ -4,6 +4,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CatalogSource } from "@/components/catalog-source";
 import { CarGallery } from "@/components/car-gallery";
+import { NewCarCompareButton } from "@/components/new-car-compare-button";
 import {
   carVersionsQueryOptions,
   filledEquipmentGroups,
@@ -108,6 +109,9 @@ function VersionPage() {
               Concessionnaire : {car.dealer_name}
             </Link>
           ) : null}
+          <div className="mt-5">
+            <NewCarCompareButton fuel={car.fuel} />
+          </div>
         </div>
         <CarGallery
           name={`${carName} ${version.name}`}
