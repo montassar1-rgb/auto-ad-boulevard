@@ -176,6 +176,13 @@
       "when": 1797908431927,
       "tag": "0024_charging_station_write_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797938062613,
+      "tag": "0025_charging_station_delegations",
+      "breakpoints": true
     }
   ]
 }

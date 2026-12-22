@@ -16,7 +16,7 @@ export function ChargingStationsAdmin() {
   const { bornesPage = 1 } = adminRoute.useSearch();
   const navigate = adminRoute.useNavigate();
   const queryClient = useQueryClient();
-  const stations = useQuery(chargingStationsQueryOptions("", "", bornesPage));
+  const stations = useQuery(chargingStationsQueryOptions("", "", "", bornesPage));
   const [editing, setEditing] = useState<ChargingStation | null>(null);
   const [formKey, setFormKey] = useState(0);
   async function refresh() {
@@ -55,6 +55,7 @@ export function ChargingStationsAdmin() {
   const fields = [
     { name: "name", label: "Nom du lieu", required: true },
     { name: "region", label: "Région", required: true },
+    { name: "delegation", label: "Délégation", required: true },
     { name: "address", label: "Adresse", required: false },
     { name: "maps_url", label: "Lien d’emplacement (HTTPS)", required: true },
     { name: "source_url", label: "Lien source (facultatif)", required: false },
@@ -65,7 +66,7 @@ export function ChargingStationsAdmin() {
     }}>
       <h2 className="text-xl font-bold">{editing ? "Modifier une borne" : "Ajouter une borne"}</h2>
       <p className="text-sm text-muted-foreground">Vos modifications apparaissent dans la liste publique. N’indiquez que des informations confirmées.</p>
-      {fields.map((field) => <div key={field.name} className="grid gap-1.5"><Label htmlFor={`station-${field.name}`}>{field.label}</Label><Input id={`station-${field.name}`} name={field.name} required={field.required} defaultValue={editing?.[field.name] ?? ""} type={field.name.endsWith("url") ? "url" : "text"} maxLength={field.name === "name" ? 200 : field.name === "region" ? 100 : 1000} /></div>)}
+      {fields.map((field) => <div key={field.name} className="grid gap-1.5"><Label htmlFor={`station-${field.name}`}>{field.label}</Label><Input id={`station-${field.name}`} name={field.name} required={field.required} defaultValue={editing?.[field.name] ?? ""} type={field.name.endsWith("url") ? "url" : "text"} maxLength={field.name === "name" ? 200 : field.name === "region" || field.name === "delegation" ? 100 : 1000} /></div>)}
       <div className="grid gap-1.5"><Label htmlFor="station-note">Note (facultative)</Label><Textarea id="station-note" name="note" defaultValue={editing?.note ?? ""} maxLength={2000} rows={3} /></div>
       <div className="flex flex-wrap gap-3"><Button type="submit" disabled={save.isPending}>{save.isPending ? "Enregistrement…" : "Enregistrer la borne"}</Button>{editing ? <Button type="button" variant="outline" disabled={save.isPending} onClick={() => { setEditing(null); setFormKey((key) => key + 1); }}>Annuler la modification</Button> : null}</div>
     </form>
@@ -73,7 +74,7 @@ export function ChargingStationsAdmin() {
       {stations.isPending ? <p className="mt-4">Chargement…</p> : stations.isError ? <p className="mt-4">Les bornes n’ont pas pu être chargées.</p> : <>
         <p className="mt-2 text-sm text-muted-foreground">{stations.data.total} lieux référencés</p>
         <ul className="mt-4 grid gap-3">{stations.data.rows.map((station) => <li key={station.id} className="grid min-w-0 gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="min-w-0"><h3 className="break-words font-semibold">{station.name}</h3><p className="text-sm text-muted-foreground">{station.region}</p></div>
+          <div className="min-w-0"><h3 className="break-words font-semibold">{station.name}</h3><p className="text-sm text-muted-foreground">{station.region} · {station.delegation}</p></div>
           <div className="flex flex-wrap gap-2"><Button variant="outline" size="sm" disabled={save.isPending || remove.isPending} aria-label={`Modifier ${station.name}`} onClick={() => { setEditing(station); setFormKey((key) => key + 1); }}>Modifier</Button><DeleteButton label={station.name} onConfirm={() => { if (!remove.isPending) remove.mutate(station.id); }} /></div>
         </li>)}</ul>
         <nav aria-label="Pagination des bornes administrateur" className="mt-4 flex flex-wrap justify-center gap-3">

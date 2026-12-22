@@ -1,23 +1,29 @@
+import { useRef } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin, Navigation, PlugZap, Search, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CHARGING_REGIONS, chargingStationsQueryOptions } from "@/lib/charging-stations";
+import { CHARGING_REGIONS, chargingDelegationsQueryOptions, chargingStationsQueryOptions } from "@/lib/charging-stations";
 
 const TITLE = "Bornes de recharge en Tunisie — Sayara";
-const DESCRIPTION = "Consultez la liste des bornes de recharge en Tunisie, recherchez un lieu par région et ouvrez son emplacement pour préparer votre trajet.";
+const DESCRIPTION = "Consultez la liste des bornes de recharge en Tunisie, recherchez un lieu par région et délégation et ouvrez son emplacement pour préparer votre trajet.";
 
 export const Route = createFileRoute("/bornes-de-recharge")({
-  validateSearch: (s: Record<string, unknown>): { q?: string; region?: string; page?: number } => ({
+  validateSearch: (s: Record<string, unknown>): { q?: string; region?: string; delegation?: string; page?: number } => ({
     ...(typeof s["q"] === "string" && s["q"].trim() ? { q: s["q"].trim() } : {}),
     ...(typeof s["region"] === "string" && s["region"].trim() ? { region: s["region"] } : {}),
+    ...(typeof s["delegation"] === "string" && s["delegation"].trim() ? { delegation: s["delegation"] } : {}),
     ...(Number(s["page"]) > 1 ? { page: Math.floor(Number(s["page"])) } : {}),
   }),
-  loaderDeps: ({ search }) => ({ q: search.q ?? "", region: search.region ?? "", page: search.page ?? 1 }),
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(chargingStationsQueryOptions(deps.q, deps.region, deps.page)),
+  loaderDeps: ({ search }) => ({ q: search.q ?? "", region: search.region ?? "", delegation: search.delegation ?? "", page: search.page ?? 1 }),
+  loader: async ({ context, deps }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(chargingStationsQueryOptions(deps.q, deps.region, deps.delegation, deps.page)),
+      context.queryClient.ensureQueryData(chargingDelegationsQueryOptions(deps.region)),
+    ]);
+  },
   errorComponent: () => <p className="mx-auto max-w-6xl p-8">La liste des bornes n’a pas pu être chargée. Rechargez la page pour réessayer.</p>,
   notFoundComponent: () => <p className="p-8">Page introuvable.</p>,
   head: () => ({ meta: [
@@ -29,11 +35,24 @@ export const Route = createFileRoute("/bornes-de-recharge")({
 });
 
 function ChargingStationsPage() {
-  const { q = "", region = "", page = 1 } = Route.useSearch();
+  const { q = "", region = "", delegation = "", page = 1 } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data } = useSuspenseQuery(chargingStationsQueryOptions(q, region, page));
+  const formRef = useRef<HTMLFormElement>(null);
+  const { data } = useSuspenseQuery(chargingStationsQueryOptions(q, region, delegation, page));
+  const { data: delegationOptions } = useSuspenseQuery(chargingDelegationsQueryOptions(region));
   const stations = data.rows;
   const regions = [...new Set([...CHARGING_REGIONS, ...(region ? [region] : [])])];
+  const delegations = [...new Set([...delegationOptions, ...(delegation ? [delegation] : [])])];
+
+  function changeRegion(value: string) {
+    const currentQuery = formRef.current ? new FormData(formRef.current).get("q") : q;
+    const query = typeof currentQuery === "string" ? currentQuery.trim() : q;
+    const selectedRegion = value === "all" ? "" : value;
+    void navigate({ to: ".", search: {
+      ...(query ? { q: query } : {}),
+      ...(selectedRegion ? { region: selectedRegion } : {}),
+    } });
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -47,17 +66,24 @@ function ChargingStationsPage() {
         </div>
       </header>
 
-      <form key={`${q}:${region}`} className="mt-8 grid items-end gap-4 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_240px_auto_auto]" onSubmit={(event) => {
+      <form ref={formRef} key={`${q}:${region}:${delegation}`} className="mt-8 grid items-end gap-4 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_180px_180px_auto_auto]" onSubmit={(event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
         const value = form.get("q");
         const regionValue = form.get("region");
+        const delegationValue = form.get("delegation");
         const query = typeof value === "string" ? value.trim() : "";
         const selectedRegion = typeof regionValue === "string" && regionValue !== "all" ? regionValue : "";
-        void navigate({ to: ".", search: { ...(query ? { q: query } : {}), ...(selectedRegion ? { region: selectedRegion } : {}) } });
+        const selectedDelegation = typeof delegationValue === "string" && delegationValue !== "all" ? delegationValue : "";
+        void navigate({ to: ".", search: {
+          ...(query ? { q: query } : {}),
+          ...(selectedRegion ? { region: selectedRegion } : {}),
+          ...(selectedDelegation ? { delegation: selectedDelegation } : {}),
+        } });
       }}>
         <div className="grid min-w-0 gap-2"><Label htmlFor="charging-search">Nom ou emplacement</Label><Input id="charging-search" name="q" defaultValue={q} placeholder="Ex. Shell, La Marsa, hôtel…" /></div>
-        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-region">Région</Label><Select name="region" defaultValue={region || "all"}><SelectTrigger id="charging-region"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Toutes les régions</SelectItem>{regions.map((value) => <SelectItem key={value} value={value}>{value}</SelectItem>)}</SelectContent></Select></div>
+        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-region">Région</Label><select id="charging-region" name="region" defaultValue={region || "all"} onChange={(event) => changeRegion(event.target.value)} className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">Toutes les régions</option>{regions.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
+        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-delegation">Délégation</Label><select id="charging-delegation" name="delegation" defaultValue={delegation || "all"} className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">Toutes les délégations</option>{delegations.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
         <Button type="submit"><Search aria-hidden="true" /> Rechercher</Button>
         <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{}}>Réinitialiser</Link></Button>
       </form>
@@ -70,7 +96,10 @@ function ChargingStationsPage() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {stations.map((station) => (
             <article key={station.id} className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5">
-              <div className="mb-4 flex items-center justify-between gap-3"><span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{station.region}</span><PlugZap className="size-6 shrink-0 text-primary" aria-hidden="true" /></div>
+              <div className="mb-4 flex items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-wrap gap-2"><span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{station.region}</span><span className="rounded-full border border-border px-3 py-1 text-xs font-semibold">{station.delegation}</span></div>
+                <PlugZap className="size-6 shrink-0 text-primary" aria-hidden="true" />
+              </div>
               <h3 className="text-lg font-bold">{station.name}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{station.address || "Point de recharge référencé."}</p>
               {station.note ? <p className="mt-3 text-sm text-muted-foreground">{station.note}</p> : null}
@@ -79,12 +108,12 @@ function ChargingStationsPage() {
             </article>
           ))}
         </div>
-      ) : <p className="mt-5 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">Aucun lieu ne correspond à votre recherche. Essayez une autre région ou un autre nom.</p>}
+      ) : <p className="mt-5 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">Aucun lieu ne correspond à votre recherche. Essayez une autre région, délégation ou un autre nom.</p>}
 
       <nav aria-label="Pagination des bornes" className="mt-6 flex items-center justify-center gap-4">
-        {page > 1 ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, page: page - 1 }}>Précédent</Link></Button> : null}
+        {page > 1 ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, page: page - 1 }}>Précédent</Link></Button> : null}
         <span className="text-sm text-muted-foreground">Page {page} sur {Math.max(1, Math.ceil(data.total / 12))}</span>
-        {page * 12 < data.total ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, page: page + 1 }}>Suivant</Link></Button> : null}
+        {page * 12 < data.total ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, page: page + 1 }}>Suivant</Link></Button> : null}
       </nav>
 
       <section className="mt-10 grid gap-5 rounded-2xl border border-border bg-card p-6 sm:grid-cols-3" aria-label="Conseils avant la recharge">
