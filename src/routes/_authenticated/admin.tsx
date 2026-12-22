@@ -1,3 +1,4 @@
+import { ReviewsAdmin } from "@/components/admin-reviews";
 import { ChargingStationsAdmin } from "@/components/admin-charging-stations";
 import { BrandModelFields } from "@/components/brand-model-fields";
 import { DEALERS } from "@/lib/dealers";
@@ -43,13 +44,23 @@ import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos, uploadListingPhotos } from "@
 
 const TITLE = "Gestion du site — Sayara";
 
-const TABS = ["articles", "neuf", "electrique", "annonces", "comptes", "bornes"];
+const TABS = ["articles", "neuf", "electrique", "annonces", "comptes", "bornes", "avis"];
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  validateSearch: (search: Record<string, unknown>): { onglet?: string; bornesPage?: number } => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { onglet?: string; bornesPage?: number; avisPage?: number } => {
     const tab = search["onglet"];
     return typeof tab === "string" && TABS.includes(tab) && tab !== "articles"
-      ? { onglet: tab, ...(Number(search["bornesPage"]) > 1 ? { bornesPage: Math.floor(Number(search["bornesPage"])) } : {}) }
+      ? {
+          onglet: tab,
+          ...(Number.isFinite(Number(search["avisPage"])) && Number(search["avisPage"]) > 1
+            ? { avisPage: Math.floor(Number(search["avisPage"])) }
+            : {}),
+          ...(Number(search["bornesPage"]) > 1
+            ? { bornesPage: Math.floor(Number(search["bornesPage"])) }
+            : {}),
+        }
       : {};
   },
   head: () => ({
@@ -57,12 +68,14 @@ export const Route = createFileRoute("/_authenticated/admin")({
       { title: TITLE },
       {
         name: "description",
-        content: "Gérez les articles, les voitures neuves, les annonces d’occasion et Export les comptes et les bornes de recharge.",
+        content:
+          "Gérez les articles, les voitures neuves, les annonces d’occasion et Export les comptes et les bornes de recharge.",
       },
       { property: "og:title", content: TITLE },
       {
         property: "og:description",
-        content: "Gérez les articles, les voitures neuves, les annonces d’occasion et Export les comptes et les bornes de recharge.",
+        content:
+          "Gérez les articles, les voitures neuves, les annonces d’occasion et Export les comptes et les bornes de recharge.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -112,8 +125,14 @@ function AdminPage() {
             <TabsTrigger value="annonces">Annonces occasion / Export</TabsTrigger>
             <TabsTrigger value="comptes">Comptes</TabsTrigger>
             <TabsTrigger value="bornes">Bornes de recharge</TabsTrigger>
+            <TabsTrigger value="avis">Avis</TabsTrigger>
           </TabsList>
-          <TabsContent value="bornes" className="mt-6"><ChargingStationsAdmin /></TabsContent>
+          <TabsContent value="avis" className="mt-6">
+            <ReviewsAdmin />
+          </TabsContent>
+          <TabsContent value="bornes" className="mt-6">
+            <ChargingStationsAdmin />
+          </TabsContent>
           <TabsContent value="annonces" className="mt-6">
             <ListingsAdmin />
           </TabsContent>
@@ -458,18 +477,18 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
                 <Input id="car-fuel" value="Électrique" readOnly />
               </>
             ) : (
-            <Select name="fuel" defaultValue="essence">
-              <SelectTrigger id="car-fuel" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {FUELS.filter((o) => o.value !== "electrique").map((o) => (
-                  <SelectItem key={o.value} value={o.value}>
-                    {o.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              <Select name="fuel" defaultValue="essence">
+                <SelectTrigger id="car-fuel" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {FUELS.filter((o) => o.value !== "electrique").map((o) => (
+                    <SelectItem key={o.value} value={o.value}>
+                      {o.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             )}
           </div>
           <div className="grid gap-1.5">
@@ -532,7 +551,9 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
           <p className="mt-3 text-muted-foreground">Le catalogue n'a pas pu être chargé.</p>
         ) : cars.data.length === 0 ? (
           <p className="mt-3 text-muted-foreground">
-            {electricOnly ? "Aucune voiture neuve électrique pour le moment." : "Aucune voiture neuve thermique pour le moment."}
+            {electricOnly
+              ? "Aucune voiture neuve électrique pour le moment."
+              : "Aucune voiture neuve thermique pour le moment."}
           </p>
         ) : (
           <ul className="mt-3 grid gap-2">

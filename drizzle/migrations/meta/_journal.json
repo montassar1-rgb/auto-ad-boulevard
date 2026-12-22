@@ -183,6 +183,13 @@
       "when": 1797938062613,
       "tag": "0025_charging_station_delegations",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1797975217686,
+      "tag": "0026_new_car_public_reviews",
+      "breakpoints": true
     }
   ]
 }

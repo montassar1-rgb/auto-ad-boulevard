@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Avis avec étoiles sur modèles et versions : publication directe, modification et suppression personnelles, moyennes séparées, signalement et modération administrateur vérifiés avec deux comptes temporaires ; protections entre membres, affichage ordinateur/téléphone et 87 tests vérifiés ; données d’essai retirées.
+
 - [x] Retirer la section carte et gérer les bornes dans l’administration : ajout, réouverture, modification, suppression, conservation publique, pagination et protections administrateur vérifiés avec un compte et des bornes temporaires ; affichage mobile vérifié.
 
 - [x] Ajouter « Listes des Bornes » au menu électrique : 28 lieux sourcés, recherche par nom/région, liens d’emplacement et carte ouverte sur le site source (intégration interdite par la source) ; menu, filtres combinés, rechargement et affichage à 1280 et 390 px vérifiés.

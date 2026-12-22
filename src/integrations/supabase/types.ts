@@ -300,6 +300,105 @@ export type Database = {
           },
         ]
       }
+      new_car_review_reports: {
+        Row: {
+          created_at: string
+          id: string
+          review_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          review_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          review_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_car_review_reports_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "new_car_reviews"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_car_review_reports_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      new_car_reviews: {
+        Row: {
+          author_name: string
+          author_type: string
+          body: string
+          car_id: string
+          created_at: string
+          id: string
+          rating: number
+          updated_at: string
+          user_id: string
+          version_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          author_name?: string
+          author_type?: string
+          body: string
+          car_id: string
+          created_at?: string
+          id?: string
+          rating: number
+          updated_at?: string
+          user_id: string
+          version_id?: string | null
+        }
+        Update: {
+          author_name?: string
+          author_type?: string
+          body?: string
+          car_id?: string
+          created_at?: string
+          id?: string
+          rating?: number
+          updated_at?: string
+          user_id?: string
+          version_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_car_reviews_car_id_fkey"
+            columns: ["car_id"]
+            isOneToOne: false
+            referencedRelation: "new_cars"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_car_reviews_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_car_reviews_version_id_fkey"
+            columns: ["version_id"]
+            isOneToOne: false
+            referencedRelation: "new_car_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       new_car_versions: {
         Row: {
           car_id: string
@@ -534,6 +633,13 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      new_car_review_summary: {
+        Args: { _car_id: string; _version_id?: string }
+        Returns: {
+          average: number
+          total: number
+        }[]
       }
       public_professional_logo: { Args: { _path: string }; Returns: boolean }
       public_professionals: {

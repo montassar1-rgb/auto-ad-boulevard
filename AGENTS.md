@@ -47,3 +47,5 @@ use the editor.
 - Internal messaging uses browser Cloud queries under participant-only RLS; conversation creation derives the seller from an active listing in a narrowly scoped RPC, and messages are immutable. Why: visitors must not spoof recipients or read another conversation.
 
 - Charging stations live in Lovable Cloud with public reads and admin-only RLS writes through the browser client. Why: the administrator edits the same data visitors see, without static copies.
+
+- New-car reviews use browser Cloud queries under RLS; author snapshots and immutable targets are enforced by a trigger, reports stay reporter/admin-only, and rating aggregates run under invoker rights. Why: public reviews must not expose private profiles or trust client-provided authors.

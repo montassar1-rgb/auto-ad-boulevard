@@ -1,3 +1,5 @@
+import { NewCarReviews } from "@/components/new-car-reviews";
+import { reviewsQueryOptions, reviewSummaryQueryOptions } from "@/lib/new-car-reviews";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Check } from "lucide-react";
@@ -20,6 +22,11 @@ export const Route = createFileRoute("/neuf/$slug_/$version")({
     const versions = await context.queryClient.ensureQueryData(carVersionsQueryOptions(car.id));
     const version = versions.find((v) => v.slug === params.version);
     if (!version) throw notFound();
+    const target = { carId: car.id, versionId: version.id };
+    await Promise.all([
+      context.queryClient.ensureInfiniteQueryData(reviewsQueryOptions(target)),
+      context.queryClient.ensureQueryData(reviewSummaryQueryOptions(target)),
+    ]);
     return { car, version };
   },
   head: ({ loaderData }) => {
@@ -199,6 +206,11 @@ function VersionPage() {
       <p className="mt-8 text-sm text-muted-foreground">
         Prix et caractéristiques indicatifs, à confirmer auprès du concessionnaire.
       </p>
+      <NewCarReviews
+        key={version.id}
+        target={{ carId: car.id, versionId: version.id }}
+        name={`${carName} ${version.name}`}
+      />
     </div>
   );
 }
