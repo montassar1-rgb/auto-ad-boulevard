@@ -41,3 +41,4 @@ use the editor.
 - The professionals directory uses a narrowly scoped public RPC over profiles; private profiles stay owner/admin-only and suspended professionals are excluded. Why: public business contact details must not expose private seller accounts.
 
 - New-car versions are entered manually in the admin; no automobile.tn URL import or related server function. Why: the site owner removed external imports.
+- Electric comparison summaries use `streamResponse` in an app-facing server function with two or three public version IDs, reread through the publishable client; missing specs stay "Non renseigné". Why: AI may summarize catalog facts but must never invent vehicle data or receive arbitrary visitor prompts.
