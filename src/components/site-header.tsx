@@ -20,7 +20,8 @@ const navLink = "text-sm font-medium text-muted-foreground hover:text-primary";
 function NavLinks() {
   const matchRoute = useMatchRoute();
   const isElectricCars = Boolean(
-    matchRoute({ to: "/neuf", search: { carburant: "electrique" }, includeSearch: true, fuzzy: true }),
+    matchRoute({ to: "/neuf", search: { carburant: "electrique" }, includeSearch: true, fuzzy: true }) ||
+    matchRoute({ to: "/comparateur-electrique", fuzzy: true }),
   );
   const isUsedCars = Boolean(
     matchRoute({ to: "/annonces", fuzzy: true }) ||
@@ -90,6 +91,9 @@ function NavLinks() {
             <Link to="/neuf" search={{ carburant: "electrique" }} hash="marques">
               Recherche par marque
             </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link to="/comparateur-electrique">Comparateur électrique</Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

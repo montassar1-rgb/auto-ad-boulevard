@@ -1,6 +1,6 @@
 # Travail en cours
 
-- [x] Ajouter le comparateur électrique : sélection de deux ou trois versions, tableau batterie/autonomie/recharge et résumé AI Gateway réel vérifié sans valeurs inventées ; affichage contrôlé à 1280 et 390 px.
+- [x] Déplacer le comparateur électrique vers une page séparée et l’ajouter au sous-menu « Voitures électriques » ; navigation, tableau et résumé AI Gateway réel vérifiés à 1280 et 390 px.
 
 - [x] Recherche électrique par marque : n’afficher que les logos des marques ayant un modèle neuf électrique ; Bako seul actuellement, grille générale inchangée, affichage vérifié à 1280 et 390 px.
 

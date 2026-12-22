@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ComparateurElectriqueRouteImport } from './routes/comparateur-electrique'
 import { Route as ConcessionnairesRouteImport } from './routes/concessionnaires'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -43,6 +44,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComparateurElectriqueRoute = ComparateurElectriqueRouteImport.update({
+  id: '/comparateur-electrique',
+  path: '/comparateur-electrique',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConcessionnairesRoute = ConcessionnairesRouteImport.update({
@@ -143,6 +149,7 @@ const AuthenticatedAdminVersionsCarIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/comparateur-electrique': typeof ComparateurElectriqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -165,6 +172,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/comparateur-electrique': typeof ComparateurElectriqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -189,6 +197,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/comparateur-electrique': typeof ComparateurElectriqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -213,6 +222,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/comparateur-electrique'
     | '/concessionnaires'
     | '/reset-password'
     | '/admin'
@@ -235,6 +245,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/comparateur-electrique'
     | '/concessionnaires'
     | '/reset-password'
     | '/admin'
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/comparateur-electrique'
     | '/concessionnaires'
     | '/reset-password'
     | '/_authenticated/admin'
@@ -282,6 +294,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ComparateurElectriqueRoute: typeof ComparateurElectriqueRoute
   ConcessionnairesRoute: typeof ConcessionnairesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   AnnoncesIdRoute: typeof AnnoncesIdRoute
@@ -316,6 +329,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comparateur-electrique': {
+      id: '/comparateur-electrique'
+      path: '/comparateur-electrique'
+      fullPath: '/comparateur-electrique'
+      preLoaderRoute: typeof ComparateurElectriqueRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/concessionnaires': {
@@ -474,6 +494,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ComparateurElectriqueRoute: ComparateurElectriqueRoute,
   ConcessionnairesRoute: ConcessionnairesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   AnnoncesIdRoute: AnnoncesIdRoute,

@@ -11,8 +11,6 @@ import {
   parseNewCarSearch,
 } from "@/lib/catalog";
 import { VehicleSearchForm } from "@/components/vehicle-search-form";
-import { ElectricComparator } from "@/components/electric-comparator";
-import { electricComparisonQueryOptions } from "@/lib/electric-comparison";
 import { BRANDS } from "@/lib/listings";
 import { BRAND_LOGOS } from "@/lib/brand-logos";
 import { LayoutGrid } from "lucide-react";
@@ -25,14 +23,10 @@ export const Route = createFileRoute("/neuf/")({
   validateSearch: parseNewCarSearch,
   loaderDeps: ({ search }) => search,
   loader: async ({ context, deps }) => {
-    const reads: Promise<unknown>[] = [
+    await Promise.all([
       context.queryClient.ensureQueryData(newCarsQueryOptions(deps)),
       context.queryClient.ensureQueryData(electricNewCarBrandsQueryOptions),
-    ];
-    if (deps.carburant === "electrique") {
-      reads.push(context.queryClient.ensureQueryData(electricComparisonQueryOptions));
-    }
-    await Promise.all(reads);
+    ]);
   },
   head: () => ({
     meta: [
@@ -156,7 +150,6 @@ function NewCarsPage() {
           })
         }
       />
-      {search.carburant === "electrique" ? <ElectricComparator /> : null}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-bold">
           {data.count} modèle{data.count > 1 ? "s" : ""} au catalogue
