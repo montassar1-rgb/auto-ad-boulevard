@@ -464,6 +464,10 @@ export const listingFormSchema = z.object({
     .max(99_999_999, "Prix trop élevé"),
   city,
   phone,
+  phone_visible: z
+    .enum(["true", "false"])
+    .default("true")
+    .transform((value) => value === "true"),
   description: z.string().trim().max(3000, "Description trop longue (3000 caractères max)"),
 }).transform((value) => value.fuel === "electrique" ? value : {
   ...value, battery: null, recharge_ac: null, recharge_dc: null,

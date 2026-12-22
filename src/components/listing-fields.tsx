@@ -1,6 +1,7 @@
 import { BrandModelFields } from "@/components/brand-model-fields";
 import { useState } from "react";
 import { CitySelect } from "@/components/city-select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -243,10 +244,12 @@ export function VehicleFields({
 export function ContactFields({
   city,
   phone,
+  phoneVisible = true,
   freeCity = false,
 }: {
   city: string;
   phone: string;
+  phoneVisible?: boolean;
   /** Export sellers are abroad: their city is typed, not picked among Tunisian governorates. */
   freeCity?: boolean;
 }) {
@@ -263,10 +266,32 @@ export function ContactFields({
           )}
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="phone">Téléphone (visible sur l'annonce)</Label>
+          <Label htmlFor="phone">
+            {freeCity ? "Téléphone (visible sur l'annonce)" : "Téléphone"}
+          </Label>
           <Input id="phone" name="phone" type="tel" required maxLength={20} defaultValue={phone} />
         </div>
       </div>
+      {!freeCity ? (
+        <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/30 p-4">
+          <input type="hidden" name="phone_visible" value="false" />
+          <Checkbox
+            id="phone_visible"
+            name="phone_visible"
+            value="true"
+            defaultChecked={phoneVisible}
+            className="mt-0.5"
+          />
+          <div className="grid gap-1">
+            <Label htmlFor="phone_visible" className="cursor-pointer font-semibold">
+              Afficher le numéro de téléphone sur l’annonce
+            </Label>
+            <p className="text-sm text-muted-foreground">
+              Décochez cette case pour masquer votre numéro aux visiteurs.
+            </p>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

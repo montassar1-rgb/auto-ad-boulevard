@@ -50,6 +50,12 @@ describe("annonces", () => {
     expect(listingFormSchema.safeParse(valid).success).toBe(true);
   });
 
+  it("affiche le téléphone par défaut et permet de le masquer sur une annonce", () => {
+    expect(listingFormSchema.parse(valid).phone_visible).toBe(true);
+    expect(listingFormSchema.parse({ ...valid, phone_visible: "true" }).phone_visible).toBe(true);
+    expect(listingFormSchema.parse({ ...valid, phone_visible: "false" }).phone_visible).toBe(false);
+  });
+
   it("applique les valeurs par défaut sans accepter une année trop future", () => {
     expect(
       listingFormSchema.parse({
@@ -196,6 +202,7 @@ describe("annonces similaires", () => {
     seller_type: "particulier",
     seller_name: "Test",
     phone: "71000000",
+    phone_visible: true,
     city: "Tunis",
     title: "Peugeot 208",
     brand: "Peugeot",

@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Ajouter une case à cocher pour afficher ou masquer le téléphone sur chaque annonce d’occasion ; dépôt, modification et fiche publique vérifiés sur ordinateur et téléphone.
+
 - [x] Ajouter quatre cartes de démonstration à la page Export, avec photos illustratives et prix fictifs ; images, badges, absence de faux liens, masquage et affichage sans débordement vérifiés à 1280, 890 et 390 px ; exemples séparés des annonces réelles.
 
 - [x] Rubrique « Voiture Export » : comptes professionnels export (Europe, Chine, Golfe), annonces neuves ou d’occasion avec monnaie au choix (DT, euro, dollar), page publique filtrable et menu ; inscription, dépôt, validation, filtres et affichage vérifiés à 1440, 1280, 1024, 890 et 390 px avec un compte temporaire, données d’essai retirées.

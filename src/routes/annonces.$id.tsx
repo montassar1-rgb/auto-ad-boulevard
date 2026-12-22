@@ -10,6 +10,7 @@ import {
   Globe,
   MapPin,
   Phone,
+  PhoneOff,
   Settings2,
 } from "lucide-react";
 import { ListingProfessional } from "@/components/listing-professional";
@@ -208,7 +209,15 @@ function ListingPage() {
                     : "Vente entre particuliers"}
               </p>
               {garage ? <ListingProfessional userId={listing.user_id} /> : null}
-              {showPhone ? (
+              {!listing.phone_visible ? (
+                <div className="mt-4 rounded-xl border border-border bg-muted/30 p-4 text-center">
+                  <PhoneOff className="mx-auto size-5 text-muted-foreground" aria-hidden="true" />
+                  <p className="mt-2 text-sm font-semibold">Numéro masqué par le vendeur</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Le vendeur a choisi de ne pas afficher son téléphone sur cette annonce.
+                  </p>
+                </div>
+              ) : showPhone ? (
                 <Button asChild size="lg" className="mt-4 w-full">
                   <a href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}>
                     <Phone /> {listing.phone}

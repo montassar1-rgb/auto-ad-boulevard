@@ -85,6 +85,7 @@ export type Database = {
           model: string
           origin_country: string | null
           phone: string
+          phone_visible: boolean
           price: number
           recharge_ac: string | null
           recharge_dc: string | null
@@ -116,6 +117,7 @@ export type Database = {
           model: string
           origin_country?: string | null
           phone: string
+          phone_visible?: boolean
           price: number
           recharge_ac?: string | null
           recharge_dc?: string | null
@@ -146,6 +148,7 @@ export type Database = {
           model?: string
           origin_country?: string | null
           phone?: string
+          phone_visible?: boolean
           price?: number
           recharge_ac?: string | null
           recharge_dc?: string | null
