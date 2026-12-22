@@ -31,7 +31,20 @@ export function Advertisement({ placement, className = "", previewOnly = false }
 function PreviewBanner({ draft, className }: { draft: AdvertisementPreviewDraft; className: string }) {
   const element = useRef<HTMLElement>(null);
   const label = AD_PLACEMENTS.find((item) => item.id === draft.placement)?.label ?? "Publicité";
-  useEffect(() => { element.current?.scrollIntoView({ behavior: "instant", block: "center" }); }, [draft.placement]);
+  useEffect(() => {
+    const locate = () => {
+      element.current?.scrollIntoView({ behavior: "instant", block: "center" });
+      window.parent.postMessage({ kind: "sayara-ad-preview-located", placement: draft.placement }, window.location.origin);
+    };
+    const receive = (event: MessageEvent<unknown>) => {
+      if (event.origin !== window.location.origin || event.source !== window.parent) return;
+      const data = event.data as { kind?: string; placement?: string } | null;
+      if (data?.kind === "sayara-ad-preview-locate" && data.placement === draft.placement) locate();
+    };
+    locate();
+    window.addEventListener("message", receive);
+    return () => window.removeEventListener("message", receive);
+  }, [draft.placement]);
   return <aside ref={element} aria-label={`Aperçu publicitaire — ${label}`} className={`my-10 min-w-0 scroll-mt-8 rounded-xl border-2 border-dashed border-primary bg-accent p-3 ${className}`}>
     <p className="mb-3 text-center text-sm font-bold text-primary">Aperçu non enregistré · {label}</p>
     {draft.provider === "partner" && draft.image_url ? <img src={draft.image_url} alt={draft.alt_text || "Aperçu de votre bannière"} width={970} height={250} referrerPolicy="no-referrer" className="aspect-[970/250] w-full rounded-lg object-contain" /> :

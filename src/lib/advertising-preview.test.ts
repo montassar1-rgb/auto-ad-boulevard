@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { advertisementPreviewSchema, previewMessageMatches } from "./advertising-preview";
+import { advertisementPreviewSchema, advertisementPreviewUrl, previewMessageMatches } from "./advertising-preview";
 const draft = { kind: "sayara-ad-preview", placement: "home", provider: "partner", image_url: "", alt_text: "" };
 describe("aperçu publicitaire sans enregistrement", () => {
+  it("conserve le filtre électrique et remplace un ancien emplacement d’aperçu", () => {
+    expect(advertisementPreviewUrl("/neuf?carburant=electrique", "new_list")).toBe("/neuf?carburant=electrique&apercu-publicite=new_list");
+    expect(advertisementPreviewUrl("/neuf/bako-bee/wave?apercu-publicite=model", "version")).toBe("/neuf/bako-bee/wave?apercu-publicite=version");
+    expect(advertisementPreviewUrl("/", "home")).toBe("/?apercu-publicite=home");
+  });
   it("permet de voir la zone sans image, code ou activation", () => {
     expect(advertisementPreviewSchema.safeParse(draft).success).toBe(true);
     expect(previewMessageMatches(draft, "home")).toEqual(draft);
