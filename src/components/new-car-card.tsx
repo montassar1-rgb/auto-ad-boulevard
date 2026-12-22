@@ -4,7 +4,15 @@ import { BODY_TYPES, type NewCarSummary } from "@/lib/catalog";
 import { FUELS, GEARBOXES, formatPrice, optionLabel } from "@/lib/listings";
 import { NewCarCompareButton } from "@/components/new-car-compare-button";
 
-export function NewCarCard({ car, eager = false }: { car: NewCarSummary; eager?: boolean }) {
+export function NewCarCard({
+  car,
+  eager = false,
+  compact = false,
+}: {
+  car: NewCarSummary;
+  eager?: boolean;
+  compact?: boolean;
+}) {
   const name = `${car.brand} ${car.model}`;
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-card">
@@ -35,8 +43,8 @@ export function NewCarCard({ car, eager = false }: { car: NewCarSummary; eager?:
           <h3 className="text-base leading-snug font-semibold">{name}</h3>
           <p className="text-sm text-muted-foreground">
             {[
-              optionLabel(BODY_TYPES, car.body_type),
-              car.fuel ? optionLabel(FUELS, car.fuel) : "",
+              !compact ? optionLabel(BODY_TYPES, car.body_type) : "",
+              !compact && car.fuel ? optionLabel(FUELS, car.fuel) : "",
               car.gearbox ? optionLabel(GEARBOXES, car.gearbox) : "",
             ]
               .filter(Boolean)
@@ -50,9 +58,11 @@ export function NewCarCard({ car, eager = false }: { car: NewCarSummary; eager?:
           </p>
         </div>
       </Link>
-      <div className="px-4 pb-4">
-        <NewCarCompareButton fuel={car.fuel} />
-      </div>
+      {!compact ? (
+        <div className="px-4 pb-4">
+          <NewCarCompareButton fuel={car.fuel} />
+        </div>
+      ) : null}
     </article>
   );
 }

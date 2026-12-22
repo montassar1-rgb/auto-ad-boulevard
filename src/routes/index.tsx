@@ -131,7 +131,7 @@ function Index() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {newCars.map((car) => (
-              <NewCarCard key={car.id} car={car} />
+              <NewCarCard key={car.id} car={car} compact />
             ))}
           </div>
         </section>
