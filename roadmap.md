@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Retirer la section carte et gérer les bornes dans l’administration : ajout, réouverture, modification, suppression, conservation publique, pagination et protections administrateur vérifiés avec un compte et des bornes temporaires ; affichage mobile vérifié.
+
 - [x] Ajouter « Listes des Bornes » au menu électrique : 28 lieux sourcés, recherche par nom/région, liens d’emplacement et carte ouverte sur le site source (intégration interdite par la source) ; menu, filtres combinés, rechargement et affichage à 1280 et 390 px vérifiés.
 
 - [x] Messagerie privée : bouton sous le téléphone, accès « Mes messages », envoi et réponses en direct, conservation après rechargement, affichage mobile et refus des lectures/envois par des tiers vérifiés avec des comptes temporaires ; données d’essai retirées.

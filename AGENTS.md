@@ -45,3 +45,5 @@ use the editor.
 - Export sellers are a third account type (`export`) on `profiles` with a `country`; their listings live in `listings` and the `set_listing_seller` trigger copies the origin country from the profile and forces condition `occasion` and currency `TND` for every other seller. Local used-car queries exclude `seller_type = export`. Why: export cars have their own section and their origin, condition and currency must not be spoofed.
 
 - Internal messaging uses browser Cloud queries under participant-only RLS; conversation creation derives the seller from an active listing in a narrowly scoped RPC, and messages are immutable. Why: visitors must not spoof recipients or read another conversation.
+
+- Charging stations live in Lovable Cloud with public reads and admin-only RLS writes through the browser client. Why: the administrator edits the same data visitors see, without static copies.

@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { searchChargingStations } from "./charging-stations";
+import { chargingSearchWords, chargingStationSchema } from "./charging-stations";
 
-describe("recherche des bornes", () => {
-  it("filtre par région sans inclure les autres régions", () => {
-    const stations = searchChargingStations("", "Ben Arous");
-    expect(stations.map((station) => station.name)).toEqual([
-      "Station Shell A1 (El Mourouj)", "Showroom BYD (Bir El Kassaa)",
-    ]);
+describe("bornes modifiables", () => {
+  it("recherche sans distinguer les accents et combine les mots", () => {
+    expect(chargingSearchWords("Mövenpick Sfax")).toEqual(["movenpick", "sfax"]);
   });
-
-  it("combine région et mots recherchés sans distinguer les accents", () => {
-    expect(searchChargingStations("movenpick sfax", "Sfax").map((station) => station.name))
-      .toEqual(["Mövenpick Hotel (Sfax)"]);
-    expect(searchChargingStations("movenpick", "Ben Arous")).toEqual([]);
+  it("exige un nom, une région et un lien HTTPS pour une borne", () => {
+    const station = { name: "Borne Tunis", region: "Tunis", maps_url: "https://maps.app.goo.gl/exemple" };
+    expect(chargingStationSchema.safeParse(station).success).toBe(true);
+    expect(chargingStationSchema.safeParse({ ...station, source_url: "" }).success).toBe(true);
+    expect(chargingStationSchema.safeParse({ ...station, name: " " }).success).toBe(false);
+    expect(chargingStationSchema.safeParse({ ...station, region: "" }).success).toBe(false);
+    expect(chargingStationSchema.safeParse({ ...station, maps_url: "javascript:alert(1)" }).success).toBe(false);
+    expect(chargingStationSchema.safeParse({ ...station, source_url: "http://example.com" }).success).toBe(false);
   });
 });

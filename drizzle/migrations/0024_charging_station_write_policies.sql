@@ -1,0 +1,4 @@
+DROP POLICY "Admins manage charging stations" ON public.charging_stations;
+CREATE POLICY "Admins add charging stations" ON public.charging_stations FOR INSERT TO authenticated WITH CHECK ((select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY "Admins edit charging stations" ON public.charging_stations FOR UPDATE TO authenticated USING ((select public.has_role((select auth.uid()),'admin'))) WITH CHECK ((select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY "Admins delete charging stations" ON public.charging_stations FOR DELETE TO authenticated USING ((select public.has_role((select auth.uid()),'admin')));

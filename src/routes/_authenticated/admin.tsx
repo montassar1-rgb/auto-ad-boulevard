@@ -1,3 +1,4 @@
+import { ChargingStationsAdmin } from "@/components/admin-charging-stations";
 import { BrandModelFields } from "@/components/brand-model-fields";
 import { DEALERS } from "@/lib/dealers";
 import { useState } from "react";
@@ -42,13 +43,13 @@ import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos, uploadListingPhotos } from "@
 
 const TITLE = "Gestion du site — Sayara";
 
-const TABS = ["articles", "neuf", "annonces", "comptes"];
+const TABS = ["articles", "neuf", "annonces", "comptes", "bornes"];
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  validateSearch: (search: Record<string, unknown>): { onglet?: string } => {
+  validateSearch: (search: Record<string, unknown>): { onglet?: string; bornesPage?: number } => {
     const tab = search["onglet"];
     return typeof tab === "string" && TABS.includes(tab) && tab !== "articles"
-      ? { onglet: tab }
+      ? { onglet: tab, ...(Number(search["bornesPage"]) > 1 ? { bornesPage: Math.floor(Number(search["bornesPage"])) } : {}) }
       : {};
   },
   head: () => ({
@@ -56,12 +57,12 @@ export const Route = createFileRoute("/_authenticated/admin")({
       { title: TITLE },
       {
         name: "description",
-        content: "Gérez les articles, les voitures neuves, les annonces d’occasion et Export et les comptes.",
+        content: "Gérez les articles, les voitures neuves, les annonces d’occasion et Export les comptes et les bornes de recharge.",
       },
       { property: "og:title", content: TITLE },
       {
         property: "og:description",
-        content: "Gérez les articles, les voitures neuves, les annonces d’occasion et Export et les comptes.",
+        content: "Gérez les articles, les voitures neuves, les annonces d’occasion et Export les comptes et les bornes de recharge.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -109,7 +110,9 @@ function AdminPage() {
             <TabsTrigger value="neuf">Voitures neuves</TabsTrigger>
             <TabsTrigger value="annonces">Annonces occasion / Export</TabsTrigger>
             <TabsTrigger value="comptes">Comptes</TabsTrigger>
+            <TabsTrigger value="bornes">Bornes de recharge</TabsTrigger>
           </TabsList>
+          <TabsContent value="bornes" className="mt-6"><ChargingStationsAdmin /></TabsContent>
           <TabsContent value="annonces" className="mt-6">
             <ListingsAdmin />
           </TabsContent>

@@ -1,186 +1,45 @@
-// Liste fixe publiée par la source, consultée le 22 décembre 2026.
-export const CHARGING_SOURCE = "https://bornederecharge.tn/carte-des-bornes-de-recharge-tunisie/";
-export const CHARGING_CHECKED = "22 décembre 2026";
-export const CHARGING_STATIONS = [
-  {
-    "name": "MG MAXI (Marsa)",
-    "region": "Tunis",
-    "mapsUrl": "https://maps.app.goo.gl/smUQQspX3zJxvZ1CA",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Showroom MG (Charguia 1)",
-    "region": "Tunis",
-    "mapsUrl": "https://maps.app.goo.gl/TkrurKZWWB2BAdag9",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Station Agil (Route La Marsa)",
-    "region": "Tunis",
-    "mapsUrl": "https://maps.app.goo.gl/rF7HPDNdG3qHzFhHA",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Station Total (Route La Marsa)",
-    "region": "Tunis",
-    "mapsUrl": "https://maps.app.goo.gl/XqhaXxbLkmHhbbR19",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Mövenpick Hotel (Lac)",
-    "region": "Tunis",
-    "mapsUrl": "https://maps.app.goo.gl/7tmNveg8sUJtvVGS6",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Audi Ennakl (La Goulette)",
-    "region": "Tunis",
-    "mapsUrl": "https://maps.app.goo.gl/uoRU3ySAVMmMdSSt9",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Résidence Nawar (l'Aouina)",
-    "region": "Tunis",
-    "mapsUrl": "https://maps.app.goo.gl/BZDPCSH1ZAcvKdxXA",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Showroom Jaecoo (Charguia 1)",
-    "region": "Tunis",
-    "mapsUrl": "https://maps.app.goo.gl/Xe3XE81QTLQ3V2tr7",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Station Shell A1 (El Mourouj)",
-    "region": "Ben Arous",
-    "mapsUrl": "https://maps.app.goo.gl/jFVRyXp4Hvid8afb7",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Showroom BYD (Bir El Kassaa)",
-    "region": "Ben Arous",
-    "mapsUrl": "https://maps.app.goo.gl/r5JsuDwQhAiZ157C6",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Station Agil (Route Bizerte)",
-    "region": "Ariana",
-    "mapsUrl": "https://maps.app.goo.gl/S6b8r8dTorzmKvUB9",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Tunis City (Ariana)",
-    "region": "Ariana",
-    "mapsUrl": "https://maps.app.goo.gl/c6114XybvxKXckpS6",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "HôtelAfrica Jade (Korba)",
-    "region": "Nabeul",
-    "mapsUrl": "https://maps.app.goo.gl/cWiU197wueBLmVQR6",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Magic Life Manar (Mrezga)",
-    "region": "Nabeul",
-    "mapsUrl": "https://maps.app.goo.gl/PZdotbLTJs84gHv6A",
-    "locationNeedsConfirmation": true
-  },
-  {
-    "name": "Station Shell (Grombalia)",
-    "region": "Nabeul",
-    "mapsUrl": "https://maps.app.goo.gl/PZdotbLTJs84gHv6A",
-    "locationNeedsConfirmation": true
-  },
-  {
-    "name": "Station Total (Grombalia)",
-    "region": "Nabeul",
-    "mapsUrl": "https://maps.app.goo.gl/vgTkr4EGgK2cKChs9",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Station Shell (Sidi Khelifa)",
-    "region": "Sousse",
-    "mapsUrl": "https://maps.app.goo.gl/n1BAnauNUihKRfeJ8",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Mall of Sousse (Akouda)",
-    "region": "Sousse",
-    "mapsUrl": "https://maps.app.goo.gl/QtuRDnvRKdfJjKDA8",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Station Total (Sousse)",
-    "region": "Sousse",
-    "mapsUrl": "https://maps.app.goo.gl/XLxiNpAabBiNCjzeA",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Mövenpick Hotel (Sousse)",
-    "region": "Sousse",
-    "mapsUrl": "https://maps.app.goo.gl/Anz6qpGL5Nh7xJyA6",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Station Repos (Agareb)",
-    "region": "Sfax",
-    "mapsUrl": "https://maps.app.goo.gl/W1qCtZyHP7183WwL9",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "La Municipalité (Sfax)",
-    "region": "Sfax",
-    "mapsUrl": "https://maps.app.goo.gl/2WZF2dKDS7tXHHF68",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Mövenpick Hotel (Sfax)",
-    "region": "Sfax",
-    "mapsUrl": "https://maps.app.goo.gl/LTzJYS1UpybPfj6T8",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Route Nationale 1 (Sfax)",
-    "region": "Sfax",
-    "mapsUrl": "https://maps.app.goo.gl/zscYeEANqXwMDo23A",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Showroom KIA (Monastir)",
-    "region": "Autres",
-    "mapsUrl": "https://maps.app.goo.gl/kJnbdWQHNgtyjCDn8",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Hôtel La Cigale (Tabarka)",
-    "region": "Autres",
-    "mapsUrl": "https://maps.app.goo.gl/ZeboVyDc1Z8Vp7zd7",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Aire de Service ElJem (Mahdia)",
-    "region": "Autres",
-    "mapsUrl": "https://maps.app.goo.gl/qD9gNo2WZczbkQu68",
-    "locationNeedsConfirmation": false
-  },
-  {
-    "name": "Route Nationale 1 (Gabés)",
-    "region": "Autres",
-    "mapsUrl": "https://maps.app.goo.gl/EfKwaGYNEqpgfAER6",
-    "locationNeedsConfirmation": false
-  }
-] as const;
-export const CHARGING_REGIONS = [...new Set(CHARGING_STATIONS.map((station) => station.region))];
+import { queryOptions } from "@tanstack/react-query";
+import { z } from "zod";
+import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
 
-function normalize(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr").trim();
+export const CHARGING_REGIONS = ["Tunis", "Ben Arous", "Ariana", "Nabeul", "Sousse", "Sfax", "Autres"];
+export type ChargingStation = Database["public"]["Tables"]["charging_stations"]["Row"];
+const httpsUrl = z.string().trim().url("Indiquez un lien valide.").refine((url) => url.startsWith("https://"), "Le lien doit commencer par https://.");
+export const chargingStationSchema = z.object({
+  name: z.string().trim().min(1, "Indiquez le nom du lieu.").max(200),
+  region: z.string().trim().min(1, "Indiquez la région.").max(100),
+  address: z.string().trim().max(1000).default(""),
+  maps_url: httpsUrl,
+  note: z.string().trim().max(2000).default(""),
+  source_url: z.union([httpsUrl, z.literal("")]).default(""),
+});
+export function chargingSearchWords(query: string) {
+  return query.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr")
+    .replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean).slice(0, 10);
 }
-
-export function searchChargingStations(query = "", region = "") {
-  const words = normalize(query).split(/\s+/).filter(Boolean);
-  return CHARGING_STATIONS.filter((station) =>
-    (!region || station.region === region) &&
-    words.every((word) => normalize(`${station.name} ${station.region}`).includes(word)),
-  );
+export function chargingStationsQueryOptions(q = "", region = "", page = 1) {
+  return queryOptions({
+    queryKey: ["charging-stations", q, region, page],
+    queryFn: async () => {
+      let query = supabase.from("charging_stations")
+        .select("id,name,region,address,maps_url,note,source_url,created_at,search_text", { count: "exact" });
+      if (region) query = query.eq("region", region);
+      for (const word of chargingSearchWords(q)) query = query.like("search_text", `%${word}%`);
+      const size = 12;
+      const start = (Math.max(1, page) - 1) * size;
+      const rows: ChargingStation[] = [];
+      let total = 0;
+      while (rows.length < size) {
+        const { data, error, count } = await query.order("name").order("id").range(start + rows.length, start + size - 1);
+        if (error) throw new Error("La liste des bornes n’a pas pu être chargée.");
+        total = count ?? 0;
+        if (!data.length) break;
+        rows.push(...data);
+        if (start + rows.length >= total) break;
+      }
+      return { rows, total };
+    },
+    staleTime: 0,
+  });
 }

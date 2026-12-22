@@ -51,6 +51,43 @@ export type Database = {
         }
         Relationships: []
       }
+      charging_stations: {
+        Row: {
+          address: string
+          created_at: string
+          id: string
+          maps_url: string
+          name: string
+          note: string
+          region: string
+          search_text: string | null
+          source_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          created_at?: string
+          id?: string
+          maps_url: string
+          name: string
+          note?: string
+          region: string
+          search_text?: never
+          source_url?: string
+        }
+        Update: {
+          address?: string
+          created_at?: string
+          id?: string
+          maps_url?: string
+          name?: string
+          note?: string
+          region?: string
+          search_text?: never
+          source_url?: string
+        }
+        Relationships: []
+      }
       conversations: {
         Row: {
           buyer_id: string
