@@ -20,6 +20,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDeposerRouteImport } from './routes/_authenticated/deposer'
 import { Route as AuthenticatedMesAnnoncesRouteImport } from './routes/_authenticated/mes-annonces'
+import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
 import { Route as AuthenticatedMonCompteRouteImport } from './routes/_authenticated/mon-compte'
 import { Route as AnnoncesIndexRouteImport } from './routes/annonces.index'
 import { Route as AnnoncesIdRouteImport } from './routes/annonces.$id'
@@ -89,6 +90,11 @@ const AuthenticatedMesAnnoncesRoute =
     path: '/mes-annonces',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedMessagesRoute = AuthenticatedMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedMonCompteRoute = AuthenticatedMonCompteRouteImport.update({
   id: '/mon-compte',
   path: '/mon-compte',
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/messages': typeof AuthenticatedMessagesRoute
   '/mon-compte': typeof AuthenticatedMonCompteRoute
   '/annonces/$id': typeof AnnoncesIdRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/messages': typeof AuthenticatedMessagesRoute
   '/mon-compte': typeof AuthenticatedMonCompteRoute
   '/annonces/$id': typeof AnnoncesIdRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -221,6 +229,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/deposer': typeof AuthenticatedDeposerRoute
   '/_authenticated/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/_authenticated/messages': typeof AuthenticatedMessagesRoute
   '/_authenticated/mon-compte': typeof AuthenticatedMonCompteRoute
   '/annonces/$id': typeof AnnoncesIdRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -248,6 +257,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/deposer'
     | '/mes-annonces'
+    | '/messages'
     | '/mon-compte'
     | '/annonces/$id'
     | '/blog/$slug'
@@ -273,6 +283,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/deposer'
     | '/mes-annonces'
+    | '/messages'
     | '/mon-compte'
     | '/annonces/$id'
     | '/blog/$slug'
@@ -299,6 +310,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/deposer'
     | '/_authenticated/mes-annonces'
+    | '/_authenticated/messages'
     | '/_authenticated/mon-compte'
     | '/annonces/$id'
     | '/blog/$slug'
@@ -413,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMesAnnoncesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/messages': {
+      id: '/_authenticated/messages'
+      path: '/messages'
+      fullPath: '/messages'
+      preLoaderRoute: typeof AuthenticatedMessagesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/mon-compte': {
       id: '/_authenticated/mon-compte'
       path: '/mon-compte'
@@ -511,6 +530,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDeposerRoute: typeof AuthenticatedDeposerRoute
   AuthenticatedMesAnnoncesRoute: typeof AuthenticatedMesAnnoncesRoute
+  AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
   AuthenticatedMonCompteRoute: typeof AuthenticatedMonCompteRoute
   AuthenticatedMesAnnoncesIdRoute: typeof AuthenticatedMesAnnoncesIdRoute
   AuthenticatedAdminAnnoncesIdRoute: typeof AuthenticatedAdminAnnoncesIdRoute
@@ -521,6 +541,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDeposerRoute: AuthenticatedDeposerRoute,
   AuthenticatedMesAnnoncesRoute: AuthenticatedMesAnnoncesRoute,
+  AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
   AuthenticatedMonCompteRoute: AuthenticatedMonCompteRoute,
   AuthenticatedMesAnnoncesIdRoute: AuthenticatedMesAnnoncesIdRoute,
   AuthenticatedAdminAnnoncesIdRoute: AuthenticatedAdminAnnoncesIdRoute,

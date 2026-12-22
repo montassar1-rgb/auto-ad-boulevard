@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Messagerie privée : bouton sous le téléphone, accès « Mes messages », envoi et réponses en direct, conservation après rechargement, affichage mobile et refus des lectures/envois par des tiers vérifiés avec des comptes temporaires ; données d’essai retirées.
+
 - [x] Ajouter une case à cocher pour afficher ou masquer le téléphone sur chaque annonce d’occasion ; dépôt, modification et fiche publique vérifiés sur ordinateur et téléphone.
 
 - [x] Ajouter quatre cartes de démonstration à la page Export, avec photos illustratives et prix fictifs ; images, badges, absence de faux liens, masquage et affichage sans débordement vérifiés à 1280, 890 et 390 px ; exemples séparés des annonces réelles.

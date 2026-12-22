@@ -14,6 +14,7 @@ import {
   Settings2,
 } from "lucide-react";
 import { ListingProfessional } from "@/components/listing-professional";
+import { ContactSellerButton } from "@/components/contact-seller-button";
 import { ListingStatusBadge } from "@/components/listing-status-badge";
 import { SimilarListings } from "@/components/similar-listings";
 import { SellerBadge } from "@/components/seller-badge";
@@ -233,6 +234,7 @@ function ListingPage() {
                   <Phone /> Afficher le numéro
                 </Button>
               )}
+              <ContactSellerButton listingId={listing.id} sellerId={listing.user_id} status={listing.status} />
             </div>
           </div>
         </aside>
