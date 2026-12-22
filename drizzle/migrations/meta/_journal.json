@@ -190,6 +190,13 @@
       "when": 1797975217686,
       "tag": "0026_new_car_public_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1797975594045,
+      "tag": "0027_blog_posts_published_read_rule",
+      "breakpoints": true
     }
   ]
 }

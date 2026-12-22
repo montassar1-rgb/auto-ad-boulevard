@@ -7,7 +7,7 @@ import { BRANDS, FUELS, GEARBOXES, parseListingSearch } from "@/lib/listings";
 import { DEALERS } from "@/lib/dealers";
 
 export type NewCar = Tables<"new_cars">;
-export type BlogPost = Tables<"blog_posts">;
+export type BlogPost = Omit<Tables<"blog_posts">, "author_id">;
 export type NewCarSummary = Pick<
   NewCar,
   "id" | "slug" | "brand" | "model" | "body_type" | "fuel" | "gearbox" | "price_from" | "image_url"
@@ -458,7 +458,7 @@ export function blogPostQueryOptions(slug: string) {
       if (!SLUG.test(slug)) throw notFound();
       const { data, error } = await supabase
         .from("blog_posts")
-        .select("*")
+        .select("id,slug,title,excerpt,content,category,cover_url,published_at")
         .eq("slug", slug)
         .maybeSingle();
       if (error) throw new Error(error.message);
