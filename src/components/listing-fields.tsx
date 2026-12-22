@@ -13,6 +13,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import {
   BRANDS,
+  CONDITIONS,
+  CURRENCIES,
   FUELS,
   GEARBOXES,
   LISTING_DEFAULTS,
@@ -23,8 +25,16 @@ import {
 } from "@/lib/listings";
 
 /** The vehicle part of a listing form; `defaults` prefills it when an existing listing is edited. */
-export function VehicleFields({ defaults: d }: { defaults?: Listing }) {
+export function VehicleFields({
+  defaults: d,
+  exportSeller,
+}: {
+  defaults?: Listing;
+  exportSeller?: boolean;
+}) {
   const [fuel, setFuel] = useState(d?.fuel ?? LISTING_DEFAULTS.fuel);
+  // Only export professionals choose between a new and a used car.
+  const isExport = exportSeller ?? d?.seller_type === "export";
   return (
     <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
       <h2 className="text-lg font-bold">Le véhicule</h2>
@@ -46,6 +56,23 @@ export function VehicleFields({ defaults: d }: { defaults?: Listing }) {
           brands={BRANDS}
           {...(d ? { defaultBrand: d.brand, defaultModel: d.model } : {})}
         />
+        {isExport ? (
+          <div className="grid gap-1.5">
+            <Label htmlFor="condition">État du véhicule</Label>
+            <Select name="condition" defaultValue={d?.condition ?? "occasion"}>
+              <SelectTrigger id="condition" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {CONDITIONS.map((c) => (
+                  <SelectItem key={c.value} value={c.value}>
+                    {c.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        ) : null}
         <div className="grid gap-1.5">
           <Label htmlFor="year">Année</Label>
           <Input
@@ -165,19 +192,38 @@ export function VehicleFields({ defaults: d }: { defaults?: Listing }) {
         La couleur, la carrosserie, la cylindrée et la puissance fiscale sont facultatives.
         Renseignez-les pour faciliter la recherche.
       </p>
-      <div className="grid gap-1.5">
-        <Label htmlFor="price">Prix (DT)</Label>
-        <Input
-          id="price"
-          name="price"
-          type="number"
-          required
-          min={1}
-          step={1}
-          inputMode="numeric"
-          placeholder="42500"
-          defaultValue={d?.price ?? ""}
-        />
+      <div className={isExport ? "grid gap-4 sm:grid-cols-2" : "grid"}>
+        <div className="grid gap-1.5">
+          <Label htmlFor="price">{isExport ? "Prix" : "Prix (DT)"}</Label>
+          <Input
+            id="price"
+            name="price"
+            type="number"
+            required
+            min={1}
+            step={1}
+            inputMode="numeric"
+            placeholder="42500"
+            defaultValue={d?.price ?? ""}
+          />
+        </div>
+        {isExport ? (
+          <div className="grid gap-1.5">
+            <Label htmlFor="currency">Monnaie du prix</Label>
+            <Select name="currency" defaultValue={d?.currency ?? "TND"}>
+              <SelectTrigger id="currency" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {CURRENCIES.map((c) => (
+                  <SelectItem key={c.value} value={c.value}>
+                    {c.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        ) : null}
       </div>
       <div className="grid gap-1.5">
         <Label htmlFor="description">Description</Label>
@@ -194,14 +240,27 @@ export function VehicleFields({ defaults: d }: { defaults?: Listing }) {
   );
 }
 
-export function ContactFields({ city, phone }: { city: string; phone: string }) {
+export function ContactFields({
+  city,
+  phone,
+  freeCity = false,
+}: {
+  city: string;
+  phone: string;
+  /** Export sellers are abroad: their city is typed, not picked among Tunisian governorates. */
+  freeCity?: boolean;
+}) {
   return (
     <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
       <h2 className="text-lg font-bold">Contact</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1.5">
           <Label htmlFor="city">Ville</Label>
-          <CitySelect id="city" required defaultValue={city} />
+          {freeCity ? (
+            <Input id="city" name="city" required minLength={2} maxLength={60} defaultValue={city} />
+          ) : (
+            <CitySelect id="city" required defaultValue={city} />
+          )}
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="phone">Téléphone (visible sur l'annonce)</Label>

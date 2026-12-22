@@ -15,7 +15,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { isAdminQueryOptions } from "@/lib/catalog";
 import logoLight from "@/assets/brand/sayara-logo-on-light.png.asset.json";
 
-const navLink = "text-sm font-medium text-muted-foreground hover:text-primary";
+const navLink = "text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-primary";
 
 function NavLinks() {
   const matchRoute = useMatchRoute();
@@ -101,6 +101,9 @@ function NavLinks() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      <Link to="/export" search={{}} className={navLink} activeProps={{ className: "text-primary" }}>
+        Voiture Export
+      </Link>
       <Link to="/blog" className={navLink} activeProps={{ className: "text-primary" }}>
         Blog
       </Link>
@@ -123,7 +126,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 xl:max-w-7xl">
         <Link to="/" className="flex shrink-0 items-center" aria-label="Sayara, accueil">
           <img
             src={logoLight.url}
@@ -134,7 +137,7 @@ export function SiteHeader() {
             className="h-8 w-auto max-w-[32vw] object-contain object-left sm:h-10 sm:max-w-none"
           />
         </Link>
-        <nav className="ml-4 hidden items-center gap-3 lg:flex" aria-label="Rubriques">
+        <nav className="ml-4 hidden items-center gap-3 xl:flex" aria-label="Rubriques">
           <NavLinks />
         </nav>
         <div className="ml-auto flex items-center gap-2">
@@ -186,7 +189,7 @@ export function SiteHeader() {
         </div>
       </div>
       <nav
-        className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-border px-3 py-1.5 lg:hidden"
+        className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-border px-3 py-1.5 xl:hidden"
         aria-label="Rubriques"
       >
         <NavLinks />

@@ -139,7 +139,11 @@ function EditForm({ listing }: { listing: Listing }) {
         files={files}
         onFilesChange={setFiles}
       />
-      <ContactFields city={listing.city} phone={listing.phone} />
+      <ContactFields
+        city={listing.city}
+        phone={listing.phone}
+        freeCity={listing.seller_type === "export"}
+      />
 
       <Button type="submit" size="lg" variant="highlight" disabled={save.isPending}>
         {save.isPending ? "Enregistrement…" : "Enregistrer les modifications"}

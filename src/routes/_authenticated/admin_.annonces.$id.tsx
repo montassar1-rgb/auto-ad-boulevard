@@ -16,10 +16,12 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { isAdminQueryOptions } from "@/lib/catalog";
 import {
+  ACCOUNT_TYPES,
   LISTING_STATUSES,
   firstError,
   listingFormSchema,
   listingQueryOptions,
+  optionLabel,
   type Listing,
 } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
@@ -116,7 +118,7 @@ function EditForm({ listing }: { listing: Listing }) {
         <h2 className="text-lg font-bold">Validation</h2>
         <p className="text-sm text-muted-foreground">
           Vendeur : <span className="font-semibold text-foreground">{listing.seller_name}</span> (
-          {listing.seller_type === "garage" ? "professionnel" : "particulier"})
+          {optionLabel(ACCOUNT_TYPES, listing.seller_type).toLowerCase()})
         </p>
         <div className="grid gap-1.5">
           <Label htmlFor="status">État de l'annonce</Label>
@@ -160,7 +162,11 @@ function EditForm({ listing }: { listing: Listing }) {
         )}
       </section>
 
-      <ContactFields city={listing.city} phone={listing.phone} />
+      <ContactFields
+        city={listing.city}
+        phone={listing.phone}
+        freeCity={listing.seller_type === "export"}
+      />
 
       <Button type="submit" size="lg" disabled={save.isPending}>
         {save.isPending ? "Enregistrement…" : "Enregistrer l'annonce"}

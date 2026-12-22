@@ -142,7 +142,7 @@ function DetailsForm({ profile }: { profile: Profile }) {
       </div>
       <div className="grid gap-1.5">
         <Label htmlFor="display_name">
-          {profile.account_type === "garage" ? "Nom de l’entreprise" : "Nom et prénom"}
+          {profile.account_type === "particulier" ? "Nom et prénom" : "Nom de l’entreprise"}
         </Label>
         <Input
           id="display_name"
@@ -169,9 +169,25 @@ function DetailsForm({ profile }: { profile: Profile }) {
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="account-city">Ville</Label>
-          <CitySelect id="account-city" required defaultValue={profile.city} />
+          {profile.account_type === "export" ? (
+            <Input
+              id="account-city"
+              name="city"
+              required
+              minLength={2}
+              maxLength={60}
+              defaultValue={profile.city}
+            />
+          ) : (
+            <CitySelect id="account-city" required defaultValue={profile.city} />
+          )}
         </div>
       </div>
+      {profile.country ? (
+        <p className="text-sm text-muted-foreground">
+          Pays d’expédition : <span className="font-semibold text-foreground">{profile.country}</span>
+        </p>
+      ) : null}
       <p className="text-sm text-muted-foreground">
         Le téléphone et la ville sont proposés par défaut sur vos prochaines annonces ; ceux d'une
         annonce déjà déposée se modifient sur l'annonce.

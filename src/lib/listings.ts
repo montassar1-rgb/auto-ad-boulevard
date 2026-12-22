@@ -3,6 +3,7 @@ import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { EXPORT_COUNTRIES } from "@/lib/export-countries";
 import { BRANDS } from "@/lib/vehicle-models";
 
 export { BRANDS };
@@ -60,6 +61,17 @@ export const SELLER_TYPES: Option[] = [
   { value: "garage", label: "Professionnel" },
 ];
 
+// Export professionals sell from abroad and appear only in the « Voiture Export » section.
+export const ACCOUNT_TYPES: Option[] = [
+  ...SELLER_TYPES,
+  { value: "export", label: "Professionnel export" },
+];
+
+export const CONDITIONS: Option[] = [
+  { value: "occasion", label: "Occasion" },
+  { value: "neuf", label: "Neuf" },
+];
+
 export const LISTING_STATUSES: Option[] = [
   { value: "pending", label: "En attente de validation" },
   { value: "active", label: "En ligne" },
@@ -90,8 +102,17 @@ function group(n: number): string {
   return numberFormat.format(n).replace(/\s/g, " ");
 }
 
-export function formatPrice(price: number): string {
-  return `${group(price)} DT`;
+// Export professionals price in the currency of their choice; every other listing is in dinars.
+export const CURRENCIES: Option[] = [
+  { value: "TND", label: "Dinar tunisien (DT)" },
+  { value: "EUR", label: "Euro (€)" },
+  { value: "USD", label: "Dollar ($)" },
+];
+
+const CURRENCY_SIGNS: Record<string, string> = { TND: "DT", EUR: "€", USD: "$" };
+
+export function formatPrice(price: number, currency = "TND"): string {
+  return `${group(price)} ${CURRENCY_SIGNS[currency] ?? "DT"}`;
 }
 
 export function formatKm(km: number): string {
@@ -196,7 +217,11 @@ export function listingsQueryOptions(search: ListingSearch) {
     queryKey: ["listings", "list", search],
     queryFn: async (): Promise<{ items: Listing[]; count: number }> => {
       const page = search.page ?? 1;
-      let query = supabase.from("listings").select("*", { count: "exact" }).eq("status", "active");
+      let query = supabase
+        .from("listings")
+        .select("*", { count: "exact" })
+        .eq("status", "active")
+        .neq("seller_type", "export");
       if (search.marque) query = query.eq("brand", search.marque);
       if (search.vendeur) query = query.eq("seller_type", search.vendeur);
       if (search.carburant) query = query.eq("fuel", search.carburant);
@@ -250,6 +275,7 @@ export const latestListingsQueryOptions = queryOptions({
       .from("listings")
       .select("*")
       .eq("status", "active")
+      .neq("seller_type", "export")
       .order("created_at", { ascending: false })
       .order("id")
       .limit(8);
@@ -308,8 +334,13 @@ export function similarListingsQueryOptions(listing: Listing) {
   return queryOptions({
     queryKey: ["listings", "similar", listing],
     queryFn: async () => {
-      const base = () =>
-        supabase.from("listings").select("*").eq("status", "active").neq("id", listing.id);
+      // Export cars and local used cars are two separate sections: suggestions stay in the same one.
+      const base = () => {
+        const q = supabase.from("listings").select("*").eq("status", "active").neq("id", listing.id);
+        return listing.seller_type === "export"
+          ? q.eq("seller_type", "export")
+          : q.neq("seller_type", "export");
+      };
       const queries = [
         base()
           .eq("brand", listing.brand)
@@ -412,6 +443,15 @@ export const listingFormSchema = z.object({
     )
     .optional()
     .transform((v) => v || null),
+  // The database keeps « neuf » only for export professionals.
+  condition: z
+    .string()
+    .refine((v) => CONDITIONS.some((o) => o.value === v), "Choisissez l'état du véhicule")
+    .default("occasion"),
+  currency: z
+    .string()
+    .refine((v) => CURRENCIES.some((o) => o.value === v), "Choisissez la monnaie du prix")
+    .default("TND"),
   engine_cc: optionalPositive(20000),
   fiscal_hp: optionalPositive(200),
   battery: z.string().trim().optional().transform((v) => v || null),
@@ -429,14 +469,26 @@ export const listingFormSchema = z.object({
   ...value, battery: null, recharge_ac: null, recharge_dc: null,
 });
 
-export const profileFormSchema = z.object({
+export const profileFieldsSchema = z.object({
   account_type: z
     .string()
-    .refine((t) => SELLER_TYPES.some((o) => o.value === t), "Choisissez le type de compte"),
+    .refine((t) => ACCOUNT_TYPES.some((o) => o.value === t), "Choisissez le type de compte"),
   display_name: z.string().trim().min(2, "Indiquez un nom").max(80, "Nom trop long"),
   phone,
   city,
+  country: z.string().optional(),
 });
+
+// An export professional must say which country the cars ship from; other accounts have none.
+export const profileFormSchema = profileFieldsSchema
+  .refine((v) => v.account_type !== "export" || EXPORT_COUNTRIES.includes(v.country ?? ""), {
+    message: "Choisissez votre pays",
+    path: ["country"],
+  })
+  .transform((v) => ({
+    ...v,
+    country: v.account_type === "export" ? (v.country ?? null) : null,
+  }));
 
 export function firstError(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Vérifiez les informations saisies";

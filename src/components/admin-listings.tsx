@@ -15,7 +15,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
-import { LISTING_STATUSES, formatDate, formatPrice } from "@/lib/listings";
+import {
+  ACCOUNT_TYPES,
+  LISTING_STATUSES,
+  formatDate,
+  formatPrice,
+  optionLabel,
+} from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
 
 const PAGE_SIZE = 20;
@@ -31,7 +37,7 @@ export function ListingsAdmin() {
     queryFn: async () => {
       let query = supabase
         .from("listings")
-        .select("id,title,price,status,seller_name,seller_type,city,created_at", {
+        .select("id,title,price,currency,status,seller_name,seller_type,city,created_at", {
           count: "exact",
         });
       if (status !== "all") query = query.eq("status", status);
@@ -147,8 +153,8 @@ export function ListingsAdmin() {
                     {l.title}
                   </Link>
                   <p className="text-sm text-muted-foreground">
-                    {formatPrice(l.price)} · {l.seller_name} (
-                    {l.seller_type === "garage" ? "professionnel" : "particulier"}) · {l.city} ·{" "}
+                    {formatPrice(l.price, l.currency)} · {l.seller_name} (
+                    {optionLabel(ACCOUNT_TYPES, l.seller_type).toLowerCase()}) · {l.city} ·{" "}
                     {formatDate(l.created_at)}
                   </p>
                 </div>

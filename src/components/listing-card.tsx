@@ -28,14 +28,16 @@ export function ListingCard({ listing, eager = false }: { listing: Listing; eage
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="line-clamp-2 text-base leading-snug font-semibold">{listing.title}</h3>
-        <p className="font-display text-xl font-bold text-price">{formatPrice(listing.price)}</p>
+        <p className="font-display text-xl font-bold text-price">{formatPrice(listing.price, listing.currency)}</p>
         <p className="text-sm text-muted-foreground">
-          {listing.year} · {formatKm(listing.mileage)} · {optionLabel(FUELS, listing.fuel)}
+          {listing.year} · {listing.condition === "neuf" ? "Neuf" : formatKm(listing.mileage)} ·{" "}
+          {optionLabel(FUELS, listing.fuel)}
         </p>
         <p className="mt-auto flex min-w-0 items-center gap-1 pt-1 text-sm text-muted-foreground">
           <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate">
-            {listing.city} · {listing.seller_name}
+            {listing.city}
+            {listing.origin_country ? `, ${listing.origin_country}` : ""} · {listing.seller_name}
           </span>
         </p>
       </div>

@@ -1,7 +1,17 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft, Calendar, Car, Fuel, Gauge, MapPin, Phone, Settings2 } from "lucide-react";
+import {
+  ArrowLeft,
+  Calendar,
+  Car,
+  Fuel,
+  Gauge,
+  Globe,
+  MapPin,
+  Phone,
+  Settings2,
+} from "lucide-react";
 import { ListingProfessional } from "@/components/listing-professional";
 import { ListingStatusBadge } from "@/components/listing-status-badge";
 import { SimilarListings } from "@/components/similar-listings";
@@ -9,6 +19,7 @@ import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
+  CONDITIONS,
   FUELS,
   GEARBOXES,
   USED_BODY_TYPES,
@@ -28,7 +39,7 @@ export const Route = createFileRoute("/annonces/$id")({
         meta: [{ title: "Annonce — Sayara" }, { name: "robots", content: "noindex" }],
       };
     }
-    const title = `${loaderData.title} — ${formatPrice(loaderData.price)} | Sayara`;
+    const title = `${loaderData.title} — ${formatPrice(loaderData.price, loaderData.currency)} | Sayara`;
     const description = `${loaderData.brand} ${loaderData.model} ${loaderData.year}, ${formatKm(loaderData.mileage)}, à ${loaderData.city}. Vendu par ${loaderData.seller_name}.`;
     return {
       meta: [
@@ -67,8 +78,15 @@ function ListingPage() {
   const [showPhone, setShowPhone] = useState(false);
   const image = listing.images[current] ?? listing.images[0];
   const garage = listing.seller_type === "garage";
+  const exportSeller = listing.seller_type === "export";
 
   const specs = [
+    ...(exportSeller
+      ? [
+          { icon: Globe, label: "Pays d’origine", value: listing.origin_country ?? "Non renseigné" },
+          { icon: Car, label: "État", value: optionLabel(CONDITIONS, listing.condition) },
+        ]
+      : []),
     { icon: Car, label: "Marque", value: listing.brand },
     { icon: Car, label: "Modèle", value: listing.model },
     { icon: Car, label: "Couleur du véhicule", value: listing.color || "Non renseignée" },
@@ -101,10 +119,12 @@ function ListingPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
       <Link
-        to="/annonces"
+        to={exportSeller ? "/export" : "/annonces"}
+        search={{}}
         className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" /> Retour aux annonces
+        <ArrowLeft className="size-4" aria-hidden="true" />{" "}
+        {exportSeller ? "Retour aux voitures export" : "Retour aux annonces"}
       </Link>
 
       <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
@@ -169,10 +189,11 @@ function ListingPage() {
               {listing.brand} {listing.model}
             </p>
             <p className="mt-4 font-display text-4xl font-extrabold text-price">
-              {formatPrice(listing.price)}
+              {formatPrice(listing.price, listing.currency)}
             </p>
             <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
-              <MapPin className="size-4" aria-hidden="true" /> {listing.city} · publiée le{" "}
+              <MapPin className="size-4" aria-hidden="true" /> {listing.city}
+              {listing.origin_country ? `, ${listing.origin_country}` : ""} · publiée le{" "}
               {formatDate(listing.created_at)}
             </p>
 
@@ -180,7 +201,11 @@ function ListingPage() {
               <SellerBadge type={listing.seller_type} />
               <p className="mt-2 text-lg font-semibold">{listing.seller_name}</p>
               <p className="text-sm text-muted-foreground">
-                {garage ? "Vendeur professionnel" : "Vente entre particuliers"}
+                {exportSeller
+                  ? "Vendeur professionnel à l’étranger — véhicule à envoyer en Tunisie"
+                  : garage
+                    ? "Vendeur professionnel"
+                    : "Vente entre particuliers"}
               </p>
               {garage ? <ListingProfessional userId={listing.user_id} /> : null}
               {showPhone ? (

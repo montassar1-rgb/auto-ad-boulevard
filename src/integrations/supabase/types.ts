@@ -71,7 +71,9 @@ export type Database = {
           brand: string
           city: string
           color: string | null
+          condition: string
           created_at: string
+          currency: string
           description: string
           engine_cc: number | null
           fiscal_hp: number | null
@@ -81,6 +83,7 @@ export type Database = {
           images: string[]
           mileage: number
           model: string
+          origin_country: string | null
           phone: string
           price: number
           recharge_ac: string | null
@@ -99,7 +102,9 @@ export type Database = {
           brand: string
           city: string
           color?: string | null
+          condition?: string
           created_at?: string
+          currency?: string
           description?: string
           engine_cc?: number | null
           fiscal_hp?: number | null
@@ -109,6 +114,7 @@ export type Database = {
           images?: string[]
           mileage: number
           model: string
+          origin_country?: string | null
           phone: string
           price: number
           recharge_ac?: string | null
@@ -126,7 +132,9 @@ export type Database = {
           brand?: string
           city?: string
           color?: string | null
+          condition?: string
           created_at?: string
+          currency?: string
           description?: string
           engine_cc?: number | null
           fiscal_hp?: number | null
@@ -136,6 +144,7 @@ export type Database = {
           images?: string[]
           mileage?: number
           model?: string
+          origin_country?: string | null
           phone?: string
           price?: number
           recharge_ac?: string | null
@@ -279,6 +288,7 @@ export type Database = {
         Row: {
           account_type: string
           city: string
+          country: string | null
           created_at: string
           directory_visible: boolean
           display_name: string
@@ -291,6 +301,7 @@ export type Database = {
         Insert: {
           account_type: string
           city: string
+          country?: string | null
           created_at?: string
           directory_visible?: boolean
           display_name: string
@@ -302,6 +313,7 @@ export type Database = {
         Update: {
           account_type?: string
           city?: string
+          country?: string | null
           created_at?: string
           directory_visible?: boolean
           display_name?: string

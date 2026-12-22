@@ -127,6 +127,20 @@
       "when": 1797897467866,
       "tag": "0017_add_compact_body_type",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797901600967,
+      "tag": "0018_export_professionals_and_listings",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797901684850,
+      "tag": "0019_export_listing_currency",
+      "breakpoints": true
     }
   ]
 }

@@ -190,6 +190,9 @@ describe("annonces similaires", () => {
   const base: Listing = {
     id: "current",
     user_id: "seller",
+    condition: "occasion",
+    currency: "TND",
+    origin_country: null,
     seller_type: "particulier",
     seller_name: "Test",
     phone: "71000000",

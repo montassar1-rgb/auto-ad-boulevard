@@ -1,9 +1,10 @@
-import { User, Wrench } from "lucide-react";
+import { Globe, User, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function SellerBadge({ type, className }: { type: string; className?: string }) {
-  const garage = type === "garage";
-  const Icon = garage ? Wrench : User;
+  const exportSeller = type === "export";
+  const garage = type === "garage" || exportSeller;
+  const Icon = exportSeller ? Globe : garage ? Wrench : User;
   return (
     <span
       className={cn(
@@ -15,7 +16,7 @@ export function SellerBadge({ type, className }: { type: string; className?: str
       )}
     >
       <Icon className="size-3" aria-hidden="true" />
-      {garage ? "Professionnel" : "Particulier"}
+      {exportSeller ? "Export" : garage ? "Professionnel" : "Particulier"}
     </span>
   );
 }

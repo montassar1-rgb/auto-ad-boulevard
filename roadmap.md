@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Rubrique « Voiture Export » : comptes professionnels export (Europe, Chine, Golfe), annonces neuves ou d’occasion avec monnaie au choix (DT, euro, dollar), page publique filtrable et menu ; inscription, dépôt, validation, filtres et affichage vérifiés à 1440, 1280, 1024, 890 et 390 px avec un compte temporaire, données d’essai retirées.
+
 - [x] Ajouter un comparateur des voitures neuves thermiques sur une page dédiée et dans le sous-menu « Voitures Neuves » ; sélection, exclusion des électriques, tableau et résumé AI Gateway réel vérifiés à 1280 et 390 px.
 
 - [x] Déplacer le comparateur électrique vers une page séparée et l’ajouter au sous-menu « Voitures électriques » ; navigation, tableau et résumé AI Gateway réel vérifiés à 1280 et 390 px.

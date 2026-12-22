@@ -18,13 +18,13 @@ export const Route = createFileRoute("/_authenticated/deposer")({
       {
         name: "description",
         content:
-          "Publiez gratuitement votre annonce de voiture, en tant que particulier ou professionnel.",
+          "Publiez gratuitement votre annonce de voiture, en tant que particulier, professionnel ou professionnel export.",
       },
       { property: "og:title", content: "Déposer une annonce — Sayara" },
       {
         property: "og:description",
         content:
-          "Publiez gratuitement votre annonce de voiture, en tant que particulier ou professionnel.",
+          "Publiez gratuitement votre annonce de voiture, en tant que particulier, professionnel ou professionnel export.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -138,11 +138,15 @@ function ListingForm({ profile }: { profile: Profile }) {
         <span className="font-semibold text-foreground">{profile.display_name}</span>
       </p>
 
-      <VehicleFields />
+      <VehicleFields exportSeller={profile.account_type === "export"} />
 
       <ListingPhotoPicker files={files} onFilesChange={setFiles} />
 
-      <ContactFields city={profile.city} phone={profile.phone} />
+      <ContactFields
+        city={profile.city}
+        phone={profile.phone}
+        freeCity={profile.account_type === "export"}
+      />
 
       <Button type="submit" size="lg" variant="highlight" disabled={publish.isPending}>
         {publish.isPending ? "Envoi…" : "Envoyer l'annonce pour validation"}

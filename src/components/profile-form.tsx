@@ -1,11 +1,21 @@
 import { useState } from "react";
 import { CitySelect } from "@/components/city-select";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { User, Wrench } from "lucide-react";
+import { Globe, User, Wrench } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { EXPORT_REGIONS } from "@/lib/export-countries";
 import { supabase } from "@/integrations/supabase/client";
 import { firstError, profileFormSchema } from "@/lib/listings";
 
@@ -21,6 +31,12 @@ const TYPES = [
     label: "Professionnel",
     text: "Je suis un professionnel et je vends plusieurs véhicules.",
     icon: Wrench,
+  },
+  {
+    value: "export",
+    label: "Professionnel export",
+    text: "Je suis un professionnel en Europe, en Chine ou dans un pays du Golfe et j’envoie des voitures en Tunisie.",
+    icon: Globe,
   },
 ];
 
@@ -52,7 +68,7 @@ export function ProfileForm({ userId }: { userId: string }) {
     >
       <fieldset>
         <legend className="mb-2 text-sm font-medium">Vous êtes…</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TYPES.map((t) => (
             <label
               key={t.value}
@@ -77,14 +93,16 @@ export function ProfileForm({ userId }: { userId: string }) {
       </fieldset>
       <div className="grid gap-1.5">
         <Label htmlFor="display_name">
-          {type === "garage" ? "Nom de l’entreprise" : "Votre nom (affiché sur vos annonces)"}
+          {type === "particulier" ? "Votre nom (affiché sur vos annonces)" : "Nom de l’entreprise"}
         </Label>
         <Input
           id="display_name"
           name="display_name"
           required
           maxLength={80}
-          placeholder={type === "garage" ? "Professionnel du Centre" : "Sami B."}
+          placeholder={
+            type === "export" ? "Euro Cars Export" : type === "garage" ? "Professionnel du Centre" : "Sami B."
+          }
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -96,19 +114,51 @@ export function ProfileForm({ userId }: { userId: string }) {
             type="tel"
             required
             maxLength={20}
-            placeholder="+216 20 000 000"
+            placeholder={type === "export" ? "+49 30 000 000" : "+216 20 000 000"}
           />
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="profile-city">Ville</Label>
-          <CitySelect id="profile-city" required />
+          {type === "export" ? (
+            <Input id="profile-city" name="city" required minLength={2} maxLength={60} />
+          ) : (
+            <CitySelect id="profile-city" required />
+          )}
         </div>
+        {type === "export" ? (
+        <div className="grid gap-1.5">
+          <Label htmlFor="profile-country">Pays</Label>
+          <Select name="country" required>
+            <SelectTrigger id="profile-country" className="w-full">
+              <SelectValue placeholder="Choisir un pays" />
+            </SelectTrigger>
+            <SelectContent>
+              {EXPORT_REGIONS.map((region) => (
+                <SelectGroup key={region.value}>
+                  <SelectLabel>{region.label}</SelectLabel>
+                  {region.countries.map((c) => (
+                    <SelectItem key={c} value={c}>
+                      {c}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        ) : null}
       </div>
       {type === "garage" ? (
         <p className="text-sm text-muted-foreground">
           Votre entreprise apparaîtra dans l’annuaire public des professionnels avec son nom, sa
           ville et son téléphone. Vous pourrez ajouter son logo et son adresse complète dans « Mon
           compte ».
+        </p>
+      ) : null}
+      {type === "export" ? (
+        <p className="text-sm text-muted-foreground">
+          Vos voitures, neuves ou d’occasion, apparaîtront dans la rubrique « Voiture Export » après
+          validation par l’administrateur. Le pays choisi est affiché sur chacune de vos annonces.
         </p>
       ) : null}
       <Button type="submit" size="lg" disabled={save.isPending}>

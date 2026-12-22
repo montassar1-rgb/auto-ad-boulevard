@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 const { calls, chain } = vi.hoisted(() => {
   const calls: unknown[][] = [];
   const chain: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "gte", "lte", "ilike", "order", "or"]) {
+  for (const method of ["select", "eq", "neq", "gte", "lte", "ilike", "order", "or"]) {
     chain[method] = (...args: unknown[]) => {
       calls.push([method, ...args]);
       return chain;
@@ -56,6 +56,8 @@ describe("filtres envoyés au catalogue d’occasion", () => {
     await fn({} as Parameters<typeof fn>[0]);
     for (const filter of [
       ["eq", "status", "active"],
+      // Export cars have their own section.
+      ["neq", "seller_type", "export"],
       ["eq", "brand", "Peugeot"],
       ["ilike", "model", "208"],
       ["eq", "color", "Bleu"],

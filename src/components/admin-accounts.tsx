@@ -34,7 +34,14 @@ import {
 } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
-import { SELLER_TYPES, firstError, formatDate, profileFormSchema } from "@/lib/listings";
+import { accountDetailsSchema } from "@/lib/account";
+import {
+  ACCOUNT_TYPES,
+  SELLER_TYPES,
+  firstError,
+  formatDate,
+  profileFormSchema,
+} from "@/lib/listings";
 
 type Account = Database["public"]["Functions"]["admin_list_accounts"]["Returns"][number];
 
@@ -64,8 +71,11 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
   }
 
   const save = useMutation({
-    mutationFn: async (input: { id: string; form: FormData }) => {
-      const parsed = profileFormSchema.safeParse(Object.fromEntries(input.form));
+    mutationFn: async (input: { id: string; form: FormData; exportAccount: boolean }) => {
+      // An export account keeps its type and country: only its contact details are edited here.
+      const parsed = (input.exportAccount ? accountDetailsSchema : profileFormSchema).safeParse(
+        Object.fromEntries(input.form),
+      );
       if (!parsed.success) throw new Error(firstError(parsed.error));
       const { data, error } = await supabase
         .from("profiles")
@@ -123,7 +133,7 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Tous les comptes</SelectItem>
-              {SELLER_TYPES.map((o) => (
+              {ACCOUNT_TYPES.map((o) => (
                 <SelectItem key={o.value} value={o.value}>
                   {o.label}
                 </SelectItem>
@@ -241,24 +251,34 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
               className="grid gap-4"
               onSubmit={(e) => {
                 e.preventDefault();
-                save.mutate({ id: editing.id, form: new FormData(e.currentTarget) });
+                save.mutate({
+                  id: editing.id,
+                  form: new FormData(e.currentTarget),
+                  exportAccount: editing.account_type === "export",
+                });
               }}
             >
-              <div className="grid gap-1.5">
-                <Label htmlFor="account-type">Type de compte</Label>
-                <Select name="account_type" defaultValue={editing.account_type}>
-                  <SelectTrigger id="account-type" className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {SELLER_TYPES.map((o) => (
-                      <SelectItem key={o.value} value={o.value}>
-                        {o.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+              {editing.account_type === "export" ? (
+                <p className="text-sm text-muted-foreground">
+                  Type de compte : <span className="font-semibold text-foreground">Professionnel export</span>
+                </p>
+              ) : (
+                <div className="grid gap-1.5">
+                  <Label htmlFor="account-type">Type de compte</Label>
+                  <Select name="account_type" defaultValue={editing.account_type}>
+                    <SelectTrigger id="account-type" className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {SELLER_TYPES.map((o) => (
+                        <SelectItem key={o.value} value={o.value}>
+                          {o.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
               <div className="grid gap-1.5">
                 <Label htmlFor="account-name">Nom affiché</Label>
                 <Input
@@ -282,7 +302,18 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="account-city">Ville</Label>
-                <CitySelect id="account-city" required defaultValue={editing.city} />
+                {editing.account_type === "export" ? (
+                  <Input
+                    id="account-city"
+                    name="city"
+                    required
+                    minLength={2}
+                    maxLength={60}
+                    defaultValue={editing.city}
+                  />
+                ) : (
+                  <CitySelect id="account-city" required defaultValue={editing.city} />
+                )}
               </div>
               <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setEditing(null)}>

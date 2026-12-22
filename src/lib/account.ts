@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { profileFormSchema } from "./listings";
+import { profileFieldsSchema } from "./listings";
 
 /** What a seller may change about themselves; the account type stays as chosen at sign-up. */
-export const accountDetailsSchema = profileFormSchema.omit({ account_type: true });
+export const accountDetailsSchema = profileFieldsSchema.omit({ account_type: true, country: true });
 
 export const emailChangeSchema = z.object({
   email: z.string().trim().toLowerCase().max(255, "Adresse e-mail trop longue").email({

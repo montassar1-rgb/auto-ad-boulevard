@@ -161,7 +161,7 @@ function MyListingsPage() {
                     {l.title}
                   </Link>
                   <p className="text-sm text-muted-foreground">
-                    {formatPrice(l.price)} · déposée le {formatDate(l.created_at)}
+                    {formatPrice(l.price, l.currency)} · déposée le {formatDate(l.created_at)}
                   </p>
                   {l.status === "pending" ? (
                     <p className="text-sm text-muted-foreground">
