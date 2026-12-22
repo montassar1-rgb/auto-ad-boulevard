@@ -110,7 +110,11 @@ function ListingsPage() {
         })}
       </div>
 
-      <VehicleSearchForm search={search} onSearch={(values) => go(parseListingSearch(values))} />
+      <VehicleSearchForm
+        primaryFilter="ville"
+        search={search}
+        onSearch={(values) => go(parseListingSearch(values))}
+      />
 
       {hasFilters ? (
         <Link
