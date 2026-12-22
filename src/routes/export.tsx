@@ -18,9 +18,9 @@ import { EXPORT_COUNTRIES, EXPORT_REGIONS, countriesOfRegion } from "@/lib/expor
 import { exportListingsQueryOptions, parseExportSearch, type ExportSearch } from "@/lib/export";
 import { BRANDS, CONDITIONS, CURRENCIES, FUELS, PAGE_SIZE } from "@/lib/listings";
 
-const TITLE = "Voiture Export — voitures d’Europe, de Chine et du Golfe | Sayara";
+const TITLE = "Voiture Export — Europe, Chine, Corée du Sud et Golfe | Sayara";
 const DESCRIPTION =
-  "Voitures neuves et d’occasion proposées par des vendeurs professionnels en Europe, en Chine et dans les pays du Golfe, à envoyer en Tunisie.";
+  "Voitures neuves et d’occasion proposées par des vendeurs professionnels en Europe, en Chine, en Corée du Sud et dans les pays du Golfe, à envoyer en Tunisie.";
 
 export const Route = createFileRoute("/export")({
   validateSearch: parseExportSearch,
@@ -92,7 +92,7 @@ function ExportPage() {
       <div className="grid gap-6 rounded-2xl border border-border bg-card p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-sm font-semibold text-primary">
-            <Globe className="size-4 shrink-0" aria-hidden="true" /> Europe · Chine · Pays du Golfe
+            <Globe className="size-4 shrink-0" aria-hidden="true" /> Europe · Chine · Corée du Sud · Pays du Golfe
           </p>
           <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Voiture Export</h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">

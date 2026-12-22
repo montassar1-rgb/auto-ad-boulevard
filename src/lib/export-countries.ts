@@ -32,6 +32,7 @@ export const EXPORT_REGIONS = [
     ],
   },
   { value: "chine", label: "Chine", countries: ["Chine"] },
+  { value: "coree", label: "Corée du Sud", countries: ["Corée du Sud"] },
   {
     value: "golfe",
     label: "Pays du Golfe",

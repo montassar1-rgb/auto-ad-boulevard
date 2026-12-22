@@ -141,6 +141,13 @@
       "when": 1797901684850,
       "tag": "0019_export_listing_currency",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797902310903,
+      "tag": "0020_add_south_korea_export_country",
+      "breakpoints": true
     }
   ]
 }

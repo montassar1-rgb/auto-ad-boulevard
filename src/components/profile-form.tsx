@@ -35,7 +35,7 @@ const TYPES = [
   {
     value: "export",
     label: "Professionnel export",
-    text: "Je suis un professionnel en Europe, en Chine ou dans un pays du Golfe et j’envoie des voitures en Tunisie.",
+    text: "Je suis un professionnel en Europe, en Chine, en Corée du Sud ou dans un pays du Golfe et j’envoie des voitures en Tunisie.",
     icon: Globe,
   },
 ];

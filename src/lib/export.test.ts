@@ -33,6 +33,18 @@ describe("voiture export", () => {
     expect(profileFormSchema.parse({ ...type, country: "Allemagne" }).country).toBe("Allemagne");
   });
 
+  it("autorise la Corée du Sud pour les professionnels export et la recherche", () => {
+    expect(EXPORT_COUNTRIES).toContain("Corée du Sud");
+    expect(countriesOfRegion("coree")).toEqual(["Corée du Sud"]);
+    expect(profileFormSchema.parse({ ...profile, account_type: "export", country: "Corée du Sud" }).country).toBe("Corée du Sud");
+    expect(parseExportSearch({ region: "coree", pays: "Corée du Sud" })).toEqual({
+      region: "coree",
+      pays: "Corée du Sud",
+    });
+    expect(parseExportSearch({ pays: "Corée du Sud" })).toEqual({ pays: "Corée du Sud" });
+    expect(parseExportSearch({ region: "europe", pays: "Corée du Sud" })).toEqual({ region: "europe" });
+  });
+
   it("n’enregistre aucun pays pour un particulier ou un professionnel tunisien", () => {
     const parsed = profileFormSchema.parse({
       ...profile,
