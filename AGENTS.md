@@ -28,7 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-
 ## Project rules
 
 - Listings, profiles and photos are read and written from the browser Supabase client under RLS; no server functions. Why: every rule is enforced in the database, so one path stays simple.
@@ -41,4 +40,4 @@ use the editor.
 - Account suspension lives in `suspended_accounts` (admin-only writes), never on `profiles`; admin account listing goes through the `admin_list_accounts` RPC. Why: users can edit their own profile row, and e-mails live outside the public tables.
 - The professionals directory uses a narrowly scoped public RPC over profiles; private profiles stay owner/admin-only and suspended professionals are excluded. Why: public business contact details must not expose private seller accounts.
 
-- New-car URL imports use an authenticated admin-only server function, allow only automobile.tn version URLs with no redirects, and return a draft without writing data or importing photos. Why: external reading needs a server boundary while publication remains an explicit RLS-protected browser write.
+- New-car versions are entered manually in the admin; no automobile.tn URL import or related server function. Why: the site owner removed external imports.

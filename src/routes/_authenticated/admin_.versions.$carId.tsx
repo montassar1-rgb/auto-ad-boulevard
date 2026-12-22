@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
@@ -23,8 +22,6 @@ import {
 } from "@/lib/catalog";
 import { formatPrice } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
-import { importAutomobileVersion } from "@/lib/version-import.functions";
-import type { ImportedVersion } from "@/lib/version-import";
 
 const TITLE = "Versions d'une voiture neuve — Sayara";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -96,7 +93,6 @@ type Draft = {
   key: number;
   source: CarVersionRow | null;
   editId: string | null;
-  imported?: ImportedVersion;
 };
 
 function VersionsEditor({
@@ -117,10 +113,6 @@ function VersionsEditor({
   const [draft, setDraft] = useState<Draft>({ key: 0, source: null, editId: null });
   const [energy, setEnergy] = useState("");
   const [albumId, setAlbumId] = useState<string | null>(null);
-  const [importUrl, setImportUrl] = useState("");
-  const [importText, setImportText] = useState("");
-  const [importError, setImportError] = useState("");
-  const runImport = useServerFn(importAutomobileVersion);
   const versions = useQuery(carVersionsQueryOptions(car.id));
   const albumVersion = versions.data?.find((v) => v.id === albumId);
   const carName = `${car.brand} ${car.model}`;
@@ -130,26 +122,6 @@ function VersionsEditor({
     setDraft((d) => ({ key: d.key + 1, source, editId }));
     if (source) formRef.current?.scrollIntoView({ block: "start" });
   }
-
-  const importer = useMutation({
-    mutationFn: () =>
-      runImport({ data: { url: importUrl, text: importText, brand: car.brand, model: car.model } }),
-    onSuccess: (result) => {
-      if (!result.version) {
-        setImportError(result.error ?? "L’import a échoué.");
-        return;
-      }
-      const imported = result.version;
-      setImportError("");
-      setEnergy(imported.specs["energie"] ?? "");
-      setDraft((d) => ({ key: d.key + 1, source: null, editId: null, imported }));
-      toast.success("Fiche préremplie : vérifiez-la avant d’ajouter la version.");
-    },
-    onError: () =>
-      setImportError(
-        "L’import n’a pas abouti. Vérifiez le lien et utilisez le texte collé en secours.",
-      ),
-  });
 
   const save = useMutation({
     mutationFn: async (form: FormData) => {
@@ -167,16 +139,7 @@ function VersionsEditor({
       } else {
         const { error } = await supabase
           .from("new_car_versions")
-          .insert({
-            ...version,
-            car_id: car.id,
-            ...(draft.imported
-              ? {
-                  source_url: draft.imported.sourceUrl,
-                  source_checked_at: draft.imported.checkedAt,
-                }
-              : {}),
-          });
+          .insert({ ...version, car_id: car.id });
         if (error) throw new Error(error.code === "23505" ? duplicate : failed);
       }
     },
@@ -210,8 +173,8 @@ function VersionsEditor({
     onError: (e) => toast.error(e.message),
   });
 
-  const specs = draft.imported?.specs ?? readSpecs(draft.source?.specs);
-  const equipment = draft.imported?.equipment ?? readEquipment(draft.source?.equipment);
+  const specs = readSpecs(draft.source?.specs);
+  const equipment = readEquipment(draft.source?.equipment);
   const editing = draft.editId !== null;
 
   return (
@@ -232,67 +195,6 @@ function VersionsEditor({
       </div>
 
       <CarGalleryEditor car={car} />
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          setImportError("");
-          importer.mutate();
-        }}
-        className="grid min-w-0 gap-4 rounded-2xl border border-border bg-card p-5"
-        aria-label="Importer depuis automobile.tn"
-      >
-        <div>
-          <h2 className="text-xl font-bold">Importer depuis automobile.tn</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Collez le lien d’une version de {carName}. L’import préremplit une nouvelle version sans
-            publier ni modifier vos fiches existantes. Les albums photo restent indépendants.
-          </p>
-        </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor="import-version-url">Lien de la version automobile.tn</Label>
-          <Input
-            id="import-version-url"
-            type="url"
-            required
-            value={importUrl}
-            onChange={(e) => setImportUrl(e.target.value)}
-            placeholder="https://www.automobile.tn/fr/neuf/.../.../..."
-            disabled={importer.isPending || save.isPending}
-          />
-        </div>
-        <details>
-          <summary className="cursor-pointer text-sm font-semibold">
-            Secours : coller le texte de la fiche
-          </summary>
-          <div className="mt-3 grid gap-1.5">
-            <Label htmlFor="import-version-text">Texte copié depuis automobile.tn</Label>
-            <Textarea
-              id="import-version-text"
-              rows={8}
-              value={importText}
-              onChange={(e) => setImportText(e.target.value)}
-              disabled={importer.isPending || save.isPending}
-            />
-            <p className="text-xs text-muted-foreground">
-              Copiez le nom, le prix et les tableaux de la fiche. Si du texte est fourni, le lien
-              n’est pas consulté.
-            </p>
-          </div>
-        </details>
-        {importError ? (
-          <p role="alert" className="text-sm text-destructive">
-            {importError}
-          </p>
-        ) : null}
-        <Button
-          type="submit"
-          className="justify-self-start"
-          disabled={importer.isPending || save.isPending}
-        >
-          {importer.isPending ? "Lecture de la fiche…" : "Préremplir la nouvelle version"}
-        </Button>
-      </form>
 
       <section>
         <h2 className="text-xl font-bold">Versions en ligne</h2>
@@ -378,22 +280,6 @@ function VersionsEditor({
             Seuls le nom et le prix sont obligatoires. Les lignes laissées vides n'apparaissent pas
             sur la fiche.
           </p>
-          {draft.imported ? (
-            <div role="status" className="mt-3 grid gap-1 rounded-lg bg-muted p-3 text-sm">
-              <p className="font-semibold">Import automobile.tn — à vérifier</p>
-              {draft.imported.warnings.map((warning) => (
-                <p key={warning}>{warning}</p>
-              ))}
-              <a
-                href={draft.imported.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="break-all font-medium text-primary underline"
-              >
-                Consulter la fiche source
-              </a>
-            </div>
-          ) : null}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -404,7 +290,7 @@ function VersionsEditor({
               name="name"
               required
               placeholder="1.6 T-GDI GT Line"
-              defaultValue={draft.imported?.name ?? (editing ? (draft.source?.name ?? "") : "")}
+              defaultValue={editing ? (draft.source?.name ?? "") : ""}
             />
           </div>
           <div className="grid gap-1.5">
@@ -417,7 +303,7 @@ function VersionsEditor({
               min={1}
               step={1}
               inputMode="numeric"
-              defaultValue={draft.imported?.price ?? draft.source?.price ?? ""}
+              defaultValue={draft.source?.price ?? ""}
             />
           </div>
         </div>
@@ -467,10 +353,10 @@ function VersionsEditor({
         ))}
 
         <div className="flex flex-wrap gap-2">
-          <Button type="submit" disabled={save.isPending || importer.isPending}>
+          <Button type="submit" disabled={save.isPending}>
             {save.isPending ? "Enregistrement…" : editing ? "Enregistrer" : "Ajouter la version"}
           </Button>
-          {draft.source || draft.imported ? (
+          {draft.source ? (
             <Button type="button" variant="outline" onClick={() => open(null, null)}>
               Annuler
             </Button>
