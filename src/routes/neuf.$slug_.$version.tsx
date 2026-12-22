@@ -80,7 +80,7 @@ function VersionPage() {
   const others = versions.filter((v) => v.id !== version.id);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6">
+    <div className="mx-auto max-w-7xl px-4 py-6">
       <Link
         to="/neuf/$slug"
         params={{ slug: car.slug }}
@@ -89,7 +89,7 @@ function VersionPage() {
         <ArrowLeft className="size-4" aria-hidden="true" /> {carName}
       </Link>
 
-      <header className="mt-4 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_20rem]">
+      <header className="mt-4 grid items-center gap-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
         <div className="min-w-0">
           <span className="inline-flex rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground">
             Fiche technique
