@@ -43,7 +43,7 @@ import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos, uploadListingPhotos } from "@
 
 const TITLE = "Gestion du site — Sayara";
 
-const TABS = ["articles", "neuf", "annonces", "comptes", "bornes"];
+const TABS = ["articles", "neuf", "electrique", "annonces", "comptes", "bornes"];
 
 export const Route = createFileRoute("/_authenticated/admin")({
   validateSearch: (search: Record<string, unknown>): { onglet?: string; bornesPage?: number } => {
@@ -107,7 +107,8 @@ function AdminPage() {
         >
           <TabsList className="h-auto flex-wrap justify-start">
             <TabsTrigger value="articles">Articles du blog</TabsTrigger>
-            <TabsTrigger value="neuf">Voitures neuves</TabsTrigger>
+            <TabsTrigger value="neuf">Voitures neuves thermiques</TabsTrigger>
+            <TabsTrigger value="electrique">Voitures neuves électriques</TabsTrigger>
             <TabsTrigger value="annonces">Annonces occasion / Export</TabsTrigger>
             <TabsTrigger value="comptes">Comptes</TabsTrigger>
             <TabsTrigger value="bornes">Bornes de recharge</TabsTrigger>
@@ -123,7 +124,10 @@ function AdminPage() {
             <PostsAdmin userId={user.id} />
           </TabsContent>
           <TabsContent value="neuf" className="mt-6">
-            <CarsAdmin userId={user.id} />
+            <CarsAdmin userId={user.id} electricOnly={false} />
+          </TabsContent>
+          <TabsContent value="electrique" className="mt-6">
+            <CarsAdmin userId={user.id} electricOnly />
           </TabsContent>
         </Tabs>
       )}
@@ -294,21 +298,23 @@ function PostsAdmin({ userId }: { userId: string }) {
   );
 }
 
-function CarsAdmin({ userId }: { userId: string }) {
+function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boolean }) {
   const queryClient = useQueryClient();
   const [formKey, setFormKey] = useState(0);
-  const key = ["admin", "new-cars"];
+  const key = ["admin", "new-cars", electricOnly ? "electrique" : "thermique"];
 
   const cars = useQuery({
     queryKey: key,
     queryFn: async () => {
-      const { data, error } = await supabase
+      let query = supabase
         .from("new_cars")
         .select("id,slug,brand,model,price_from,dealer_name")
         .order("brand")
         .order("model")
         .order("id")
         .limit(500);
+      query = electricOnly ? query.eq("fuel", "electrique") : query.neq("fuel", "electrique");
+      const { data, error } = await query;
       if (error) throw new Error(error.message);
       return data;
     },
@@ -395,7 +401,9 @@ function CarsAdmin({ userId }: { userId: string }) {
         }}
         className="grid gap-4 rounded-2xl border border-border bg-card p-5"
       >
-        <h2 className="text-xl font-bold">Nouvelle voiture neuve</h2>
+        <h2 className="text-xl font-bold">
+          {electricOnly ? "Nouvelle voiture neuve électrique" : "Nouvelle voiture neuve thermique"}
+        </h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <BrandModelFields idPrefix="car-" brands={BRANDS.filter((b) => b !== "Autre")} />
           <div className="grid gap-1.5">
@@ -444,18 +452,25 @@ function CarsAdmin({ userId }: { userId: string }) {
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="car-fuel">Carburant</Label>
+            {electricOnly ? (
+              <>
+                <input type="hidden" name="fuel" value="electrique" />
+                <Input id="car-fuel" value="Électrique" readOnly />
+              </>
+            ) : (
             <Select name="fuel" defaultValue="essence">
               <SelectTrigger id="car-fuel" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {FUELS.map((o) => (
+                {FUELS.filter((o) => o.value !== "electrique").map((o) => (
                   <SelectItem key={o.value} value={o.value}>
                     {o.label}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
+            )}
           </div>
           <div className="grid gap-1.5">
             <Label htmlFor="car-gearbox">Boîte de vitesses</Label>
@@ -508,13 +523,17 @@ function CarsAdmin({ userId }: { userId: string }) {
       </form>
 
       <section>
-        <h2 className="text-xl font-bold">Voitures au catalogue</h2>
+        <h2 className="text-xl font-bold">
+          {electricOnly ? "Voitures électriques au catalogue" : "Voitures thermiques au catalogue"}
+        </h2>
         {cars.isPending ? (
           <p className="mt-3 text-muted-foreground">Chargement…</p>
         ) : cars.isError ? (
           <p className="mt-3 text-muted-foreground">Le catalogue n'a pas pu être chargé.</p>
         ) : cars.data.length === 0 ? (
-          <p className="mt-3 text-muted-foreground">Aucune voiture neuve pour le moment.</p>
+          <p className="mt-3 text-muted-foreground">
+            {electricOnly ? "Aucune voiture neuve électrique pour le moment." : "Aucune voiture neuve thermique pour le moment."}
+          </p>
         ) : (
           <ul className="mt-3 grid gap-2">
             {cars.data.map((c) => (
