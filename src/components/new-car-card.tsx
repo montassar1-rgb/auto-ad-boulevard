@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Car } from "lucide-react";
+import { Car, PlugZap } from "lucide-react";
 import { BODY_TYPES, type NewCarSummary } from "@/lib/catalog";
 import { FUELS, GEARBOXES, formatPrice, optionLabel } from "@/lib/listings";
 import { NewCarCompareButton } from "@/components/new-car-compare-button";
@@ -38,6 +38,16 @@ export function NewCarCard({
           <span className="absolute top-3 left-3 rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground shadow-sm">
             Neuf
           </span>
+          {car.fuel === "electrique" ? (
+            <span
+              role="img"
+              aria-label="Voiture électrique"
+              title="Voiture électrique"
+              className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full border border-current bg-card text-price shadow-sm"
+            >
+              <PlugZap className="size-5" aria-hidden="true" />
+            </span>
+          ) : null}
         </div>
         <div className="flex flex-1 flex-col gap-1.5 p-4">
           <h3 className="text-base leading-snug font-semibold">{name}</h3>
