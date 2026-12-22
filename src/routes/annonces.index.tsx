@@ -144,6 +144,8 @@ function ListingsPage() {
         </div>
       )}
 
+      {data.items.length < 4 ? <Advertisement placement="used_list" previewOnly /> : null}
+
       {pageCount > 1 ? (
         <div className="mt-10 flex items-center justify-center gap-4">
           <Button variant="outline" disabled={page <= 1} onClick={() => setPage(page - 1)}>

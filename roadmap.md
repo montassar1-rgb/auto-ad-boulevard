@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Aperçu des sept publicités sur leurs vraies pages avant enregistrement : zones encadrées en rouge, aperçu sans image ni activation, brouillon image/texte mis à jour en direct, formats ordinateur/téléphone, rechargement abandonnant le brouillon et absence de toute écriture ou requête Google vérifiés avec un compte temporaire. 110 tests réussis.
+
 - [x] Sept emplacements publicitaires et onglet Publicités : extraction des identifiants AdSense sans exécution de code, bannières partenaires HTTPS, activation indépendante, absence d’espace vide, contrôles administrateur/membre/anonyme et affichage ordinateur/téléphone vérifiés. Bannières et codes fictifs simulés uniquement dans le navigateur ; réglages réels restés vides et désactivés.
 - [ ] Diffusion AdSense réelle : codes du propriétaire, approbation Google et messages de consentement publiés attendus.
 

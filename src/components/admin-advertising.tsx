@@ -9,6 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { AD_PLACEMENTS, advertisementSchema, advertisingSettingsSchema, advertisementsQueryOptions, advertisingSettingsQueryOptions, extractAdSenseCode, safeAdvertisingUrl, type Advertisement, type AdvertisingSettings } from "@/lib/advertising";
 import { firstError } from "@/lib/listings";
+import { AdvertisementPreviewDialog } from "@/components/advertisement-preview-dialog";
 
 export function AdvertisingAdmin() {
   const settings = useQuery(advertisingSettingsQueryOptions);
@@ -60,6 +61,7 @@ function PlacementEditor({ ad, settings, label, description }: { ad: Advertiseme
   const [alt, setAlt] = useState(ad.alt_text);
   const [code, setCode] = useState("");
   const prefix = `ad-${ad.placement}`;
+  const placementId = AD_PLACEMENTS.find((item) => item.id === ad.placement)?.id;
   const queryClient = useQueryClient();
   const save = useMutation({
     mutationFn: async () => {
@@ -95,6 +97,9 @@ function PlacementEditor({ ad, settings, label, description }: { ad: Advertiseme
       {safeAdvertisingUrl(image) ? <div><p className="mb-2 text-xs text-muted-foreground">Aperçu de la bannière</p><img src={image} alt={alt || "Aperçu de la bannière"} width={970} height={250} referrerPolicy="no-referrer" loading="lazy" className="aspect-[970/250] w-full rounded-lg border border-border object-contain" /></div> : null}
     </>}
     <div className="flex items-center gap-3"><Checkbox id={`${prefix}-enabled`} checked={enabled} onCheckedChange={(value) => setEnabled(value === true)} /><Label htmlFor={`${prefix}-enabled`}>Activer cet emplacement</Label></div>
-    <Button type="submit" className="justify-self-start" disabled={save.isPending}>{save.isPending ? "Enregistrement…" : "Enregistrer cet emplacement"}</Button>
+    <div className="flex flex-wrap gap-3">
+      {placementId ? <AdvertisementPreviewDialog label={label} draft={{ kind: "sayara-ad-preview", placement: placementId, provider: provider === "adsense" ? "adsense" : "partner", image_url: image, alt_text: alt }} setImage={setImage} setAlt={setAlt} /> : null}
+      <Button type="submit" disabled={save.isPending}>{save.isPending ? "Enregistrement…" : "Enregistrer cet emplacement"}</Button>
+    </div>
   </form>;
 }

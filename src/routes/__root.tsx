@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { AUTH_USER_KEY } from "@/hooks/use-auth";
 import { AdvertisingProvider } from "@/components/advertising-provider";
+import { AdvertisementPreviewProvider } from "@/components/advertisement-preview-context";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -159,6 +160,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AdvertisementPreviewProvider>
       <AdvertisingProvider>
         <div className="flex min-h-screen flex-col">
           <SiteHeader />
@@ -169,6 +171,7 @@ function RootComponent() {
           <SiteFooter />
         </div>
       </AdvertisingProvider>
+      </AdvertisementPreviewProvider>
       <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );

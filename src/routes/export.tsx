@@ -218,6 +218,7 @@ function ExportPage() {
         </div>
       )}
 
+      {data.items.length < 4 ? <Advertisement placement="export_list" previewOnly /> : null}
       <Pager
         page={page}
         pageCount={pageCount}

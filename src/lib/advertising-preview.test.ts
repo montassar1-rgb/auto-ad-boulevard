@@ -1,0 +1,24 @@
+import { describe, expect, it } from "vitest";
+import { advertisementPreviewSchema, previewMessageMatches } from "./advertising-preview";
+const draft = { kind: "sayara-ad-preview", placement: "home", provider: "partner", image_url: "", alt_text: "" };
+describe("aperçu publicitaire sans enregistrement", () => {
+  it("permet de voir la zone sans image, code ou activation", () => {
+    expect(advertisementPreviewSchema.safeParse(draft).success).toBe(true);
+    expect(previewMessageMatches(draft, "home")).toEqual(draft);
+  });
+  it("affiche uniquement le brouillon correspondant à l’emplacement demandé", () => {
+    expect(previewMessageMatches(draft, "version")).toBeNull();
+    expect(previewMessageMatches({ ...draft, placement: "autre" }, "autre")).toBeNull();
+    expect(previewMessageMatches(null, "home")).toBeNull();
+  });
+  it("neutralise les images non HTTPS, y compris pendant la saisie", () => {
+    for (const image_url of ["javascript:alert(1)", "data:image/svg+xml,test", "http://example.com/banner.png", "image incomplète"]) {
+      expect(previewMessageMatches({ ...draft, image_url }, "home")?.image_url).toBe("");
+    }
+    expect(previewMessageMatches({ ...draft, image_url: "https://example.com/banner.png" }, "home")?.image_url).toBe("https://example.com/banner.png");
+  });
+  it("ne transporte ni code exécutable ni lien de clic dans le brouillon", () => {
+    expect(previewMessageMatches({ ...draft, script: "alert(1)", target_url: "javascript:alert(1)" }, "home")).toEqual(draft);
+    expect(previewMessageMatches({ ...draft, alt_text: "x".repeat(161) }, "home")).toBeNull();
+  });
+});

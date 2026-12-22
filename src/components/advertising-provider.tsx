@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { useQuery } from "@tanstack/react-query";
 import { useHydrated, useRouterState } from "@tanstack/react-router";
 import { advertisementsQueryOptions, advertisingSettingsQueryOptions, isLiveAdvertisingHost, isAdvertisingPage, permitsGoogleAds, type TcfConsent } from "@/lib/advertising";
+import { useAdvertisementPreview } from "@/components/advertisement-preview-context";
+import { AD_PREVIEW_PARAMETER } from "@/lib/advertising-preview";
 
 type GoogleWindow = Window & {
   __tcfapi?: (command: string, version: number, callback: (data: TcfConsent, success: boolean) => void, parameter?: number) => void;
@@ -12,6 +14,7 @@ const GoogleAdsContext = createContext(false);
 export function useGoogleAdsPermission() { return useContext(GoogleAdsContext); }
 
 export function AdvertisingProvider({ children }: { children: ReactNode }) {
+  const preview = useAdvertisementPreview();
   const hydrated = useHydrated();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const settings = useQuery({ ...advertisingSettingsQueryOptions, enabled: hydrated });
@@ -19,10 +22,10 @@ export function AdvertisingProvider({ children }: { children: ReactNode }) {
   const [permission, setPermission] = useState(false);
   const publisher = settings.data?.publisher_id ?? "";
   const hasGoogle = placements.data?.some((ad) => ad.provider === "adsense") ?? false;
-  const configured = Boolean(settings.data?.consent_published && publisher && hasGoogle && isAdvertisingPage(pathname));
+  const configured = Boolean(!preview.requested && settings.data?.consent_published && publisher && hasGoogle && isAdvertisingPage(pathname));
   useEffect(() => {
     setPermission(false);
-    if (!configured || !isLiveAdvertisingHost(window.location.hostname)) return;
+    if (!configured || new URL(window.location.href).searchParams.has(AD_PREVIEW_PARAMETER) || !isLiveAdvertisingHost(window.location.hostname)) return;
     const google = window as GoogleWindow;
     if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return;
     let disposed = false;

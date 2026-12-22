@@ -180,6 +180,7 @@ function NewCarsPage() {
         </div>
       )}
 
+      {data.items.length < 4 ? <Advertisement placement="new_list" previewOnly /> : null}
       <Pager page={page} pageCount={pageCount} onPage={setPage} />
     </div>
   );
