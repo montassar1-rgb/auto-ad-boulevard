@@ -77,7 +77,7 @@ function NavLinks() {
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link to="/comparateur-thermique">Comparateur thermique</Link>
+            <Link to="/comparateur-thermique">Comparateur</Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
