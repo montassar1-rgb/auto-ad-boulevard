@@ -100,6 +100,12 @@ export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
         unit: "km",
         electricOnly: true,
       },
+      {
+        key: "autonomie_electrique_nedc",
+        label: "Autonomie électrique (NEDC)",
+        unit: "km",
+        electricOnly: true,
+      },
     ],
   },
   {

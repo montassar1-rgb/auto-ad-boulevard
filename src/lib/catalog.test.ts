@@ -208,6 +208,36 @@ describe("voitures neuves et blog", () => {
     ).toBe(false);
   });
 
+  it("enregistre l’autonomie NEDC dans les performances uniquement électriques, séparément du WLTP", () => {
+    const form = {
+      name: "Version électrique",
+      price: "120000",
+      spec_autonomie_electrique: "300",
+      spec_autonomie_electrique_nedc: "350",
+    };
+    for (const energy of ["Électrique", ""]) {
+      const version = parseVersionForm({ ...form, spec_energie: energy }, "electrique");
+      expect(version.specs["autonomie_electrique_nedc"]).toBe("350");
+      expect(version.specs["autonomie_electrique"]).toBe("300");
+      expect(
+        filledSpecSections(version.specs, "electrique")
+          .find((section) => section.title === "Performances")?.rows,
+      ).toEqual([
+        { key: "autonomie_electrique", label: "Autonomie électrique (WLTP)", value: "300 km" },
+        { key: "autonomie_electrique_nedc", label: "Autonomie électrique (NEDC)", value: "350 km" },
+      ]);
+    }
+    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable"]) {
+      const version = parseVersionForm({ ...form, spec_energie: energy });
+      expect(version.specs["autonomie_electrique_nedc"]).toBeUndefined();
+      expect(filledSpecSections({ energie: energy, autonomie_electrique_nedc: "350" }))
+        .toEqual([{ title: "Motorisation", rows: [{ key: "energie", label: "Énergie", value: energy }] }]);
+    }
+    expect(filledSpecSections({ energie: "Électrique" }).some(
+      (section) => section.rows.some((row) => row.key === "autonomie_electrique_nedc"),
+    )).toBe(false);
+  });
+
   it("réserve les champs batterie aux motorisations électriques", () => {
     for (const energy of ["Électrique", "electrique", " ÉLECTRIQUE "]) {
       const fields = specSectionsForEnergy(energy).flatMap((section) => section.fields);
