@@ -1,6 +1,7 @@
 import { BrandModelFields } from "@/components/brand-model-fields";
 import { useState } from "react";
 import { CitySelect } from "@/components/city-select";
+import { DelegationSelect } from "@/components/delegation-select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -103,7 +104,11 @@ export function VehicleFields({
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="fuel">Carburant</Label>
-          <Select name="fuel" defaultValue={d?.fuel ?? LISTING_DEFAULTS.fuel} onValueChange={setFuel}>
+          <Select
+            name="fuel"
+            defaultValue={d?.fuel ?? LISTING_DEFAULTS.fuel}
+            onValueChange={setFuel}
+          >
             <SelectTrigger id="fuel" className="w-full">
               <SelectValue />
             </SelectTrigger>
@@ -178,15 +183,34 @@ export function VehicleFields({
       {fuel === "electrique" ? (
         <fieldset className="grid min-w-0 gap-4 rounded-xl border border-border p-4 sm:grid-cols-3">
           <legend className="px-2 font-semibold">Batterie et recharge</legend>
-          {[{ name: "battery", label: "Batterie", value: d?.battery, placeholder: "Ex. : 60 kWh" },
-            { name: "recharge_ac", label: "Temps de recharge normale (AC)", value: d?.recharge_ac, placeholder: "Ex. : 7 h 30 (0 à 100 %)" },
-            { name: "recharge_dc", label: "Temps de recharge rapide (DC)", value: d?.recharge_dc, placeholder: "Ex. : 30 min (10 à 80 %)" }].map((field) => (
+          {[
+            { name: "battery", label: "Batterie", value: d?.battery, placeholder: "Ex. : 60 kWh" },
+            {
+              name: "recharge_ac",
+              label: "Temps de recharge normale (AC)",
+              value: d?.recharge_ac,
+              placeholder: "Ex. : 7 h 30 (0 à 100 %)",
+            },
+            {
+              name: "recharge_dc",
+              label: "Temps de recharge rapide (DC)",
+              value: d?.recharge_dc,
+              placeholder: "Ex. : 30 min (10 à 80 %)",
+            },
+          ].map((field) => (
             <div key={field.name} className="grid min-w-0 gap-1.5">
               <Label htmlFor={field.name}>{field.label}</Label>
-              <Input id={field.name} name={field.name} defaultValue={field.value ?? ""} placeholder={field.placeholder} />
+              <Input
+                id={field.name}
+                name={field.name}
+                defaultValue={field.value ?? ""}
+                placeholder={field.placeholder}
+              />
             </div>
           ))}
-          <p className="text-sm text-muted-foreground sm:col-span-3">Champs facultatifs. Précisez les conditions de recharge si elles sont connues.</p>
+          <p className="text-sm text-muted-foreground sm:col-span-3">
+            Champs facultatifs. Précisez les conditions de recharge si elles sont connues.
+          </p>
         </fieldset>
       ) : null}
       <p className="text-sm text-muted-foreground">
@@ -243,16 +267,19 @@ export function VehicleFields({
 
 export function ContactFields({
   city,
+  delegation = "",
   phone,
   phoneVisible = true,
   freeCity = false,
 }: {
   city: string;
+  delegation?: string | null;
   phone: string;
   phoneVisible?: boolean;
   /** Export sellers are abroad: their city is typed, not picked among Tunisian governorates. */
   freeCity?: boolean;
 }) {
+  const [selectedCity, setSelectedCity] = useState(city);
   return (
     <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
       <h2 className="text-lg font-bold">Contact</h2>
@@ -260,11 +287,29 @@ export function ContactFields({
         <div className="grid gap-1.5">
           <Label htmlFor="city">Ville</Label>
           {freeCity ? (
-            <Input id="city" name="city" required minLength={2} maxLength={60} defaultValue={city} />
+            <Input
+              id="city"
+              name="city"
+              required
+              minLength={2}
+              maxLength={60}
+              defaultValue={city}
+            />
           ) : (
-            <CitySelect id="city" required defaultValue={city} />
+            <CitySelect id="city" required defaultValue={city} onValueChange={setSelectedCity} />
           )}
         </div>
+        {!freeCity ? (
+          <div className="grid min-w-0 gap-1.5">
+            <Label htmlFor="delegation">Délégation (facultatif)</Label>
+            <DelegationSelect
+              key={selectedCity}
+              id="delegation"
+              governorate={selectedCity}
+              defaultValue={selectedCity === city ? (delegation ?? "") : ""}
+            />
+          </div>
+        ) : null}
         <div className="grid gap-1.5">
           <Label htmlFor="phone">
             {freeCity ? "Téléphone (visible sur l'annonce)" : "Téléphone"}

@@ -164,6 +164,7 @@ function EditForm({ listing }: { listing: Listing }) {
 
       <ContactFields
         city={listing.city}
+        delegation={listing.delegation}
         phone={listing.phone}
         phoneVisible={listing.phone_visible}
         freeCity={listing.seller_type === "export"}

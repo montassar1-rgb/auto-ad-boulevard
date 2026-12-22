@@ -16,9 +16,27 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: () => chain
 import { listingsQueryOptions } from "./listings";
 
 describe("filtres envoyés au catalogue d’occasion", () => {
+  it("combine ville et délégation avant pagination sans appliquer une délégation isolée", async () => {
+    calls.length = 0;
+    let fn = listingsQueryOptions({ ville: "Tunis", delegation: "La Marsa" }).queryFn;
+    if (typeof fn !== "function") throw new Error("Recherche absente");
+    await fn({} as Parameters<typeof fn>[0]);
+    expect(calls).toContainEqual(["ilike", "city", "Tunis"]);
+    expect(calls).toContainEqual(["eq", "delegation", "La Marsa"]);
+    calls.length = 0;
+    fn = listingsQueryOptions({ delegation: "La Marsa" }).queryFn;
+    if (typeof fn !== "function") throw new Error("Recherche absente");
+    await fn({} as Parameters<typeof fn>[0]);
+    expect(calls.some((call) => call[1] === "delegation")).toBe(false);
+  });
   it("combine batterie et recharge avec une recherche littérale avant pagination", async () => {
     calls.length = 0;
-    const fn = listingsQueryOptions({ carburant: "electrique", batterie: "60 kWh", recharge_ac: "7 h", recharge_dc: "30 min (10 à 80 %)" }).queryFn;
+    const fn = listingsQueryOptions({
+      carburant: "electrique",
+      batterie: "60 kWh",
+      recharge_ac: "7 h",
+      recharge_dc: "30 min (10 à 80 %)",
+    }).queryFn;
     if (typeof fn !== "function") throw new Error("Recherche absente");
     await fn({} as Parameters<typeof fn>[0]);
     expect(calls).toContainEqual(["eq", "fuel", "electrique"]);

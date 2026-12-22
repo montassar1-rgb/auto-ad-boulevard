@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { CitySelect } from "@/components/city-select";
+import { DelegationSelect } from "@/components/delegation-select";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,11 +26,13 @@ import { modelsForBrand } from "@/lib/vehicle-models";
 export function VehicleSearchForm({
   mode = "occasion",
   primaryFilter = "budget",
+  showDelegation = false,
   search = {},
   onSearch,
 }: {
   mode?: "occasion" | "neuf";
   primaryFilter?: "budget" | "ville";
+  showDelegation?: boolean;
   search?: { [key: string]: string | number };
   onSearch: (values: Record<string, unknown>) => void;
 }) {
@@ -37,6 +40,8 @@ export function VehicleSearchForm({
   const initialBrand = String(search["marque"] ?? "tous");
   const [brand, setBrand] = useState(initialBrand);
   const [fuel, setFuel] = useState(String(search["carburant"] ?? "tous"));
+  const initialCity = String(search["ville"] ?? "");
+  const [city, setCity] = useState(initialCity);
   const currentModel = search["modele"] === undefined ? undefined : String(search["modele"]);
   // The model list follows the chosen brand; a model typed in the address stays selectable.
   const models = modelsForBrand(brand);
@@ -103,7 +108,9 @@ export function VehicleSearchForm({
       <div
         className={
           mode === "occasion"
-            ? "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
+            ? showDelegation
+              ? "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-3"
+              : "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
             : "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4"
         }
       >
@@ -133,14 +140,32 @@ export function VehicleSearchForm({
               id={`${id}-ville`}
               name="ville"
               defaultValue={String(search["ville"] ?? "")}
+              onValueChange={setCity}
             />
           </div>
-        ) : input("prixMax", "Budget max (DT)", "number", "Votre budget")}
+        ) : (
+          input("prixMax", "Budget max (DT)", "number", "Votre budget")
+        )}
+        {mode === "occasion" && showDelegation ? (
+          <div className="grid min-w-0 gap-1.5">
+            <Label htmlFor={`${id}-delegation`}>Délégation</Label>
+            <DelegationSelect
+              key={city}
+              id={`${id}-delegation`}
+              governorate={city}
+              defaultValue={city === initialCity ? String(search["delegation"] ?? "") : ""}
+              filter
+            />
+          </div>
+        ) : null}
         <Button type="submit">
           <Search aria-hidden="true" /> Rechercher
         </Button>
       </div>
-      <details open={mode === "occasion" && fuel === "electrique"} className="mt-4 border-t border-border pt-3">
+      <details
+        open={mode === "occasion" && fuel === "electrique"}
+        className="mt-4 border-t border-border pt-3"
+      >
         <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary">
           <SlidersHorizontal className="size-4" aria-hidden="true" /> Plus de filtres
         </summary>
@@ -151,16 +176,32 @@ export function VehicleSearchForm({
           {mode === "occasion" && fuel === "electrique" ? (
             <fieldset className="grid min-w-0 gap-4 rounded-xl border border-border p-4 sm:col-span-2 lg:col-span-3 sm:grid-cols-3">
               <legend className="px-2 text-sm font-semibold">Batterie et recharge</legend>
-              {[{ name: "batterie", label: "Batterie", placeholder: "Ex. : 60 kWh" },
-                { name: "recharge_ac", label: "Temps de recharge normale (AC)", placeholder: "Ex. : 7 h" },
-                { name: "recharge_dc", label: "Temps de recharge rapide (DC)", placeholder: "Ex. : 30 min" }].map((field) => (
+              {[
+                { name: "batterie", label: "Batterie", placeholder: "Ex. : 60 kWh" },
+                {
+                  name: "recharge_ac",
+                  label: "Temps de recharge normale (AC)",
+                  placeholder: "Ex. : 7 h",
+                },
+                {
+                  name: "recharge_dc",
+                  label: "Temps de recharge rapide (DC)",
+                  placeholder: "Ex. : 30 min",
+                },
+              ].map((field) => (
                 <div key={field.name} className="grid min-w-0 gap-1.5">
                   <Label htmlFor={`${id}-${field.name}`}>{field.label}</Label>
-                  <Input id={`${id}-${field.name}`} name={field.name} placeholder={field.placeholder} defaultValue={search[field.name] ?? ""} />
+                  <Input
+                    id={`${id}-${field.name}`}
+                    name={field.name}
+                    placeholder={field.placeholder}
+                    defaultValue={search[field.name] ?? ""}
+                  />
                 </div>
               ))}
               <p className="text-sm text-muted-foreground sm:col-span-3">
-                Recherche par texte dans les informations de l’annonce. Tous les critères doivent correspondre ; les champs non renseignés sont exclus des résultats filtrés.
+                Recherche par texte dans les informations de l’annonce. Tous les critères doivent
+                correspondre ; les champs non renseignés sont exclus des résultats filtrés.
               </p>
             </fieldset>
           ) : null}
@@ -175,14 +216,16 @@ export function VehicleSearchForm({
               {input("puissanceMax", "Puissance fiscale max (CV)")}
               {input("anneeMax", "Année max")}
               {input("kmMin", "Kilométrage min (km)")}
-              {primaryFilter !== "ville" ? <div className="grid min-w-0 gap-1.5">
-                <Label htmlFor={`${id}-ville`}>Ville</Label>
-                <CitySelect
-                  id={`${id}-ville`}
-                  name="ville"
-                  defaultValue={String(search["ville"] ?? "")}
-                />
-              </div> : null}
+              {primaryFilter !== "ville" ? (
+                <div className="grid min-w-0 gap-1.5">
+                  <Label htmlFor={`${id}-ville`}>Ville</Label>
+                  <CitySelect
+                    id={`${id}-ville`}
+                    name="ville"
+                    defaultValue={String(search["ville"] ?? "")}
+                  />
+                </div>
+              ) : null}
               {input("anneeMin", "Année min")}
               {input("kmMax", "Kilométrage max (km)")}
             </>

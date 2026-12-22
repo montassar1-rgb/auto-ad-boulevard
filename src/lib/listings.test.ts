@@ -26,17 +26,60 @@ const valid = {
 };
 
 describe("annonces", () => {
+  it("conserve seulement une délégation appartenant à la ville sélectionnée", () => {
+    expect(parseListingSearch({ ville: "Tunis", delegation: "La Marsa" })).toEqual({
+      ville: "Tunis",
+      delegation: "La Marsa",
+    });
+    expect(parseListingSearch({ ville: "Ariana", delegation: "La Marsa" })).toEqual({
+      ville: "Ariana",
+    });
+    expect(parseListingSearch({ delegation: "La Marsa" })).toEqual({});
+  });
+  it("enregistre la délégation facultative et refuse une autre ville", () => {
+    expect(listingFormSchema.parse({ ...valid, delegation: "La Marsa" }).delegation).toBe(
+      "La Marsa",
+    );
+    expect(listingFormSchema.parse(valid).delegation).toBeNull();
+    expect(
+      listingFormSchema.safeParse({ ...valid, city: "Ariana", delegation: "La Marsa" }).success,
+    ).toBe(false);
+  });
   it("saisit batterie et recharge uniquement sur une occasion électrique", () => {
-    const details = { battery: " 60 kWh ", recharge_ac: "7 h 30", recharge_dc: "30 min (10 à 80 %)" };
-    expect(listingFormSchema.parse({ ...valid, ...details, fuel: "electrique" })).toMatchObject({ ...details, battery: "60 kWh" });
-    expect(listingFormSchema.parse({ ...valid, ...details })).toMatchObject({ battery: null, recharge_ac: null, recharge_dc: null });
-    expect(listingFormSchema.parse({ ...valid, fuel: "electrique" })).toMatchObject({ battery: null, recharge_ac: null, recharge_dc: null });
+    const details = {
+      battery: " 60 kWh ",
+      recharge_ac: "7 h 30",
+      recharge_dc: "30 min (10 à 80 %)",
+    };
+    expect(listingFormSchema.parse({ ...valid, ...details, fuel: "electrique" })).toMatchObject({
+      ...details,
+      battery: "60 kWh",
+    });
+    expect(listingFormSchema.parse({ ...valid, ...details })).toMatchObject({
+      battery: null,
+      recharge_ac: null,
+      recharge_dc: null,
+    });
+    expect(listingFormSchema.parse({ ...valid, fuel: "electrique" })).toMatchObject({
+      battery: null,
+      recharge_ac: null,
+      recharge_dc: null,
+    });
   });
   it("conserve les filtres électriques dans l’adresse sans les appliquer aux autres carburants", () => {
     const details = { batterie: " 60 kWh ", recharge_ac: "7 h", recharge_dc: "30 min" };
-    expect(parseListingSearch({ ...details, carburant: "electrique", marque: "Renault" })).toEqual({ ...details, batterie: "60 kWh", carburant: "electrique", marque: "Renault" });
-    expect(parseListingSearch({ ...details, carburant: "essence" })).toEqual({ carburant: "essence" });
-    expect(parseListingSearch({ carburant: "electrique", batterie: " ", recharge_ac: 30 })).toEqual({ carburant: "electrique" });
+    expect(parseListingSearch({ ...details, carburant: "electrique", marque: "Renault" })).toEqual({
+      ...details,
+      batterie: "60 kWh",
+      carburant: "electrique",
+      marque: "Renault",
+    });
+    expect(parseListingSearch({ ...details, carburant: "essence" })).toEqual({
+      carburant: "essence",
+    });
+    expect(parseListingSearch({ carburant: "electrique", batterie: " ", recharge_ac: 30 })).toEqual(
+      { carburant: "electrique" },
+    );
   });
   it("laisse le vendeur basculer seulement une annonce validée entre en ligne et vendue", () => {
     expect(sellerCanToggleSold("active")).toBe(true);
@@ -204,6 +247,7 @@ describe("annonces similaires", () => {
     phone: "71000000",
     phone_visible: true,
     city: "Tunis",
+    delegation: null,
     title: "Peugeot 208",
     brand: "Peugeot",
     model: "208",

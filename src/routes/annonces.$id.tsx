@@ -85,7 +85,11 @@ function ListingPage() {
   const specs = [
     ...(exportSeller
       ? [
-          { icon: Globe, label: "Pays d’origine", value: listing.origin_country ?? "Non renseigné" },
+          {
+            icon: Globe,
+            label: "Pays d’origine",
+            value: listing.origin_country ?? "Non renseigné",
+          },
           { icon: Car, label: "État", value: optionLabel(CONDITIONS, listing.condition) },
         ]
       : []),
@@ -110,11 +114,21 @@ function ListingPage() {
     { icon: Calendar, label: "Année", value: String(listing.year) },
     { icon: Gauge, label: "Kilométrage", value: formatKm(listing.mileage) },
     { icon: Fuel, label: "Carburant", value: optionLabel(FUELS, listing.fuel) },
-    ...(listing.fuel === "electrique" ? [
-      { icon: Fuel, label: "Batterie", value: listing.battery || "Non renseignée" },
-      { icon: Fuel, label: "Temps de recharge normale (AC)", value: listing.recharge_ac || "Non renseigné" },
-      { icon: Fuel, label: "Temps de recharge rapide (DC)", value: listing.recharge_dc || "Non renseigné" },
-    ] : []),
+    ...(listing.fuel === "electrique"
+      ? [
+          { icon: Fuel, label: "Batterie", value: listing.battery || "Non renseignée" },
+          {
+            icon: Fuel,
+            label: "Temps de recharge normale (AC)",
+            value: listing.recharge_ac || "Non renseigné",
+          },
+          {
+            icon: Fuel,
+            label: "Temps de recharge rapide (DC)",
+            value: listing.recharge_dc || "Non renseigné",
+          },
+        ]
+      : []),
     { icon: Settings2, label: "Boîte", value: optionLabel(GEARBOXES, listing.gearbox) },
   ];
 
@@ -195,6 +209,7 @@ function ListingPage() {
             </p>
             <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
               <MapPin className="size-4" aria-hidden="true" /> {listing.city}
+              {listing.delegation ? ` · ${listing.delegation}` : ""}
               {listing.origin_country ? `, ${listing.origin_country}` : ""} · publiée le{" "}
               {formatDate(listing.created_at)}
             </p>
@@ -234,7 +249,11 @@ function ListingPage() {
                   <Phone /> Afficher le numéro
                 </Button>
               )}
-              <ContactSellerButton listingId={listing.id} sellerId={listing.user_id} status={listing.status} />
+              <ContactSellerButton
+                listingId={listing.id}
+                sellerId={listing.user_id}
+                status={listing.status}
+              />
             </div>
           </div>
         </aside>

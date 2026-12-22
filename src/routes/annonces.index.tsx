@@ -111,7 +111,9 @@ function ListingsPage() {
       </div>
 
       <VehicleSearchForm
+        key={JSON.stringify(search)}
         primaryFilter="ville"
+        showDelegation
         search={search}
         onSearch={(values) => go(parseListingSearch(values))}
       />

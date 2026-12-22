@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Délégation facultative des annonces d’occasion : filtre dépendant de la ville, recherche combinée, conservation, remise à zéro, saisie au dépôt, modification administrateur et vendeur avec retour en validation, affichage ordinateur/téléphone et 94 tests vérifiés ; données temporaires retirées.
+
 - [x] Section de téléchargement sur l’accueil et gestion des liens Android/iOS : conservation, affichage ordinateur/téléphone et refus des modifications par un membre ordinaire vérifiés avec un compte temporaire. Liens de test retirés ; liens réels non encore disponibles, à renseigner par le propriétaire.
 
 - [x] Commentaires sans étoiles et réponses : publication, modification et conservation vérifiées avec deux membres temporaires ; séparation modèle/version, protections contre les modifications d’autrui et réponses sur une mauvaise page, affichage téléphone et 88 tests vérifiés ; données temporaires retirées.

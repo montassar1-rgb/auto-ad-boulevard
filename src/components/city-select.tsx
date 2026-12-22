@@ -40,11 +40,13 @@ export function CitySelect({
   name = "city",
   defaultValue = "",
   required = false,
+  onValueChange,
 }: {
   id: string;
   name?: string;
   defaultValue?: string;
   required?: boolean;
+  onValueChange?: (value: string) => void;
 }) {
   const legacy = defaultValue && !CITIES.includes(defaultValue) ? defaultValue : "";
   const [value, setValue] = useState(defaultValue || (required ? "" : "tous"));
@@ -54,7 +56,10 @@ export function CitySelect({
       <Select
         {...(required ? { name } : {})}
         value={value}
-        onValueChange={setValue}
+        onValueChange={(next) => {
+          setValue(next);
+          onValueChange?.(next === "tous" ? "" : next);
+        }}
         required={required}
       >
         <SelectTrigger id={id} className="w-full min-w-0">

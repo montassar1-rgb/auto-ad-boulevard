@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { EXPORT_COUNTRIES } from "@/lib/export-countries";
 import { BRANDS } from "@/lib/vehicle-models";
+import { delegationsOf } from "@/lib/governorates";
 
 export { BRANDS };
 
@@ -145,6 +146,7 @@ export type ListingSearch = {
   puissanceMax?: number;
   kmMax?: number;
   ville?: string;
+  delegation?: string;
   tri?: string;
   page?: number;
   batterie?: string;
@@ -168,6 +170,13 @@ export function parseListingSearch(s: Record<string, unknown>): ListingSearch {
   if (typeof boite === "string" && GEARBOXES.some((o) => o.value === boite)) out.boite = boite;
   const ville = s["ville"];
   if (typeof ville === "string" && ville.trim()) out.ville = ville.trim().slice(0, 60);
+  const delegation = s["delegation"];
+  if (
+    out.ville &&
+    typeof delegation === "string" &&
+    delegationsOf(out.ville).includes(delegation.trim())
+  )
+    out.delegation = delegation.trim();
   // Models such as 208 arrive from the address as numbers.
   const modele = typeof s["modele"] === "number" ? String(s["modele"]) : s["modele"];
   if (typeof modele === "string" && modele.trim() && modele !== "tous")
@@ -226,7 +235,11 @@ export function listingsQueryOptions(search: ListingSearch) {
       if (search.vendeur) query = query.eq("seller_type", search.vendeur);
       if (search.carburant) query = query.eq("fuel", search.carburant);
       if (search.carburant === "electrique") {
-        for (const [key, column] of [["batterie", "battery"], ["recharge_ac", "recharge_ac"], ["recharge_dc", "recharge_dc"]] as const) {
+        for (const [key, column] of [
+          ["batterie", "battery"],
+          ["recharge_ac", "recharge_ac"],
+          ["recharge_dc", "recharge_dc"],
+        ] as const) {
           const value = search[key];
           if (value) query = query.ilike(column, electricSearchPattern(value));
         }
@@ -244,6 +257,12 @@ export function listingsQueryOptions(search: ListingSearch) {
       if (search.anneeMin) query = query.gte("year", search.anneeMin);
       if (search.kmMax) query = query.lte("mileage", search.kmMax);
       if (search.ville) query = query.ilike("city", search.ville.replace(/[%_]/g, ""));
+      if (
+        search.ville &&
+        search.delegation &&
+        delegationsOf(search.ville).includes(search.delegation)
+      )
+        query = query.eq("delegation", search.delegation);
       if (search.prixMin) query = query.gte("price", search.prixMin);
       if (search.prixMax) query = query.lte("price", search.prixMax);
       if (search.q) {
@@ -336,7 +355,11 @@ export function similarListingsQueryOptions(listing: Listing) {
     queryFn: async () => {
       // Export cars and local used cars are two separate sections: suggestions stay in the same one.
       const base = () => {
-        const q = supabase.from("listings").select("*").eq("status", "active").neq("id", listing.id);
+        const q = supabase
+          .from("listings")
+          .select("*")
+          .eq("status", "active")
+          .neq("id", listing.id);
         return listing.seller_type === "export"
           ? q.eq("seller_type", "export")
           : q.neq("seller_type", "export");
@@ -404,74 +427,108 @@ export const LISTING_DEFAULTS = {
   gearbox: "manuelle",
 } as const;
 
-export const listingFormSchema = z.object({
-  title: z
-    .string()
-    .trim()
-    .min(5, "Le titre doit faire au moins 5 caractères")
-    .max(100, "Le titre est trop long"),
-  brand: z.string().refine((b) => BRANDS.includes(b), "Choisissez une marque"),
-  model: z.string().trim().min(1, "Indiquez le modèle").max(60, "Modèle trop long"),
-  year: z.coerce
-    .number("Année invalide")
-    .int("Année invalide")
-    .min(1950, "Année invalide")
-    .max(MAX_LISTING_YEAR, `L'année ne peut pas dépasser ${MAX_LISTING_YEAR}`),
-  mileage: z.coerce
-    .number("Kilométrage invalide")
-    .int("Kilométrage invalide")
-    .min(0, "Kilométrage invalide")
-    .max(2_000_000, "Kilométrage invalide"),
-  fuel: z
-    .string()
-    .refine((f) => FUELS.some((o) => o.value === f), "Choisissez le carburant")
-    .default(LISTING_DEFAULTS.fuel),
-  gearbox: z
-    .string()
-    .refine((g) => GEARBOXES.some((o) => o.value === g), "Choisissez la boîte de vitesses")
-    .default(LISTING_DEFAULTS.gearbox),
-  color: z
-    .string()
-    .refine((v) => v === "" || VEHICLE_COLORS.some((o) => o.value === v), "Choisissez une couleur")
-    .optional()
-    .transform((v) => v || null),
-  body_type: z
-    .string()
-    .refine(
-      (v) => v === "" || USED_BODY_TYPES.some((o) => o.value === v),
-      "Choisissez une carrosserie",
-    )
-    .optional()
-    .transform((v) => v || null),
-  // The database keeps « neuf » only for export professionals.
-  condition: z
-    .string()
-    .refine((v) => CONDITIONS.some((o) => o.value === v), "Choisissez l'état du véhicule")
-    .default("occasion"),
-  currency: z
-    .string()
-    .refine((v) => CURRENCIES.some((o) => o.value === v), "Choisissez la monnaie du prix")
-    .default("TND"),
-  engine_cc: optionalPositive(20000),
-  fiscal_hp: optionalPositive(200),
-  battery: z.string().trim().optional().transform((v) => v || null),
-  recharge_ac: z.string().trim().optional().transform((v) => v || null),
-  recharge_dc: z.string().trim().optional().transform((v) => v || null),
-  price: z.coerce
-    .number("Prix invalide")
-    .int("Le prix doit être un nombre entier")
-    .positive("Le prix doit être supérieur à 0")
-    .max(99_999_999, "Prix trop élevé"),
-  city,
-  phone,
-  phone_visible: z
-    .enum(["true", "false"])
-    .default("true")
-    .transform((value) => value === "true"),
-  description: z.string().trim().max(3000, "Description trop longue (3000 caractères max)"),
-}).transform((value) => value.fuel === "electrique" ? value : {
-  ...value, battery: null, recharge_ac: null, recharge_dc: null,
-});
+export const listingFormSchema = z
+  .object({
+    title: z
+      .string()
+      .trim()
+      .min(5, "Le titre doit faire au moins 5 caractères")
+      .max(100, "Le titre est trop long"),
+    brand: z.string().refine((b) => BRANDS.includes(b), "Choisissez une marque"),
+    model: z.string().trim().min(1, "Indiquez le modèle").max(60, "Modèle trop long"),
+    year: z.coerce
+      .number("Année invalide")
+      .int("Année invalide")
+      .min(1950, "Année invalide")
+      .max(MAX_LISTING_YEAR, `L'année ne peut pas dépasser ${MAX_LISTING_YEAR}`),
+    mileage: z.coerce
+      .number("Kilométrage invalide")
+      .int("Kilométrage invalide")
+      .min(0, "Kilométrage invalide")
+      .max(2_000_000, "Kilométrage invalide"),
+    fuel: z
+      .string()
+      .refine((f) => FUELS.some((o) => o.value === f), "Choisissez le carburant")
+      .default(LISTING_DEFAULTS.fuel),
+    gearbox: z
+      .string()
+      .refine((g) => GEARBOXES.some((o) => o.value === g), "Choisissez la boîte de vitesses")
+      .default(LISTING_DEFAULTS.gearbox),
+    color: z
+      .string()
+      .refine(
+        (v) => v === "" || VEHICLE_COLORS.some((o) => o.value === v),
+        "Choisissez une couleur",
+      )
+      .optional()
+      .transform((v) => v || null),
+    body_type: z
+      .string()
+      .refine(
+        (v) => v === "" || USED_BODY_TYPES.some((o) => o.value === v),
+        "Choisissez une carrosserie",
+      )
+      .optional()
+      .transform((v) => v || null),
+    // The database keeps « neuf » only for export professionals.
+    condition: z
+      .string()
+      .refine((v) => CONDITIONS.some((o) => o.value === v), "Choisissez l'état du véhicule")
+      .default("occasion"),
+    currency: z
+      .string()
+      .refine((v) => CURRENCIES.some((o) => o.value === v), "Choisissez la monnaie du prix")
+      .default("TND"),
+    engine_cc: optionalPositive(20000),
+    fiscal_hp: optionalPositive(200),
+    battery: z
+      .string()
+      .trim()
+      .optional()
+      .transform((v) => v || null),
+    recharge_ac: z
+      .string()
+      .trim()
+      .optional()
+      .transform((v) => v || null),
+    recharge_dc: z
+      .string()
+      .trim()
+      .optional()
+      .transform((v) => v || null),
+    price: z.coerce
+      .number("Prix invalide")
+      .int("Le prix doit être un nombre entier")
+      .positive("Le prix doit être supérieur à 0")
+      .max(99_999_999, "Prix trop élevé"),
+    city,
+    delegation: z
+      .string()
+      .trim()
+      .max(80)
+      .optional()
+      .transform((value) => value || null),
+    phone,
+    phone_visible: z
+      .enum(["true", "false"])
+      .default("true")
+      .transform((value) => value === "true"),
+    description: z.string().trim().max(3000, "Description trop longue (3000 caractères max)"),
+  })
+  .refine((value) => !value.delegation || delegationsOf(value.city).includes(value.delegation), {
+    message: "Choisissez une délégation de la ville sélectionnée",
+    path: ["delegation"],
+  })
+  .transform((value) =>
+    value.fuel === "electrique"
+      ? value
+      : {
+          ...value,
+          battery: null,
+          recharge_ac: null,
+          recharge_dc: null,
+        },
+  );
 
 export const profileFieldsSchema = z.object({
   account_type: z

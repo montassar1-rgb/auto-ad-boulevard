@@ -173,6 +173,7 @@ export type Database = {
           condition: string
           created_at: string
           currency: string
+          delegation: string | null
           description: string
           engine_cc: number | null
           fiscal_hp: number | null
@@ -205,6 +206,7 @@ export type Database = {
           condition?: string
           created_at?: string
           currency?: string
+          delegation?: string | null
           description?: string
           engine_cc?: number | null
           fiscal_hp?: number | null
@@ -236,6 +238,7 @@ export type Database = {
           condition?: string
           created_at?: string
           currency?: string
+          delegation?: string | null
           description?: string
           engine_cc?: number | null
           fiscal_hp?: number | null
