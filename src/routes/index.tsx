@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, User, Wrench } from "lucide-react";
+import { ArrowRight, Download, Smartphone, User, Wrench } from "lucide-react";
 import heroAsset from "@/assets/cars/hero.jpg.asset.json";
 import { ListingCard } from "@/components/listing-card";
 import { NewCarCard } from "@/components/new-car-card";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { VehicleSearchForm } from "@/components/vehicle-search-form";
 import { featuredNewCarsQueryOptions, latestPostsQueryOptions } from "@/lib/catalog";
 import { latestListingsQueryOptions, parseListingSearch } from "@/lib/listings";
+import { mobileAppLinksQueryOptions } from "@/lib/mobile-app-links";
 
 const TITLE = "Sayara — Annonces auto entre particuliers et professionnels";
 const DESCRIPTION =
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(latestListingsQueryOptions),
       context.queryClient.ensureQueryData(featuredNewCarsQueryOptions),
       context.queryClient.ensureQueryData(latestPostsQueryOptions),
+      context.queryClient.ensureQueryData(mobileAppLinksQueryOptions),
     ]),
   head: () => ({
     meta: [
@@ -46,6 +48,7 @@ function Index() {
   const { data: listings } = useSuspenseQuery(latestListingsQueryOptions);
   const { data: newCars } = useSuspenseQuery(featuredNewCarsQueryOptions);
   const { data: posts } = useSuspenseQuery(latestPostsQueryOptions);
+  const { data: appLinks } = useSuspenseQuery(mobileAppLinksQueryOptions);
   const navigate = useNavigate();
 
   return (
@@ -216,6 +219,63 @@ function Index() {
           </div>
         </section>
       ) : null}
+
+      <section className="mx-auto max-w-6xl px-4 pt-16" aria-label="Télécharger notre application">
+        <div className="grid items-center gap-6 rounded-3xl border border-primary/15 bg-accent p-6 sm:p-10 lg:grid-cols-[1fr_auto]">
+          <div className="min-w-0">
+            <Smartphone className="mb-4 size-9 text-primary" aria-hidden="true" />
+            <h2 className="text-2xl font-bold sm:text-3xl">Télécharger notre application</h2>
+            <p className="mt-3 max-w-xl text-muted-foreground">
+              Sayara sur votre téléphone, pour Android et iOS.
+            </p>
+            {!appLinks.android_url && !appLinks.ios_url ? (
+              <p className="mt-2 text-sm text-muted-foreground">
+                Les liens de téléchargement seront disponibles prochainement.
+              </p>
+            ) : null}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            {[
+              { name: "Android", store: "Google Play", url: appLinks.android_url },
+              { name: "iOS", store: "App Store", url: appLinks.ios_url },
+            ].map((platform) =>
+              platform.url ? (
+                <Button
+                  key={platform.name}
+                  asChild
+                  size="lg"
+                  className="h-auto justify-start gap-3 px-5 py-3"
+                >
+                  <a
+                    href={platform.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Télécharger pour ${platform.name} sur ${platform.store}`}
+                  >
+                    <Download className="size-5 shrink-0" aria-hidden="true" />
+                    <span className="text-left">
+                      <span className="block text-xs font-normal">
+                        Télécharger pour {platform.name}
+                      </span>
+                      <span className="block text-base font-bold">{platform.store}</span>
+                    </span>
+                  </a>
+                </Button>
+              ) : (
+                <div
+                  key={platform.name}
+                  className="rounded-xl border border-border bg-card px-5 py-3"
+                >
+                  <p className="font-semibold">
+                    {platform.name} · {platform.store}
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">Bientôt disponible</p>
+                </div>
+              ),
+            )}
+          </div>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <div className="flex flex-col items-start gap-5 rounded-3xl bg-brand-ink p-8 text-brand-ink-foreground sm:flex-row sm:items-center sm:justify-between sm:p-10">

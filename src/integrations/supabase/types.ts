@@ -300,6 +300,25 @@ export type Database = {
           },
         ]
       }
+      mobile_app_links: {
+        Row: {
+          android_url: string
+          id: boolean
+          ios_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          android_url?: string
+          id?: boolean
+          ios_url?: string
+        }
+        Update: {
+          android_url?: string
+          id?: boolean
+          ios_url?: string
+        }
+        Relationships: []
+      }
       new_car_review_reports: {
         Row: {
           created_at: string

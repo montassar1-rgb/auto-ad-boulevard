@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 ## Project rules
 
+- Mobile app download links use a singleton Cloud row, public reads and admin-only updates through the browser client; blank links mean coming soon. Why: the homepage and administration must share persistent links without claiming an unavailable app exists.
+
 - Listings, profiles and photos are read and written from the browser Supabase client under RLS; no server functions. Why: every rule is enforced in the database, so one path stays simple.
 - A listing's seller type and name are set by a database trigger from the seller's profile, never trusted from the client. Why: a private seller must not pass as a garage.
 - Listing photos live in the private `listing-photos` bucket and listings store long-lived signed URLs. Why: the workspace blocks public buckets.
