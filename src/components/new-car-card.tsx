@@ -41,15 +41,17 @@ export function NewCarCard({
         </div>
         <div className="flex flex-1 flex-col gap-1.5 p-4">
           <h3 className="text-base leading-snug font-semibold">{name}</h3>
-          <p className="text-sm text-muted-foreground">
-            {[
-              !compact ? optionLabel(BODY_TYPES, car.body_type) : "",
-              !compact && car.fuel ? optionLabel(FUELS, car.fuel) : "",
-              car.gearbox ? optionLabel(GEARBOXES, car.gearbox) : "",
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
+          {!compact ? (
+            <p className="text-sm text-muted-foreground">
+              {[
+                optionLabel(BODY_TYPES, car.body_type),
+                car.fuel ? optionLabel(FUELS, car.fuel) : "",
+                car.gearbox ? optionLabel(GEARBOXES, car.gearbox) : "",
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          ) : null}
           <p className="mt-auto pt-2 text-sm text-muted-foreground">
             à partir de{" "}
             <span className="font-display text-xl font-bold text-price">
