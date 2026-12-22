@@ -312,6 +312,16 @@ export function parseBlogSearch(s: Record<string, unknown>): BlogSearch {
   return out;
 }
 
+export function newCarBrandChoices(
+  allBrands: string[],
+  electricBrands: string[],
+  electricOnly: boolean,
+): string[] {
+  return [...new Set(electricOnly ? electricBrands : allBrands)].filter(
+    (brand) => brand !== "Autre",
+  );
+}
+
 export function newCarsQueryOptions(search: NewCarSearch) {
   return queryOptions({
     queryKey: ["new-cars", "list", search],
@@ -337,6 +347,21 @@ export function newCarsQueryOptions(search: NewCarSearch) {
     },
   });
 }
+
+export const electricNewCarBrandsQueryOptions = queryOptions({
+  queryKey: ["new-cars", "brands", "electrique"],
+  queryFn: async (): Promise<string[]> => {
+    const { data, error } = await supabase
+      .from("new_cars")
+      .select("brand")
+      .eq("fuel", "electrique")
+      .order("brand")
+      .order("id")
+      .limit(1000);
+    if (error) throw new Error(error.message);
+    return data.map((car) => car.brand);
+  },
+});
 
 export const featuredNewCarsQueryOptions = queryOptions({
   queryKey: ["new-cars", "featured"],

@@ -5,6 +5,7 @@ import {
   SPEC_SECTIONS,
   filledEquipmentGroups,
   filledSpecSections,
+  newCarBrandChoices,
   newCarFormSchema,
   parseNewCarSearch,
   parseVersionForm,
@@ -261,6 +262,16 @@ describe("voitures neuves et blog", () => {
       filledSpecSections({ energie: "Électrique", batterie: "", type_batterie: "" })[0]?.rows,
     ).toHaveLength(1);
   });
+  it("n’affiche que les marques ayant un modèle électrique dans la recherche électrique", () => {
+    expect(
+      newCarBrandChoices(["Audi", "Bako", "BYD", "Autre"], ["Bako", "Bako", "BYD"], true),
+    ).toEqual(["Bako", "BYD"]);
+    expect(newCarBrandChoices(["Audi", "Bako", "Autre"], ["Bako"], false)).toEqual([
+      "Audi",
+      "Bako",
+    ]);
+  });
+
   it("conserve le concessionnaire avec les autres filtres", () => {
     expect(
       parseNewCarSearch({ concessionnaire: "City Car", marque: "Kia", carburant: "essence" }),
