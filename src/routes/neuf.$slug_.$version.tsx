@@ -144,22 +144,22 @@ function VersionPage() {
       ) : null}
 
       {sections.length > 0 || equipment.length > 0 ? (
-        <div className="mt-8 grid items-start gap-4 md:grid-cols-2">
+        <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card">
           {sections.map((section) => (
             <section
               key={section.title}
               aria-label={section.title}
-              className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card"
+              className="min-w-0"
             >
-              <h2 className="px-4 pt-4 text-lg font-bold">{section.title}</h2>
-              <dl className="mt-2 divide-y divide-border">
+              <h2 className="border-y border-border bg-muted px-4 py-2.5 text-base font-bold">{section.title}</h2>
+              <dl className="divide-y divide-border">
                 {section.rows.map((r) => (
                   <div
                     key={r.key}
-                    className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 px-4 py-2.5 text-sm"
+                    className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 px-4 py-2 text-sm"
                   >
                     <dt className="text-muted-foreground">{r.label}</dt>
-                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line text-right font-semibold">
+                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line font-semibold">
                       {r.value}
                     </dd>
                   </div>
@@ -167,19 +167,19 @@ function VersionPage() {
               </dl>
             </section>
           ))}
-          <Advertisement placement="version_middle" className="md:col-span-2" previewOnly={sections.length === 0 || equipment.length === 0} />
+          <Advertisement placement="version_middle" previewOnly={sections.length === 0 || equipment.length === 0} />
           {equipment.map((group) => (
             <section
               key={group.key}
               aria-label={group.label}
-              className="min-w-0 rounded-2xl border border-border bg-card p-4"
+              className="min-w-0"
             >
-              <h2 className="text-lg font-bold">{group.label}</h2>
-              <ul className="mt-2 grid gap-1.5 text-sm">
+              <h2 className="border-y border-border bg-muted px-4 py-2.5 text-base font-bold">{group.label}</h2>
+              <ul className="divide-y divide-border text-sm">
                 {group.items.map((item, index) => (
                   <li
                     key={`${index}-${item}`}
-                    className="grid grid-cols-[auto_minmax(0,1fr)] gap-2"
+                    className="grid grid-cols-[auto_minmax(0,1fr)] gap-2 px-4 py-2"
                   >
                     <Check className="mt-0.5 size-4 text-primary" aria-hidden="true" />
                     <span className="[overflow-wrap:anywhere]">{item}</span>
