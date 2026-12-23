@@ -1,10 +1,21 @@
 // Runs after the Node build (`build:node`). Nitro's `node-middleware` output only exports a
 // request handler; this writes the file that actually starts the server, in the plain
 // `http.createServer(...).listen(...)` form that managed Node hosts detect at startup.
+import { execSync } from "node:child_process";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const serverDir = resolve(".output/server");
+
+// Identifies the build: served as /sayara-build.txt and printed at startup, so anyone can tell
+// which version a host is really running.
+let commit = "unknown";
+try {
+  commit = execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim() || commit;
+} catch {
+  // Hosts that build from an archive have no git history.
+}
+const buildStamp = `${commit} ${new Date().toISOString()}`;
 const builtEntry = resolve(serverDir, "index.mjs");
 const handlerFile = resolve(serverDir, "nitro.mjs");
 
@@ -28,7 +39,7 @@ const path = require("node:path");
 const http = require("node:http");
 const { pathToFileURL } = require("node:url");
 
-console.log("[sayara] starting, node", process.version, "PORT", process.env.PORT ?? "(unset)");
+console.log("[sayara] starting build ${buildStamp}, node", process.version, "PORT", process.env.PORT ?? "(unset)");
 
 // Public backend address and publishable key, written at build time. Values set on the host win.
 const envFile = path.join(__dirname, ".env");
@@ -85,6 +96,9 @@ if (/^\\d+$/.test(rawPort)) {
 module.exports = server;
 `;
 writeFileSync(resolve(serverDir, "index.cjs"), starterCjs);
+if (existsSync(resolve(".output/public"))) {
+  writeFileSync(resolve(".output/public/sayara-build.txt"), `${buildStamp}\n`);
+}
 
 const starter = `import { createRequire } from "node:module";
 
