@@ -22,7 +22,9 @@ renameSync(builtEntry, handlerFile);
 const starter = `import { existsSync } from "node:fs";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
-import { middleware } from "./nitro.mjs";
+
+const startedAt = Date.now();
+console.log("[sayara] starting, node", process.version, "PORT", process.env.PORT ?? "(unset)");
 
 // Public backend address and publishable key, written at build time. Values set on the host win.
 const envFile = fileURLToPath(new URL("./.env", import.meta.url));
@@ -39,8 +41,33 @@ process.on("uncaughtException", (error) => console.error("[uncaughtException]", 
 
 const rawPort = (process.env.NITRO_PORT ?? process.env.PORT ?? "").trim();
 const host = process.env.NITRO_HOST || process.env.HOST;
-const server = createServer(middleware);
-const onListening = () => console.log("[sayara] listening on", server.address());
+
+// The server listens first and loads the application afterwards, so a slow disk can never
+// delay listen() past the host's startup deadline.
+let handlerPromise;
+const loadHandler = () => {
+  handlerPromise ??= import("./nitro.mjs").then((mod) => mod.middleware);
+  return handlerPromise;
+};
+const server = createServer((req, res) => {
+  loadHandler()
+    .then((handler) => handler(req, res))
+    .catch((error) => {
+      handlerPromise = undefined;
+      console.error("[sayara] application failed to load", error);
+      if (!res.headersSent) res.statusCode = 500;
+      res.end("Erreur de demarrage du site.");
+    });
+});
+const onListening = () => {
+  console.log("[sayara] listening on", server.address(), "after", Date.now() - startedAt, "ms");
+  loadHandler()
+    .then(() => console.log("[sayara] application ready after", Date.now() - startedAt, "ms"))
+    .catch((error) => {
+      handlerPromise = undefined;
+      console.error("[sayara] application failed to load", error);
+    });
+};
 
 if (/^\\d+$/.test(rawPort)) {
   if (host) server.listen(Number(rawPort), host, onListening);
