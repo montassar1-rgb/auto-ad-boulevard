@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ContactFields, VehicleFields } from "@/components/listing-fields";
@@ -8,7 +8,7 @@ import { ProfileForm } from "@/components/profile-form";
 import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { firstError, listingFormSchema, type Profile } from "@/lib/listings";
+import { firstError, listingFormSchema, sellerNeedsProfessionalApproval, type Profile } from "@/lib/listings";
 import { removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
 export const Route = createFileRoute("/_authenticated/deposer")({
@@ -61,6 +61,17 @@ function PostListingPage() {
     },
   });
 
+  const approved = useQuery({
+    queryKey: ["profile", user.id, "approved"],
+    enabled: profile.data?.account_type === "garage",
+    queryFn: async () => {
+      const { data, error } = await supabase.from("approved_professionals")
+        .select("user_id").eq("user_id", user.id).maybeSingle();
+      if (error) throw new Error(error.message);
+      return data !== null;
+    },
+  });
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-3xl font-extrabold sm:text-4xl">Déposer une annonce</h1>
@@ -78,6 +89,21 @@ function PostListingPage() {
         <p className="mt-6 text-muted-foreground">
           Votre profil n'a pas pu être chargé. Rechargez la page pour réessayer.
         </p>
+      ) : profile.data?.account_type === "garage" && approved.isPending ? (
+        <p className="mt-6 text-muted-foreground">Vérification de votre approbation…</p>
+      ) : profile.data?.account_type === "garage" && approved.isError ? (
+        <p className="mt-6 text-muted-foreground">Votre approbation n’a pas pu être vérifiée. Rechargez la page pour réessayer.</p>
+      ) : profile.data && sellerNeedsProfessionalApproval(profile.data.account_type, approved.data === true) ? (
+        <div className="mt-6 rounded-xl border border-border bg-card p-6">
+          <h2 className="text-lg font-bold">Compte professionnel en attente de validation</h2>
+          <p className="mt-2 text-muted-foreground">
+            Votre demande a été enregistrée. L’administrateur doit l’approuver avant votre première
+            annonce et votre apparition dans Showrooms. Vous pouvez déjà compléter votre fiche.
+          </p>
+          <Button asChild variant="outline" className="mt-4">
+            <Link to="/mon-compte">Compléter ma fiche</Link>
+          </Button>
+        </div>
       ) : profile.data ? (
         <ListingForm profile={profile.data} />
       ) : (

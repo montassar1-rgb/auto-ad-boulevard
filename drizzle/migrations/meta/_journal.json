@@ -260,6 +260,13 @@
       "when": 1797985178227,
       "tag": "0036_require_admin_for_professional_signup",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1797985274486,
+      "tag": "0037_professional_signup_pending_approval",
+      "breakpoints": true
     }
   ]
 }

@@ -183,8 +183,8 @@ function AuthPage() {
                 Créer mon compte
               </Button>
               <p className="text-xs text-muted-foreground">
-                Le statut « Professionnel » est attribué uniquement par l’administrateur après
-                validation. Il n’est pas proposé à l’inscription.
+                Vous pourrez choisir « Professionnel » juste après l’inscription. Votre compte
+                restera en attente de validation par l’administrateur.
               </p>
             </form>
           </TabsContent>

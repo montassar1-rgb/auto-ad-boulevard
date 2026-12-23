@@ -7,6 +7,7 @@ import {
   parseListingSearch,
   profileFormSchema,
   signupProfileFormSchema,
+  sellerNeedsProfessionalApproval,
   rankSimilarListings,
   sellerCanToggleSold,
   type Listing,
@@ -134,12 +135,19 @@ describe("annonces", () => {
     });
   });
 
-  it("réserve le statut professionnel à l’administrateur, pas à l’inscription", () => {
+  it("autorise la demande professionnelle à l’inscription", () => {
     const base = { display_name: "Vendeur Test", phone: "71000000", city: "Sfax" };
-    expect(signupProfileFormSchema.safeParse({ ...base, account_type: "garage" }).success).toBe(false);
+    expect(signupProfileFormSchema.safeParse({ ...base, account_type: "garage" }).success).toBe(true);
     expect(signupProfileFormSchema.safeParse({ ...base, account_type: "particulier" }).success).toBe(true);
     expect(signupProfileFormSchema.safeParse({ ...base, account_type: "export", country: "France" }).success).toBe(true);
     expect(profileFormSchema.safeParse({ ...base, account_type: "garage" }).success).toBe(true);
+  });
+
+  it("exige l’approbation avant le dépôt professionnel uniquement", () => {
+    expect(sellerNeedsProfessionalApproval("garage", false)).toBe(true);
+    expect(sellerNeedsProfessionalApproval("garage", true)).toBe(false);
+    expect(sellerNeedsProfessionalApproval("particulier", false)).toBe(false);
+    expect(sellerNeedsProfessionalApproval("export", false)).toBe(false);
   });
 
   it("affiche le prix en dinars", () => {

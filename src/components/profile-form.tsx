@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CitySelect } from "@/components/city-select";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Globe, User } from "lucide-react";
+import { Globe, User, Wrench } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +25,12 @@ const TYPES = [
     label: "Particulier",
     text: "Je vends ma propre voiture.",
     icon: User,
+  },
+  {
+    value: "garage",
+    label: "Professionnel",
+    text: "Je demande un compte professionnel, soumis à la validation de l’administrateur.",
+    icon: Wrench,
   },
   {
     value: "export",
@@ -62,7 +68,7 @@ export function ProfileForm({ userId }: { userId: string }) {
     >
       <fieldset>
         <legend className="mb-2 text-sm font-medium">Vous êtes…</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TYPES.map((t) => (
             <label
               key={t.value}
@@ -86,8 +92,8 @@ export function ProfileForm({ userId }: { userId: string }) {
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">
-        Vous êtes un professionnel en Tunisie ? Créez un compte Particulier : seul
-        l’administrateur peut ensuite vous attribuer le statut Professionnel après validation.
+        Le choix « Professionnel » envoie une demande : votre compte reste en attente de
+        validation par l’administrateur avant de déposer une annonce et d’apparaître dans Showrooms.
       </p>
       <div className="grid gap-1.5">
         <Label htmlFor="display_name">
@@ -99,7 +105,7 @@ export function ProfileForm({ userId }: { userId: string }) {
           required
           maxLength={80}
           placeholder={
-            type === "export" ? "Euro Cars Export" : "Sami B."
+            type === "export" ? "Euro Cars Export" : type === "garage" ? "Professionnel du Centre" : "Sami B."
           }
         />
       </div>
