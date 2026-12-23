@@ -156,7 +156,7 @@ function VersionPage() {
               <p className="mt-1 text-sm text-muted-foreground">Caractéristiques et équipements de cette version</p>
             </div>
           </div>
-          <div className="grid items-start gap-y-0 md:grid-cols-2 md:gap-x-6">
+          <div className="grid items-start gap-y-5 md:grid-cols-2 md:gap-x-6">
           {sections.map((section) => (
             <section
               key={section.title}
@@ -170,8 +170,8 @@ function VersionPage() {
                     key={r.key}
                     className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 px-4 py-3 text-sm leading-relaxed even:bg-muted/20 sm:gap-4 sm:px-5"
                   >
-                    <dt className="[overflow-wrap:anywhere] text-muted-foreground">{r.label}</dt>
-                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line font-medium">
+                    <dt className="[overflow-wrap:anywhere] font-semibold text-foreground">{r.label}</dt>
+                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line font-semibold">
                       {r.value}
                     </dd>
                   </div>
@@ -196,8 +196,8 @@ function VersionPage() {
                     key={`${index}-${item}`}
                     className={`grid items-start gap-3 px-4 py-3 leading-relaxed even:bg-muted/20 sm:px-5 ${value ? "grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "grid-cols-[minmax(0,1fr)_auto]"}`}
                   >
-                    <span className="[overflow-wrap:anywhere]">{label}</span>
-                    {value ? <span className="[overflow-wrap:anywhere] whitespace-pre-line font-medium">{value}</span> : <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />}
+                    <span className="[overflow-wrap:anywhere] font-semibold">{label}</span>
+                    {value ? <span className="[overflow-wrap:anywhere] whitespace-pre-line font-semibold">{value}</span> : <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />}
                   </li>
                   );
                 })}
