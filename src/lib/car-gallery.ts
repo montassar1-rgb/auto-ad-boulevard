@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { MAX_PHOTO_BYTES } from "@/lib/listings";
-import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos } from "@/lib/photos";
+import { ACCEPTED_PHOTO_TYPES, compressPhoto, removeStoredPhotos } from "@/lib/photos";
 
 export const MAX_GALLERY_PHOTOS = 12;
 
@@ -28,10 +28,11 @@ export async function uploadCarGalleryPhotos(files: File[]): Promise<string[]> {
   const urls: string[] = [];
   const paths: string[] = [];
   try {
-    for (const file of files) {
+    for (const original of files) {
+      const file = await compressPhoto(original);
       const ext = file.type === "image/jpeg" ? "jpg" : file.type === "image/png" ? "png" : "webp";
       const path = `${crypto.randomUUID()}.${ext}`;
-      const { error } = await supabase.storage.from("new-car-photos").upload(path, file);
+      const { error } = await supabase.storage.from("new-car-photos").upload(path, file, { contentType: file.type });
       if (error) throw new Error("L’envoi des photos a échoué. Réessayez.");
       paths.push(path);
       const signed = await supabase.storage.from("new-car-photos").createSignedUrl(path, 315360000);

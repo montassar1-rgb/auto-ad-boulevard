@@ -10,6 +10,26 @@ import { delegationsOf } from "@/lib/governorates";
 export { BRANDS };
 
 export type Listing = Tables<"listings">;
+
+// Lists only read what a card shows; the description and the technical fields stay on the detail page.
+export const LISTING_CARD_COLUMNS =
+  "id,images,seller_type,title,price,currency,year,condition,mileage,fuel,city,origin_country,seller_name";
+export type ListingCardData = Pick<
+  Listing,
+  | "id"
+  | "images"
+  | "seller_type"
+  | "title"
+  | "price"
+  | "currency"
+  | "year"
+  | "condition"
+  | "mileage"
+  | "fuel"
+  | "city"
+  | "origin_country"
+  | "seller_name"
+>;
 export type Profile = Tables<"profiles">;
 
 type Option = { value: string; label: string };
@@ -224,11 +244,11 @@ export function electricSearchPattern(value: string) {
 export function listingsQueryOptions(search: ListingSearch) {
   return queryOptions({
     queryKey: ["listings", "list", search],
-    queryFn: async (): Promise<{ items: Listing[]; count: number }> => {
+    queryFn: async (): Promise<{ items: ListingCardData[]; count: number }> => {
       const page = search.page ?? 1;
       let query = supabase
         .from("listings")
-        .select("*", { count: "exact" })
+        .select(LISTING_CARD_COLUMNS, { count: "exact" })
         .eq("status", "active")
         .neq("seller_type", "export");
       if (search.marque) query = query.eq("brand", search.marque);
@@ -289,10 +309,10 @@ export function listingsQueryOptions(search: ListingSearch) {
 
 export const latestListingsQueryOptions = queryOptions({
   queryKey: ["listings", "latest"],
-  queryFn: async (): Promise<Listing[]> => {
+  queryFn: async (): Promise<ListingCardData[]> => {
     const { data, error } = await supabase
       .from("listings")
-      .select("*")
+      .select(LISTING_CARD_COLUMNS)
       .eq("status", "active")
       .neq("seller_type", "export")
       .order("created_at", { ascending: false })

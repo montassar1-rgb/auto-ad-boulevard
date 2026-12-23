@@ -1,12 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Car, MapPin } from "lucide-react";
 import { SellerBadge } from "@/components/seller-badge";
-import { FUELS, formatKm, formatPrice, optionLabel, type Listing } from "@/lib/listings";
+import { FUELS, formatKm, formatPrice, optionLabel, type ListingCardData } from "@/lib/listings";
 
-export type ListingCardData = Pick<Listing,
-  "id" | "images" | "seller_type" | "title" | "price" | "currency" | "year" | "condition" |
-  "mileage" | "fuel" | "city" | "origin_country" | "seller_name"
->;
+export type { ListingCardData };
 
 export function ListingCard({ listing, eager = false, demonstration = false }: {
   listing: ListingCardData;
@@ -21,7 +18,10 @@ export function ListingCard({ listing, eager = false, demonstration = false }: {
           <img
             src={image}
             alt={listing.title}
+            width={640}
+            height={480}
             loading={eager ? "eager" : "lazy"}
+            decoding="async"
             className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (

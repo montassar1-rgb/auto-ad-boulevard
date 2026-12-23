@@ -78,3 +78,5 @@
 - [x] Afficher automatiquement tous les professionnels non suspendus (choix confirmé).
 
 - [x] Ajouter les coordonnées de 36 concessionnaires depuis Automobile.tn ; cartes, recherche et liens téléphoniques vérifiés à 1280, 890 et 390 px. AURES AUTO absent de la source : absence de coordonnées signalée.
+
+- [x] Performances : contenu qui disparaissait au chargement corrigé, lectures en double supprimées, photos allégées à l’envoi, listes plus légères.

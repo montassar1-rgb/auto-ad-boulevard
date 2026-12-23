@@ -1,3 +1,4 @@
+import { compressPhoto } from "@/lib/photos";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -40,11 +41,12 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
       let uploaded = "";
       if (file) {
         validateProfessionalLogo(file);
-        const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+        const logo = await compressPhoto(file, 512);
+        const ext = logo.type === "image/png" ? "png" : logo.type === "image/webp" ? "webp" : "jpg";
         path = `${profile.id}/${crypto.randomUUID()}.${ext}`;
         const { error } = await supabase.storage
           .from("professional-logos")
-          .upload(path, file, { contentType: file.type });
+          .upload(path, logo, { contentType: logo.type });
         if (error) throw new Error("Le logo n’a pas pu être envoyé. Réessayez.");
         uploaded = path;
       }

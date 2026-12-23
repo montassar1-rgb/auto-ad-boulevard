@@ -15,7 +15,10 @@ export function PostCard({ post, eager = false }: { post: BlogPostSummary; eager
           <img
             src={post.cover_url}
             alt=""
+            width={640}
+            height={360}
             loading={eager ? "eager" : "lazy"}
+            decoding="async"
             className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (

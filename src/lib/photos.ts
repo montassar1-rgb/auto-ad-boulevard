@@ -9,14 +9,38 @@ const EXT: Record<string, string> = {
 
 export const ACCEPTED_PHOTO_TYPES = Object.keys(EXT);
 
+// Shrinks a photo in the browser before it is sent: phone photos of several Mo become a few hundred Ko.
+// Falls back to the original file when the browser cannot produce a smaller WebP.
+export async function compressPhoto(file: File, maxSide = 1600): Promise<File> {
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext("2d");
+    if (!context) return file;
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/webp", 0.82),
+    );
+    if (!blob || blob.type !== "image/webp" || blob.size >= file.size) return file;
+    return new File([blob], `${file.name.replace(/\.[^.]+$/, "")}.webp`, { type: "image/webp" });
+  } catch {
+    return file;
+  }
+}
+
 // Photos live in a private bucket; each listing stores long-lived signed links so visitors can see them.
 export async function uploadListingPhotos(userId: string, files: File[]): Promise<string[]> {
   const urls: string[] = [];
   const paths: string[] = [];
   try {
-    for (const file of files) {
+    for (const original of files) {
+      if (!EXT[original.type]) throw new Error("Format de photo non accepté (JPG, PNG ou WebP)");
+      const file = await compressPhoto(original);
       const ext = EXT[file.type];
-      if (!ext) throw new Error("Format de photo non accepté (JPG, PNG ou WebP)");
       const path = `${userId}/${crypto.randomUUID()}.${ext}`;
       const upload = await supabase.storage
         .from("listing-photos")

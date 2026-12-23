@@ -1,7 +1,16 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { EXPORT_COUNTRIES, EXPORT_REGIONS, countriesOfRegion } from "@/lib/export-countries";
-import { BRANDS, CONDITIONS, CURRENCIES, FUELS, PAGE_SIZE, type Listing } from "@/lib/listings";
+import {
+  BRANDS,
+  CONDITIONS,
+  CURRENCIES,
+  FUELS,
+  LISTING_CARD_COLUMNS,
+  PAGE_SIZE,
+  type Listing,
+  type ListingCardData,
+} from "@/lib/listings";
 
 export type ExportSearch = {
   region?: string;
@@ -46,11 +55,11 @@ export function parseExportSearch(s: Record<string, unknown>): ExportSearch {
 export function exportListingsQueryOptions(search: ExportSearch) {
   return queryOptions({
     queryKey: ["listings", "export", search],
-    queryFn: async (): Promise<{ items: Listing[]; count: number }> => {
+    queryFn: async (): Promise<{ items: ListingCardData[]; count: number }> => {
       const page = search.page ?? 1;
       let query = supabase
         .from("listings")
-        .select("*", { count: "exact" })
+        .select(LISTING_CARD_COLUMNS, { count: "exact" })
         .eq("status", "active")
         .eq("seller_type", "export");
       if (search.pays) query = query.eq("origin_country", search.pays);

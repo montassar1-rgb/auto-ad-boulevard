@@ -150,6 +150,8 @@ function ListingPage() {
               <img
                 src={image}
                 alt={listing.title}
+                width={1200}
+                height={900}
                 fetchPriority="high"
                 className="size-full object-cover"
               />
@@ -173,7 +175,7 @@ function ListingPage() {
                     i === current ? "border-primary" : "border-transparent opacity-70",
                   )}
                 >
-                  <img src={src} alt="" loading="lazy" className="size-full object-cover" />
+                  <img src={src} alt="" width={80} height={80} loading="lazy" decoding="async" className="size-full object-cover" />
                 </button>
               ))}
             </div>

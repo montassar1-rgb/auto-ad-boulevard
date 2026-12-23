@@ -56,3 +56,6 @@ use the editor.
 
 - A listing with `phone_visible = false` stores an empty `phone` (blanked by `set_listing_seller`, enforced by a check constraint); edit forms repropose the seller's profile number. Why: every listing column is publicly readable, so hiding in the UI alone leaks the number.
 - After signup, only the admin role may change `profiles.account_type` or `country` (trigger `protect_profile_account_type`); member forms never send them. Why: a private seller must not promote themselves to professional or export.
+
+- Query data read during SSR is sent to the browser through `setupRouterSsrQueryIntegration` in `src/router.tsx`, queries stay fresh for a default `staleTime`, and every write invalidates the keys it touches. Why: without it the page blanks and refetches everything on load; a write without invalidation would now show stale data.
+- Photos and logos pass through `compressPhoto` in the browser before upload, and list queries select `LISTING_CARD_COLUMNS` rather than `*`. Why: phone photos and unused columns slow every list.

@@ -26,7 +26,10 @@ export function NewCarCard({
             <img
               src={car.image_url}
               alt={name}
+              width={640}
+              height={480}
               loading={eager ? "eager" : "lazy"}
+              decoding="async"
               className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             />
           ) : (

@@ -3,6 +3,7 @@ import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { LISTING_CARD_COLUMNS } from "@/lib/listings";
 
 export type Professional =
   Database["public"]["Functions"]["public_professionals"]["Returns"][number] & { logo_url: string };
@@ -94,7 +95,7 @@ export function professionalListingsQueryOptions(id: string, page: number) {
     queryFn: async () => {
       const { data, error, count } = await supabase
         .from("listings")
-        .select("*", { count: "exact" })
+        .select(LISTING_CARD_COLUMNS, { count: "exact" })
         .eq("user_id", id)
         .eq("status", "active")
         .order("created_at", { ascending: false })
