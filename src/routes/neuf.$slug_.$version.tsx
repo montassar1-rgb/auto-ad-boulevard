@@ -144,22 +144,28 @@ function VersionPage() {
       ) : null}
 
       {sections.length > 0 || equipment.length > 0 ? (
-        <div className="mt-8 grid items-start gap-0 md:grid-cols-2">
+        <div className="mt-8">
+          <div className="mb-6 text-center">
+            <h2 className="text-xl font-bold sm:text-2xl">Fiche technique</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{carName} {version.name}</p>
+            <div className="mx-auto mt-3 h-0.5 w-12 bg-primary" aria-hidden="true" />
+          </div>
+          <div className="grid items-start gap-y-0 md:grid-cols-2 md:gap-x-6">
           {sections.map((section) => (
             <section
               key={section.title}
               aria-label={section.title}
-              className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card"
+              className="min-w-0 overflow-hidden border border-border bg-card"
             >
-              <h2 className="px-4 pt-4 text-lg font-bold">{section.title}</h2>
-              <dl className="mt-2 divide-y divide-border">
+              <h3 className="border-b border-border bg-muted px-3 py-3 text-base font-bold sm:px-4">{section.title}</h3>
+              <dl className="divide-y divide-border">
                 {section.rows.map((r) => (
                   <div
                     key={r.key}
-                    className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 px-3 py-2.5 text-sm sm:gap-4 sm:px-4"
+                    className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 px-3 py-2.5 text-sm leading-relaxed even:bg-muted/40 sm:gap-4 sm:px-4"
                   >
                     <dt className="[overflow-wrap:anywhere] text-muted-foreground">{r.label}</dt>
-                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line font-semibold sm:text-right">
+                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line font-medium">
                       {r.value}
                     </dd>
                   </div>
@@ -172,22 +178,27 @@ function VersionPage() {
             <section
               key={group.key}
               aria-label={group.label}
-              className="min-w-0 rounded-2xl border border-border bg-card p-4"
+              className="min-w-0 overflow-hidden border border-border bg-card"
             >
-              <h2 className="text-lg font-bold">{group.label}</h2>
-              <ul className="mt-2 grid gap-1.5 text-sm">
-                {group.items.map((item, index) => (
+              <h3 className="border-b border-border bg-muted px-3 py-3 text-base font-bold sm:px-4">{group.label}</h3>
+              <ul className="divide-y divide-border text-sm">
+                {group.items.map((item, index) => {
+                  const [label, ...details] = item.split("\t");
+                  const value = details.join(" ").trim();
+                  return (
                   <li
                     key={`${index}-${item}`}
-                    className="grid grid-cols-[auto_minmax(0,1fr)] gap-2"
+                    className={`grid items-start gap-3 px-3 py-2.5 leading-relaxed even:bg-muted/40 sm:px-4 ${value ? "grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "grid-cols-[minmax(0,1fr)_auto]"}`}
                   >
-                    <Check className="mt-0.5 size-4 text-primary" aria-hidden="true" />
-                    <span className="[overflow-wrap:anywhere]">{item}</span>
+                    <span className="[overflow-wrap:anywhere]">{label}</span>
+                    {value ? <span className="[overflow-wrap:anywhere] whitespace-pre-line font-medium">{value}</span> : <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />}
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </section>
           ))}
+          </div>
         </div>
       ) : null}
 
