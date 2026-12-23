@@ -158,8 +158,8 @@ function VersionPage() {
                     key={r.key}
                     className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 px-3 py-2.5 text-sm sm:gap-4 sm:px-4"
                   >
-                    <dt className="[overflow-wrap:anywhere] text-muted-foreground">{r.label}</dt>
-                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line font-semibold sm:text-right">
+                    <dt className="[overflow-wrap:anywhere] font-medium text-muted-foreground">{r.label}</dt>
+                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line font-bold sm:text-right">
                       {r.value}
                     </dd>
                   </div>
@@ -182,7 +182,7 @@ function VersionPage() {
                     className="grid grid-cols-[auto_minmax(0,1fr)] gap-2"
                   >
                     <Check className="mt-0.5 size-4 text-primary" aria-hidden="true" />
-                    <span className="[overflow-wrap:anywhere]">{item}</span>
+                    <span className="[overflow-wrap:anywhere] font-medium">{item}</span>
                   </li>
                 ))}
               </ul>
