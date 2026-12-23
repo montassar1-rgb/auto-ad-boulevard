@@ -1,3 +1,4 @@
+import { BlogAdmin } from "@/components/admin-blog";
 import { AdvertisingAdmin } from "@/components/admin-advertising";
 import { ReviewsAdmin } from "@/components/admin-reviews";
 import { MobileAppLinksAdmin } from "@/components/admin-mobile-app-links";
@@ -25,9 +26,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  BLOG_CATEGORIES,
   BODY_TYPES,
-  blogFormSchema,
   isAdminQueryOptions,
   newCarFormSchema,
   parseVersionLines,
@@ -122,7 +121,7 @@ function AdminPage() {
           className="mt-6"
         >
           <TabsList className="h-auto flex-wrap justify-start">
-            <TabsTrigger value="articles">Articles du blog</TabsTrigger>
+            <TabsTrigger value="articles">Blog : articles et rubriques</TabsTrigger>
             <TabsTrigger value="neuf">Voitures neuves thermiques</TabsTrigger>
             <TabsTrigger value="electrique">Voitures neuves électriques</TabsTrigger>
             <TabsTrigger value="annonces">Annonces occasion / Export</TabsTrigger>
@@ -151,7 +150,7 @@ function AdminPage() {
             <AccountsAdmin adminId={user.id} />
           </TabsContent>
           <TabsContent value="articles" className="mt-6">
-            <PostsAdmin userId={user.id} />
+            <BlogAdmin userId={user.id} />
           </TabsContent>
           <TabsContent value="neuf" className="mt-6">
             <CarsAdmin userId={user.id} electricOnly={false} />
@@ -181,152 +180,6 @@ function saveError(code: string, duplicate: string): Error {
 
 const row =
   "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-card px-4 py-3";
-
-function PostsAdmin({ userId }: { userId: string }) {
-  const queryClient = useQueryClient();
-  const [formKey, setFormKey] = useState(0);
-  const key = ["admin", "posts"];
-
-  const posts = useQuery({
-    queryKey: key,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("blog_posts")
-        .select("id,slug,title,published_at")
-        .order("published_at", { ascending: false })
-        .order("id")
-        .limit(200);
-      if (error) throw new Error(error.message);
-      return data;
-    },
-  });
-
-  async function refresh() {
-    await queryClient.invalidateQueries({ queryKey: key });
-    await queryClient.invalidateQueries({ queryKey: ["blog"] });
-  }
-
-  const publish = useMutation({
-    mutationFn: async (form: FormData) => {
-      const parsed = blogFormSchema.safeParse(Object.fromEntries(form));
-      if (!parsed.success) throw new Error(firstError(parsed.error));
-      const slug = slugify(parsed.data.title);
-      if (!slug) throw new Error("Le titre doit contenir des lettres ou des chiffres.");
-      const cover_url = await uploadOptionalPhoto(userId, form.get("photo"));
-      const { error } = await supabase
-        .from("blog_posts")
-        .insert({ ...parsed.data, slug, cover_url, author_id: userId });
-      if (error) throw saveError(error.code, "Un article porte déjà ce titre.");
-    },
-    onSuccess: async () => {
-      toast.success("Article publié.");
-      setFormKey((k) => k + 1);
-      await refresh();
-    },
-    onError: (e) => toast.error(e.message),
-  });
-
-  const remove = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from("blog_posts").delete().eq("id", id);
-      if (error) throw new Error("La suppression a échoué. Réessayez.");
-    },
-    onSuccess: async () => {
-      toast.success("Article supprimé.");
-      await refresh();
-    },
-    onError: (e) => toast.error(e.message),
-  });
-
-  return (
-    <div className="grid gap-8">
-      <form
-        key={formKey}
-        onSubmit={(e) => {
-          e.preventDefault();
-          publish.mutate(new FormData(e.currentTarget));
-        }}
-        className="grid gap-4 rounded-2xl border border-border bg-card p-5"
-      >
-        <h2 className="text-xl font-bold">Nouvel article</h2>
-        <div className="grid gap-1.5">
-          <Label htmlFor="post-title">Titre</Label>
-          <Input id="post-title" name="title" required maxLength={140} />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="grid gap-1.5">
-            <Label htmlFor="post-category">Rubrique</Label>
-            <Select name="category" defaultValue="actualites">
-              <SelectTrigger id="post-category" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {BLOG_CATEGORIES.map((c) => (
-                  <SelectItem key={c.value} value={c.value}>
-                    {c.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor="post-photo">Image (facultative)</Label>
-            <Input
-              id="post-photo"
-              name="photo"
-              type="file"
-              accept={ACCEPTED_PHOTO_TYPES.join(",")}
-            />
-          </div>
-        </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor="post-excerpt">Résumé</Label>
-          <Textarea id="post-excerpt" name="excerpt" required maxLength={300} rows={2} />
-        </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor="post-content">Texte de l'article</Label>
-          <Textarea id="post-content" name="content" required maxLength={20000} rows={12} />
-          <p className="text-sm text-muted-foreground">
-            Laissez une ligne vide entre deux paragraphes. Pour un intertitre, commencez le
-            paragraphe par « ## ».
-          </p>
-        </div>
-        <Button type="submit" disabled={publish.isPending} className="justify-self-start">
-          {publish.isPending ? "Publication…" : "Publier l'article"}
-        </Button>
-      </form>
-
-      <section>
-        <h2 className="text-xl font-bold">Articles en ligne</h2>
-        {posts.isPending ? (
-          <p className="mt-3 text-muted-foreground">Chargement…</p>
-        ) : posts.isError ? (
-          <p className="mt-3 text-muted-foreground">Les articles n'ont pas pu être chargés.</p>
-        ) : posts.data.length === 0 ? (
-          <p className="mt-3 text-muted-foreground">Aucun article pour le moment.</p>
-        ) : (
-          <ul className="mt-3 grid gap-2">
-            {posts.data.map((p) => (
-              <li key={p.id} className={row}>
-                <div className="min-w-0">
-                  <Link
-                    to="/blog/$slug"
-                    params={{ slug: p.slug }}
-                    className="block truncate font-semibold hover:underline"
-                  >
-                    {p.title}
-                  </Link>
-                  <p className="text-sm text-muted-foreground">{formatDate(p.published_at)}</p>
-                </div>
-                <DeleteButton label={p.title} onConfirm={() => remove.mutate(p.id)} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </div>
-  );
-}
 
 function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boolean }) {
   const queryClient = useQueryClient();

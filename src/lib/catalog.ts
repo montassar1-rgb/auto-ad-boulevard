@@ -31,12 +31,15 @@ export const BODY_TYPES: Option[] = [
   { value: "monospace", label: "Monospace" },
 ];
 
-export const BLOG_CATEGORIES: Option[] = [
-  { value: "actualites", label: "Actualités" },
-  { value: "nouveautes", label: "Nouveautés" },
-  { value: "essais", label: "Essais" },
-  { value: "conseils", label: "Conseils" },
-];
+// Blog categories are managed by the administrator and stored in Lovable Cloud.
+export type BlogCategory = Pick<
+  Tables<"blog_categories">,
+  "slug" | "name" | "description" | "meta_title" | "position"
+>;
+
+export function categoryName(categories: BlogCategory[], slug: string): string {
+  return categories.find((c) => c.slug === slug)?.name ?? slug;
+}
 
 type SpecField = { key: string; label: string; unit?: string; electricOnly?: boolean };
 
@@ -131,6 +134,7 @@ export const EQUIPMENT_GROUPS: Option[] = [
 const CAR_COLUMNS = "id,slug,brand,model,body_type,fuel,gearbox,price_from,image_url";
 const POST_COLUMNS = "id,slug,title,excerpt,category,cover_url,published_at";
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const OPTIONAL_SLUG = /^([a-z0-9]+(-[a-z0-9]+)*)?$/;
 
 export const NEW_CARS_PAGE_SIZE = 24;
 export const BLOG_PAGE_SIZE = 9;
@@ -311,7 +315,7 @@ export function parseNewCarSearch(s: Record<string, unknown>): NewCarSearch {
 export function parseBlogSearch(s: Record<string, unknown>): BlogSearch {
   const out: BlogSearch = {};
   const rubrique = s["rubrique"];
-  if (typeof rubrique === "string" && BLOG_CATEGORIES.some((o) => o.value === rubrique))
+  if (typeof rubrique === "string" && rubrique.length <= 60 && SLUG.test(rubrique))
     out.rubrique = rubrique;
   const page = readPage(s["page"]);
   if (page) out.page = page;
@@ -451,6 +455,20 @@ export const latestPostsQueryOptions = queryOptions({
   },
 });
 
+export const blogCategoriesQueryOptions = queryOptions({
+  queryKey: ["blog", "categories"],
+  queryFn: async (): Promise<BlogCategory[]> => {
+    const { data, error } = await supabase
+      .from("blog_categories")
+      .select("slug,name,description,meta_title,position")
+      .order("position")
+      .order("name")
+      .limit(100);
+    if (error) throw new Error(error.message);
+    return data;
+  },
+});
+
 export function blogPostQueryOptions(slug: string) {
   return queryOptions({
     queryKey: ["blog", "detail", slug],
@@ -458,7 +476,9 @@ export function blogPostQueryOptions(slug: string) {
       if (!SLUG.test(slug)) throw notFound();
       const { data, error } = await supabase
         .from("blog_posts")
-        .select("id,slug,title,excerpt,content,category,cover_url,published_at")
+        .select(
+          "id,slug,title,excerpt,content,category,cover_url,published_at,meta_title,meta_description,cover_alt,updated_at",
+        )
         .eq("slug", slug)
         .maybeSingle();
       if (error) throw new Error(error.message);
@@ -518,9 +538,8 @@ export const blogFormSchema = z.object({
     .trim()
     .min(5, "Le titre doit faire au moins 5 caractères")
     .max(140, "Le titre est trop long"),
-  category: z
-    .string()
-    .refine((c) => BLOG_CATEGORIES.some((o) => o.value === c), "Choisissez une rubrique"),
+  // The database checks that the category exists; the form only checks its shape.
+  category: z.string().max(60, "Choisissez une rubrique").regex(SLUG, "Choisissez une rubrique"),
   excerpt: z
     .string()
     .trim()
@@ -531,4 +550,55 @@ export const blogFormSchema = z.object({
     .trim()
     .min(20, "Le texte de l'article est trop court")
     .max(20000, "Article trop long (20 000 caractères max)"),
+  slug: z
+    .string()
+    .trim()
+    .max(120, "Adresse trop longue (120 caractères max)")
+    .regex(OPTIONAL_SLUG, "L'adresse ne peut contenir que des minuscules, des chiffres et des tirets")
+    .default(""),
+  meta_title: z
+    .string()
+    .trim()
+    .max(70, "Titre pour Google trop long (70 caractères max)")
+    .default(""),
+  meta_description: z
+    .string()
+    .trim()
+    .max(160, "Description pour Google trop longue (160 caractères max)")
+    .default(""),
+  cover_alt: z
+    .string()
+    .trim()
+    .max(160, "Description de l'image trop longue (160 caractères max)")
+    .default(""),
+});
+
+export const blogCategoryFormSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Le nom doit faire au moins 2 caractères")
+    .max(60, "Nom trop long (60 caractères max)"),
+  slug: z
+    .string()
+    .trim()
+    .max(60, "Adresse trop longue (60 caractères max)")
+    .regex(OPTIONAL_SLUG, "L'adresse ne peut contenir que des minuscules, des chiffres et des tirets")
+    .default(""),
+  description: z
+    .string()
+    .trim()
+    .max(300, "Description trop longue (300 caractères max)")
+    .default(""),
+  meta_title: z
+    .string()
+    .trim()
+    .max(70, "Titre pour Google trop long (70 caractères max)")
+    .default(""),
+  position: z.coerce
+    .number("Ordre invalide")
+    .int("Ordre invalide")
+    .min(0, "Ordre invalide")
+    .max(999, "Ordre invalide")
+    .default(0),
 });

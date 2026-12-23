@@ -194,6 +194,8 @@ export function articleJsonLd(input: {
   path: string;
   image: string;
   publishedAt: string;
+  modifiedAt?: string | null;
+  section?: string;
 }): JsonLd {
   return {
     "@type": "BlogPosting",
@@ -202,6 +204,8 @@ export function articleJsonLd(input: {
     url: absoluteUrl(input.path),
     mainEntityOfPage: absoluteUrl(input.path),
     datePublished: input.publishedAt,
+    ...(input.modifiedAt ? { dateModified: input.modifiedAt } : {}),
+    ...(input.section ? { articleSection: input.section } : {}),
     inLanguage: "fr-TN",
     ...(input.image.startsWith("https://") ? { image: [input.image] } : {}),
     author: organization,

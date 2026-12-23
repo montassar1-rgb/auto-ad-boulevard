@@ -88,42 +88,90 @@ export type Database = {
           },
         ]
       }
+      blog_categories: {
+        Row: {
+          created_at: string
+          description: string
+          meta_title: string
+          name: string
+          position: number
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          meta_title?: string
+          name: string
+          position?: number
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          meta_title?: string
+          name?: string
+          position?: number
+          slug?: string
+        }
+        Relationships: []
+      }
       blog_posts: {
         Row: {
           author_id: string | null
           category: string
           content: string
+          cover_alt: string
           cover_url: string
           excerpt: string
           id: string
+          meta_description: string
+          meta_title: string
           published_at: string
           slug: string
           title: string
+          updated_at: string | null
         }
         ComputedFields: never
         Insert: {
           author_id?: string | null
           category: string
           content: string
+          cover_alt?: string
           cover_url?: string
           excerpt: string
           id?: string
+          meta_description?: string
+          meta_title?: string
           published_at?: string
           slug: string
           title: string
+          updated_at?: string | null
         }
         Update: {
           author_id?: string | null
           category?: string
           content?: string
+          cover_alt?: string
           cover_url?: string
           excerpt?: string
           id?: string
+          meta_description?: string
+          meta_title?: string
           published_at?: string
           slug?: string
           title?: string
+          updated_at?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "blog_posts_category_fkey"
+            columns: ["category"]
+            isOneToOne: false
+            referencedRelation: "blog_categories"
+            referencedColumns: ["slug"]
+          },
+        ]
       }
       charging_stations: {
         Row: {

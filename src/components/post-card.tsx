@@ -1,9 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { Newspaper } from "lucide-react";
-import { BLOG_CATEGORIES, type BlogPostSummary } from "@/lib/catalog";
+import type { BlogPostSummary } from "@/lib/catalog";
 import { formatDate, optionLabel } from "@/lib/listings";
 
-export function PostCard({ post, eager = false }: { post: BlogPostSummary; eager?: boolean }) {
+export function PostCard({
+  post,
+  categoryName,
+  eager = false,
+}: {
+  post: BlogPostSummary;
+  categoryName: string;
+  eager?: boolean;
+}) {
   return (
     <Link
       to="/blog/$slug"
@@ -29,7 +37,7 @@ export function PostCard({ post, eager = false }: { post: BlogPostSummary; eager
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <p className="text-xs font-semibold tracking-wide text-primary uppercase">
-          {optionLabel(BLOG_CATEGORIES, post.category)}
+          {categoryName}
         </p>
         <h3 className="line-clamp-2 text-lg leading-snug font-bold">{post.title}</h3>
         <p className="line-clamp-3 text-sm text-muted-foreground">{post.excerpt}</p>

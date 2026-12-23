@@ -57,9 +57,11 @@ use the editor.
 - A listing with `phone_visible = false` stores an empty `phone` (blanked by `set_listing_seller`, enforced by a check constraint); edit forms repropose the seller's profile number. Why: every listing column is publicly readable, so hiding in the UI alone leaks the number.
 - After signup, only the admin role may change `profiles.account_type` or `country` (trigger `protect_profile_account_type`); member forms never send them. Why: a private seller must not promote themselves to professional or export.
 
-- Query data read during SSR is sent to the browser through `setupRouterSsrQueryIntegration` in `src/router.tsx`, queries stay fresh for a default `staleTime`, and every write invalidates the keys it touches. Why: without it the page blanks and refetches everything on load; a write without invalidation would now show stale data.
-- Photos and logos pass through `compressPhoto` in the browser before upload, and list queries select `LISTING_CARD_COLUMNS` rather than `*`. Why: phone photos and unused columns slow every list.
+- SSR query data reaches the browser through `setupRouterSsrQueryIntegration` in `src/router.tsx`; queries have a default `staleTime`, so every write invalidates the keys it touches. Why: otherwise the page blanks and refetches on load.
+- Uploads pass through `compressPhoto`; list queries select `LISTING_CARD_COLUMNS`, not `*`. Why: heavy photos and unused columns slow lists.
 
-- Public pages build their head with `seoHead` in `src/lib/seo.ts`, whose `SITE_URL` is the fixed base for canonical links, og:url, JSON-LD and the sitemap; canonical links are set on leaf routes only. Why: one fixed public address, never the request host.
+- Public pages build their head with `seoHead` (`src/lib/seo.ts`); `SITE_URL` is the fixed base for canonical, og:url, JSON-LD and the sitemap; canonical on leaf routes only. Why: one public address, never the request host.
 - Listings and professionals are linked as `slugParam(label, id)` and routes read the record with `idFromParam`. Why: readable URLs while bare-UUID links keep working.
-- Every route declares `staticData.sitemap`; `/sitemap.xml` is a server route reading public content with the publishable key. Why: static URLs follow the router and private pages stay out.
+- Every route declares `staticData.sitemap`; `/sitemap.xml` reads public content with the publishable key. Why: private pages stay out.
+
+- Blog categories live in `blog_categories` (public reads, admin writes), referenced by `blog_posts.category`; category and post slugs never change after creation. Why: stable public addresses for search engines.

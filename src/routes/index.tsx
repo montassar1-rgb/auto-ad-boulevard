@@ -10,7 +10,12 @@ import { NewCarCard } from "@/components/new-car-card";
 import { PostCard } from "@/components/post-card";
 import { Button } from "@/components/ui/button";
 import { VehicleSearchForm } from "@/components/vehicle-search-form";
-import { featuredNewCarsQueryOptions, latestPostsQueryOptions } from "@/lib/catalog";
+import {
+  blogCategoriesQueryOptions,
+  categoryName,
+  featuredNewCarsQueryOptions,
+  latestPostsQueryOptions,
+} from "@/lib/catalog";
 import { latestListingsQueryOptions, parseListingSearch } from "@/lib/listings";
 import { mobileAppLinksQueryOptions } from "@/lib/mobile-app-links";
 
@@ -25,6 +30,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(latestListingsQueryOptions),
       context.queryClient.ensureQueryData(featuredNewCarsQueryOptions),
       context.queryClient.ensureQueryData(latestPostsQueryOptions),
+      context.queryClient.ensureQueryData(blogCategoriesQueryOptions),
       context.queryClient.ensureQueryData(mobileAppLinksQueryOptions),
     ]),
   head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/", jsonLd: websiteJsonLd() }),
@@ -43,6 +49,7 @@ function Index() {
   const { data: listings } = useSuspenseQuery(latestListingsQueryOptions);
   const { data: newCars } = useSuspenseQuery(featuredNewCarsQueryOptions);
   const { data: posts } = useSuspenseQuery(latestPostsQueryOptions);
+  const { data: categories } = useSuspenseQuery(blogCategoriesQueryOptions);
   const { data: appLinks } = useSuspenseQuery(mobileAppLinksQueryOptions);
   const navigate = useNavigate();
 
@@ -211,7 +218,11 @@ function Index() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
-              <PostCard key={post.id} post={post} />
+              <PostCard
+                key={post.id}
+                post={post}
+                categoryName={categoryName(categories, post.category)}
+              />
             ))}
           </div>
         </section>

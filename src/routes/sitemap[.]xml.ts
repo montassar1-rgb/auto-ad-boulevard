@@ -126,7 +126,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           for (let offset = 0; ; ) {
             const { data, error } = await supabase
               .from("blog_posts")
-              .select("id,slug,published_at")
+              .select("id,slug,published_at,updated_at")
               .order("id")
               .range(offset, offset + PAGE_SIZE - 1);
             if (error) throw error;
@@ -140,7 +140,7 @@ export const Route = createFileRoute("/sitemap.xml")({
                   search: () => ({}),
                   hash: "",
                 }),
-                String(row.published_at).slice(0, 10),
+                String(row.updated_at ?? row.published_at).slice(0, 10),
               );
             offset += data.length;
           }

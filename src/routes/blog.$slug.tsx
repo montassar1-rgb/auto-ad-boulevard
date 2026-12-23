@@ -1,4 +1,4 @@
-import { articleJsonLd, breadcrumbJsonLd, noindexHead, seoHead } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, noindexHead, pathWithSearch, seoHead } from "@/lib/seo";
 import { Fragment } from "react";
 import { blogAdvertisementPosition } from "@/lib/advertising";
 import { Advertisement } from "@/components/advertisement";
@@ -6,34 +6,44 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BLOG_CATEGORIES, blogPostQueryOptions } from "@/lib/catalog";
+import { blogCategoriesQueryOptions, blogPostQueryOptions, categoryName } from "@/lib/catalog";
 import { formatDate, optionLabel } from "@/lib/listings";
 
 export const Route = createFileRoute("/blog/$slug")({
   staticData: { sitemap: true },
-  loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(blogPostQueryOptions(params.slug)),
+  loader: async ({ context, params }) => {
+    const [post, categories] = await Promise.all([
+      context.queryClient.ensureQueryData(blogPostQueryOptions(params.slug)),
+      context.queryClient.ensureQueryData(blogCategoriesQueryOptions),
+    ]);
+    return { post, section: categoryName(categories, post.category) };
+  },
   head: ({ loaderData }) => {
     if (!loaderData) return noindexHead("Article — Sayara");
-    const post = loaderData;
+    const { post, section } = loaderData;
     const path = `/blog/${post.slug}`;
+    // The administrator's own title and description for Google win over the generated ones.
+    const description = post.meta_description || post.excerpt;
     return seoHead({
-      title: `${post.title} | Sayara`,
-      description: post.excerpt,
+      title: post.meta_title || `${post.title} | Sayara`,
+      description,
       path,
       type: "article",
       image: post.cover_url,
       jsonLd: [
         articleJsonLd({
           title: post.title,
-          description: post.excerpt,
+          description,
           path,
           image: post.cover_url,
           publishedAt: post.published_at,
+          modifiedAt: post.updated_at,
+          section,
         }),
         breadcrumbJsonLd([
           { name: "Accueil", path: "/" },
           { name: "Blog", path: "/blog" },
+          { name: section, path: pathWithSearch("/blog", { rubrique: post.category }) },
           { name: post.title, path },
         ]),
       ],
@@ -61,6 +71,7 @@ function Missing({ text }: { text: string }) {
 function PostPage() {
   const { slug } = Route.useParams();
   const { data: post } = useSuspenseQuery(blogPostQueryOptions(slug));
+  const { data: categories } = useSuspenseQuery(blogCategoriesQueryOptions);
   // Blank lines separate paragraphs; a paragraph starting with "## " is a subheading.
   const blocks = post.content
     .split(/\n\s*\n/)
@@ -78,18 +89,28 @@ function PostPage() {
         <ArrowLeft className="size-4" aria-hidden="true" /> Tous les articles
       </Link>
       <p className="mt-6 text-xs font-semibold tracking-wide text-primary uppercase">
-        {optionLabel(BLOG_CATEGORIES, post.category)}
+        <Link to="/blog" search={{ rubrique: post.category }} className="hover:underline">
+          {categoryName(categories, post.category)}
+        </Link>
       </p>
       <h1 className="mt-2 text-3xl leading-tight font-extrabold text-balance sm:text-4xl">
         {post.title}
       </h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        Publié le {formatDate(post.published_at)}
+        Publié le <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
+        {post.updated_at ? (
+          <>
+            {" "}
+            · mis à jour le <time dateTime={post.updated_at}>{formatDate(post.updated_at)}</time>
+          </>
+        ) : null}
       </p>
       {post.cover_url ? (
         <img
           src={post.cover_url}
-          alt=""
+          alt={post.cover_alt || post.title}
+          width={1200}
+          height={675}
           fetchPriority="high"
           className="mt-6 aspect-[16/9] w-full rounded-2xl object-cover"
         />

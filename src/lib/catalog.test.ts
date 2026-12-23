@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  blogCategoryFormSchema,
   blogFormSchema,
   EQUIPMENT_GROUPS,
   SPEC_SECTIONS,
@@ -378,7 +379,43 @@ describe("voitures neuves et blog", () => {
       content: "Un texte d'article suffisamment long pour être publié.",
     };
     expect(blogFormSchema.safeParse(post).success).toBe(true);
-    expect(blogFormSchema.safeParse({ ...post, category: "sport" }).success).toBe(false);
+    expect(blogFormSchema.safeParse({ ...post, category: "Sport auto !" }).success).toBe(false);
+    expect(blogFormSchema.safeParse({ ...post, category: "" }).success).toBe(false);
+  });
+
+  it("limite les champs de référencement d'un article", () => {
+    const post = {
+      title: "Bien acheter une voiture",
+      category: "conseils",
+      excerpt: "Les points à vérifier avant de signer.",
+      content: "Un texte d'article suffisamment long pour être publié.",
+    };
+    const ok = blogFormSchema.safeParse({
+      ...post,
+      slug: "bien-acheter-voiture-occasion",
+      meta_title: "a".repeat(70),
+      meta_description: "b".repeat(160),
+    });
+    expect(ok.success).toBe(true);
+    expect(blogFormSchema.safeParse(post).data?.slug).toBe("");
+    expect(blogFormSchema.safeParse({ ...post, meta_title: "a".repeat(71) }).success).toBe(false);
+    expect(blogFormSchema.safeParse({ ...post, meta_description: "b".repeat(161) }).success).toBe(
+      false,
+    );
+    expect(blogFormSchema.safeParse({ ...post, slug: "Mon Article" }).success).toBe(false);
+  });
+
+  it("valide une rubrique du blog", () => {
+    const parsed = blogCategoryFormSchema.safeParse({ name: " Voitures électriques ", position: "5" });
+    expect(parsed.success).toBe(true);
+    expect(parsed.data).toMatchObject({ name: "Voitures électriques", slug: "", position: 5 });
+    expect(blogCategoryFormSchema.safeParse({ name: "A" }).success).toBe(false);
+    expect(blogCategoryFormSchema.safeParse({ name: "Essais", slug: "Essais Auto" }).success).toBe(
+      false,
+    );
+    expect(blogCategoryFormSchema.safeParse({ name: "Essais", meta_title: "t".repeat(71) }).success).toBe(
+      false,
+    );
   });
 
   it("lit la fiche complète d'une version", () => {

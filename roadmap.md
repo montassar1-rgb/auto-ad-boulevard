@@ -83,3 +83,5 @@
 
 - [x] Référencement pour sayara.tn : titres et descriptions uniques, adresses canoniques, aperçus de partage, plan du site, règles robots, données véhicule, adresses lisibles.
 - [ ] Relier le domaine sayara.tn au site : action du propriétaire attendue.
+
+- [x] Blog : modification des articles, gestion des rubriques par l’administrateur, champs de référencement (titre et description pour Google, adresse, description de l’image).
