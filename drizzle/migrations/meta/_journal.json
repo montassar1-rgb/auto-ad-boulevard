@@ -281,6 +281,20 @@
       "when": 1797987341296,
       "tag": "0039_blog_categories_and_post_seo_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797989275876,
+      "tag": "0040_private_saved_vehicle_searches",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1797989377090,
+      "tag": "0041_saved_search_listing_notifications",
+      "breakpoints": true
     }
   ]
 }

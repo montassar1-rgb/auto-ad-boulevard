@@ -22,6 +22,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDeposerRouteImport } from './routes/_authenticated/deposer'
 import { Route as AuthenticatedMesAnnoncesRouteImport } from './routes/_authenticated/mes-annonces'
+import { Route as AuthenticatedMesRecherchesRouteImport } from './routes/_authenticated/mes-recherches'
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
 import { Route as AuthenticatedMonCompteRouteImport } from './routes/_authenticated/mon-compte'
 import { Route as AnnoncesIndexRouteImport } from './routes/annonces.index'
@@ -100,6 +101,12 @@ const AuthenticatedMesAnnoncesRoute =
   AuthenticatedMesAnnoncesRouteImport.update({
     id: '/mes-annonces',
     path: '/mes-annonces',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMesRecherchesRoute =
+  AuthenticatedMesRecherchesRouteImport.update({
+    id: '/mes-recherches',
+    path: '/mes-recherches',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedMessagesRoute = AuthenticatedMessagesRouteImport.update({
@@ -189,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/mes-recherches': typeof AuthenticatedMesRecherchesRoute
   '/messages': typeof AuthenticatedMessagesRoute
   '/mon-compte': typeof AuthenticatedMonCompteRoute
   '/annonces/$id': typeof AnnoncesIdRoute
@@ -217,6 +225,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/mes-recherches': typeof AuthenticatedMesRecherchesRoute
   '/messages': typeof AuthenticatedMessagesRoute
   '/mon-compte': typeof AuthenticatedMonCompteRoute
   '/annonces/$id': typeof AnnoncesIdRoute
@@ -247,6 +256,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/deposer': typeof AuthenticatedDeposerRoute
   '/_authenticated/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/_authenticated/mes-recherches': typeof AuthenticatedMesRecherchesRoute
   '/_authenticated/messages': typeof AuthenticatedMessagesRoute
   '/_authenticated/mon-compte': typeof AuthenticatedMonCompteRoute
   '/annonces/$id': typeof AnnoncesIdRoute
@@ -277,6 +287,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/deposer'
     | '/mes-annonces'
+    | '/mes-recherches'
     | '/messages'
     | '/mon-compte'
     | '/annonces/$id'
@@ -305,6 +316,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/deposer'
     | '/mes-annonces'
+    | '/mes-recherches'
     | '/messages'
     | '/mon-compte'
     | '/annonces/$id'
@@ -334,6 +346,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/deposer'
     | '/_authenticated/mes-annonces'
+    | '/_authenticated/mes-recherches'
     | '/_authenticated/messages'
     | '/_authenticated/mon-compte'
     | '/annonces/$id'
@@ -465,6 +478,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMesAnnoncesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/mes-recherches': {
+      id: '/_authenticated/mes-recherches'
+      path: '/mes-recherches'
+      fullPath: '/mes-recherches'
+      preLoaderRoute: typeof AuthenticatedMesRecherchesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/messages': {
       id: '/_authenticated/messages'
       path: '/messages'
@@ -570,6 +590,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDeposerRoute: typeof AuthenticatedDeposerRoute
   AuthenticatedMesAnnoncesRoute: typeof AuthenticatedMesAnnoncesRoute
+  AuthenticatedMesRecherchesRoute: typeof AuthenticatedMesRecherchesRoute
   AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
   AuthenticatedMonCompteRoute: typeof AuthenticatedMonCompteRoute
   AuthenticatedMesAnnoncesIdRoute: typeof AuthenticatedMesAnnoncesIdRoute
@@ -581,6 +602,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDeposerRoute: AuthenticatedDeposerRoute,
   AuthenticatedMesAnnoncesRoute: AuthenticatedMesAnnoncesRoute,
+  AuthenticatedMesRecherchesRoute: AuthenticatedMesRecherchesRoute,
   AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
   AuthenticatedMonCompteRoute: AuthenticatedMonCompteRoute,
   AuthenticatedMesAnnoncesIdRoute: AuthenticatedMesAnnoncesIdRoute,

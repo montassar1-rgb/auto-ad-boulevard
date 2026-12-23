@@ -65,3 +65,5 @@ use the editor.
 - Every route declares `staticData.sitemap`; `/sitemap.xml` reads public content with the publishable key. Why: private pages stay out.
 
 - Blog categories live in `blog_categories` (public reads, admin writes), referenced by `blog_posts.category`; category and post slugs never change after creation. Why: stable public addresses for search engines.
+
+- Saved-search alerts are private rows created by a database trigger when a non-export listing becomes active; email delivery needs a verified sender domain. Why: matches must be server-enforced and the UI must not promise emails before sending exists.

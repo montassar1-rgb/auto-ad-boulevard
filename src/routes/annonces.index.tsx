@@ -1,6 +1,7 @@
 import { pathWithSearch, seoHead } from "@/lib/seo";
 import { Fragment } from "react";
 import { Advertisement } from "@/components/advertisement";
+import { SaveSearchButton } from "@/components/save-search-button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { VehicleSearchForm } from "@/components/vehicle-search-form";
@@ -127,6 +128,7 @@ function ListingsPage() {
         search={search}
         onSearch={(values) => go(parseListingSearch(values))}
       />
+      <SaveSearchButton search={search} />
 
       {hasFilters ? (
         <Link

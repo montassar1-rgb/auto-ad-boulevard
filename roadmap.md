@@ -1,5 +1,8 @@
 # Travail en cours
 
+- [x] Alertes annonces d’occasion : recherches privées, correspondance à la validation, consultation et suppression testées avec un membre temporaire ; budget, annonce propre et doublons exclus. 126 tests réussis.
+- [ ] E-mails des nouvelles correspondances : configuration du domaine d’envoi par le propriétaire attendue ; pas de promesse d’envoi avant activation.
+
 - [x] Affichage mobile : contacts avant les caractéristiques, titres et données lisibles, onglets tactiles et galerie adaptée ; vérifié à 320, 390 et 1280 px, téléphone et navigation photo testés, 123 tests réussis.
 
 - [x] Inscription professionnelle : choix conservé ; compte en attente de validation, fiche complétable, dépôt et Showrooms bloqués avant approbation. Choix, sauvegarde, persistance, refus d’auto-approbation et dépôt direct, puis déblocage après approbation vérifiés avec un compte temporaire ; 116 tests réussis.
