@@ -99,4 +99,13 @@ for (const key of publicKeys) {
   else console.warn(`[node-entry] ${key} is not set: set it on the host.`);
 }
 writeFileSync(resolve(serverDir, ".env"), lines.join("\n") + "\n");
+
+// The node-middleware preset leaves the start command empty; hosts that read it get the same one
+// as a plain Node server build.
+const nitroJson = resolve(".output/nitro.json");
+if (existsSync(nitroJson)) {
+  const meta = JSON.parse(readFileSync(nitroJson, "utf8"));
+  meta.commands = { ...meta.commands, preview: "node ./server/index.mjs" };
+  writeFileSync(nitroJson, JSON.stringify(meta, null, 2) + "\n");
+}
 console.log("[node-entry] .output/server/index.mjs now starts the server.");
