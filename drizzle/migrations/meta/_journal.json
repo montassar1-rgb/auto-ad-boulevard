@@ -267,6 +267,13 @@
       "when": 1797985274486,
       "tag": "0037_professional_signup_pending_approval",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1797986963268,
+      "tag": "0038_sold_listing_relisting_needs_validation",
+      "breakpoints": true
     }
   ]
 }

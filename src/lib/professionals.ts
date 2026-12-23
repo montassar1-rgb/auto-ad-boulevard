@@ -35,7 +35,7 @@ export async function logoUrl(path: string): Promise<string> {
   if (!path) return "";
   const { data, error } = await supabase.storage
     .from("professional-logos")
-    .createSignedUrl(path, 3600);
+    .createSignedUrl(path, 600);
   if (error) return "";
   return data.signedUrl;
 }

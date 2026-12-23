@@ -88,8 +88,14 @@ function MyListingsPage() {
         .update({ status: input.status })
         .eq("id", input.id);
       if (error) throw new Error("La modification a échoué. Réessayez.");
+      return input.status;
     },
-    onSuccess: refresh,
+    onSuccess: async (status) => {
+      await refresh();
+      // A sold car put back on sale waits for the administrator again.
+      if (status === "active")
+        toast.success("Annonce envoyée pour validation avant sa remise en ligne.");
+    },
     onError: (e) => toast.error(e.message),
   });
 
@@ -188,7 +194,7 @@ function MyListingsPage() {
                         setStatus.mutate({ id: l.id, status: sold ? "active" : "sold" })
                       }
                     >
-                      {sold ? "Remettre en ligne" : "Marquer vendue"}
+                      {sold ? "Demander la remise en ligne" : "Marquer vendue"}
                     </Button>
                   ) : null}
                   {suspended.data ? null : (
