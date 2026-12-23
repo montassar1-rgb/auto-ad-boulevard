@@ -579,7 +579,7 @@ export function firstError(error: z.ZodError): string {
 export const signupProfileFormSchema = profileFormSchema;
 
 export function sellerNeedsProfessionalApproval(type: string, approved: boolean): boolean {
-  return type === "garage" && !approved;
+  return (type === "garage" || type === "export") && !approved;
 }
 
 /** Seller's account number, proposed again when a listing kept no number because it was hidden. */

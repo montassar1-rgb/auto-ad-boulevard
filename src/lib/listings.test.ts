@@ -143,11 +143,12 @@ describe("annonces", () => {
     expect(profileFormSchema.safeParse({ ...base, account_type: "garage" }).success).toBe(true);
   });
 
-  it("exige l’approbation avant le dépôt professionnel uniquement", () => {
+  it("exige l’approbation avant le dépôt des professionnels et des vendeurs export", () => {
     expect(sellerNeedsProfessionalApproval("garage", false)).toBe(true);
     expect(sellerNeedsProfessionalApproval("garage", true)).toBe(false);
     expect(sellerNeedsProfessionalApproval("particulier", false)).toBe(false);
-    expect(sellerNeedsProfessionalApproval("export", false)).toBe(false);
+    expect(sellerNeedsProfessionalApproval("export", false)).toBe(true);
+    expect(sellerNeedsProfessionalApproval("export", true)).toBe(false);
   });
 
   it("affiche le prix en dinars", () => {

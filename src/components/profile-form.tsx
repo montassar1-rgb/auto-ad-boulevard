@@ -35,7 +35,7 @@ const TYPES = [
   {
     value: "export",
     label: "Professionnel export",
-    text: "Je suis un professionnel en Europe, en Chine, en Corée du Sud ou dans un pays du Golfe et j’envoie des voitures en Tunisie.",
+    text: "Je suis un professionnel en Europe, en Chine, en Corée du Sud ou dans un pays du Golfe et j’envoie des voitures en Tunisie. Compte soumis à la validation de l’administrateur.",
     icon: Globe,
   },
 ];
@@ -92,8 +92,9 @@ export function ProfileForm({ userId }: { userId: string }) {
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">
-        Le choix « Professionnel » envoie une demande : votre compte reste en attente de
-        validation par l’administrateur avant de déposer une annonce et d’apparaître dans Showrooms.
+        Les choix « Professionnel » et « Professionnel export » envoient une demande : votre compte
+        reste en attente de validation par l’administrateur avant de déposer une annonce (et
+        d’apparaître dans Showrooms pour un professionnel).
       </p>
       <div className="grid gap-1.5">
         <Label htmlFor="display_name">

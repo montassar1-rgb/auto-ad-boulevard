@@ -62,9 +62,11 @@ function PostListingPage() {
     },
   });
 
+  const needsApproval =
+    profile.data?.account_type === "garage" || profile.data?.account_type === "export";
   const approved = useQuery({
     queryKey: ["profile", user.id, "approved"],
-    enabled: profile.data?.account_type === "garage",
+    enabled: needsApproval,
     queryFn: async () => {
       const { data, error } = await supabase.from("approved_professionals")
         .select("user_id").eq("user_id", user.id).maybeSingle();
@@ -90,16 +92,18 @@ function PostListingPage() {
         <p className="mt-6 text-muted-foreground">
           Votre profil n'a pas pu être chargé. Rechargez la page pour réessayer.
         </p>
-      ) : profile.data?.account_type === "garage" && approved.isPending ? (
+      ) : needsApproval && approved.isPending ? (
         <p className="mt-6 text-muted-foreground">Vérification de votre approbation…</p>
-      ) : profile.data?.account_type === "garage" && approved.isError ? (
+      ) : needsApproval && approved.isError ? (
         <p className="mt-6 text-muted-foreground">Votre approbation n’a pas pu être vérifiée. Rechargez la page pour réessayer.</p>
       ) : profile.data && sellerNeedsProfessionalApproval(profile.data.account_type, approved.data === true) ? (
         <div className="mt-6 rounded-xl border border-border bg-card p-6">
           <h2 className="text-lg font-bold">Compte professionnel en attente de validation</h2>
           <p className="mt-2 text-muted-foreground">
             Votre demande a été enregistrée. L’administrateur doit l’approuver avant votre première
-            annonce et votre apparition dans Showrooms. Vous pouvez déjà compléter votre fiche.
+            annonce
+            {profile.data.account_type === "garage" ? " et votre apparition dans Showrooms" : ""}. Vous
+            pouvez déjà compléter votre fiche.
           </p>
           <Button asChild variant="outline" className="mt-4">
             <Link to="/mon-compte">Compléter ma fiche</Link>

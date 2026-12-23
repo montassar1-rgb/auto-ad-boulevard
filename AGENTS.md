@@ -45,7 +45,7 @@ use the editor.
 
 - New-car versions are entered manually in the admin; no automobile.tn URL import or related server function. Why: the site owner removed external imports.
 - New-car comparison summaries use `streamResponse` in an app-facing server function with two or three public version IDs, reread through the publishable client; missing specs stay "Non renseigné". Why: AI may summarize catalog facts but must never invent vehicle data or receive arbitrary visitor prompts.
-- Export sellers are a third account type (`export`) on `profiles` with a `country`; their listings live in `listings` and the `set_listing_seller` trigger copies the origin country from the profile and forces condition `occasion` and currency `TND` for every other seller. Local used-car queries exclude `seller_type = export`. Why: export cars have their own section and their origin, condition and currency must not be spoofed.
+- Export sellers are a third account type (`export`) on `profiles` with a `country`; their listings live in `listings` and the `set_listing_seller` trigger copies the origin country from the profile and forces condition `occasion` and currency `TND` for every other seller. Export sellers, like professionals, need an admin-written `approved_professionals` row before listing (trigger `require_approved_listing_professional`). Local used-car queries exclude `seller_type = export`. Why: export cars have their own section and their origin, condition and currency must not be spoofed.
 
 - Internal messaging uses browser Cloud queries under participant-only RLS; conversation creation derives the seller from an active listing in a narrowly scoped RPC, and messages are immutable. Why: visitors must not spoof recipients or read another conversation.
 

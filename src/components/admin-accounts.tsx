@@ -118,8 +118,8 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
     onSuccess: async (approved) => {
       toast.success(
         approved
-          ? "Professionnel approuvé : il apparaît dans Showrooms."
-          : "Approbation retirée : il n’apparaît plus dans Showrooms.",
+          ? "Compte approuvé : il peut déposer des annonces."
+          : "Approbation retirée : il ne peut plus déposer d’annonce.",
       );
       await refresh();
       await queryClient.invalidateQueries({ queryKey: ["professionals"] });
@@ -132,7 +132,8 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
       <h2 className="text-xl font-bold">Comptes utilisateurs</h2>
       <p className="text-sm text-muted-foreground">
         Un compte suspendu ne peut plus publier et ses annonces en ligne sont masquées. Un
-        professionnel apparaît dans Showrooms seulement après votre approbation.
+        professionnel ou un vendeur export dépose des annonces seulement après votre approbation ;
+        un professionnel approuvé apparaît dans Showrooms.
       </p>
       <form
         className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem_auto] sm:items-end"
@@ -194,7 +195,7 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                         Suspendu
                       </span>
                     ) : null}
-                    {a.account_type === "garage" && !a.approved ? (
+                    {(a.account_type === "garage" || a.account_type === "export") && !a.approved ? (
                       <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
                         À approuver
                       </span>
@@ -217,7 +218,7 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                   >
                     Modifier
                   </Button>
-                  {a.account_type === "garage" ? (
+                  {a.account_type === "garage" || a.account_type === "export" ? (
                     <Button
                       size="sm"
                       variant={a.approved ? "outline" : "default"}
