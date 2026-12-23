@@ -99,11 +99,11 @@ function NewCarPage() {
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
         <CarGallery name={name} cover={car.image_url} photos={car.gallery_images} />
 
-        <div>
+        <div className="min-w-0">
           <span className="inline-flex rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground">
             Neuf
           </span>
-          <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">{name}</h1>
+          <h1 className="mt-3 [overflow-wrap:anywhere] text-2xl font-extrabold sm:text-4xl">{name}</h1>
           {car.dealer_name ? (
             <Link
               to="/neuf"
@@ -168,15 +168,15 @@ function NewCarPage() {
                 <Link
                   to="/neuf/$slug/$version"
                   params={{ slug: car.slug, version: v.slug }}
-                  className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 px-4 py-3 hover:bg-muted focus-visible:bg-muted focus-visible:outline-hidden"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-3 hover:bg-muted focus-visible:bg-muted focus-visible:outline-hidden sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-3"
                 >
                   <span className="min-w-0">
-                    <span className="block font-medium">{v.name}</span>
+                    <span className="block [overflow-wrap:anywhere] font-medium">{v.name}</span>
                     <span className="block text-sm text-primary">Voir la fiche technique</span>
                   </span>
-                  <span className="font-display font-bold text-price">{formatPrice(v.price)}</span>
+                  <span className="col-start-1 row-start-2 font-display font-bold text-price sm:col-start-auto sm:row-start-auto">{formatPrice(v.price)}</span>
                   <ChevronRight
-                    className="size-4 shrink-0 text-muted-foreground"
+                    className="col-start-2 row-span-2 row-start-1 size-4 shrink-0 text-muted-foreground sm:col-start-auto sm:row-span-1 sm:row-start-auto"
                     aria-hidden="true"
                   />
                 </Link>

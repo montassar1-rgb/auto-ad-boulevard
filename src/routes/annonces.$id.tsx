@@ -168,8 +168,9 @@ function ListingPage() {
         {exportSeller ? "Retour aux voitures export" : "Retour aux annonces"}
       </Link>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="min-w-0">
+      <div className="mt-4 grid gap-5 sm:gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="contents lg:block lg:min-w-0">
+          <div className="order-1 min-w-0">
           <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
             {image ? (
               <img
@@ -205,45 +206,48 @@ function ListingPage() {
               ))}
             </div>
           ) : null}
+          </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="order-3 min-w-0">
+          <div className="grid grid-cols-2 gap-2 sm:mt-6 sm:grid-cols-4 sm:gap-3">
             {specs.map((s) => (
-              <div key={s.label} className="rounded-xl border border-border bg-card p-4">
+              <div key={s.label} className="min-w-0 rounded-xl border border-border bg-card p-3 sm:p-4">
                 <s.icon className="size-5 text-primary" aria-hidden="true" />
                 <p className="mt-2 text-xs text-muted-foreground">{s.label}</p>
-                <p className="font-semibold">{s.value}</p>
+                <p className="[overflow-wrap:anywhere] text-sm font-semibold sm:text-base">{s.value}</p>
               </div>
             ))}
           </div>
 
           <h2 className="mt-8 text-xl font-bold">Description</h2>
-          <p className="mt-3 leading-relaxed whitespace-pre-line text-muted-foreground">
+          <p className="mt-3 [overflow-wrap:anywhere] leading-relaxed whitespace-pre-line text-muted-foreground">
             {listing.description || "Le vendeur n'a pas ajouté de description."}
           </p>
+          </div>
         </div>
 
-        <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+        <aside className="order-2 min-w-0 lg:order-none lg:sticky lg:top-24 lg:self-start">
+          <div className="rounded-2xl border border-border bg-card p-4 shadow-card sm:p-6">
             {listing.status !== "active" ? (
               <ListingStatusBadge status={listing.status} className="mb-3" />
             ) : null}
-            <h1 className="text-2xl leading-tight font-bold">{listing.title}</h1>
+            <h1 className="[overflow-wrap:anywhere] text-2xl leading-tight font-bold">{listing.title}</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {listing.brand} {listing.model}
             </p>
-            <p className="mt-4 font-display text-4xl font-extrabold text-price">
+            <p className="mt-4 [overflow-wrap:anywhere] font-display text-3xl font-extrabold text-price sm:text-4xl">
               {formatPrice(listing.price, listing.currency)}
             </p>
-            <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
-              <MapPin className="size-4" aria-hidden="true" /> {listing.city}
+            <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
+              <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> <span className="min-w-0 [overflow-wrap:anywhere]">{listing.city}
               {listing.delegation ? ` · ${listing.delegation}` : ""}
               {listing.origin_country ? `, ${listing.origin_country}` : ""} · publiée le{" "}
-              {formatDate(listing.created_at)}
+              {formatDate(listing.created_at)}</span>
             </p>
 
             <div className="mt-6 border-t border-border pt-5">
               <SellerBadge type={listing.seller_type} />
-              <p className="mt-2 text-lg font-semibold">{listing.seller_name}</p>
+              <p className="mt-2 [overflow-wrap:anywhere] text-lg font-semibold">{listing.seller_name}</p>
               <p className="text-sm text-muted-foreground">
                 {exportSeller
                   ? "Vendeur professionnel à l’étranger — véhicule à envoyer en Tunisie"

@@ -95,7 +95,7 @@ function ListingsPage() {
       </p>
 
       <div
-        className="mt-6 inline-flex rounded-full border border-border bg-card p-1"
+        className="mt-6 flex w-full rounded-full border border-border bg-card p-1 sm:inline-flex sm:w-auto"
         role="group"
         aria-label="Type de vendeur"
       >
@@ -108,7 +108,7 @@ function ListingsPage() {
               aria-pressed={active}
               onClick={() => setFilter("vendeur", tab.value)}
               className={cn(
-                "cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-colors",
+                "min-h-11 min-w-0 flex-1 cursor-pointer rounded-full px-2 py-2 text-xs font-semibold transition-colors sm:flex-none sm:px-4 sm:text-sm",
                 active
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -155,7 +155,7 @@ function ListingsPage() {
       {data.items.length < 4 ? <Advertisement placement="used_list" previewOnly /> : null}
 
       {pageCount > 1 ? (
-        <div className="mt-10 flex items-center justify-center gap-4">
+        <div className="mt-10 flex items-center justify-center gap-2 sm:gap-4">
           <Button variant="outline" disabled={page <= 1} onClick={() => setPage(page - 1)}>
             Précédent
           </Button>

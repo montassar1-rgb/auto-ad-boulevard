@@ -69,8 +69,8 @@ export function CarGallery({
         </div>
       ) : null}
       <Dialog open={enlarged} onOpenChange={setEnlarged}>
-        <DialogContent className="max-w-5xl">
-          <DialogTitle>{name}</DialogTitle>
+        <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-lg p-4 sm:p-6">
+          <DialogTitle className="pr-8 [overflow-wrap:anywhere] leading-snug">{name}</DialogTitle>
           <DialogDescription>
             Photo {index + 1} sur {images.length}
           </DialogDescription>
@@ -79,11 +79,12 @@ export function CarGallery({
             alt={`${name} — photo ${index + 1}`}
             width={1200}
             height={900}
-            className="max-h-[65vh] w-full object-contain"
+            className="max-h-[50dvh] w-full object-contain sm:max-h-[65vh]"
           />
-          <div className="flex justify-between gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <Button
               variant="outline"
+              className="min-h-11 whitespace-normal px-2 text-xs sm:text-sm"
               disabled={index === 0}
               onClick={() => setSelected(images[index - 1] ?? null)}
             >
@@ -91,6 +92,7 @@ export function CarGallery({
             </Button>
             <Button
               variant="outline"
+              className="min-h-11 whitespace-normal px-2 text-xs sm:text-sm"
               disabled={index === images.length - 1}
               onClick={() => setSelected(images[index + 1] ?? null)}
             >

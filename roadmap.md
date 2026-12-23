@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Affichage mobile : contacts avant les caractéristiques, titres et données lisibles, onglets tactiles et galerie adaptée ; vérifié à 320, 390 et 1280 px, téléphone et navigation photo testés, 123 tests réussis.
+
 - [x] Inscription professionnelle : choix conservé ; compte en attente de validation, fiche complétable, dépôt et Showrooms bloqués avant approbation. Choix, sauvegarde, persistance, refus d’auto-approbation et dépôt direct, puis déblocage après approbation vérifiés avec un compte temporaire ; 116 tests réussis.
 
 - [x] Audit, groupe 1 : numéro masqué non conservé sur l’annonce et type de compte réservé à l’administrateur après l’inscription ; règles vérifiées avec un compte temporaire, 114 tests réussis. Préremplissage du numéro dans les formulaires de modification non vérifié à l’écran.

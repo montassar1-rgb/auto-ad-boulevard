@@ -105,12 +105,12 @@ function VersionPage() {
         <ArrowLeft className="size-4" aria-hidden="true" /> {carName}
       </Link>
 
-      <header className="mt-4 grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <header className="mt-4 grid items-center gap-5 sm:gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <div className="min-w-0">
           <span className="inline-flex rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground">
             Fiche technique
           </span>
-          <h1 className="mt-3 [overflow-wrap:anywhere] text-3xl font-extrabold sm:text-4xl">
+          <h1 className="mt-3 [overflow-wrap:anywhere] text-2xl leading-tight font-extrabold sm:text-4xl">
             {carName} <span className="text-primary">{version.name}</span>
           </h1>
           <p className="mt-3 font-display text-3xl font-extrabold text-price">
@@ -156,10 +156,10 @@ function VersionPage() {
                 {section.rows.map((r) => (
                   <div
                     key={r.key}
-                    className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 px-4 py-2.5 text-sm"
+                    className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 px-3 py-2.5 text-sm sm:gap-4 sm:px-4"
                   >
-                    <dt className="text-muted-foreground">{r.label}</dt>
-                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line text-right font-semibold">
+                    <dt className="[overflow-wrap:anywhere] text-muted-foreground">{r.label}</dt>
+                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line font-semibold sm:text-right">
                       {r.value}
                     </dd>
                   </div>
