@@ -11,6 +11,13 @@ export const AD_PLACEMENTS = [
   { id: "model", label: "Page modèle neuf", description: "Après les versions et avant les commentaires." },
   { id: "version", label: "Fiche technique", description: "Après les caractéristiques et avant les commentaires." },
   { id: "blog", label: "Article du blog", description: "À la fin du texte de chaque article." },
+  { id: "home_bottom", label: "Accueil — bas de page", description: "À la fin de l’accueil, après les sections de contenu." },
+  { id: "used_list_bottom", label: "Liste des occasions — bas de liste", description: "Après la pagination, uniquement au-delà de quatre annonces pour espacer les publicités." },
+  { id: "new_list_bottom", label: "Liste des voitures neuves — bas de liste", description: "Après la pagination, uniquement au-delà de quatre modèles, électriques compris." },
+  { id: "export_list_bottom", label: "Liste Voiture Export — bas de liste", description: "Après la pagination, uniquement au-delà de quatre annonces réelles." },
+  { id: "model_middle", label: "Page modèle neuf — entre les informations", description: "Entre la présentation et les versions, loin des coordonnées et du bouton Comparer." },
+  { id: "version_middle", label: "Fiche technique — entre les rubriques", description: "Entre les caractéristiques et les équipements, lorsque les deux sont renseignés." },
+  { id: "blog_middle", label: "Article du blog — milieu du texte", description: "Au milieu des articles d’au moins 600 mots et six paragraphes de texte." },
 ] as const;
 export type AdPlacementId = (typeof AD_PLACEMENTS)[number]["id"];
 export type Advertisement = Tables<"advertising_placements">;
@@ -66,7 +73,7 @@ export function advertisementsQueryOptions(admin = false) {
   return queryOptions({
     queryKey: ["advertising", admin ? "admin-placements" : "public-placements"],
     queryFn: async () => {
-      let query = supabase.from("advertising_placements").select("*").order("placement").limit(7);
+      let query = supabase.from("advertising_placements").select("*").order("placement").limit(AD_PLACEMENTS.length);
       if (!admin) query = query.eq("enabled", true);
       const { data, error } = await query;
       if (error) throw new Error("Les emplacements publicitaires n’ont pas pu être chargés.");
@@ -101,4 +108,11 @@ export function isLiveAdvertisingHost(host: string) {
 
 export function isAdvertisingPage(pathname: string) {
   return pathname === "/" || /^\/(annonces|neuf|export|blog)(?:\/|$)/.test(pathname);
+}
+
+export function blogAdvertisementPosition(content: string): number | null {
+  const blocks = content.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
+  const paragraphs = blocks.map((block, index) => ({ block, index })).filter(({ block }) => !block.startsWith("## "));
+  if (content.trim().split(/\s+/).filter(Boolean).length < 600 || paragraphs.length < 6) return null;
+  return paragraphs[Math.floor(paragraphs.length / 2) - 1]?.index ?? null;
 }

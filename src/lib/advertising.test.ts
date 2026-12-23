@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advertisementSchema, advertisingSettingsSchema, extractAdSenseCode, isLiveAdvertisingHost, isAdvertisingPage, permitsGoogleAds, safeAdvertisingUrl, type TcfConsent } from "./advertising";
+import { blogAdvertisementPosition, advertisementSchema, advertisingSettingsSchema, extractAdSenseCode, isLiveAdvertisingHost, isAdvertisingPage, permitsGoogleAds, safeAdvertisingUrl, type TcfConsent } from "./advertising";
 const empty = { enabled: false, provider: "partner", ad_slot: "", image_url: "", target_url: "", alt_text: "" };
 describe("publicités administrables", () => {
   it("conserve les emplacements désactivés sans inventer du contenu", () => {
@@ -57,5 +57,15 @@ describe("autorisation du consentement Google", () => {
   it("respecte le signal de confidentialité du navigateur", () => {
     expect(permitsGoogleAds(granted, true, true)).toBe(false);
     expect(permitsGoogleAds({ cmpStatus: "loaded", gdprApplies: false }, true, true)).toBe(false);
+  });
+});
+
+describe("espacement des publicités dans les articles", () => {
+  it("refuse une publicité centrale dans un article court", () => {
+    expect(blogAdvertisementPosition(Array(6).fill("mot ".repeat(99)).join("\n\n"))).toBeNull();
+    expect(blogAdvertisementPosition("mot ".repeat(600))).toBeNull();
+  });
+  it("place la publicité au milieu de six paragraphes et 600 mots", () => {
+    expect(blogAdvertisementPosition(Array(6).fill("mot ".repeat(100)).join("\n\n"))).toBe(2);
   });
 });

@@ -1,0 +1,2 @@
+ALTER TABLE public.advertising_placements DROP CONSTRAINT advertising_placements_placement_check;
+ALTER TABLE public.advertising_placements ADD CONSTRAINT advertising_placements_placement_check CHECK (placement IN ('home','used_list','new_list','export_list','model','version','blog','home_bottom','used_list_bottom','new_list_bottom','export_list_bottom','model_middle','version_middle','blog_middle'));

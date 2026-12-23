@@ -182,6 +182,7 @@ function NewCarsPage() {
 
       {data.items.length < 4 ? <Advertisement placement="new_list" previewOnly /> : null}
       <Pager page={page} pageCount={pageCount} onPage={setPage} />
+      <Advertisement placement="new_list_bottom" previewOnly={data.items.length <= 4} />
     </div>
   );
 }

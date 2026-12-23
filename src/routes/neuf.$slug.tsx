@@ -147,6 +147,8 @@ function NewCarPage() {
         </section>
       ) : null}
 
+      <Advertisement placement="model_middle" />
+
       {versions.length > 0 ? (
         <section className="mt-10 max-w-3xl">
           <h2 className="text-xl font-bold">Versions et prix</h2>

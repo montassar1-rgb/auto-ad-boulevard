@@ -1,5 +1,7 @@
 # Travail en cours
 
+- [x] Ajouter sept emplacements supplémentaires désactivés, gestion et aperçu indépendants : quatorze aperçus vérifiés sur ordinateur/téléphone ; affichage double avec bannières, fiche complète et article long simulés, sans activation réelle.
+
 - [x] Aperçus améliorés : choix des modèles, fiches et articles avec pagination, choix du catalogue électrique, retour à la zone et confirmation de son affichage. Sept emplacements vérifiés avec un compte temporaire sur ordinateur et téléphone, sans écriture ni requête Google ; 111 tests réussis.
 
 - [x] Aperçu des sept publicités sur leurs vraies pages avant enregistrement : zones encadrées en rouge, aperçu sans image ni activation, brouillon image/texte mis à jour en direct, formats ordinateur/téléphone, rechargement abandonnant le brouillon et absence de toute écriture ou requête Google vérifiés avec un compte temporaire. 110 tests réussis.

@@ -17,7 +17,7 @@ export function AdvertisingAdmin() {
   if (settings.isPending || ads.isPending) return <p>Chargement des publicités…</p>;
   if (settings.isError || ads.isError) return <div><p>Les publicités n’ont pas pu être chargées.</p><Button variant="outline" onClick={() => { void settings.refetch(); void ads.refetch(); }}>Réessayer</Button></div>;
   return <div className="grid gap-6">
-    <div><h2 className="text-2xl font-bold">Publicités</h2><p className="mt-2 text-muted-foreground">Sept emplacements discrets, désactivés au départ. Choisissez AdSense ou une bannière de partenaire pour chacun. Aucun emplacement vide n’apparaît sur le site.</p></div>
+    <div><h2 className="text-2xl font-bold">Publicités</h2><p className="mt-2 text-muted-foreground">Quatorze emplacements discrets, avec activation indépendante. Les nouveaux emplacements sont désactivés au départ. Choisissez AdSense ou une bannière de partenaire pour chacun. Aucun emplacement vide n’apparaît sur le site.</p></div>
     <GoogleConfiguration key={`${settings.data.publisher_id}-${settings.data.consent_published}`} settings={settings.data} />
     {AD_PLACEMENTS.map((placement) => {
       const ad = ads.data.find((item) => item.placement === placement.id);

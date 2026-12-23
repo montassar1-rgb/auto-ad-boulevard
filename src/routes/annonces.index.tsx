@@ -159,6 +159,7 @@ function ListingsPage() {
           </Button>
         </div>
       ) : null}
+      <Advertisement placement="used_list_bottom" previewOnly={data.items.length <= 4} />
     </div>
   );
 }

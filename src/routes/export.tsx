@@ -227,6 +227,7 @@ function ExportPage() {
           go(p > 1 ? { ...rest, page: p } : rest);
         }}
       />
+      <Advertisement placement="export_list_bottom" previewOnly={data.items.length <= 4} />
     </div>
   );
 }

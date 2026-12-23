@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advertisementPreviewSchema, advertisementPreviewUrl, previewMessageMatches } from "./advertising-preview";
+import { baseAdvertisementPlacement, advertisementPreviewSchema, advertisementPreviewUrl, previewMessageMatches } from "./advertising-preview";
 const draft = { kind: "sayara-ad-preview", placement: "home", provider: "partner", image_url: "", alt_text: "" };
 describe("aperçu publicitaire sans enregistrement", () => {
   it("conserve le filtre électrique et remplace un ancien emplacement d’aperçu", () => {
@@ -25,5 +25,14 @@ describe("aperçu publicitaire sans enregistrement", () => {
   it("ne transporte ni code exécutable ni lien de clic dans le brouillon", () => {
     expect(previewMessageMatches({ ...draft, script: "alert(1)", target_url: "javascript:alert(1)" }, "home")).toEqual(draft);
     expect(previewMessageMatches({ ...draft, alt_text: "x".repeat(161) }, "home")).toBeNull();
+  });
+});
+
+describe("emplacements supplémentaires", () => {
+  it("conserve chaque nouvel emplacement sur sa vraie page", () => {
+    for (const [placement, base] of [["home_bottom", "home"], ["used_list_bottom", "used_list"], ["new_list_bottom", "new_list"], ["export_list_bottom", "export_list"], ["model_middle", "model"], ["version_middle", "version"], ["blog_middle", "blog"]] as const) {
+      expect(baseAdvertisementPlacement(placement)).toBe(base);
+      expect(previewMessageMatches({ ...draft, placement }, placement)?.placement).toBe(placement);
+    }
   });
 });

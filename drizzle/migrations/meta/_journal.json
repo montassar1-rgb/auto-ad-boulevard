@@ -232,6 +232,13 @@
       "when": 1797980886027,
       "tag": "0032_advertising_policy_query_efficiency",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797983879795,
+      "tag": "0033_additional_advertising_placements",
+      "breakpoints": true
     }
   ]
 }

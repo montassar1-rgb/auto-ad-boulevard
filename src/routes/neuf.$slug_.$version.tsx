@@ -160,6 +160,7 @@ function VersionPage() {
               </dl>
             </section>
           ))}
+          <Advertisement placement="version_middle" className="md:col-span-2" previewOnly={sections.length === 0 || equipment.length === 0} />
           {equipment.map((group) => (
             <section
               key={group.key}
@@ -182,6 +183,8 @@ function VersionPage() {
           ))}
         </div>
       ) : null}
+
+      {sections.length === 0 && equipment.length === 0 ? <Advertisement placement="version_middle" previewOnly /> : null}
 
       {others.length > 0 ? (
         <section className="mt-10 max-w-3xl">

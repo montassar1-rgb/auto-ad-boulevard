@@ -297,6 +297,7 @@ function Index() {
           </Button>
         </div>
       </section>
+      <div className="mx-auto max-w-6xl px-4"><Advertisement placement="home_bottom" /></div>
     </>
   );
 }

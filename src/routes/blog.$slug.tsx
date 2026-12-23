@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { blogAdvertisementPosition } from "@/lib/advertising";
 import { Advertisement } from "@/components/advertisement";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -59,6 +61,8 @@ function PostPage() {
     .map((b) => b.trim())
     .filter(Boolean);
 
+  const adPosition = blogAdvertisementPosition(post.content);
+
   return (
     <article className="mx-auto max-w-3xl px-4 py-6">
       <Link
@@ -86,8 +90,8 @@ function PostPage() {
       ) : null}
       <p className="mt-6 text-lg font-medium">{post.excerpt}</p>
       <div className="mt-6 space-y-5 text-[1.05rem] leading-relaxed">
-        {blocks.map((block, i) =>
-          block.startsWith("## ") ? (
+        {blocks.map((block, i) => <Fragment key={i}>
+          {block.startsWith("## ") ? (
             <h2 key={i} className="pt-3 text-2xl font-bold">
               {block.slice(3)}
             </h2>
@@ -95,8 +99,9 @@ function PostPage() {
             <p key={i} className="whitespace-pre-line text-foreground/85">
               {block}
             </p>
-          ),
-        )}
+          )}
+          {i === adPosition ? <Advertisement placement="blog_middle" /> : null}
+        </Fragment>)}
       </div>
       <Advertisement placement="blog" />
     </article>
