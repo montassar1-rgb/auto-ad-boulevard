@@ -18,6 +18,7 @@ const DESCRIPTION =
   "Modifiez votre nom, votre téléphone, votre adresse e-mail et votre mot de passe.";
 
 export const Route = createFileRoute("/_authenticated/mon-compte")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: TITLE },

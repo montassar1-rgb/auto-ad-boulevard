@@ -49,6 +49,7 @@ const TITLE = "Gestion du site — Sayara";
 const TABS = ["articles", "neuf", "electrique", "annonces", "comptes", "bornes", "avis", "applications", "publicites"];
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  staticData: { sitemap: false },
   validateSearch: (
     search: Record<string, unknown>,
   ): { onglet?: string; bornesPage?: number; avisPage?: number } => {

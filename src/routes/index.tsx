@@ -1,3 +1,4 @@
+import { seoHead, websiteJsonLd } from "@/lib/seo";
 import { Advertisement } from "@/components/advertisement";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -13,11 +14,12 @@ import { featuredNewCarsQueryOptions, latestPostsQueryOptions } from "@/lib/cata
 import { latestListingsQueryOptions, parseListingSearch } from "@/lib/listings";
 import { mobileAppLinksQueryOptions } from "@/lib/mobile-app-links";
 
-const TITLE = "Sayara — Annonces auto entre particuliers et professionnels";
+const TITLE = "Sayara — Voitures d'occasion et voitures neuves en Tunisie";
 const DESCRIPTION =
-  "Trouvez votre prochaine voiture d'occasion ou vendez la vôtre : annonces publiées par des particuliers et des professionnels.";
+  "Annonces de voitures d'occasion en Tunisie, prix des voitures neuves, fiches techniques et voitures électriques. Dépôt d'annonce gratuit.";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(latestListingsQueryOptions),
@@ -25,16 +27,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(latestPostsQueryOptions),
       context.queryClient.ensureQueryData(mobileAppLinksQueryOptions),
     ]),
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/", jsonLd: websiteJsonLd() }),
   component: Index,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">

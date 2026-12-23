@@ -12,6 +12,7 @@ import { firstError, listingFormSchema, sellerNeedsProfessionalApproval, type Pr
 import { removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
 export const Route = createFileRoute("/_authenticated/deposer")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Déposer une annonce — Sayara" },

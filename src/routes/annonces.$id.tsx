@@ -1,3 +1,4 @@
+import { breadcrumbJsonLd, idFromParam, noindexHead, seoHead, slugParam, vehicleJsonLd } from "@/lib/seo";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -33,26 +34,50 @@ import {
 } from "@/lib/listings";
 
 export const Route = createFileRoute("/annonces/$id")({
+  staticData: { sitemap: true },
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(listingQueryOptions(params.id)),
+    context.queryClient.ensureQueryData(listingQueryOptions(idFromParam(params.id))),
   head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [{ title: "Annonce — Sayara" }, { name: "robots", content: "noindex" }],
-      };
-    }
-    const title = `${loaderData.title} — ${formatPrice(loaderData.price, loaderData.currency)} | Sayara`;
-    const description = `${loaderData.brand} ${loaderData.model} ${loaderData.year}, ${formatKm(loaderData.mileage)}, à ${loaderData.city}. Vendu par ${loaderData.seller_name}.`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
+    if (!loaderData) return noindexHead("Annonce — Sayara");
+    const l = loaderData;
+    const used = l.condition !== "neuf";
+    const path = `/annonces/${slugParam(l.title, l.id)}`;
+    const title = `${l.title} — ${formatPrice(l.price, l.currency)} | Sayara`;
+    const description = `${l.brand} ${l.model} ${l.year}${used ? `, ${formatKm(l.mileage)}` : ", neuve"}, ${optionLabel(FUELS, l.fuel)}, à ${l.city}. ${formatPrice(l.price, l.currency)}. Vendu par ${l.seller_name.replace(/\.$/, "")}.`;
+    const section =
+      l.seller_type === "export"
+        ? { name: "Voiture Export", path: "/export" }
+        : { name: "Voitures d'occasion", path: "/annonces" };
+    return seoHead({
+      title,
+      description,
+      path,
+      type: "article",
+      image: l.images[0],
+      noindex: l.status !== "active",
+      jsonLd: [
+        vehicleJsonLd({
+          name: l.title,
+          path,
+          brand: l.brand,
+          model: l.model,
+          price: l.price,
+          currency: l.currency,
+          images: l.images,
+          description: l.description,
+          year: l.year,
+          mileage: l.mileage,
+          fuel: optionLabel(FUELS, l.fuel),
+          gearbox: optionLabel(GEARBOXES, l.gearbox),
+          ...(l.color ? { color: l.color } : {}),
+          ...(l.body_type ? { bodyType: optionLabel(USED_BODY_TYPES, l.body_type) } : {}),
+          used,
+          sold: l.status === "sold",
+          seller: { name: l.seller_name, professional: l.seller_type !== "particulier" },
+        }),
+        breadcrumbJsonLd([{ name: "Accueil", path: "/" }, section, { name: l.title, path }]),
       ],
-    };
+    });
   },
   component: ListingPage,
   errorComponent: () => (
@@ -74,7 +99,7 @@ function Missing({ text }: { text: string }) {
 }
 
 function ListingPage() {
-  const { id } = Route.useParams();
+  const id = idFromParam(Route.useParams().id);
   const { data: listing } = useSuspenseQuery(listingQueryOptions(id));
   const [current, setCurrent] = useState(0);
   const [showPhone, setShowPhone] = useState(false);

@@ -1,3 +1,4 @@
+import { slugParam } from "@/lib/seo";
 import { Link } from "@tanstack/react-router";
 import { Car, MapPin } from "lucide-react";
 import { SellerBadge } from "@/components/seller-badge";
@@ -57,6 +58,6 @@ export function ListingCard({ listing, eager = false, demonstration = false }: {
   return demonstration ? (
     <article className={className} aria-label={`${listing.title} — exemple fictif`}>{content}</article>
   ) : (
-    <Link to="/annonces/$id" params={{ id: listing.id }} className={className}>{content}</Link>
+    <Link to="/annonces/$id" params={{ id: slugParam(listing.title, listing.id) }} className={className}>{content}</Link>
   );
 }

@@ -27,6 +27,7 @@ const TITLE = "Versions d'une voiture neuve — Sayara";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const Route = createFileRoute("/_authenticated/admin_/versions/$carId")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: TITLE },

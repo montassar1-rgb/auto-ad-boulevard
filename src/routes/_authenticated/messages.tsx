@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { conversationsQueryOptions, conversationQueryOptions, messagesQueryOptions, messageSchema } from "@/lib/messaging";
 
 export const Route = createFileRoute("/_authenticated/messages")({
+  staticData: { sitemap: false },
   validateSearch: (s: Record<string, unknown>): { conversation?: string; page?: number; messagesPage?: number } => {
     const id = z.string().uuid().safeParse(s["conversation"]);
     const page = Math.max(1, Math.floor(Number(s["page"]) || 1));

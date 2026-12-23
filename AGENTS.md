@@ -59,3 +59,7 @@ use the editor.
 
 - Query data read during SSR is sent to the browser through `setupRouterSsrQueryIntegration` in `src/router.tsx`, queries stay fresh for a default `staleTime`, and every write invalidates the keys it touches. Why: without it the page blanks and refetches everything on load; a write without invalidation would now show stale data.
 - Photos and logos pass through `compressPhoto` in the browser before upload, and list queries select `LISTING_CARD_COLUMNS` rather than `*`. Why: phone photos and unused columns slow every list.
+
+- Public pages build their head with `seoHead` in `src/lib/seo.ts`, whose `SITE_URL` is the fixed base for canonical links, og:url, JSON-LD and the sitemap; canonical links are set on leaf routes only. Why: one fixed public address, never the request host.
+- Listings and professionals are linked as `slugParam(label, id)` and routes read the record with `idFromParam`. Why: readable URLs while bare-UUID links keep working.
+- Every route declares `staticData.sitemap`; `/sitemap.xml` is a server route reading public content with the publishable key. Why: static URLs follow the router and private pages stay out.

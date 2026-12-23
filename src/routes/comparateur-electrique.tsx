@@ -1,23 +1,16 @@
+import { seoHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ElectricComparator } from "@/components/electric-comparator";
 import { electricComparisonQueryOptions } from "@/lib/electric-comparison";
 
-const TITLE = "Comparateur de voitures électriques — Sayara";
+const TITLE = "Comparateur de voitures électriques en Tunisie | Sayara";
 const DESCRIPTION =
   "Comparez la batterie, l’autonomie WLTP et la recharge de deux ou trois voitures électriques neuves, avec un résumé des différences par IA.";
 
 export const Route = createFileRoute("/comparateur-electrique")({
+  staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(electricComparisonQueryOptions),
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/comparateur-electrique" }),
   component: ElectricComparisonPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">

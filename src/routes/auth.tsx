@@ -1,3 +1,4 @@
+import { seoHead } from "@/lib/seo";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { MailCheck } from "lucide-react";
@@ -15,16 +16,8 @@ const DESCRIPTION =
   "Connectez-vous ou créez votre compte particulier ou professionnel pour déposer et gérer vos annonces auto.";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  staticData: { sitemap: false },
+  head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/auth", noindex: true }),
   component: AuthPage,
 });
 

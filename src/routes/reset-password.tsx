@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/reset-password")({
+  staticData: { sitemap: false },
   // The recovery link carries its token in the address fragment, which only the browser can read.
   ssr: false,
   head: () => ({

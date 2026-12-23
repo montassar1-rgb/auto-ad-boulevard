@@ -1,3 +1,4 @@
+import { seoHead } from "@/lib/seo";
 import { Fragment } from "react";
 import { Advertisement } from "@/components/advertisement";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -26,20 +27,12 @@ const DESCRIPTION =
   "Voitures neuves et d’occasion proposées par des vendeurs professionnels en Europe, en Chine, en Corée du Sud et dans les pays du Golfe, à envoyer en Tunisie.";
 
 export const Route = createFileRoute("/export")({
+  staticData: { sitemap: true },
   validateSearch: parseExportSearch,
   loaderDeps: ({ search }) => search,
   loader: ({ context, deps }) =>
     context.queryClient.ensureQueryData(exportListingsQueryOptions(deps)),
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/export" }),
   component: ExportPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">

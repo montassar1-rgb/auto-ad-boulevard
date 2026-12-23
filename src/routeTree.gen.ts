@@ -18,6 +18,7 @@ import { Route as ComparateurThermiqueRouteImport } from './routes/comparateur-t
 import { Route as ConcessionnairesRouteImport } from './routes/concessionnaires'
 import { Route as ExportRouteImport } from './routes/export'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDeposerRouteImport } from './routes/_authenticated/deposer'
 import { Route as AuthenticatedMesAnnoncesRouteImport } from './routes/_authenticated/mes-annonces'
@@ -78,6 +79,11 @@ const ExportRoute = ExportRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -179,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/concessionnaires': typeof ConcessionnairesRoute
   '/export': typeof ExportRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
@@ -206,6 +213,7 @@ export interface FileRoutesByTo {
   '/concessionnaires': typeof ConcessionnairesRoute
   '/export': typeof ExportRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
@@ -235,6 +243,7 @@ export interface FileRoutesById {
   '/concessionnaires': typeof ConcessionnairesRoute
   '/export': typeof ExportRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/deposer': typeof AuthenticatedDeposerRoute
   '/_authenticated/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
@@ -264,6 +273,7 @@ export interface FileRouteTypes {
     | '/concessionnaires'
     | '/export'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/admin'
     | '/deposer'
     | '/mes-annonces'
@@ -291,6 +301,7 @@ export interface FileRouteTypes {
     | '/concessionnaires'
     | '/export'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/admin'
     | '/deposer'
     | '/mes-annonces'
@@ -319,6 +330,7 @@ export interface FileRouteTypes {
     | '/concessionnaires'
     | '/export'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/_authenticated/deposer'
     | '/_authenticated/mes-annonces'
@@ -348,6 +360,7 @@ export interface RootRouteChildren {
   ConcessionnairesRoute: typeof ConcessionnairesRoute
   ExportRoute: typeof ExportRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AnnoncesIdRoute: typeof AnnoncesIdRoute
   BlogSlugRoute: typeof BlogSlugRoute
   NeufSlugRoute: typeof NeufSlugRoute
@@ -422,6 +435,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -581,6 +601,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConcessionnairesRoute: ConcessionnairesRoute,
   ExportRoute: ExportRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   AnnoncesIdRoute: AnnoncesIdRoute,
   BlogSlugRoute: BlogSlugRoute,
   NeufSlugRoute: NeufSlugRoute,

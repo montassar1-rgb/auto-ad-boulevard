@@ -1,3 +1,4 @@
+import { breadcrumbJsonLd, noindexHead, seoHead, vehicleJsonLd } from "@/lib/seo";
 import { Advertisement } from "@/components/advertisement";
 import { NewCarReviews } from "@/components/new-car-reviews";
 import { reviewsQueryOptions, reviewSummaryQueryOptions } from "@/lib/new-car-reviews";
@@ -18,6 +19,7 @@ import {
 import { formatPrice } from "@/lib/listings";
 
 export const Route = createFileRoute("/neuf/$slug_/$version")({
+  staticData: { sitemap: true },
   loader: async ({ context, params }) => {
     const car = await context.queryClient.ensureQueryData(newCarQueryOptions(params.slug));
     const versions = await context.queryClient.ensureQueryData(carVersionsQueryOptions(car.id));
@@ -31,31 +33,36 @@ export const Route = createFileRoute("/neuf/$slug_/$version")({
     return { car, version };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [{ title: "Fiche technique — Sayara" }, { name: "robots", content: "noindex" }],
-      };
-    }
+    if (!loaderData) return noindexHead("Fiche technique — Sayara");
     const { car, version } = loaderData;
     const name = `${car.brand} ${car.model} ${version.name}`;
-    const title = `${name} : fiche technique et prix | Sayara`;
-    const description = `Caractéristiques disponibles et prix de la ${name} neuve : ${formatPrice(version.price)}.`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        ...(version.image_url.startsWith("https://")
-          ? [
-              { property: "og:image", content: version.image_url },
-              { name: "twitter:image", content: version.image_url },
-            ]
-          : []),
+    const path = `/neuf/${car.slug}/${version.slug}`;
+    const image = version.image_url || car.image_url;
+    return seoHead({
+      title: `${name} : prix et fiche technique en Tunisie | Sayara`,
+      description: `Fiche technique, équipements et prix de la ${name} neuve en Tunisie : ${formatPrice(version.price)}.`,
+      path,
+      type: "article",
+      image,
+      jsonLd: [
+        vehicleJsonLd({
+          name,
+          path,
+          brand: car.brand,
+          model: car.model,
+          price: version.price,
+          currency: "TND",
+          images: [image],
+          used: false,
+        }),
+        breadcrumbJsonLd([
+          { name: "Accueil", path: "/" },
+          { name: "Voitures neuves", path: "/neuf" },
+          { name: `${car.brand} ${car.model}`, path: `/neuf/${car.slug}` },
+          { name: version.name, path },
+        ]),
       ],
-    };
+    });
   },
   component: VersionPage,
   errorComponent: () => (

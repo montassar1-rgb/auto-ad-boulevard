@@ -1,3 +1,4 @@
+import { articleJsonLd, breadcrumbJsonLd, noindexHead, seoHead } from "@/lib/seo";
 import { Fragment } from "react";
 import { blogAdvertisementPosition } from "@/lib/advertising";
 import { Advertisement } from "@/components/advertisement";
@@ -9,29 +10,34 @@ import { BLOG_CATEGORIES, blogPostQueryOptions } from "@/lib/catalog";
 import { formatDate, optionLabel } from "@/lib/listings";
 
 export const Route = createFileRoute("/blog/$slug")({
+  staticData: { sitemap: true },
   loader: ({ context, params }) =>
     context.queryClient.ensureQueryData(blogPostQueryOptions(params.slug)),
   head: ({ loaderData }) => {
-    if (!loaderData) {
-      return { meta: [{ title: "Article — Sayara" }, { name: "robots", content: "noindex" }] };
-    }
-    const title = `${loaderData.title} | Sayara`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: loaderData.excerpt },
-        { property: "og:title", content: title },
-        { property: "og:description", content: loaderData.excerpt },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        ...(loaderData.cover_url.startsWith("https://")
-          ? [
-              { property: "og:image", content: loaderData.cover_url },
-              { name: "twitter:image", content: loaderData.cover_url },
-            ]
-          : []),
+    if (!loaderData) return noindexHead("Article — Sayara");
+    const post = loaderData;
+    const path = `/blog/${post.slug}`;
+    return seoHead({
+      title: `${post.title} | Sayara`,
+      description: post.excerpt,
+      path,
+      type: "article",
+      image: post.cover_url,
+      jsonLd: [
+        articleJsonLd({
+          title: post.title,
+          description: post.excerpt,
+          path,
+          image: post.cover_url,
+          publishedAt: post.published_at,
+        }),
+        breadcrumbJsonLd([
+          { name: "Accueil", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path },
+        ]),
       ],
-    };
+    });
   },
   component: PostPage,
   errorComponent: () => (

@@ -1,3 +1,4 @@
+import { absoluteUrl, breadcrumbJsonLd, idFromParam, noindexHead, seoHead, slugParam } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { MapPin, Phone } from "lucide-react";
@@ -10,6 +11,7 @@ import {
   parseProfessionalSearch,
 } from "@/lib/professionals";
 export const Route = createFileRoute("/professionnels/$id")({
+  staticData: { sitemap: true },
   validateSearch: (raw: Record<string, unknown>): { page?: number } => {
     const { page } = parseProfessionalSearch(raw);
     return page ? { page } : {};
@@ -17,30 +19,40 @@ export const Route = createFileRoute("/professionnels/$id")({
   loaderDeps: ({ search }) => ({ page: search.page ?? 1 }),
   loader: async ({ context, params, deps }) => {
     const professional = await context.queryClient.ensureQueryData(
-      professionalQueryOptions(params.id),
+      professionalQueryOptions(idFromParam(params.id)),
     );
     await context.queryClient.ensureQueryData(
-      professionalListingsQueryOptions(params.id, deps.page),
+      professionalListingsQueryOptions(idFromParam(params.id), deps.page),
     );
     return professional;
   },
   head: ({ loaderData }) => {
-    const title = loaderData
-      ? `${loaderData.display_name} — Professionnel | Sayara`
-      : "Professionnel — Sayara";
-    const description = loaderData
-      ? `Découvrez les voitures d’occasion de ${loaderData.display_name}, à ${loaderData.city}. Adresse : ${loaderData.full_address}.`
-      : "Les vendeurs professionnels de Sayara.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
+    if (!loaderData) return noindexHead("Professionnel — Sayara");
+    const p = loaderData;
+    const path = `/professionnels/${slugParam(p.display_name, p.id)}`;
+    return seoHead({
+      title: `${p.display_name} — Vendeur professionnel à ${p.city} | Sayara`,
+      description: `Voitures d’occasion proposées par ${p.display_name}, à ${p.city}${p.full_address ? ` : ${p.full_address}` : ""}.`,
+      path,
+      jsonLd: [
+        {
+          "@type": "AutoDealer",
+          name: p.display_name,
+          url: absoluteUrl(path),
+          address: {
+            "@type": "PostalAddress",
+            ...(p.full_address ? { streetAddress: p.full_address } : {}),
+            addressLocality: p.city,
+            addressCountry: "TN",
+          },
+        },
+        breadcrumbJsonLd([
+          { name: "Accueil", path: "/" },
+          { name: "Showrooms", path: "/professionnels" },
+          { name: p.display_name, path },
+        ]),
       ],
-    };
+    });
   },
   component: ProfessionalPage,
   errorComponent: () => (
@@ -57,7 +69,7 @@ export const Route = createFileRoute("/professionnels/$id")({
   ),
 });
 function ProfessionalPage() {
-  const { id } = Route.useParams();
+  const id = idFromParam(Route.useParams().id);
   const search = Route.useSearch();
   const page = search.page ?? 1;
   const navigate = Route.useNavigate();

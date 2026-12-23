@@ -80,3 +80,6 @@
 - [x] Ajouter les coordonnées de 36 concessionnaires depuis Automobile.tn ; cartes, recherche et liens téléphoniques vérifiés à 1280, 890 et 390 px. AURES AUTO absent de la source : absence de coordonnées signalée.
 
 - [x] Performances : contenu qui disparaissait au chargement corrigé, lectures en double supprimées, photos allégées à l’envoi, listes plus légères.
+
+- [x] Référencement pour sayara.tn : titres et descriptions uniques, adresses canoniques, aperçus de partage, plan du site, règles robots, données véhicule, adresses lisibles.
+- [ ] Relier le domaine sayara.tn au site : action du propriétaire attendue.

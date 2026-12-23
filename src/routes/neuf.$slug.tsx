@@ -1,3 +1,4 @@
+import { breadcrumbJsonLd, noindexHead, seoHead, vehicleJsonLd } from "@/lib/seo";
 import { Advertisement } from "@/components/advertisement";
 import { NewCarReviews } from "@/components/new-car-reviews";
 import { reviewsQueryOptions, reviewSummaryQueryOptions } from "@/lib/new-car-reviews";
@@ -12,6 +13,7 @@ import { BODY_TYPES, carVersionsQueryOptions, newCarQueryOptions } from "@/lib/c
 import { BRANDS, FUELS, GEARBOXES, formatPrice, optionLabel } from "@/lib/listings";
 
 export const Route = createFileRoute("/neuf/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ context, params }) => {
     const car = await context.queryClient.ensureQueryData(newCarQueryOptions(params.slug));
     await context.queryClient.ensureQueryData(carVersionsQueryOptions(car.id));
@@ -22,30 +24,35 @@ export const Route = createFileRoute("/neuf/$slug")({
     return car;
   },
   head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [{ title: "Voiture neuve — Sayara" }, { name: "robots", content: "noindex" }],
-      };
-    }
-    const name = `${loaderData.brand} ${loaderData.model}`;
-    const title = `${name} neuve : prix à partir de ${formatPrice(loaderData.price_from)} | Sayara`;
-    const description = `Prix, motorisation et versions de la ${name} neuve, à partir de ${formatPrice(loaderData.price_from)}.`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-        ...(loaderData.image_url.startsWith("https://")
-          ? [
-              { property: "og:image", content: loaderData.image_url },
-              { name: "twitter:image", content: loaderData.image_url },
-            ]
-          : []),
+    if (!loaderData) return noindexHead("Voiture neuve — Sayara");
+    const car = loaderData;
+    const name = `${car.brand} ${car.model}`;
+    const path = `/neuf/${car.slug}`;
+    return seoHead({
+      title: `Prix ${name} neuve en Tunisie : à partir de ${formatPrice(car.price_from)} | Sayara`,
+      description: `Prix, versions et fiches techniques de la ${name} neuve en Tunisie, à partir de ${formatPrice(car.price_from)}.`,
+      path,
+      type: "article",
+      image: car.image_url,
+      jsonLd: [
+        vehicleJsonLd({
+          name,
+          path,
+          brand: car.brand,
+          model: car.model,
+          price: car.price_from,
+          currency: "TND",
+          images: [car.image_url],
+          used: false,
+          fromPrice: true,
+        }),
+        breadcrumbJsonLd([
+          { name: "Accueil", path: "/" },
+          { name: "Voitures neuves", path: "/neuf" },
+          { name, path },
+        ]),
       ],
-    };
+    });
   },
   component: NewCarPage,
   errorComponent: () => (

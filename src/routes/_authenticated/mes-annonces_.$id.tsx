@@ -21,6 +21,7 @@ const TITLE = "Modifier mon annonce — Sayara";
 const DESCRIPTION = "Modifiez le contenu, le prix et les photos de votre annonce.";
 
 export const Route = createFileRoute("/_authenticated/mes-annonces_/$id")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: TITLE },

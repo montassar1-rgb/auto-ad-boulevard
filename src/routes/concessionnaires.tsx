@@ -1,3 +1,4 @@
+import { seoHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,23 +13,15 @@ import {
 import { BRAND_LOGOS } from "@/lib/brand-logos";
 import { MapPin, Phone } from "lucide-react";
 
-const TITLE = "Recherche par concessionnaires — Sayara";
+const TITLE = "Concessionnaires automobiles en Tunisie : adresses et téléphones | Sayara";
 const DESCRIPTION =
   "Trouvez un concessionnaire automobile en Tunisie, son adresse et son téléphone, puis consultez notre catalogue de voitures neuves.";
 
 export const Route = createFileRoute("/concessionnaires")({
+  staticData: { sitemap: true },
   validateSearch: (s: Record<string, unknown>): { q?: string } =>
     typeof s["q"] === "string" && s["q"].trim() ? { q: s["q"].trim() } : {},
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/concessionnaires" }),
   component: DealersPage,
 });
 

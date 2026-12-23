@@ -1,3 +1,4 @@
+import { seoHead, slugParam } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CitySelect } from "@/components/city-select";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -7,24 +8,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ProfessionalLogo } from "@/components/professional-logo";
 import { parseProfessionalSearch, professionalsQueryOptions } from "@/lib/professionals";
-const title = "Professionnels de l’automobile — Sayara";
+const title = "Showrooms et vendeurs professionnels de voitures en Tunisie | Sayara";
 const description =
   "Découvrez les vendeurs professionnels en Tunisie, leurs adresses, leurs coordonnées et leurs annonces de voitures d’occasion.";
 export const Route = createFileRoute("/professionnels/")({
+  staticData: { sitemap: true },
   validateSearch: parseProfessionalSearch,
   loaderDeps: ({ search }) => search,
   loader: ({ context, deps }) =>
     context.queryClient.ensureQueryData(professionalsQueryOptions(deps)),
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => seoHead({ title, description, path: "/professionnels" }),
   component: ProfessionalsPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16">
@@ -113,7 +106,7 @@ function ProfessionalsPage() {
               {p.listings_count} annonce{p.listings_count > 1 ? "s" : ""} en ligne
             </p>
             <Button asChild variant="outline" className="mt-5">
-              <Link to="/professionnels/$id" params={{ id: p.id }} search={{}}>
+              <Link to="/professionnels/$id" params={{ id: slugParam(p.display_name, p.id) }} search={{}}>
                 Voir les annonces <ArrowRight />
               </Link>
             </Button>

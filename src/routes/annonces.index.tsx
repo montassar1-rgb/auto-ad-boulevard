@@ -1,3 +1,4 @@
+import { pathWithSearch, seoHead } from "@/lib/seo";
 import { Fragment } from "react";
 import { Advertisement } from "@/components/advertisement";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -13,24 +14,31 @@ import {
   type ListingSearch,
 } from "@/lib/listings";
 
-const TITLE = "Annonces de voitures d'occasion — Sayara";
+const TITLE = "Voitures d'occasion en Tunisie : annonces auto | Sayara";
 const DESCRIPTION =
   "Toutes les annonces de voitures d'occasion de particuliers et de professionnels : filtrez par marque, carburant, prix et type de vendeur.";
 
 export const Route = createFileRoute("/annonces/")({
+  staticData: { sitemap: true },
   validateSearch: parseListingSearch,
   loaderDeps: ({ search }) => search,
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(listingsQueryOptions(deps)),
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => {
+    const { marque, ville } = match.search;
+    if (marque)
+      return seoHead({
+        title: `${marque} d'occasion en Tunisie : annonces et prix | Sayara`,
+        description: `Annonces de voitures ${marque} d'occasion en Tunisie, publiées par des particuliers et des professionnels : prix, kilométrage, année et photos.`,
+        path: pathWithSearch("/annonces", { marque }),
+      });
+    if (ville)
+      return seoHead({
+        title: `Voitures d'occasion à ${ville} : annonces auto | Sayara`,
+        description: `Annonces de voitures d'occasion à ${ville}, publiées par des particuliers et des professionnels : prix, kilométrage, année et photos.`,
+        path: pathWithSearch("/annonces", { ville }),
+      });
+    return seoHead({ title: TITLE, description: DESCRIPTION, path: "/annonces" });
+  },
   component: ListingsPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">

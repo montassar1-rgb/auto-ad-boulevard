@@ -1,3 +1,4 @@
+import { seoHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Pager } from "@/components/pager";
@@ -15,19 +16,11 @@ const DESCRIPTION =
   "Actualités automobiles, nouveautés, essais et conseils pour bien acheter ou vendre votre voiture.";
 
 export const Route = createFileRoute("/blog/")({
+  staticData: { sitemap: true },
   validateSearch: parseBlogSearch,
   loaderDeps: ({ search }) => search,
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(blogPostsQueryOptions(deps)),
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/blog" }),
   component: BlogPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">

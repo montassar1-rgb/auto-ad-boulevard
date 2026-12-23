@@ -1,3 +1,4 @@
+import { slugParam } from "@/lib/seo";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ProfessionalLogo } from "@/components/professional-logo";
@@ -13,7 +14,7 @@ export function ListingProfessional({ userId }: { userId: string }) {
       </p>
       <Link
         to="/professionnels/$id"
-        params={{ id: p.id }}
+        params={{ id: slugParam(p.display_name, p.id) }}
         search={{}}
         className="text-sm font-semibold text-primary"
       >

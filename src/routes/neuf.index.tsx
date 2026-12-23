@@ -1,3 +1,4 @@
+import { pathWithSearch, seoHead } from "@/lib/seo";
 import { Fragment } from "react";
 import { Advertisement } from "@/components/advertisement";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -17,11 +18,12 @@ import { BRANDS } from "@/lib/listings";
 import { BRAND_LOGOS } from "@/lib/brand-logos";
 import { LayoutGrid } from "lucide-react";
 
-const TITLE = "Voitures neuves : prix et versions — Sayara";
+const TITLE = "Prix des voitures neuves en Tunisie : modèles et versions | Sayara";
 const DESCRIPTION =
   "Le catalogue des voitures neuves par marque : prix à partir de, motorisations et versions de chaque modèle.";
 
 export const Route = createFileRoute("/neuf/")({
+  staticData: { sitemap: true },
   validateSearch: parseNewCarSearch,
   loaderDeps: ({ search }) => search,
   loader: async ({ context, deps }) => {
@@ -30,16 +32,26 @@ export const Route = createFileRoute("/neuf/")({
       context.queryClient.ensureQueryData(electricNewCarBrandsQueryOptions),
     ]);
   },
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => {
+    const { marque, carburant } = match.search;
+    const electric = carburant === "electrique";
+    if (marque)
+      return seoHead({
+        title: electric
+          ? `${marque} électrique neuve en Tunisie : prix et autonomie | Sayara`
+          : `Prix ${marque} neuve en Tunisie : modèles et versions | Sayara`,
+        description: `Prix des ${marque} neuves${electric ? " électriques" : ""} en Tunisie : modèles, versions, fiches techniques et concessionnaire.`,
+        path: pathWithSearch("/neuf", { marque, carburant: electric ? carburant : undefined }),
+      });
+    if (electric)
+      return seoHead({
+        title: "Voitures électriques neuves en Tunisie : prix et autonomie | Sayara",
+        description:
+          "Prix des voitures électriques neuves en Tunisie : batterie, autonomie, temps de recharge et fiches techniques de chaque version.",
+        path: pathWithSearch("/neuf", { carburant }),
+      });
+    return seoHead({ title: TITLE, description: DESCRIPTION, path: "/neuf" });
+  },
   component: NewCarsPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">

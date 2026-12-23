@@ -20,6 +20,7 @@ import { formatDate, formatPrice, sellerCanToggleSold, type Listing } from "@/li
 import { removeStoredPhotos } from "@/lib/photos";
 
 export const Route = createFileRoute("/_authenticated/mes-annonces")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Mes annonces — Sayara" },

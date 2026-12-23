@@ -1,3 +1,4 @@
+import { seoHead } from "@/lib/seo";
 import { useRef } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -8,10 +9,11 @@ import { Label } from "@/components/ui/label";
 import { chargingStationsQueryOptions } from "@/lib/charging-stations";
 import { delegationsOf, GOVERNORATE_NAMES } from "@/lib/governorates";
 
-const TITLE = "Bornes de recharge en Tunisie — Sayara";
+const TITLE = "Bornes de recharge en Tunisie : liste par gouvernorat | Sayara";
 const DESCRIPTION = "Consultez la liste des bornes de recharge en Tunisie, recherchez un lieu par gouvernorat et délégation et ouvrez son emplacement pour préparer votre trajet.";
 
 export const Route = createFileRoute("/bornes-de-recharge")({
+  staticData: { sitemap: true },
   validateSearch: (s: Record<string, unknown>): { q?: string; region?: string; delegation?: string; page?: number } => ({
     ...(typeof s["q"] === "string" && s["q"].trim() ? { q: s["q"].trim() } : {}),
     ...(typeof s["region"] === "string" && s["region"].trim() ? { region: s["region"] } : {}),
@@ -24,11 +26,7 @@ export const Route = createFileRoute("/bornes-de-recharge")({
   },
   errorComponent: () => <p className="mx-auto max-w-6xl p-8">La liste des bornes n’a pas pu être chargée. Rechargez la page pour réessayer.</p>,
   notFoundComponent: () => <p className="p-8">Page introuvable.</p>,
-  head: () => ({ meta: [
-    { title: TITLE }, { name: "description", content: DESCRIPTION },
-    { property: "og:title", content: TITLE }, { property: "og:description", content: DESCRIPTION },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
-  ] }),
+  head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/bornes-de-recharge" }),
   component: ChargingStationsPage,
 });
 

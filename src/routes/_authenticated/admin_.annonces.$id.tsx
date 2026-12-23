@@ -31,6 +31,7 @@ const TITLE = "Modifier une annonce — Sayara";
 const DESCRIPTION = "Modifiez ou validez une annonce de voiture d'occasion.";
 
 export const Route = createFileRoute("/_authenticated/admin_/annonces/$id")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: TITLE },

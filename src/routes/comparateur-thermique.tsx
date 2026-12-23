@@ -1,23 +1,16 @@
+import { seoHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ThermalComparator } from "@/components/thermal-comparator";
 import { thermalComparisonQueryOptions } from "@/lib/thermal-comparison";
 
-const TITLE = "Comparateur de voitures thermiques neuves — Sayara";
+const TITLE = "Comparateur de voitures neuves en Tunisie | Sayara";
 const DESCRIPTION =
   "Comparez la motorisation, la transmission et la consommation de deux ou trois voitures thermiques neuves, avec un résumé des différences par IA.";
 
 export const Route = createFileRoute("/comparateur-thermique")({
+  staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(thermalComparisonQueryOptions),
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/comparateur-thermique" }),
   component: ThermalComparisonPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">
