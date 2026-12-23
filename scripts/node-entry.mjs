@@ -19,16 +19,20 @@ if (!readFileSync(builtEntry, "utf8").includes("middleware")) {
 
 renameSync(builtEntry, handlerFile);
 
-const starter = `import { existsSync } from "node:fs";
-import { createServer } from "node:http";
-import { fileURLToPath } from "node:url";
-
+// The server itself is CommonJS and takes `http` through require(): hosts that wrap the app
+// patch that object to detect listen(), and ESM named imports of `node:http` bypass the patch.
+const starterCjs = `"use strict";
 const startedAt = Date.now();
+const fs = require("node:fs");
+const path = require("node:path");
+const http = require("node:http");
+const { pathToFileURL } = require("node:url");
+
 console.log("[sayara] starting, node", process.version, "PORT", process.env.PORT ?? "(unset)");
 
 // Public backend address and publishable key, written at build time. Values set on the host win.
-const envFile = fileURLToPath(new URL("./.env", import.meta.url));
-if (existsSync(envFile)) {
+const envFile = path.join(__dirname, ".env");
+if (fs.existsSync(envFile)) {
   try {
     process.loadEnvFile(envFile);
   } catch (error) {
@@ -39,17 +43,14 @@ if (existsSync(envFile)) {
 process.on("unhandledRejection", (error) => console.error("[unhandledRejection]", error));
 process.on("uncaughtException", (error) => console.error("[uncaughtException]", error));
 
-const rawPort = (process.env.NITRO_PORT ?? process.env.PORT ?? "").trim();
-const host = process.env.NITRO_HOST || process.env.HOST;
-
 // The server listens first and loads the application afterwards, so a slow disk can never
 // delay listen() past the host's startup deadline.
 let handlerPromise;
 const loadHandler = () => {
-  handlerPromise ??= import("./nitro.mjs").then((mod) => mod.middleware);
+  handlerPromise ??= import(pathToFileURL(path.join(__dirname, "nitro.mjs")).href).then((mod) => mod.middleware);
   return handlerPromise;
 };
-const server = createServer((req, res) => {
+const server = http.createServer((req, res) => {
   loadHandler()
     .then((handler) => handler(req, res))
     .catch((error) => {
@@ -69,6 +70,8 @@ const onListening = () => {
     });
 };
 
+const rawPort = (process.env.NITRO_PORT ?? process.env.PORT ?? "").trim();
+const host = process.env.NITRO_HOST || process.env.HOST;
 if (/^\\d+$/.test(rawPort)) {
   if (host) server.listen(Number(rawPort), host, onListening);
   else server.listen(Number(rawPort), onListening);
@@ -79,7 +82,14 @@ if (/^\\d+$/.test(rawPort)) {
   server.listen(3000, onListening);
 }
 
-export default server;
+module.exports = server;
+`;
+writeFileSync(resolve(serverDir, "index.cjs"), starterCjs);
+
+const starter = `import { createRequire } from "node:module";
+
+// Same server as index.cjs, for hosts whose entry file must be server/index.mjs.
+export default createRequire(import.meta.url)("./index.cjs");
 `;
 writeFileSync(builtEntry, starter);
 
