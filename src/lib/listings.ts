@@ -554,3 +554,19 @@ export const profileFormSchema = profileFieldsSchema
 export function firstError(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Vérifiez les informations saisies";
 }
+
+/** Seller's account number, proposed again when a listing kept no number because it was hidden. */
+export function sellerPhoneQueryOptions(userId: string) {
+  return queryOptions({
+    queryKey: ["profile", userId, "phone"],
+    queryFn: async (): Promise<string> => {
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("phone")
+        .eq("id", userId)
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      return data?.phone ?? "";
+    },
+  });
+}

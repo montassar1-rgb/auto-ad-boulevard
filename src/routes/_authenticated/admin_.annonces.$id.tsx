@@ -21,6 +21,7 @@ import {
   firstError,
   listingFormSchema,
   listingQueryOptions,
+  sellerPhoneQueryOptions,
   optionLabel,
   type Listing,
 } from "@/lib/listings";
@@ -78,6 +79,11 @@ function EditListingPage() {
 function EditForm({ listing }: { listing: Listing }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  // A hidden number is not kept on the listing: the seller's account number is proposed instead.
+  const sellerPhone = useQuery({
+    ...sellerPhoneQueryOptions(listing.user_id),
+    enabled: listing.phone === "",
+  });
   const [images, setImages] = useState(listing.images);
 
   const save = useMutation({
@@ -163,9 +169,10 @@ function EditForm({ listing }: { listing: Listing }) {
       </section>
 
       <ContactFields
+        key={sellerPhone.data ?? ""}
         city={listing.city}
         delegation={listing.delegation}
-        phone={listing.phone}
+        phone={listing.phone || sellerPhone.data || ""}
         phoneVisible={listing.phone_visible}
         freeCity={listing.seller_type === "export"}
       />

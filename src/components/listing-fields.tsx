@@ -332,7 +332,8 @@ export function ContactFields({
               Afficher le numéro de téléphone sur l’annonce
             </Label>
             <p className="text-sm text-muted-foreground">
-              Décochez cette case pour masquer votre numéro aux visiteurs.
+              Décochez cette case pour masquer votre numéro aux visiteurs : il n’est alors pas conservé
+              sur l’annonce et les acheteurs vous écrivent par la messagerie.
             </p>
           </div>
         </div>

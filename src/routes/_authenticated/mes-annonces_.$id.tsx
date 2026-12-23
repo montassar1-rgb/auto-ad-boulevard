@@ -8,7 +8,13 @@ import { ListingPhotoPicker } from "@/components/listing-photo-picker";
 import { ListingStatusBadge } from "@/components/listing-status-badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { firstError, listingFormSchema, listingQueryOptions, type Listing } from "@/lib/listings";
+import {
+  firstError,
+  listingFormSchema,
+  listingQueryOptions,
+  sellerPhoneQueryOptions,
+  type Listing,
+} from "@/lib/listings";
 import { removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
 const TITLE = "Modifier mon annonce — Sayara";
@@ -77,6 +83,11 @@ function EditMyListingPage() {
 function EditForm({ listing }: { listing: Listing }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  // A hidden number is not kept on the listing: the seller's account number is proposed instead.
+  const sellerPhone = useQuery({
+    ...sellerPhoneQueryOptions(listing.user_id),
+    enabled: listing.phone === "",
+  });
   const [kept, setKept] = useState(listing.images);
   const [files, setFiles] = useState<File[]>([]);
 
@@ -140,9 +151,10 @@ function EditForm({ listing }: { listing: Listing }) {
         onFilesChange={setFiles}
       />
       <ContactFields
+        key={sellerPhone.data ?? ""}
         city={listing.city}
         delegation={listing.delegation}
-        phone={listing.phone}
+        phone={listing.phone || sellerPhone.data || ""}
         phoneVisible={listing.phone_visible}
         freeCity={listing.seller_type === "export"}
       />

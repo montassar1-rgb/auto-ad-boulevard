@@ -239,6 +239,13 @@
       "when": 1797983879795,
       "tag": "0033_additional_advertising_placements",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797984819132,
+      "tag": "0034_hidden_phone_and_account_type_protection",
+      "breakpoints": true
     }
   ]
 }

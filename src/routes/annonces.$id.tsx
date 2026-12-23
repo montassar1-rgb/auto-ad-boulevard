@@ -225,7 +225,7 @@ function ListingPage() {
                     : "Vente entre particuliers"}
               </p>
               {garage ? <ListingProfessional userId={listing.user_id} /> : null}
-              {!listing.phone_visible ? (
+              {!listing.phone_visible || !listing.phone ? (
                 <div className="mt-4 rounded-xl border border-border bg-muted/30 p-4 text-center">
                   <PhoneOff className="mx-auto size-5 text-muted-foreground" aria-hidden="true" />
                   <p className="mt-2 text-sm font-semibold">Numéro masqué par le vendeur</p>

@@ -53,3 +53,6 @@ use the editor.
 - New-car reviews use browser Cloud queries under RLS; author snapshots and immutable targets are enforced by a trigger, reports stay reporter/admin-only, and replies must reference a root comment on the same model/version, enforced by the trigger; legacy ratings are unused. Why: public reviews must not expose private profiles or trust client-provided authors.
 
 - Advertising uses browser Cloud queries with admin-only updates; imported AdSense snippets supply identifiers only, never executable HTML. Google ads require the published host and Google CMP permission; partner banners use HTTPS links. Why: advertising configuration must not become script injection or private-page ad inventory.
+
+- A listing with `phone_visible = false` stores an empty `phone` (blanked by `set_listing_seller`, enforced by a check constraint); edit forms repropose the seller's profile number. Why: every listing column is publicly readable, so hiding in the UI alone leaks the number.
+- After signup, only the admin role may change `profiles.account_type` or `country` (trigger `protect_profile_account_type`); member forms never send them. Why: a private seller must not promote themselves to professional or export.
