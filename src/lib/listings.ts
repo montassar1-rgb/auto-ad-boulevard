@@ -555,6 +555,15 @@ export function firstError(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Vérifiez les informations saisies";
 }
 
+/** Self-service signup excludes professional status; administrators keep profileFormSchema. */
+export const signupProfileFormSchema = profileFormSchema.refine(
+  (value) => value.account_type !== "garage",
+  {
+    message: "Le statut Professionnel nécessite la validation de l’administrateur",
+    path: ["account_type"],
+  },
+);
+
 /** Seller's account number, proposed again when a listing kept no number because it was hidden. */
 export function sellerPhoneQueryOptions(userId: string) {
   return queryOptions({

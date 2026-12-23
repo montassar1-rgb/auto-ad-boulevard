@@ -253,6 +253,13 @@
       "when": 1797984992392,
       "tag": "0035_professional_directory_approval",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1797985178227,
+      "tag": "0036_require_admin_for_professional_signup",
+      "breakpoints": true
     }
   ]
 }

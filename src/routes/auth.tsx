@@ -183,8 +183,8 @@ function AuthPage() {
                 Créer mon compte
               </Button>
               <p className="text-xs text-muted-foreground">
-                Vous choisirez « Particulier » ou « Professionnel » juste après, avant votre
-                première annonce.
+                Le statut « Professionnel » est attribué uniquement par l’administrateur après
+                validation. Il n’est pas proposé à l’inscription.
               </p>
             </form>
           </TabsContent>

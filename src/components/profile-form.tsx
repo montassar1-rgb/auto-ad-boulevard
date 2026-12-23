@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CitySelect } from "@/components/city-select";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Globe, User, Wrench } from "lucide-react";
+import { Globe, User } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/select";
 import { EXPORT_REGIONS } from "@/lib/export-countries";
 import { supabase } from "@/integrations/supabase/client";
-import { firstError, profileFormSchema } from "@/lib/listings";
+import { firstError, signupProfileFormSchema } from "@/lib/listings";
 
 const TYPES = [
   {
@@ -25,12 +25,6 @@ const TYPES = [
     label: "Particulier",
     text: "Je vends ma propre voiture.",
     icon: User,
-  },
-  {
-    value: "garage",
-    label: "Professionnel",
-    text: "Je suis un professionnel et je vends plusieurs véhicules.",
-    icon: Wrench,
   },
   {
     value: "export",
@@ -46,7 +40,7 @@ export function ProfileForm({ userId }: { userId: string }) {
 
   const save = useMutation({
     mutationFn: async (form: FormData) => {
-      const parsed = profileFormSchema.safeParse(Object.fromEntries(form));
+      const parsed = signupProfileFormSchema.safeParse(Object.fromEntries(form));
       if (!parsed.success) throw new Error(firstError(parsed.error));
       const { error } = await supabase.from("profiles").insert({ id: userId, ...parsed.data });
       if (error) throw new Error("Votre profil n'a pas pu être enregistré. Réessayez.");
@@ -68,7 +62,7 @@ export function ProfileForm({ userId }: { userId: string }) {
     >
       <fieldset>
         <legend className="mb-2 text-sm font-medium">Vous êtes…</legend>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {TYPES.map((t) => (
             <label
               key={t.value}
@@ -91,6 +85,10 @@ export function ProfileForm({ userId }: { userId: string }) {
           ))}
         </div>
       </fieldset>
+      <p className="text-sm text-muted-foreground">
+        Vous êtes un professionnel en Tunisie ? Créez un compte Particulier : seul
+        l’administrateur peut ensuite vous attribuer le statut Professionnel après validation.
+      </p>
       <div className="grid gap-1.5">
         <Label htmlFor="display_name">
           {type === "particulier" ? "Votre nom (affiché sur vos annonces)" : "Nom de l’entreprise"}
@@ -101,7 +99,7 @@ export function ProfileForm({ userId }: { userId: string }) {
           required
           maxLength={80}
           placeholder={
-            type === "export" ? "Euro Cars Export" : type === "garage" ? "Professionnel du Centre" : "Sami B."
+            type === "export" ? "Euro Cars Export" : "Sami B."
           }
         />
       </div>
@@ -148,13 +146,6 @@ export function ProfileForm({ userId }: { userId: string }) {
         </div>
         ) : null}
       </div>
-      {type === "garage" ? (
-        <p className="text-sm text-muted-foreground">
-          Votre entreprise apparaîtra dans l’annuaire public des professionnels avec son nom, sa
-          ville et son téléphone. Vous pourrez ajouter son logo et son adresse complète dans « Mon
-          compte ».
-        </p>
-      ) : null}
       {type === "export" ? (
         <p className="text-sm text-muted-foreground">
           Vos voitures, neuves ou d’occasion, apparaîtront dans la rubrique « Voiture Export » après
