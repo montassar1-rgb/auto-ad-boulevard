@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "build:node": "env -u LOVABLE_SANDBOX -u DEV_SERVER__PROJECT_PATH NITRO_PRESET=node-server vite build",
+    "build:node": "env -u LOVABLE_SANDBOX -u DEV_SERVER__PROJECT_PATH NITRO_PRESET=node-middleware vite build && node scripts/node-entry.mjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",

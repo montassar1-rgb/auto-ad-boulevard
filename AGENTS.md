@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 ## Project rules
 
-- The default build stays on Lovable's Cloudflare preset; `build:node` is the opt-in Node-server build for `.output`. Why: external Node hosting must not change Lovable deployment.
+- The default build stays on Lovable's Cloudflare preset; `build:node` is the opt-in Node build for `.output`: Nitro's `node-middleware` handler plus a starter written by `scripts/node-entry.mjs` that calls `http.createServer().listen()` itself and copies only the public backend URL and publishable key. Why: external Node hosting must not change Lovable deployment, and managed hosts only detect a plain `listen()`.
 - Mobile app download links use a singleton Cloud row, public reads and admin-only updates through the browser client; blank links mean coming soon. Why: the homepage and administration must share persistent links without claiming an unavailable app exists.
 
 - Listings, profiles and photos are read and written from the browser Supabase client under RLS; no server functions. Why: every rule is enforced in the database, so one path stays simple.
