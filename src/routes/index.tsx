@@ -193,7 +193,7 @@ function Index() {
           </Link>
           <Link
             to="/blog"
-            search={{ rubrique: "conseils" }}
+            search={categories.some((category) => category.slug === "conseils") ? { rubrique: "conseils" } : {}}
             className="rounded-2xl border border-border bg-secondary p-6 transition-shadow hover:shadow-card"
           >
             <span className="text-sm font-semibold text-primary">03 · S’informer</span>

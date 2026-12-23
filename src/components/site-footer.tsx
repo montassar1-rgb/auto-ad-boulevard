@@ -1,10 +1,13 @@
 import { GooglePrivacySettings } from "@/components/advertising-provider";
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { blogCategoriesQueryOptions } from "@/lib/catalog";
 import logoDark from "@/assets/brand/sayara-logo-on-dark.png.asset.json";
 
 const link =
   "text-sm text-brand-ink-foreground/65 transition-colors hover:text-brand-ink-foreground";
 export function SiteFooter() {
+  const { data: categories = [] } = useQuery(blogCategoriesQueryOptions);
   return (
     <footer className="mt-16 bg-brand-ink text-brand-ink-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -46,15 +49,16 @@ export function SiteFooter() {
           <Link to="/blog" className={link}>
             Tous les articles
           </Link>
-          <Link to="/blog" search={{ rubrique: "actualites" }} className={link}>
-            Actualités automobiles
-          </Link>
-          <Link to="/blog" search={{ rubrique: "essais" }} className={link}>
-            Essais auto
-          </Link>
-          <Link to="/blog" search={{ rubrique: "conseils" }} className={link}>
-            Conseils d’achat et de vente
-          </Link>
+          {categories.map((category) => (
+            <Link
+              key={category.slug}
+              to="/blog"
+              search={{ rubrique: category.slug }}
+              className={link}
+            >
+              {category.name}
+            </Link>
+          ))}
         </nav>
         <nav aria-label="Vendre sur Sayara" className="flex flex-col gap-3">
           <h2 className="font-bold">Vendre sur Sayara</h2>
