@@ -11,10 +11,13 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 const nodePreset = process.env["NITRO_PRESET"];
 const useNodeBuild = nodePreset === "node-server" || nodePreset === "node-middleware";
+// `serveStatic` is a Nitro option the wrapper's type does not list; without it the
+// node-middleware build answers 404 for /assets, robots.txt and the favicon.
+const nodeNitro = { preset: nodePreset ?? "node-server", serveStatic: true };
 
 export default defineConfig({
   // The separate Node build opts in explicitly; Lovable keeps its Cloudflare preset.
-  ...(useNodeBuild ? { nitro: { preset: nodePreset, serveStatic: true } } : {}),
+  ...(useNodeBuild ? { nitro: nodeNitro } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
