@@ -4,7 +4,7 @@ import { NewCarReviews } from "@/components/new-car-reviews";
 import { reviewsQueryOptions, reviewSummaryQueryOptions } from "@/lib/new-car-reviews";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft, Check, SlidersHorizontal, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CatalogSource } from "@/components/catalog-source";
 import { CarGallery } from "@/components/car-gallery";
@@ -105,26 +105,22 @@ function VersionPage() {
         <ArrowLeft className="size-4" aria-hidden="true" /> {carName}
       </Link>
 
-      <header className="mt-5 grid items-center gap-6 rounded-3xl border border-border/70 bg-card p-4 shadow-sm sm:gap-8 sm:p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <header className="mt-4 grid items-center gap-5 sm:gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-2 rounded-full bg-primary/5 px-3 py-1.5 text-xs font-semibold tracking-wide text-primary">
-            <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" /> Voiture neuve
+          <span className="inline-flex rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground">
+            Fiche technique
           </span>
-          <h1 className="mt-4 [overflow-wrap:anywhere] text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
-            {carName}
+          <h1 className="mt-3 [overflow-wrap:anywhere] text-2xl leading-tight font-extrabold sm:text-4xl">
+            {carName} <span className="text-primary">{version.name}</span>
           </h1>
-          <p className="mt-2 [overflow-wrap:anywhere] text-base leading-relaxed text-muted-foreground sm:text-lg">{version.name}</p>
-          <div className="mt-5 border-y border-border/70 py-4">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground">Prix de cette version</p>
-          <p className="mt-1 font-display text-3xl font-extrabold tracking-tight text-price">
+          <p className="mt-3 font-display text-3xl font-extrabold text-price">
             {formatPrice(version.price)}
           </p>
-          </div>
           {car.dealer_name ? (
             <Link
               to="/neuf"
               search={{ concessionnaire: car.dealer_name }}
-              className="mt-5 inline-block text-sm font-semibold text-foreground hover:text-primary hover:underline"
+              className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
             >
               Concessionnaire : {car.dealer_name}
             </Link>
@@ -148,30 +144,22 @@ function VersionPage() {
       ) : null}
 
       {sections.length > 0 || equipment.length > 0 ? (
-        <div className="mt-10">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/5 text-primary"><SlidersHorizontal className="size-5" aria-hidden="true" /></span>
-            <div className="min-w-0">
-              <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Fiche technique</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Caractéristiques et équipements de cette version</p>
-            </div>
-          </div>
-          <div className="grid items-start gap-y-5 md:grid-cols-2 md:gap-x-6">
+        <div className="mt-8 grid items-start gap-4 md:grid-cols-2">
           {sections.map((section) => (
             <section
               key={section.title}
               aria-label={section.title}
-              className="min-w-0 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs"
+              className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card"
             >
-              <h3 className="flex items-center gap-3 border-b border-border/70 bg-muted/50 px-4 py-4 text-base font-bold"><span className="h-4 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />{section.title}</h3>
-              <dl className="divide-y divide-border">
+              <h2 className="px-4 pt-4 text-lg font-bold">{section.title}</h2>
+              <dl className="mt-2 divide-y divide-border">
                 {section.rows.map((r) => (
                   <div
                     key={r.key}
-                    className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 px-4 py-3 text-sm leading-relaxed even:bg-muted/20 sm:gap-4 sm:px-5"
+                    className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 px-3 py-2.5 text-sm sm:gap-4 sm:px-4"
                   >
-                    <dt className="[overflow-wrap:anywhere] font-semibold text-foreground">{r.label}</dt>
-                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line font-semibold">
+                    <dt className="[overflow-wrap:anywhere] text-muted-foreground">{r.label}</dt>
+                    <dd className="[overflow-wrap:anywhere] whitespace-pre-line font-semibold sm:text-right">
                       {r.value}
                     </dd>
                   </div>
@@ -184,27 +172,22 @@ function VersionPage() {
             <section
               key={group.key}
               aria-label={group.label}
-              className="min-w-0 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs"
+              className="min-w-0 rounded-2xl border border-border bg-card p-4"
             >
-              <h3 className="flex items-center gap-3 border-b border-border/70 bg-muted/50 px-4 py-4 text-base font-bold"><ShieldCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />{group.label}</h3>
-              <ul className="divide-y divide-border text-sm">
-                {group.items.map((item, index) => {
-                  const [label, ...details] = item.split("\t");
-                  const value = details.join(" ").trim();
-                  return (
+              <h2 className="text-lg font-bold">{group.label}</h2>
+              <ul className="mt-2 grid gap-1.5 text-sm">
+                {group.items.map((item, index) => (
                   <li
                     key={`${index}-${item}`}
-                    className={`grid items-start gap-3 px-4 py-3 leading-relaxed even:bg-muted/20 sm:px-5 ${value ? "grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "grid-cols-[minmax(0,1fr)_auto]"}`}
+                    className="grid grid-cols-[auto_minmax(0,1fr)] gap-2"
                   >
-                    <span className="[overflow-wrap:anywhere] font-semibold">{label}</span>
-                    {value ? <span className="[overflow-wrap:anywhere] whitespace-pre-line font-semibold">{value}</span> : <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />}
+                    <Check className="mt-0.5 size-4 text-primary" aria-hidden="true" />
+                    <span className="[overflow-wrap:anywhere]">{item}</span>
                   </li>
-                  );
-                })}
+                ))}
               </ul>
             </section>
           ))}
-          </div>
         </div>
       ) : null}
 
