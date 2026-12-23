@@ -62,6 +62,13 @@ const loadHandler = () => {
   return handlerPromise;
 };
 const server = http.createServer((req, res) => {
+  // Answered here, before the application loads, so it works even when the application fails.
+  if (req.url === "/sayara-build.txt") {
+    res.setHeader("content-type", "text/plain; charset=utf-8");
+    res.setHeader("cache-control", "no-store");
+    res.end("${buildStamp}\\n");
+    return;
+  }
   loadHandler()
     .then((handler) => handler(req, res))
     .catch((error) => {
@@ -96,9 +103,6 @@ if (/^\\d+$/.test(rawPort)) {
 module.exports = server;
 `;
 writeFileSync(resolve(serverDir, "index.cjs"), starterCjs);
-if (existsSync(resolve(".output/public"))) {
-  writeFileSync(resolve(".output/public/sayara-build.txt"), `${buildStamp}\n`);
-}
 
 const starter = `import { createRequire } from "node:module";
 
