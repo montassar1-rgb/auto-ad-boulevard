@@ -17,6 +17,19 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
     queryKey: ["professional-logo", profile.logo_path],
     queryFn: () => logoUrl(profile.logo_path),
   });
+  // The administrator approves each professional before the directory shows them.
+  const approved = useQuery({
+    queryKey: ["profile", profile.id, "approved"],
+    queryFn: async (): Promise<boolean> => {
+      const { data, error } = await supabase
+        .from("approved_professionals")
+        .select("user_id")
+        .eq("user_id", profile.id)
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      return data !== null;
+    },
+  });
   const save = useMutation({
     mutationFn: async (form: FormData) => {
       const parsed = professionalDetailsSchema.safeParse({
@@ -131,8 +144,10 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
         />
       </div>
       <p className="rounded-lg bg-accent p-3 text-sm text-accent-foreground">
-        Tous les professionnels non suspendus apparaissent automatiquement dans l’annuaire. Votre
-        logo, votre adresse complète, votre nom et votre téléphone sont visibles par tous.
+        {approved.data === false
+          ? "Votre fiche est en attente d’approbation par l’administrateur : elle apparaîtra dans l’annuaire Showrooms dès son accord. "
+          : "Votre fiche apparaît dans l’annuaire Showrooms. "}
+        Votre logo, votre adresse complète, votre nom et votre téléphone y sont visibles par tous.
       </p>
       <Button type="submit" className="justify-self-start" disabled={save.isPending}>
         {save.isPending ? "Enregistrement…" : "Enregistrer ma fiche professionnelle"}

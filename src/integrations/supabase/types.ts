@@ -64,6 +64,30 @@ export type Database = {
         }
         Relationships: []
       }
+      approved_professionals: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "approved_professionals_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       blog_posts: {
         Row: {
           author_id: string | null
@@ -699,6 +723,7 @@ export type Database = {
         Args: { _search?: string; _type?: string }
         Returns: {
           account_type: string
+          approved: boolean
           city: string
           created_at: string
           display_name: string

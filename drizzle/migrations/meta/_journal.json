@@ -246,6 +246,13 @@
       "when": 1797984819132,
       "tag": "0034_hidden_phone_and_account_type_protection",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1797984992392,
+      "tag": "0035_professional_directory_approval",
+      "breakpoints": true
     }
   ]
 }

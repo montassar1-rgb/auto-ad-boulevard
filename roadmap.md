@@ -2,7 +2,7 @@
 
 - [x] Audit, groupe 1 : numéro masqué non conservé sur l’annonce et type de compte réservé à l’administrateur après l’inscription ; règles vérifiées avec un compte temporaire, 114 tests réussis. Préremplissage du numéro dans les formulaires de modification non vérifié à l’écran.
 - [ ] Audit, groupes suivants : pages légales, nom de domaine et référencement ; stabilité d’affichage, photos allégées et liens de photos (10 ans), erreur après publication ; signalement, e-mails, expiration, mesure de l’objectif ; favoris et alertes. Attente du choix du propriétaire.
-- [ ] Comptes professionnels : approbation par l’administrateur avant l’apparition dans Showrooms — décision du propriétaire attendue.
+- [x] Comptes professionnels : approbation par l’administrateur avant l’apparition dans Showrooms ; professionnels existants approuvés d’office.
 
 - [x] Ajouter sept emplacements supplémentaires désactivés, gestion et aperçu indépendants : quatorze aperçus vérifiés sur ordinateur/téléphone ; affichage double avec bannières, fiche complète et article long simulés, sans activation réelle.
 

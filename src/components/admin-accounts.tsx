@@ -107,11 +107,32 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
     onError: (e) => toast.error(e.message),
   });
 
+  const approve = useMutation({
+    mutationFn: async (input: { id: string; approved: boolean }) => {
+      const result = input.approved
+        ? await supabase.from("approved_professionals").insert({ user_id: input.id })
+        : await supabase.from("approved_professionals").delete().eq("user_id", input.id);
+      if (result.error) throw new Error("La modification a échoué. Réessayez.");
+      return input.approved;
+    },
+    onSuccess: async (approved) => {
+      toast.success(
+        approved
+          ? "Professionnel approuvé : il apparaît dans Showrooms."
+          : "Approbation retirée : il n’apparaît plus dans Showrooms.",
+      );
+      await refresh();
+      await queryClient.invalidateQueries({ queryKey: ["professionals"] });
+    },
+    onError: (e) => toast.error(e.message),
+  });
+
   return (
     <section>
       <h2 className="text-xl font-bold">Comptes utilisateurs</h2>
       <p className="text-sm text-muted-foreground">
-        Un compte suspendu ne peut plus publier et ses annonces en ligne sont masquées.
+        Un compte suspendu ne peut plus publier et ses annonces en ligne sont masquées. Un
+        professionnel apparaît dans Showrooms seulement après votre approbation.
       </p>
       <form
         className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem_auto] sm:items-end"
@@ -173,6 +194,11 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                         Suspendu
                       </span>
                     ) : null}
+                    {a.account_type === "garage" && !a.approved ? (
+                      <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
+                        À approuver
+                      </span>
+                    ) : null}
                   </div>
                   <p className="truncate text-sm text-muted-foreground">
                     {a.email || "E-mail inconnu"} · {a.phone} · {a.city}
@@ -191,6 +217,21 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                   >
                     Modifier
                   </Button>
+                  {a.account_type === "garage" ? (
+                    <Button
+                      size="sm"
+                      variant={a.approved ? "outline" : "default"}
+                      disabled={approve.isPending}
+                      aria-label={
+                        a.approved
+                          ? `Retirer l’approbation de ${a.display_name}`
+                          : `Approuver le professionnel ${a.display_name}`
+                      }
+                      onClick={() => approve.mutate({ id: a.id, approved: !a.approved })}
+                    >
+                      {a.approved ? "Retirer l’approbation" : "Approuver"}
+                    </Button>
+                  ) : null}
                   {a.suspended ? (
                     <Button
                       size="sm"
