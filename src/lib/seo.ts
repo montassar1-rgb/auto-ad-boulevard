@@ -111,7 +111,7 @@ export function websiteJsonLd(): JsonLd[] {
       "@type": "WebSite",
       name: SITE_NAME,
       url: `${SITE_URL}/`,
-      inLanguage: "en-TN",
+      inLanguage: "fr-TN",
       potentialAction: {
         "@type": "SearchAction",
         target: `${SITE_URL}/annonces?q={search_term_string}`,

@@ -27,8 +27,8 @@ import {
 } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
 
-const TITLE = "Edit listing — Sayara";
-const DESCRIPTION = "Edit or approve a used car listing.";
+const TITLE = "Modifier une annonce — Sayara";
+const DESCRIPTION = "Modifiez ou validez une annonce de voiture d'occasion.";
 
 export const Route = createFileRoute("/_authenticated/admin_/annonces/$id")({
   staticData: { sitemap: false },
@@ -59,17 +59,17 @@ function EditListingPage() {
         search={{ onglet: "annonces" }}
         className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" /> Back to management
+        <ArrowLeft className="size-4" aria-hidden="true" /> Retour à la gestion
       </Link>
-      <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">Edit listing</h1>
+      <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">Modifier l'annonce</h1>
       {admin.isPending || listing.isPending ? (
-        <p className="mt-6 text-muted-foreground">Loading…</p>
+        <p className="mt-6 text-muted-foreground">Chargement…</p>
       ) : !admin.data ? (
         <p className="mt-6 text-muted-foreground">
-          This page is reserved for the site administrator.
+          Cette page est réservée à l'administrateur du site.
         </p>
       ) : listing.isError ? (
-        <p className="mt-6 text-muted-foreground">This listing could not be found.</p>
+        <p className="mt-6 text-muted-foreground">Cette annonce est introuvable.</p>
       ) : (
         <EditForm key={listing.data.id} listing={listing.data} />
       )}
@@ -93,13 +93,13 @@ function EditForm({ listing }: { listing: Listing }) {
       if (!parsed.success) throw new Error(firstError(parsed.error));
       const status = String(form.get("status") ?? "");
       if (!LISTING_STATUSES.some((o) => o.value === status))
-        throw new Error("Choose the listing status.");
+        throw new Error("Choisissez l'état de l'annonce.");
       const { data, error } = await supabase
         .from("listings")
         .update({ ...parsed.data, images, status })
         .eq("id", listing.id)
         .select("id");
-      if (error || data.length === 0) throw new Error("Saving failed. Try again.");
+      if (error || data.length === 0) throw new Error("L'enregistrement a échoué. Réessayez.");
       // Removed photos are deleted once the listing no longer shows them.
       await removeStoredPhotos(listing.images.filter((url) => !images.includes(url)));
     },
@@ -107,7 +107,7 @@ function EditForm({ listing }: { listing: Listing }) {
       await queryClient.invalidateQueries({ queryKey: ["admin", "listings"] });
       await queryClient.invalidateQueries({ queryKey: ["listings"] });
       await queryClient.invalidateQueries({ queryKey: ["my-listings"] });
-      toast.success("Listing saved.");
+      toast.success("Annonce enregistrée.");
       void navigate({ to: "/admin", search: { onglet: "annonces" } });
     },
     onError: (e) => toast.error(e.message),
@@ -122,13 +122,13 @@ function EditForm({ listing }: { listing: Listing }) {
       className="mt-6 grid gap-6"
     >
       <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
-        <h2 className="text-lg font-bold">Approval</h2>
+        <h2 className="text-lg font-bold">Validation</h2>
         <p className="text-sm text-muted-foreground">
-          Seller: <span className="font-semibold text-foreground">{listing.seller_name}</span> (
+          Vendeur : <span className="font-semibold text-foreground">{listing.seller_name}</span> (
           {optionLabel(ACCOUNT_TYPES, listing.seller_type).toLowerCase()})
         </p>
         <div className="grid gap-1.5">
-          <Label htmlFor="status">Listing status</Label>
+          <Label htmlFor="status">État de l'annonce</Label>
           <Select name="status" defaultValue={listing.status}>
             <SelectTrigger id="status" className="w-full sm:w-72">
               <SelectValue />
@@ -149,7 +149,7 @@ function EditForm({ listing }: { listing: Listing }) {
       <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
         <h2 className="text-lg font-bold">Photos</h2>
         {images.length === 0 ? (
-          <p className="text-sm text-muted-foreground">This listing has no photos.</p>
+          <p className="text-sm text-muted-foreground">Cette annonce n'a pas de photo.</p>
         ) : (
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
             {images.map((src, i) => (
@@ -157,7 +157,7 @@ function EditForm({ listing }: { listing: Listing }) {
                 <img src={src} alt={`Photo ${i + 1}`} className="size-full object-cover" />
                 <button
                   type="button"
-                  aria-label={`Remove photo ${i + 1}`}
+                  aria-label={`Retirer la photo ${i + 1}`}
                   onClick={() => setImages(images.filter((url) => url !== src))}
                   className="absolute top-1 right-1 cursor-pointer rounded-full bg-foreground/80 p-1 text-background"
                 >
@@ -179,7 +179,7 @@ function EditForm({ listing }: { listing: Listing }) {
       />
 
       <Button type="submit" size="lg" disabled={save.isPending}>
-        {save.isPending ? "Saving…" : "Save listing"}
+        {save.isPending ? "Enregistrement…" : "Enregistrer l'annonce"}
       </Button>
     </form>
   );

@@ -1,8 +1,8 @@
 # Current tasks
 
-All tasks completed.
+All requested tasks completed.
 
-- English interface across public pages, member screens and administration, with original stored values and URLs preserved.
-- English page language, metadata, date/number formatting and AI comparison instructions.
-- Public pages, car specifications, mobile layout, member screens and administration checked in the preview using a temporary test account; test data removed.
-- 126 automated tests passed. Live AI output and Hostinger deployment were not exercised.
+- French interface, metadata, formatting and comparison instructions restored; saved content, URLs and newer Hostinger/Google sign-in changes preserved.
+- Public pages, a populated new-car specification page, signup controls, desktop/mobile layout and five member pages checked in the preview with a temporary test member.
+- All 126 automated tests passed; build checks passed. Administration, live AI output and Hostinger were not exercised.
+- Preview checks emitted hydration warnings about input style attributes; these did not prevent the French screen checks and were left outside this text-only change.

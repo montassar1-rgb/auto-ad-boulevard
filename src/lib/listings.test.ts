@@ -152,7 +152,7 @@ describe("annonces", () => {
   });
 
   it("affiche le prix en dinars", () => {
-    expect(formatPrice(42500)).toBe("42,500 DT");
+    expect(formatPrice(42500)).toBe("42 500 DT");
   });
 
   it("conserve les critères de recherche avancée dans l’adresse", () => {
@@ -327,7 +327,7 @@ describe("marques et modèles", () => {
     expect(modelsForBrand("Peugeot")).toContain("208");
     expect(modelsForBrand("Peugeot")).not.toContain("Clio");
     expect(modelsForBrand("Renault")).toContain("Clio");
-    expect(modelsForBrand("Other")).toEqual([]);
+    expect(modelsForBrand("Autre")).toEqual([]);
     expect(modelsForBrand(undefined)).toEqual([]);
     for (const brand of BRANDS.filter((b) => b !== "Autre"))
       expect(modelsForBrand(brand).length, brand).toBeGreaterThan(0);

@@ -6,11 +6,11 @@ export const MAX_GALLERY_PHOTOS = 12;
 
 export function validateGalleryFiles(files: { type: string; size: number }[], existing = 0) {
   if (files.length + existing > MAX_GALLERY_PHOTOS)
-    throw new Error("12 photos maximum per car.");
+    throw new Error("12 photos maximum par voiture.");
   for (const file of files) {
     if (!ACCEPTED_PHOTO_TYPES.includes(file.type))
-      throw new Error("Unsupported photo format (JPG, PNG or WebP).");
-    if (file.size > MAX_PHOTO_BYTES) throw new Error("Each photo must be no larger than 5 MB.");
+      throw new Error("Format de photo non accepté (JPG, PNG ou WebP).");
+    if (file.size > MAX_PHOTO_BYTES) throw new Error("Chaque photo doit faire 5 Mo maximum.");
   }
 }
 
@@ -33,10 +33,10 @@ export async function uploadCarGalleryPhotos(files: File[]): Promise<string[]> {
       const ext = file.type === "image/jpeg" ? "jpg" : file.type === "image/png" ? "png" : "webp";
       const path = `${crypto.randomUUID()}.${ext}`;
       const { error } = await supabase.storage.from("new-car-photos").upload(path, file, { contentType: file.type });
-      if (error) throw new Error("Photo upload failed. Try again.");
+      if (error) throw new Error("L’envoi des photos a échoué. Réessayez.");
       paths.push(path);
       const signed = await supabase.storage.from("new-car-photos").createSignedUrl(path, 315360000);
-      if (signed.error) throw new Error("Photos could not be published.");
+      if (signed.error) throw new Error("Les photos n’ont pas pu être publiées.");
       urls.push(signed.data.signedUrl);
     }
     return urls;

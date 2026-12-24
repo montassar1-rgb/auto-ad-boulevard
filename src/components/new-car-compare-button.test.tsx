@@ -16,7 +16,7 @@ afterEach(cleanup);
 describe("bouton Comparer du neuf", () => {
   it("ouvre le comparateur électrique pour une voiture électrique", () => {
     render(<NewCarCompareButton fuel="electrique" />);
-    expect(screen.getByRole("link", { name: "Compare" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Comparer" })).toHaveAttribute(
       "href",
       "/comparateur-electrique",
     );
@@ -26,7 +26,7 @@ describe("bouton Comparer du neuf", () => {
     "ouvre le comparateur non électrique pour %s",
     (fuel) => {
       render(<NewCarCompareButton fuel={fuel} />);
-      expect(screen.getByRole("link", { name: "Compare" })).toHaveAttribute(
+      expect(screen.getByRole("link", { name: "Comparer" })).toHaveAttribute(
         "href",
         "/comparateur-thermique",
       );

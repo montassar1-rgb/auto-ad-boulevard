@@ -39,16 +39,16 @@ export function VehicleFields({
   const isExport = exportSeller ?? d?.seller_type === "export";
   return (
     <section className="grid gap-4 rounded-2xl border border-border bg-card p-6">
-      <h2 className="text-lg font-bold">The vehicle</h2>
+      <h2 className="text-lg font-bold">Le véhicule</h2>
       <div className="grid gap-1.5">
-        <Label htmlFor="title">Listing title</Label>
+        <Label htmlFor="title">Titre de l'annonce</Label>
         <Input
           id="title"
           name="title"
           required
           minLength={5}
           maxLength={100}
-          placeholder="Peugeot 208 Active, first owner"
+          placeholder="Peugeot 208 Active, première main"
           defaultValue={d?.title ?? ""}
         />
       </div>
@@ -60,7 +60,7 @@ export function VehicleFields({
         />
         {isExport ? (
           <div className="grid gap-1.5">
-            <Label htmlFor="condition">Vehicle condition</Label>
+            <Label htmlFor="condition">État du véhicule</Label>
             <Select name="condition" defaultValue={d?.condition ?? "occasion"}>
               <SelectTrigger id="condition" className="w-full">
                 <SelectValue />
@@ -76,7 +76,7 @@ export function VehicleFields({
           </div>
         ) : null}
         <div className="grid gap-1.5">
-          <Label htmlFor="year">Year</Label>
+          <Label htmlFor="year">Année</Label>
           <Input
             id="year"
             name="year"
@@ -90,7 +90,7 @@ export function VehicleFields({
           />
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="mileage">Mileage (km)</Label>
+          <Label htmlFor="mileage">Kilométrage (km)</Label>
           <Input
             id="mileage"
             name="mileage"
@@ -103,7 +103,7 @@ export function VehicleFields({
           />
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="fuel">Fuel</Label>
+          <Label htmlFor="fuel">Carburant</Label>
           <Select
             name="fuel"
             defaultValue={d?.fuel ?? LISTING_DEFAULTS.fuel}
@@ -122,7 +122,7 @@ export function VehicleFields({
           </Select>
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="gearbox">Transmission</Label>
+          <Label htmlFor="gearbox">Boîte de vitesses</Label>
           <Select name="gearbox" defaultValue={d?.gearbox ?? LISTING_DEFAULTS.gearbox}>
             <SelectTrigger id="gearbox" className="w-full">
               <SelectValue />
@@ -137,10 +137,10 @@ export function VehicleFields({
           </Select>
         </div>
         {[
-          { name: "color", label: "Vehicle colour", options: VEHICLE_COLORS, value: d?.color },
+          { name: "color", label: "Couleur du véhicule", options: VEHICLE_COLORS, value: d?.color },
           {
             name: "body_type",
-            label: "Body type",
+            label: "Type de carrosserie",
             options: USED_BODY_TYPES,
             value: d?.body_type,
           },
@@ -149,7 +149,7 @@ export function VehicleFields({
             <Label htmlFor={name}>{label}</Label>
             <Select name={name} {...(value ? { defaultValue: value } : {})}>
               <SelectTrigger id={name} className="w-full">
-                <SelectValue placeholder="Not specified" />
+                <SelectValue placeholder="Non renseigné" />
               </SelectTrigger>
               <SelectContent>
                 {options.map((o) => (
@@ -162,8 +162,8 @@ export function VehicleFields({
           </div>
         ))}
         {[
-          { name: "engine_cc", label: "Engine capacity (cm³)", max: 20000, value: d?.engine_cc },
-          { name: "fiscal_hp", label: "Tax horsepower (CV)", max: 200, value: d?.fiscal_hp },
+          { name: "engine_cc", label: "Cylindrée (cm³)", max: 20000, value: d?.engine_cc },
+          { name: "fiscal_hp", label: "Puissance fiscale (CV)", max: 200, value: d?.fiscal_hp },
         ].map(({ name, label, max, value }) => (
           <div key={name} className="grid gap-1.5">
             <Label htmlFor={name}>{label}</Label>
@@ -174,7 +174,7 @@ export function VehicleFields({
               min={1}
               max={max}
               step={1}
-              placeholder="Not specified"
+              placeholder="Non renseigné"
               defaultValue={value ?? ""}
             />
           </div>
@@ -182,20 +182,20 @@ export function VehicleFields({
       </div>
       {fuel === "electrique" ? (
         <fieldset className="grid min-w-0 gap-4 rounded-xl border border-border p-4 sm:grid-cols-3">
-          <legend className="px-2 font-semibold">Battery and charging</legend>
+          <legend className="px-2 font-semibold">Batterie et recharge</legend>
           {[
-            { name: "battery", label: "Battery", value: d?.battery, placeholder: "E.g. 60 kWh" },
+            { name: "battery", label: "Batterie", value: d?.battery, placeholder: "Ex. : 60 kWh" },
             {
               name: "recharge_ac",
-              label: "Standard charging time (AC)",
+              label: "Temps de recharge normale (AC)",
               value: d?.recharge_ac,
-              placeholder: "E.g. 7 h 30 (0 to 100%)",
+              placeholder: "Ex. : 7 h 30 (0 à 100 %)",
             },
             {
               name: "recharge_dc",
-              label: "Fast charging time (DC)",
+              label: "Temps de recharge rapide (DC)",
               value: d?.recharge_dc,
-              placeholder: "E.g. 30 min (10 to 80%)",
+              placeholder: "Ex. : 30 min (10 à 80 %)",
             },
           ].map((field) => (
             <div key={field.name} className="grid min-w-0 gap-1.5">
@@ -209,16 +209,17 @@ export function VehicleFields({
             </div>
           ))}
           <p className="text-sm text-muted-foreground sm:col-span-3">
-            Optional fields. Add charging conditions if known.
+            Champs facultatifs. Précisez les conditions de recharge si elles sont connues.
           </p>
         </fieldset>
       ) : null}
       <p className="text-sm text-muted-foreground">
-        Colour, body type, engine capacity and tax horsepower are optional. Add them to make your listing easier to find.
+        La couleur, la carrosserie, la cylindrée et la puissance fiscale sont facultatives.
+        Renseignez-les pour faciliter la recherche.
       </p>
       <div className={isExport ? "grid gap-4 sm:grid-cols-2" : "grid"}>
         <div className="grid gap-1.5">
-          <Label htmlFor="price">{isExport ? "Price" : "Price (TND)"}</Label>
+          <Label htmlFor="price">{isExport ? "Prix" : "Prix (DT)"}</Label>
           <Input
             id="price"
             name="price"
@@ -233,7 +234,7 @@ export function VehicleFields({
         </div>
         {isExport ? (
           <div className="grid gap-1.5">
-            <Label htmlFor="currency">Price currency</Label>
+            <Label htmlFor="currency">Monnaie du prix</Label>
             <Select name="currency" defaultValue={d?.currency ?? "TND"}>
               <SelectTrigger id="currency" className="w-full">
                 <SelectValue />
@@ -256,7 +257,7 @@ export function VehicleFields({
           name="description"
           rows={6}
           maxLength={3000}
-          placeholder="General condition, maintenance, options, reason for selling…"
+          placeholder="État général, entretien, options, raison de la vente…"
           defaultValue={d?.description ?? ""}
         />
       </div>
@@ -284,7 +285,7 @@ export function ContactFields({
       <h2 className="text-lg font-bold">Contact</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1.5">
-          <Label htmlFor="city">City</Label>
+          <Label htmlFor="city">Ville</Label>
           {freeCity ? (
             <Input
               id="city"
@@ -300,7 +301,7 @@ export function ContactFields({
         </div>
         {!freeCity ? (
           <div className="grid min-w-0 gap-1.5">
-            <Label htmlFor="delegation">District (optional)</Label>
+            <Label htmlFor="delegation">Délégation (facultatif)</Label>
             <DelegationSelect
               key={selectedCity}
               id="delegation"
@@ -311,7 +312,7 @@ export function ContactFields({
         ) : null}
         <div className="grid gap-1.5">
           <Label htmlFor="phone">
-            {freeCity ? "Phone (visible on the listing)" : "Phone"}
+            {freeCity ? "Téléphone (visible sur l'annonce)" : "Téléphone"}
           </Label>
           <Input id="phone" name="phone" type="tel" required maxLength={20} defaultValue={phone} />
         </div>
@@ -328,10 +329,11 @@ export function ContactFields({
           />
           <div className="grid gap-1">
             <Label htmlFor="phone_visible" className="cursor-pointer font-semibold">
-              Display my phone number on the listing
+              Afficher le numéro de téléphone sur l’annonce
             </Label>
             <p className="text-sm text-muted-foreground">
-              Uncheck to hide your number from visitors: it will not be stored on the listing, and buyers can contact you through messaging.
+              Décochez cette case pour masquer votre numéro aux visiteurs : il n’est alors pas conservé
+              sur l’annonce et les acheteurs vous écrivent par la messagerie.
             </p>
           </div>
         </div>

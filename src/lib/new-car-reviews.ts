@@ -7,13 +7,13 @@ export const reviewSchema = z.object({
   body: z
     .string()
     .trim()
-    .min(1, "Write your comment.")
-    .max(2000, "Your comment is limited to 2,000 characters.")
+    .min(1, "Écrivez votre commentaire.")
+    .max(2000, "Votre commentaire est limité à 2 000 caractères.")
     .refine(
       (body) =>
         !/(https?:\/\/|www\.|[\w-]+\.(com|fr|tn|net|org)([^a-z]|$))/i.test(body) &&
         !/(\+?\d[ .()-]*){8,}/.test(body),
-      "Links and phone numbers are not allowed in comments.",
+      "Les liens et numéros de téléphone ne sont pas autorisés dans les commentaires.",
     ),
 });
 export const reviewKey = (target: ReviewTarget) => [
@@ -38,7 +38,7 @@ export const reviewsQueryOptions = (target: ReviewTarget) =>
         ? query.eq("version_id", target.versionId)
         : query.is("version_id", null);
       const { data, error } = await query;
-      if (error) throw new Error("Comments could not be loaded.");
+      if (error) throw new Error("Les commentaires n’ont pas pu être chargés.");
       return data;
     },
     getNextPageParam: (last, all) =>
@@ -57,7 +57,7 @@ export const reviewSummaryQueryOptions = (target: ReviewTarget) =>
         ? query.eq("version_id", target.versionId)
         : query.is("version_id", null);
       const { count, error } = await query;
-      if (error) throw new Error("Comments could not be counted.");
+      if (error) throw new Error("Les commentaires n’ont pas pu être comptés.");
       return { total: count ?? 0 };
     },
   });
@@ -76,14 +76,14 @@ export const ownReviewQueryOptions = (target: ReviewTarget, userId: string) =>
         ? query.eq("version_id", target.versionId)
         : query.is("version_id", null);
       const { data, error } = await query.maybeSingle();
-      if (error) throw new Error("Your comment could not be loaded.");
+      if (error) throw new Error("Votre commentaire n’a pas pu être chargé.");
       return data;
     },
   });
 export function reviewSaveError(code: string) {
   return code === "23505"
-    ? "You have already posted a comment on this page. Reload to edit it."
-    : "Unable to save the comment. Check that your profile is complete and your account is not suspended.";
+    ? "Vous avez déjà publié un commentaire sur cette page. Rechargez pour le modifier."
+    : "Impossible d’enregistrer le commentaire. Vérifiez que votre profil est complété et que votre compte n’est pas suspendu.";
 }
 
 export const repliesQueryOptions = (target: ReviewTarget, parentId: string) =>
@@ -99,7 +99,7 @@ export const repliesQueryOptions = (target: ReviewTarget, parentId: string) =>
         .order("created_at")
         .order("id")
         .range(pageParam, pageParam + 9);
-      if (error) throw new Error("Replies could not be loaded.");
+      if (error) throw new Error("Les réponses n’ont pas pu être chargées.");
       return data;
     },
     getNextPageParam: (last, all) =>

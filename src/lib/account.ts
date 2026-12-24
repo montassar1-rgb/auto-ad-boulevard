@@ -5,22 +5,22 @@ import { profileFieldsSchema } from "./listings";
 export const accountDetailsSchema = profileFieldsSchema.omit({ account_type: true, country: true });
 
 export const emailChangeSchema = z.object({
-  email: z.string().trim().toLowerCase().max(255, "Email address is too long").email({
-    message: "Invalid email address",
+  email: z.string().trim().toLowerCase().max(255, "Adresse e-mail trop longue").email({
+    message: "Adresse e-mail invalide",
   }),
 });
 
 export const passwordChangeSchema = z
   .object({
-    current: z.string().min(1, "Enter your current password"),
+    current: z.string().min(1, "Indiquez votre mot de passe actuel"),
     password: z
       .string()
-      .min(8, "The new password must contain at least 8 characters")
-      .max(72, "The new password is too long"),
+      .min(8, "Le nouveau mot de passe doit contenir au moins 8 caractères")
+      .max(72, "Le nouveau mot de passe est trop long"),
     confirm: z.string(),
   })
-  .refine((d) => d.password === d.confirm, "The passwords do not match")
+  .refine((d) => d.password === d.confirm, "Les deux mots de passe ne correspondent pas")
   .refine(
     (d) => d.password !== d.current,
-    "The new password must differ from the current one",
+    "Le nouveau mot de passe doit être différent de l'actuel",
   );

@@ -18,9 +18,9 @@ import { BRANDS } from "@/lib/listings";
 import { BRAND_LOGOS } from "@/lib/brand-logos";
 import { LayoutGrid } from "lucide-react";
 
-const TITLE = "New car prices in Tunisia: models and trims | Sayara";
+const TITLE = "Prix des voitures neuves en Tunisie : modèles et versions | Sayara";
 const DESCRIPTION =
-  "Browse new cars by brand: starting prices, powertrains and trims for each model.";
+  "Le catalogue des voitures neuves par marque : prix à partir de, motorisations et versions de chaque modèle.";
 
 export const Route = createFileRoute("/neuf/")({
   staticData: { sitemap: true },
@@ -38,16 +38,16 @@ export const Route = createFileRoute("/neuf/")({
     if (marque)
       return seoHead({
         title: electric
-          ? `New ${marque} electric cars in Tunisia: prices and range | Sayara`
-          : `Price ${marque} car prices in Tunisia: models and trims | Sayara`,
-        description: `New ${marque}${electric ? " electric" : ""} car prices in Tunisia: models, trims, specifications and dealerships.`,
+          ? `${marque} électrique neuve en Tunisie : prix et autonomie | Sayara`
+          : `Prix ${marque} neuve en Tunisie : modèles et versions | Sayara`,
+        description: `Prix des ${marque} neuves${electric ? " électriques" : ""} en Tunisie : modèles, versions, fiches techniques et concessionnaire.`,
         path: pathWithSearch("/neuf", { marque, carburant: electric ? carburant : undefined }),
       });
     if (electric)
       return seoHead({
-        title: "New electric cars in Tunisia: prices and range | Sayara",
+        title: "Voitures électriques neuves en Tunisie : prix et autonomie | Sayara",
         description:
-          "New electric car prices in Tunisia: battery, range, charging times and specifications for each trim.",
+          "Prix des voitures électriques neuves en Tunisie : batterie, autonomie, temps de recharge et fiches techniques de chaque version.",
         path: pathWithSearch("/neuf", { carburant }),
       });
     return seoHead({ title: TITLE, description: DESCRIPTION, path: "/neuf" });
@@ -55,11 +55,11 @@ export const Route = createFileRoute("/neuf/")({
   component: NewCarsPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">
-      New cars could not be loaded. Reload the page to try again.
+      Les voitures neuves n'ont pas pu être chargées. Rechargez la page pour réessayer.
     </p>
   ),
   notFoundComponent: () => (
-    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page not found.</p>
+    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page introuvable.</p>
   ),
 });
 
@@ -93,24 +93,25 @@ function NewCarsPage() {
     <div className="mx-auto max-w-6xl px-4 py-8">
       <header className="rounded-3xl bg-primary p-8 text-primary-foreground sm:p-10">
         <p className="text-sm font-semibold tracking-widest uppercase text-primary-foreground/75">
-          The new car guide · Sayara
+          Le guide du neuf · Sayara
         </p>
         <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">
-          New cars{search.marque ? ` ${search.marque}` : ""}
+          Voitures neuves{search.marque ? ` ${search.marque}` : ""}
         </h1>
         {search.concessionnaire ? (
-          <p className="mt-4 text-xl font-bold">Dealership: {search.concessionnaire}</p>
+          <p className="mt-4 text-xl font-bold">Concessionnaire : {search.concessionnaire}</p>
         ) : null}
         <p className="mt-4 max-w-2xl text-primary-foreground/80">
-          All brands, prices and specifications. Find your model, then explore each trim in detail.
+          Toutes les marques, les prix et les fiches techniques. Trouvez votre modèle, puis
+          découvrez chaque version en détail.
         </p>
       </header>
       {!search.marque ? (
-        <section id="marques" className="mt-8 scroll-mt-32" aria-label="Choose a brand">
-          <h2 className="text-xl font-bold">New cars by brand</h2>
+        <section id="marques" className="mt-8 scroll-mt-32" aria-label="Choisir une marque">
+          <h2 className="text-xl font-bold">Les voitures neuves par marque</h2>
           <nav
             className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6"
-            aria-label="Brands"
+            aria-label="Marques"
           >
             <Link
               to="/neuf"
@@ -124,7 +125,7 @@ function NewCarsPage() {
               <span className="flex h-16 w-24 items-center justify-center">
                 <LayoutGrid className="size-8" aria-hidden="true" />
               </span>
-              <span>All brands</span>
+              <span>Toutes les marques</span>
             </Link>
             {brands.map((b, index) => (
               <Link
@@ -165,19 +166,20 @@ function NewCarsPage() {
       />
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-bold">
-          {data.count} model{data.count > 1 ? "s" : ""} in the catalog
+          {data.count} modèle{data.count > 1 ? "s" : ""} au catalogue
         </h2>
         {Object.keys(search).some((key) => key !== "page") ? (
           <Link to="/neuf" className="text-sm font-semibold text-primary hover:underline">
-            Clear filters
+            Effacer les filtres
           </Link>
         ) : null}
       </div>
 
       {data.items.length === 0 ? (
         <p className="mt-8 rounded-xl border border-dashed border-border p-12 text-center text-muted-foreground">
-          No new car models {search.marque ? `${search.marque} ` : ""}
-          {search.concessionnaire ? `assigned to ${search.concessionnaire} ` : ""}in the catalog yet.
+          Aucun modèle neuf {search.marque ? `${search.marque} ` : ""}
+          {search.concessionnaire ? `rattaché à ${search.concessionnaire} ` : ""}au catalogue pour
+          le moment.
         </p>
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

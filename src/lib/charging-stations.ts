@@ -6,17 +6,17 @@ import { delegationsOf, GOVERNORATE_NAMES } from "@/lib/governorates";
 
 
 export type ChargingStation = Database["public"]["Tables"]["charging_stations"]["Row"];
-const httpsUrl = z.string().trim().url("Enter a valid URL.").refine((url) => url.startsWith("https://"), "The URL must start with https://.");
+const httpsUrl = z.string().trim().url("Indiquez un lien valide.").refine((url) => url.startsWith("https://"), "Le lien doit commencer par https://.");
 export const chargingStationSchema = z.object({
-  name: z.string().trim().min(1, "Enter the location name.").max(200),
-  region: z.string().trim().refine((value) => GOVERNORATE_NAMES.includes(value), "Choose a governorate."),
-  delegation: z.string().trim().min(1, "Choose a district.").max(100),
+  name: z.string().trim().min(1, "Indiquez le nom du lieu.").max(200),
+  region: z.string().trim().refine((value) => GOVERNORATE_NAMES.includes(value), "Choisissez un gouvernorat."),
+  delegation: z.string().trim().min(1, "Choisissez une délégation.").max(100),
   address: z.string().trim().max(1000).default(""),
   maps_url: httpsUrl,
   note: z.string().trim().max(2000).default(""),
   source_url: z.union([httpsUrl, z.literal("")]).default(""),
 }).refine((station) => delegationsOf(station.region).includes(station.delegation), {
-  message: "This district does not belong to the selected governorate.",
+  message: "Cette délégation n’appartient pas au gouvernorat choisi.",
   path: ["delegation"],
 });
 export function chargingSearchWords(query: string) {
@@ -38,7 +38,7 @@ export function chargingStationsQueryOptions(q = "", region = "", delegation = "
       let total = 0;
       while (rows.length < size) {
         const { data, error, count } = await query.order("name").order("id").range(start + rows.length, start + size - 1);
-        if (error) throw new Error("Charging stations could not be loaded.");
+        if (error) throw new Error("La liste des bornes n’a pas pu être chargée.");
         total = count ?? 0;
         if (!data.length) break;
         rows.push(...data);

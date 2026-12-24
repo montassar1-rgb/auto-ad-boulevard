@@ -11,9 +11,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 
-const TITLE = "Sign in or sign up — Sayara";
+const TITLE = "Connexion ou inscription — Sayara";
 const DESCRIPTION =
-  "Sign in or create a private or professional seller account to post and manage car listings.";
+  "Connectez-vous ou créez votre compte particulier ou professionnel pour déposer et gérer vos annonces auto.";
 
 export const Route = createFileRoute("/auth")({
   staticData: { sitemap: false },
@@ -43,8 +43,8 @@ function AuthPage() {
     if (error) {
       toast.error(
         error.code === "email_not_confirmed"
-          ? "First confirm your email address using the link you received."
-          : "Incorrect email or password.",
+          ? "Confirmez d'abord votre adresse e-mail grâce au lien reçu."
+          : "E-mail ou mot de passe incorrect.",
       );
     }
   }
@@ -55,7 +55,7 @@ function AuthPage() {
     const email = String(form.get("email") ?? "").trim();
     const password = String(form.get("password") ?? "");
     if (password.length < 8) {
-      toast.error("Your password must contain at least 8 characters.");
+      toast.error("Le mot de passe doit contenir au moins 8 caractères.");
       return;
     }
     setBusy(true);
@@ -68,8 +68,8 @@ function AuthPage() {
     if (error) {
       toast.error(
         error.code === "weak_password"
-          ? "This password is too weak or has been compromised. Choose another one."
-          : "Sign-up failed. Check your email and try again.",
+          ? "Ce mot de passe est trop simple ou déjà compromis. Choisissez-en un autre."
+          : "L'inscription a échoué. Vérifiez votre e-mail et réessayez.",
       );
       return;
     }
@@ -78,26 +78,27 @@ function AuthPage() {
 
   async function handleForgot(email: string) {
     if (!email) {
-      toast.error("Enter your email first.");
+      toast.error("Saisissez d'abord votre e-mail.");
       return;
     }
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/reset-password`,
     });
-    if (error) toast.error("Sending failed. Please try again shortly.");
-    else toast.success("If an account exists, a password reset email has been sent.");
+    if (error) toast.error("L'envoi a échoué. Réessayez dans un instant.");
+    else toast.success("Si un compte existe, un e-mail de réinitialisation vient d'être envoyé.");
   }
 
   if (confirmEmail) {
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center">
         <MailCheck className="mx-auto size-12 text-primary" aria-hidden="true" />
-        <h1 className="mt-4 text-2xl font-bold">Check your inbox</h1>
+        <h1 className="mt-4 text-2xl font-bold">Vérifiez votre boîte mail</h1>
         <p className="mt-2 text-muted-foreground">
-          A confirmation link has been sent to <strong>{confirmEmail}</strong>. Click it to activate your account, then post your first listing.
+          Un lien de confirmation a été envoyé à <strong>{confirmEmail}</strong>. Cliquez dessus
+          pour activer votre compte, puis déposez votre première annonce.
         </p>
         <Button asChild variant="outline" className="mt-6">
-          <Link to="/">Back to home</Link>
+          <Link to="/">Retour à l'accueil</Link>
         </Button>
       </div>
     );
@@ -105,31 +106,31 @@ function AuthPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <h1 className="text-3xl font-extrabold">Your seller account</h1>
+      <h1 className="text-3xl font-extrabold">Votre compte vendeur</h1>
       <p className="mt-2 text-muted-foreground">
-        Private or professional seller: sign in to post and manage your listings.
+        Particulier ou professionnel : connectez-vous pour déposer et gérer vos annonces.
       </p>
 
       <div className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-card">
         <GoogleButton />
         <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground">
-          <span className="h-px flex-1 bg-border" /> or with email{" "}
+          <span className="h-px flex-1 bg-border" /> ou par e-mail{" "}
           <span className="h-px flex-1 bg-border" />
         </div>
 
         <Tabs defaultValue="connexion">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="connexion">Sign in</TabsTrigger>
-            <TabsTrigger value="inscription">Sign up</TabsTrigger>
+            <TabsTrigger value="connexion">Connexion</TabsTrigger>
+            <TabsTrigger value="inscription">Inscription</TabsTrigger>
           </TabsList>
           <TabsContent value="connexion">
             <form onSubmit={(e) => void handleSignIn(e)} className="mt-4 grid gap-4">
               <div className="grid gap-1.5">
-                <Label htmlFor="login-email">Email</Label>
+                <Label htmlFor="login-email">E-mail</Label>
                 <Input id="login-email" name="email" type="email" autoComplete="email" required />
               </div>
               <div className="grid gap-1.5">
-                <Label htmlFor="login-password">Password</Label>
+                <Label htmlFor="login-password">Mot de passe</Label>
                 <Input
                   id="login-password"
                   name="password"
@@ -139,7 +140,7 @@ function AuthPage() {
                 />
               </div>
               <Button type="submit" disabled={busy}>
-                Sign in
+                Se connecter
               </Button>
               <button
                 type="button"
@@ -149,18 +150,18 @@ function AuthPage() {
                   void handleForgot(String(email ?? "").trim());
                 }}
               >
-                Forgot password?
+                Mot de passe oublié ?
               </button>
             </form>
           </TabsContent>
           <TabsContent value="inscription">
             <form onSubmit={(e) => void handleSignUp(e)} className="mt-4 grid gap-4">
               <div className="grid gap-1.5">
-                <Label htmlFor="signup-email">Email</Label>
+                <Label htmlFor="signup-email">E-mail</Label>
                 <Input id="signup-email" name="email" type="email" autoComplete="email" required />
               </div>
               <div className="grid gap-1.5">
-                <Label htmlFor="signup-password">Password</Label>
+                <Label htmlFor="signup-password">Mot de passe</Label>
                 <Input
                   id="signup-password"
                   name="password"
@@ -169,13 +170,14 @@ function AuthPage() {
                   minLength={8}
                   required
                 />
-                <p className="text-xs text-muted-foreground">At least 8 characters.</p>
+                <p className="text-xs text-muted-foreground">8 caractères minimum.</p>
               </div>
               <Button type="submit" disabled={busy}>
-                Create my account
+                Créer mon compte
               </Button>
               <p className="text-xs text-muted-foreground">
-                You can choose “Professional” after signing up. Your account will remain pending administrator approval.
+                Vous pourrez choisir « Professionnel » juste après l’inscription. Votre compte
+                restera en attente de validation par l’administrateur.
               </p>
             </form>
           </TabsContent>

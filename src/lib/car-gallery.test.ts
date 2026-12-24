@@ -13,9 +13,9 @@ describe("galerie des voitures neuves", () => {
         ["image/jpeg", "image/png", "image/webp"].map((type) => ({ type, size: 5 * 1024 * 1024 })),
       ),
     ).not.toThrow();
-    expect(() => validateGalleryFiles([{ type: "image/gif", size: 1 }])).toThrow("Unsupported photo format");
+    expect(() => validateGalleryFiles([{ type: "image/gif", size: 1 }])).toThrow("Format");
     expect(() => validateGalleryFiles([{ type: "image/jpeg", size: 5 * 1024 * 1024 + 1 }])).toThrow(
-      "5 MB",
+      "5 Mo",
     );
   });
   it("limite la galerie à 12 photos, existantes comprises", () => {

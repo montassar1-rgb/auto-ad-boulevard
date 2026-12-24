@@ -15,9 +15,9 @@ import {
   type ListingSearch,
 } from "@/lib/listings";
 
-const TITLE = "Used cars in Tunisia: car listings | Sayara";
+const TITLE = "Voitures d'occasion en Tunisie : annonces auto | Sayara";
 const DESCRIPTION =
-  "All used car listings from private sellers and professionals: filter by brand, fuel, price and seller type.";
+  "Toutes les annonces de voitures d'occasion de particuliers et de professionnels : filtrez par marque, carburant, prix et type de vendeur.";
 
 export const Route = createFileRoute("/annonces/")({
   staticData: { sitemap: true },
@@ -28,14 +28,14 @@ export const Route = createFileRoute("/annonces/")({
     const { marque, ville } = match.search;
     if (marque)
       return seoHead({
-        title: `Used ${marque} cars in Tunisia: listings and prices | Sayara`,
-        description: `Car listings ${marque} used cars in Tunisia, from private sellers and professionals: price, mileage, year and photos.`,
+        title: `${marque} d'occasion en Tunisie : annonces et prix | Sayara`,
+        description: `Annonces de voitures ${marque} d'occasion en Tunisie, publiées par des particuliers et des professionnels : prix, kilométrage, année et photos.`,
         path: pathWithSearch("/annonces", { marque }),
       });
     if (ville)
       return seoHead({
-        title: `Used cars in ${ville} : car listings | Sayara`,
-        description: `Used car listings in ${ville}, from private sellers and professionals: prices, mileage, year and photos.`,
+        title: `Voitures d'occasion à ${ville} : annonces auto | Sayara`,
+        description: `Annonces de voitures d'occasion à ${ville}, publiées par des particuliers et des professionnels : prix, kilométrage, année et photos.`,
         path: pathWithSearch("/annonces", { ville }),
       });
     return seoHead({ title: TITLE, description: DESCRIPTION, path: "/annonces" });
@@ -43,20 +43,20 @@ export const Route = createFileRoute("/annonces/")({
   component: ListingsPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">
-      Listings could not be loaded. Reload the page to try again.
+      Les annonces n'ont pas pu être chargées. Rechargez la page pour réessayer.
     </p>
   ),
   notFoundComponent: () => (
-    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page not found.</p>
+    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page introuvable.</p>
   ),
 });
 
 type FilterKey = "marque" | "vendeur" | "carburant";
 
 const SELLER_TABS = [
-  { value: "tous", label: "All" },
-  { value: "particulier", label: "Private sellers" },
-  { value: "garage", label: "Professionals" },
+  { value: "tous", label: "Tous" },
+  { value: "particulier", label: "Particuliers" },
+  { value: "garage", label: "Professionnels" },
 ];
 
 function ListingsPage() {
@@ -89,16 +89,16 @@ function ListingsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Car listings</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Annonces de voitures</h1>
       <p className="mt-2 text-muted-foreground">
-        {data.count} listing{data.count > 1 ? "s" : ""} online
-        {hasFilters ? "for your search" : ""}.
+        {data.count} annonce{data.count > 1 ? "s" : ""} en ligne
+        {hasFilters ? " pour votre recherche" : ""}.
       </p>
 
       <div
         className="mt-6 flex w-full rounded-full border border-border bg-card p-1 sm:inline-flex sm:w-auto"
         role="group"
-        aria-label="Seller type"
+        aria-label="Type de vendeur"
       >
         {SELLER_TABS.map((tab) => {
           const active = (search.vendeur ?? "tous") === tab.value;
@@ -135,13 +135,13 @@ function ListingsPage() {
           to="/annonces"
           className="mt-3 inline-block text-sm font-medium text-primary hover:underline"
         >
-          Clear filters
+          Effacer les filtres
         </Link>
       ) : null}
 
       {data.items.length === 0 ? (
         <p className="mt-8 rounded-xl border border-dashed border-border p-12 text-center text-muted-foreground">
-          No listings match your search.
+          Aucune annonce ne correspond à votre recherche.
         </p>
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -159,13 +159,13 @@ function ListingsPage() {
       {pageCount > 1 ? (
         <div className="mt-10 flex items-center justify-center gap-2 sm:gap-4">
           <Button variant="outline" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-            Previous
+            Précédent
           </Button>
           <span className="text-sm text-muted-foreground">
-            Page {Math.min(page, pageCount)} on {pageCount}
+            Page {Math.min(page, pageCount)} sur {pageCount}
           </span>
           <Button variant="outline" disabled={page >= pageCount} onClick={() => setPage(page + 1)}>
-            Next
+            Suivant
           </Button>
         </div>
       ) : null}

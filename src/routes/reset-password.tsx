@@ -12,15 +12,15 @@ export const Route = createFileRoute("/reset-password")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "New password — Sayara" },
+      { title: "Nouveau mot de passe — Sayara" },
       {
         name: "description",
-        content: "Choose a new password for your Sayara account.",
+        content: "Choisissez un nouveau mot de passe pour votre compte Sayara.",
       },
-      { property: "og:title", content: "New password — Sayara" },
+      { property: "og:title", content: "Nouveau mot de passe — Sayara" },
       {
         property: "og:description",
-        content: "Choose a new password for your Sayara account.",
+        content: "Choisissez un nouveau mot de passe pour votre compte Sayara.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -39,29 +39,29 @@ function ResetPasswordPage() {
     event.preventDefault();
     const password = String(new FormData(event.currentTarget).get("password") ?? "");
     if (password.length < 8) {
-      toast.error("Your password must contain at least 8 characters.");
+      toast.error("Le mot de passe doit contenir au moins 8 caractères.");
       return;
     }
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password });
     setBusy(false);
     if (error) {
-      toast.error("Your password could not be changed. Request a new link and try again.");
+      toast.error("Le mot de passe n'a pas pu être modifié. Redemandez un lien et réessayez.");
       return;
     }
-    toast.success("Password changed.");
+    toast.success("Mot de passe modifié.");
     void navigate({ to: "/mes-annonces", replace: true });
   }
 
   if (!isRecovery) {
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold">Invalid or expired link</h1>
+        <h1 className="text-2xl font-bold">Lien invalide ou expiré</h1>
         <p className="mt-2 text-muted-foreground">
-          Request a new link from the sign-in page using “Forgot password?”.
+          Redemandez un lien depuis la page de connexion avec « Mot de passe oublié ? ».
         </p>
         <Button asChild className="mt-6">
-          <Link to="/auth">Go to sign in</Link>
+          <Link to="/auth">Aller à la connexion</Link>
         </Button>
       </div>
     );
@@ -69,13 +69,13 @@ function ResetPasswordPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <h1 className="text-3xl font-extrabold">New password</h1>
+      <h1 className="text-3xl font-extrabold">Nouveau mot de passe</h1>
       <form
         onSubmit={(e) => void handleSubmit(e)}
         className="mt-6 grid gap-4 rounded-2xl border border-border bg-card p-6 shadow-card"
       >
         <div className="grid gap-1.5">
-          <Label htmlFor="new-password">Password</Label>
+          <Label htmlFor="new-password">Mot de passe</Label>
           <Input
             id="new-password"
             name="password"
@@ -86,7 +86,7 @@ function ResetPasswordPage() {
           />
         </div>
         <Button type="submit" disabled={busy}>
-          Save
+          Enregistrer
         </Button>
       </form>
     </div>

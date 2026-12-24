@@ -7,7 +7,7 @@ export function NewCarCompareButton({ fuel }: { fuel: string | null }) {
     <Button asChild variant="outline">
       <Link to={fuel === "electrique" ? "/comparateur-electrique" : "/comparateur-thermique"}>
         <GitCompareArrows aria-hidden="true" />
-        Compare
+        Comparer
       </Link>
     </Button>
   );

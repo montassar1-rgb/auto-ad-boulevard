@@ -23,17 +23,17 @@ export const Route = createFileRoute("/_authenticated/mes-annonces")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "My listings — Sayara" },
+      { title: "Mes annonces — Sayara" },
       {
         name: "description",
         content:
-          "Manage your car listings: edit, mark as sold or delete them.",
+          "Gérez vos annonces auto : modifiez-les, marquez-les comme vendues ou supprimez-les.",
       },
-      { property: "og:title", content: "My listings — Sayara" },
+      { property: "og:title", content: "Mes annonces — Sayara" },
       {
         property: "og:description",
         content:
-          "Manage your car listings: edit, mark as sold or delete them.",
+          "Gérez vos annonces auto : modifiez-les, marquez-les comme vendues ou supprimez-les.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -87,14 +87,14 @@ function MyListingsPage() {
         .from("listings")
         .update({ status: input.status })
         .eq("id", input.id);
-      if (error) throw new Error("The update failed. Try again.");
+      if (error) throw new Error("La modification a échoué. Réessayez.");
       return input.status;
     },
     onSuccess: async (status) => {
       await refresh();
       // A sold car put back on sale waits for the administrator again.
       if (status === "active")
-        toast.success("Listing submitted for approval before going online again.");
+        toast.success("Annonce envoyée pour validation avant sa remise en ligne.");
     },
     onError: (e) => toast.error(e.message),
   });
@@ -102,15 +102,15 @@ function MyListingsPage() {
   const remove = useMutation({
     mutationFn: async (id: string) => {
       const listing = await supabase.from("listings").select("images").eq("id", id).maybeSingle();
-      if (listing.error) throw new Error("Deletion failed. Try again.");
+      if (listing.error) throw new Error("La suppression a échoué. Réessayez.");
       // The photo files go first: their links must stop working once the listing is removed.
       if (listing.data) await removeStoredPhotos(listing.data.images);
       const { error } = await supabase.from("listings").delete().eq("id", id);
-      if (error) throw new Error("Deletion failed. Try again.");
+      if (error) throw new Error("La suppression a échoué. Réessayez.");
     },
     onSuccess: async () => {
       await refresh();
-      toast.success("Listing deleted.");
+      toast.success("Annonce supprimée.");
     },
     onError: (e) => toast.error(e.message),
   });
@@ -118,25 +118,25 @@ function MyListingsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-extrabold sm:text-4xl">My listings</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Mes annonces</h1>
         <Button asChild variant="highlight">
           <Link to="/deposer">
-            <Plus /> New listing
+            <Plus /> Nouvelle annonce
           </Link>
         </Button>
       </div>
 
       {listings.isPending ? (
-        <p className="mt-8 text-muted-foreground">Loading…</p>
+        <p className="mt-8 text-muted-foreground">Chargement…</p>
       ) : listings.isError ? (
         <p className="mt-8 text-muted-foreground">
-          Your listings could not be loaded. Reload the page to try again.
+          Vos annonces n'ont pas pu être chargées. Rechargez la page pour réessayer.
         </p>
       ) : listings.data.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-border p-12 text-center">
-          <p className="text-muted-foreground">You have no listings yet.</p>
+          <p className="text-muted-foreground">Vous n'avez pas encore d'annonce.</p>
           <Button asChild className="mt-4">
-            <Link to="/deposer">Post my first listing</Link>
+            <Link to="/deposer">Déposer ma première annonce</Link>
           </Button>
         </div>
       ) : (
@@ -168,19 +168,19 @@ function MyListingsPage() {
                     {l.title}
                   </Link>
                   <p className="text-sm text-muted-foreground">
-                    {formatPrice(l.price, l.currency)} · posted on {formatDate(l.created_at)}
+                    {formatPrice(l.price, l.currency)} · déposée le {formatDate(l.created_at)}
                   </p>
                   {l.status === "pending" ? (
                     <p className="text-sm text-muted-foreground">
-                      It will appear on the site once approved by the administrator.
+                      Elle sera visible sur le site dès sa validation par l'administrateur.
                     </p>
                   ) : l.status === "rejected" ? (
                     <p className="text-sm text-muted-foreground">
-                      This listing has not been approved by the administrator.
+                      Cette annonce n'a pas été acceptée par l'administrateur.
                     </p>
                   ) : l.status === "suspended" ? (
                     <p className="text-sm text-muted-foreground">
-                      Your account is suspended: this listing is hidden.
+                      Votre compte est suspendu : cette annonce est masquée.
                     </p>
                   ) : null}
                 </div>
@@ -194,13 +194,13 @@ function MyListingsPage() {
                         setStatus.mutate({ id: l.id, status: sold ? "active" : "sold" })
                       }
                     >
-                      {sold ? "Request relisting" : "Mark as sold"}
+                      {sold ? "Demander la remise en ligne" : "Marquer vendue"}
                     </Button>
                   ) : null}
                   {suspended.data ? null : (
                     <Button asChild variant="outline" size="sm">
                       <Link to="/mes-annonces/$id" params={{ id: l.id }}>
-                        <Pencil /> Edit
+                        <Pencil /> Modifier
                       </Link>
                     </Button>
                   )}
@@ -208,20 +208,20 @@ function MyListingsPage() {
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
                         <Button variant="destructive" size="sm">
-                          Delete
+                          Supprimer
                         </Button>
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
-                          <AlertDialogTitle>Delete this listing?</AlertDialogTitle>
+                          <AlertDialogTitle>Supprimer cette annonce ?</AlertDialogTitle>
                           <AlertDialogDescription>
-                            « {l.title} ” will be permanently removed from the site.
+                            « {l.title} » sera définitivement retirée du site.
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogCancel>Annuler</AlertDialogCancel>
                           <AlertDialogAction onClick={() => remove.mutate(l.id)}>
-                            Delete
+                            Supprimer
                           </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>

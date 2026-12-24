@@ -34,7 +34,7 @@ export function BrandModelFields({
   return (
     <>
       <div className="grid gap-1.5">
-        <Label htmlFor={`${idPrefix}brand`}>Brand</Label>
+        <Label htmlFor={`${idPrefix}brand`}>Marque</Label>
         <Select
           name="brand"
           required
@@ -45,19 +45,19 @@ export function BrandModelFields({
           }}
         >
           <SelectTrigger id={`${idPrefix}brand`} className="w-full">
-            <SelectValue placeholder="Choose" />
+            <SelectValue placeholder="Choisir" />
           </SelectTrigger>
           <SelectContent>
             {brands.map((b) => (
               <SelectItem key={b} value={b}>
-                {b === OTHER ? "Other" : b}
+                {b}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor={`${idPrefix}model`}>Model</Label>
+        <Label htmlFor={`${idPrefix}model`}>Modèle</Label>
         {models.length > 0 || brand === "" ? (
           <Select
             key={brand}
@@ -68,7 +68,7 @@ export function BrandModelFields({
             onValueChange={setModel}
           >
             <SelectTrigger id={`${idPrefix}model`} className="w-full">
-              <SelectValue placeholder={brand ? "Choose" : "Choose a brand first"} />
+              <SelectValue placeholder={brand ? "Choisir" : "Choisissez d'abord la marque"} />
             </SelectTrigger>
             <SelectContent>
               {models.map((m) => (
@@ -76,7 +76,7 @@ export function BrandModelFields({
                   {m}
                 </SelectItem>
               ))}
-              <SelectItem value={OTHER}>Other model</SelectItem>
+              <SelectItem value={OTHER}>Autre modèle</SelectItem>
             </SelectContent>
           </Select>
         ) : null}
@@ -86,8 +86,8 @@ export function BrandModelFields({
             name="model"
             required
             maxLength={60}
-            aria-label={models.length > 0 ? "Specify the model" : undefined}
-            placeholder="Specify the model"
+            aria-label={models.length > 0 ? "Précisez le modèle" : undefined}
+            placeholder="Précisez le modèle"
             defaultValue={brand === defaultBrand && model !== defaultModel ? defaultModel : ""}
           />
         ) : null}

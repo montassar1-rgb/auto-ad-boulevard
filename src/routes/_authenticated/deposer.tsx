@@ -15,17 +15,17 @@ export const Route = createFileRoute("/_authenticated/deposer")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "Post a listing — Sayara" },
+      { title: "Déposer une annonce — Sayara" },
       {
         name: "description",
         content:
-          "Post your car listing for free as a private, professional or export seller.",
+          "Publiez gratuitement votre annonce de voiture, en tant que particulier, professionnel ou professionnel export.",
       },
-      { property: "og:title", content: "Post a listing — Sayara" },
+      { property: "og:title", content: "Déposer une annonce — Sayara" },
       {
         property: "og:description",
         content:
-          "Post your car listing for free as a private, professional or export seller.",
+          "Publiez gratuitement votre annonce de voiture, en tant que particulier, professionnel ou professionnel export.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -77,33 +77,36 @@ function PostListingPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Post a listing</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Déposer une annonce</h1>
       {suspended.data ? (
         <div className="mt-6 rounded-xl border border-border bg-card p-6">
-          <h2 className="text-lg font-bold">Account suspended</h2>
+          <h2 className="text-lg font-bold">Compte suspendu</h2>
           <p className="mt-2 text-muted-foreground">
-            Your account has been suspended by the site administrator. You can no longer post listings, and your live listings are hidden.
+            Votre compte a été suspendu par l'administrateur du site. Vous ne pouvez plus publier
+            d'annonce et vos annonces en ligne sont masquées.
           </p>
         </div>
       ) : profile.isPending ? (
-        <p className="mt-6 text-muted-foreground">Loading…</p>
+        <p className="mt-6 text-muted-foreground">Chargement…</p>
       ) : profile.isError ? (
         <p className="mt-6 text-muted-foreground">
-          Your profile could not be loaded. Reload the page to try again.
+          Votre profil n'a pas pu être chargé. Rechargez la page pour réessayer.
         </p>
       ) : needsApproval && approved.isPending ? (
-        <p className="mt-6 text-muted-foreground">Checking your approval…</p>
+        <p className="mt-6 text-muted-foreground">Vérification de votre approbation…</p>
       ) : needsApproval && approved.isError ? (
-        <p className="mt-6 text-muted-foreground">Your approval could not be verified. Reload the page to try again.</p>
+        <p className="mt-6 text-muted-foreground">Votre approbation n’a pas pu être vérifiée. Rechargez la page pour réessayer.</p>
       ) : profile.data && sellerNeedsProfessionalApproval(profile.data.account_type, approved.data === true) ? (
         <div className="mt-6 rounded-xl border border-border bg-card p-6">
-          <h2 className="text-lg font-bold">Professional account pending approval</h2>
+          <h2 className="text-lg font-bold">Compte professionnel en attente de validation</h2>
           <p className="mt-2 text-muted-foreground">
-            Your request has been saved. The administrator must approve it before your first listing
-            {profile.data.account_type === "garage" ? " and appearing in Showrooms" : ""}. You can already complete your profile.
+            Votre demande a été enregistrée. L’administrateur doit l’approuver avant votre première
+            annonce
+            {profile.data.account_type === "garage" ? " et votre apparition dans Showrooms" : ""}. Vous
+            pouvez déjà compléter votre fiche.
           </p>
           <Button asChild variant="outline" className="mt-4">
-            <Link to="/mon-compte">Complete my profile</Link>
+            <Link to="/mon-compte">Compléter ma fiche</Link>
           </Button>
         </div>
       ) : profile.data ? (
@@ -111,7 +114,8 @@ function PostListingPage() {
       ) : (
         <>
           <p className="mt-2 mb-6 text-muted-foreground">
-            Before your first listing, tell us about yourself. This information will appear on your listings.
+            Avant votre première annonce, dites-nous qui vous êtes. Ces informations apparaîtront
+            sur vos annonces.
           </p>
           <ProfileForm userId={user.id} />
         </>
@@ -140,13 +144,13 @@ function ListingForm({ profile }: { profile: Profile }) {
       if (error) {
         // The photos belong to no listing: they are withdrawn straight away.
         await removeStoredPhotos(images).catch(() => undefined);
-        throw new Error("The listing could not be published. Try again.");
+        throw new Error("L'annonce n'a pas pu être publiée. Réessayez.");
       }
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["listings"] });
       await queryClient.invalidateQueries({ queryKey: ["my-listings"] });
-      toast.success("Listing submitted. It will be visible once approved by the administrator.");
+      toast.success("Annonce envoyée. Elle sera visible dès sa validation par l'administrateur.");
       void navigate({ to: "/mes-annonces" });
     },
     onError: (e) => toast.error(e.message),
@@ -161,7 +165,7 @@ function ListingForm({ profile }: { profile: Profile }) {
       className="mt-6 grid gap-6"
     >
       <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-        Listed as <SellerBadge type={profile.account_type} />
+        Publiée en tant que <SellerBadge type={profile.account_type} />
         <span className="font-semibold text-foreground">{profile.display_name}</span>
       </p>
 
@@ -176,7 +180,7 @@ function ListingForm({ profile }: { profile: Profile }) {
       />
 
       <Button type="submit" size="lg" variant="highlight" disabled={publish.isPending}>
-        {publish.isPending ? "Sending…" : "Submit listing for approval"}
+        {publish.isPending ? "Envoi…" : "Envoyer l'annonce pour validation"}
       </Button>
     </form>
   );

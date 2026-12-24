@@ -19,9 +19,9 @@ import {
 import { latestListingsQueryOptions, parseListingSearch } from "@/lib/listings";
 import { mobileAppLinksQueryOptions } from "@/lib/mobile-app-links";
 
-const TITLE = "Sayara — Used and new cars in Tunisia";
+const TITLE = "Sayara — Voitures d'occasion et voitures neuves en Tunisie";
 const DESCRIPTION =
-  "Used car listings in Tunisia, new car prices, specifications and electric cars. Post your listing for free.";
+  "Annonces de voitures d'occasion en Tunisie, prix des voitures neuves, fiches techniques et voitures électriques. Dépôt d'annonce gratuit.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -37,11 +37,11 @@ export const Route = createFileRoute("/")({
   component: Index,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">
-      Listings could not be loaded. Reload the page to try again.
+      Les annonces n'ont pas pu être chargées. Rechargez la page pour réessayer.
     </p>
   ),
   notFoundComponent: () => (
-    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page not found.</p>
+    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page introuvable.</p>
   ),
 });
 
@@ -58,22 +58,23 @@ function Index() {
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-14 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
         <div>
           <p className="mb-4 inline-flex rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground">
-            Private sellers &amp; professionals, all in one place
+            Particuliers & professionnels, au même endroit
           </p>
           <h1 className="text-4xl leading-[1.05] font-extrabold text-balance sm:text-5xl lg:text-6xl">
-            The right car, <span className="text-primary">from the right seller.</span>
+            La bonne voiture, <span className="text-primary">au bon vendeur.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-            Browse used cars from private sellers and professionals, or post your own listing in minutes.
+            Parcourez les annonces de voitures d'occasion publiées par des particuliers et des
+            professionnels, ou déposez la vôtre en quelques minutes.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild variant="outline">
-              <Link to="/neuf">Explore new cars</Link>
+              <Link to="/neuf">Explorer les voitures neuves</Link>
             </Button>
             <Button asChild variant="ghost">
               <Link to="/annonces">
-                Find a used car <ArrowRight className="size-4" />
+                Trouver une occasion <ArrowRight className="size-4" />
               </Link>
             </Button>
           </div>
@@ -82,21 +83,21 @@ function Index() {
         <div className="relative">
           <img
             src={heroAsset.url}
-            alt="Blue city car parked in a sunny seaside street"
+            alt="Citadine bleue garée dans une ruelle ensoleillée du bord de mer"
             width={1200}
             height={900}
             fetchPriority="high"
             className="aspect-[4/3] w-full rounded-3xl object-cover shadow-card"
           />
           <div className="absolute -bottom-5 left-5 rounded-2xl bg-highlight px-5 py-3 text-highlight-foreground shadow-card">
-            <p className="font-display text-2xl leading-none font-extrabold">Free</p>
-            <p className="text-sm font-medium">to post a listing</p>
+            <p className="font-display text-2xl leading-none font-extrabold">Gratuit</p>
+            <p className="text-sm font-medium">pour déposer une annonce</p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-10" aria-label="Find your car">
-        <h2 className="text-2xl font-bold">Find the used car that suits you</h2>
+      <section className="mx-auto max-w-6xl px-4 pb-10" aria-label="Trouver votre voiture">
+        <h2 className="text-2xl font-bold">Trouvez l’occasion qui vous correspond</h2>
         <VehicleSearchForm
           primaryFilter="ville"
           onSearch={(values) =>
@@ -108,29 +109,29 @@ function Index() {
       <section className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-2">
         <SellerIntro
           icon={<User className="size-5" aria-hidden="true" />}
-          title="Selling your own car?"
-          text="Sell directly to a buyer: add photos, a price, a description and your contact details."
+          title="Vous êtes un particulier"
+          text="Vendez votre voiture directement à un acheteur : photos, prix, description, et vos coordonnées pour être contacté."
           vendeur="particulier"
-          cta="Browse private seller listings"
+          cta="Voir les annonces de particuliers"
         />
         <SellerIntro
           icon={<Wrench className="size-5" aria-hidden="true" />}
-          title="Are you a professional seller?"
-          text="Showcase your stock under your business name. Your listings carry a “Professional” badge to reassure buyers."
+          title="Vous êtes un professionnel"
+          text="Présentez votre stock sous le nom de votre entreprise. Vos annonces portent le badge « Professionnel » pour rassurer les acheteurs."
           vendeur="garage"
-          cta="Browse professional listings"
+          cta="Voir les annonces de professionnels"
         />
       </section>
 
       {newCars.length > 0 ? (
         <section className="mx-auto max-w-6xl px-4 pt-16">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-bold sm:text-3xl">New cars</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">Voitures neuves</h2>
             <Link
               to="/neuf"
               className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
             >
-              All models <ArrowRight className="size-4" aria-hidden="true" />
+              Tous les modèles <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -145,17 +146,17 @@ function Index() {
 
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <div className="mb-6 flex items-end justify-between gap-4">
-          <h2 className="text-2xl font-bold sm:text-3xl">Latest listings</h2>
+          <h2 className="text-2xl font-bold sm:text-3xl">Dernières annonces</h2>
           <Link
             to="/annonces"
             className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
           >
-            View all <ArrowRight className="size-4" aria-hidden="true" />
+            Tout voir <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
         {listings.length === 0 ? (
           <p className="rounded-xl border border-dashed border-border p-10 text-center text-muted-foreground">
-            No listings yet. Be the first to post one.
+            Aucune annonce pour le moment. Soyez le premier à en déposer une.
           </p>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -167,16 +168,16 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-16">
-        <h2 className="text-2xl font-bold sm:text-3xl">Your next journey starts here</h2>
+        <h2 className="text-2xl font-bold sm:text-3xl">Votre prochain départ commence ici</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           <Link
             to="/neuf"
             className="rounded-2xl border border-border bg-accent p-6 transition-shadow hover:shadow-card"
           >
-            <span className="text-sm font-semibold text-primary">01 · Choose</span>
-            <h3 className="mt-3 text-xl font-bold">New cars, prices and trims</h3>
+            <span className="text-sm font-semibold text-primary">01 · Choisir</span>
+            <h3 className="mt-3 text-xl font-bold">Neuf, prix et versions</h3>
             <p className="mt-2 text-muted-foreground">
-              Explore models and view the specifications for each trim.
+              Explorez les modèles et consultez les fiches techniques de chaque version.
             </p>
           </Link>
           <Link
@@ -184,10 +185,10 @@ function Index() {
             search={{ vendeur: "garage" }}
             className="rounded-2xl border border-border bg-card p-6 transition-shadow hover:shadow-card"
           >
-            <span className="text-sm font-semibold text-primary">02 · Find</span>
-            <h3 className="mt-3 text-xl font-bold">Professional sellers’ offers</h3>
+            <span className="text-sm font-semibold text-primary">02 · Trouver</span>
+            <h3 className="mt-3 text-xl font-bold">Les offres des professionnels</h3>
             <p className="mt-2 text-muted-foreground">
-              Discover their cars and contact the seller directly.
+              Découvrez leurs véhicules et contactez directement le vendeur.
             </p>
           </Link>
           <Link
@@ -195,10 +196,10 @@ function Index() {
             search={categories.some((category) => category.slug === "conseils") ? { rubrique: "conseils" } : {}}
             className="rounded-2xl border border-border bg-secondary p-6 transition-shadow hover:shadow-card"
           >
-            <span className="text-sm font-semibold text-primary">03 · Learn</span>
-            <h3 className="mt-3 text-xl font-bold">Car buying advice</h3>
+            <span className="text-sm font-semibold text-primary">03 · S’informer</span>
+            <h3 className="mt-3 text-xl font-bold">Les conseils auto</h3>
             <p className="mt-2 text-muted-foreground">
-              Prepare to buy or sell with articles from our blog.
+              Préparez votre achat ou votre vente avec les articles du blog.
             </p>
           </Link>
         </div>
@@ -207,12 +208,12 @@ function Index() {
       {posts.length > 0 ? (
         <section className="mx-auto max-w-6xl px-4 pt-16">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-bold sm:text-3xl">The car blog</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">Le blog auto</h2>
             <Link
               to="/blog"
               className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
             >
-              All articles <ArrowRight className="size-4" aria-hidden="true" />
+              Tous les articles <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -227,17 +228,17 @@ function Index() {
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-6xl px-4 pt-16" aria-label="Download our app">
+      <section className="mx-auto max-w-6xl px-4 pt-16" aria-label="Télécharger notre application">
         <div className="grid items-center gap-6 rounded-3xl border border-primary/15 bg-accent p-6 sm:p-10 lg:grid-cols-[1fr_auto]">
           <div className="min-w-0">
             <Smartphone className="mb-4 size-9 text-primary" aria-hidden="true" />
-            <h2 className="text-2xl font-bold sm:text-3xl">Download our app</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">Télécharger notre application</h2>
             <p className="mt-3 max-w-xl text-muted-foreground">
-              Sayara on your phone, for Android and iOS.
+              Sayara sur votre téléphone, pour Android et iOS.
             </p>
             {!appLinks.android_url && !appLinks.ios_url ? (
               <p className="mt-2 text-sm text-muted-foreground">
-                Download links will be available soon.
+                Les liens de téléchargement seront disponibles prochainement.
               </p>
             ) : null}
           </div>
@@ -257,12 +258,12 @@ function Index() {
                     href={platform.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Download for ${platform.name} on ${platform.store}`}
+                    aria-label={`Télécharger pour ${platform.name} sur ${platform.store}`}
                   >
                     <AppStoreLogo store={platform.store} />
                     <span className="text-left">
                       <span className="block text-xs font-normal">
-                        Download for {platform.name}
+                        Télécharger pour {platform.name}
                       </span>
                       <span className="block text-base font-bold">{platform.store}</span>
                     </span>
@@ -278,7 +279,7 @@ function Index() {
                     <p className="font-semibold">
                       {platform.name} · {platform.store}
                     </p>
-                    <p className="mt-1 text-sm text-muted-foreground">Coming soon</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Bientôt disponible</p>
                   </div>
                 </div>
               ),
@@ -290,13 +291,13 @@ function Index() {
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <div className="flex flex-col items-start gap-5 rounded-3xl bg-brand-ink p-8 text-brand-ink-foreground sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">Have a car to sell?</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">Une voiture à vendre ?</h2>
             <p className="mt-2 max-w-lg text-brand-ink-foreground/75">
-              Create your private or professional seller account and post your listing for free.
+              Créez votre compte particulier ou professionnel et publiez votre annonce gratuitement.
             </p>
           </div>
           <Button asChild variant="highlight" size="lg">
-            <Link to="/deposer">Post a listing</Link>
+            <Link to="/deposer">Déposer une annonce</Link>
           </Button>
         </div>
       </section>

@@ -4,20 +4,20 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 
 export const AD_PLACEMENTS = [
-  { id: "home", label: "Home", description: "Between new cars and latest listings." },
-  { id: "used_list", label: "Used car listings", description: "After the first four listings, away from the filters." },
-  { id: "new_list", label: "New and electric car listings", description: "After the first four models." },
-  { id: "export_list", label: "Export car listings", description: "After the first four real listings." },
-  { id: "model", label: "New car model page", description: "After trims and before comments." },
-  { id: "version", label: "Specifications", description: "After specifications and before comments." },
-  { id: "blog", label: "Blog article", description: "At the end of each article." },
-  { id: "home_bottom", label: "Home — bottom", description: "At the bottom of the homepage, after the content sections." },
-  { id: "used_list_bottom", label: "Used car listings — bottom", description: "After pagination, only when there are more than four listings, to space ads apart." },
-  { id: "new_list_bottom", label: "New car listings — bottom", description: "After pagination, only when there are more than four models, including electric cars." },
-  { id: "export_list_bottom", label: "Export car listings — bottom", description: "After pagination, only when there are more than four real listings." },
-  { id: "model_middle", label: "New car model page — between information sections", description: "Between the introduction and trims, away from contact details and the Compare button." },
-  { id: "version_middle", label: "Specifications — between sections", description: "Between specifications and equipment, when both are provided." },
-  { id: "blog_middle", label: "Blog article — middle of text", description: "In the middle of articles with at least 600 words and six paragraphs." },
+  { id: "home", label: "Accueil", description: "Entre les voitures neuves et les dernières annonces." },
+  { id: "used_list", label: "Liste des occasions", description: "Après les quatre premières annonces, séparée des filtres." },
+  { id: "new_list", label: "Liste des voitures neuves et électriques", description: "Après les quatre premiers modèles." },
+  { id: "export_list", label: "Liste Voiture Export", description: "Après les quatre premières annonces réelles." },
+  { id: "model", label: "Page modèle neuf", description: "Après les versions et avant les commentaires." },
+  { id: "version", label: "Fiche technique", description: "Après les caractéristiques et avant les commentaires." },
+  { id: "blog", label: "Article du blog", description: "À la fin du texte de chaque article." },
+  { id: "home_bottom", label: "Accueil — bas de page", description: "À la fin de l’accueil, après les sections de contenu." },
+  { id: "used_list_bottom", label: "Liste des occasions — bas de liste", description: "Après la pagination, uniquement au-delà de quatre annonces pour espacer les publicités." },
+  { id: "new_list_bottom", label: "Liste des voitures neuves — bas de liste", description: "Après la pagination, uniquement au-delà de quatre modèles, électriques compris." },
+  { id: "export_list_bottom", label: "Liste Voiture Export — bas de liste", description: "Après la pagination, uniquement au-delà de quatre annonces réelles." },
+  { id: "model_middle", label: "Page modèle neuf — entre les informations", description: "Entre la présentation et les versions, loin des coordonnées et du bouton Comparer." },
+  { id: "version_middle", label: "Fiche technique — entre les rubriques", description: "Entre les caractéristiques et les équipements, lorsque les deux sont renseignés." },
+  { id: "blog_middle", label: "Article du blog — milieu du texte", description: "Au milieu des articles d’au moins 600 mots et six paragraphes de texte." },
 ] as const;
 export type AdPlacementId = (typeof AD_PLACEMENTS)[number]["id"];
 export type Advertisement = Tables<"advertising_placements">;
@@ -30,33 +30,33 @@ export function safeAdvertisingUrl(value: string): boolean {
   } catch { return false; }
 }
 const optionalUrl = z.string().trim().max(2000).refine(
-  (value) => !value || safeAdvertisingUrl(value), "Enter a valid HTTPS URL without login credentials.",
+  (value) => !value || safeAdvertisingUrl(value), "Indiquez un lien HTTPS valide, sans identifiants de connexion.",
 );
 export const advertisingSettingsSchema = z.object({
-  publisher_id: z.string().trim().regex(/^(?:ca-pub-\d{16})?$/, "Enter the ca-pub- ID followed by 16 digits."),
+  publisher_id: z.string().trim().regex(/^(?:ca-pub-\d{16})?$/, "Indiquez l’identifiant ca-pub- suivi de 16 chiffres."),
   consent_published: z.boolean(),
-}).refine((value) => !value.consent_published || Boolean(value.publisher_id), "Enter your publisher ID first.");
+}).refine((value) => !value.consent_published || Boolean(value.publisher_id), "Renseignez d’abord votre identifiant éditeur.");
 export const advertisementSchema = z.object({
   enabled: z.boolean(),
   provider: z.enum(["partner", "adsense"]),
-  ad_slot: z.string().trim().regex(/^(?:\d{1,20})?$/, "The AdSense ad unit ID must contain digits only."),
+  ad_slot: z.string().trim().regex(/^(?:\d{1,20})?$/, "Le numéro du bloc AdSense doit contenir uniquement des chiffres."),
   image_url: optionalUrl,
   target_url: optionalUrl,
   alt_text: z.string().trim().max(160),
 }).superRefine((value, ctx) => {
   if (!value.enabled) return;
   const valid = value.provider === "adsense" ? Boolean(value.ad_slot) : Boolean(value.image_url && value.target_url && value.alt_text);
-  if (!valid) ctx.addIssue({ code: "custom", message: value.provider === "adsense" ? "Enter the ad unit ID before enabling it." : "Enter the image, URL and alternative text before enabling the banner." });
+  if (!valid) ctx.addIssue({ code: "custom", message: value.provider === "adsense" ? "Renseignez le numéro du bloc avant de l’activer." : "Renseignez l’image, le lien et le texte alternatif avant d’activer la bannière." });
 });
 
 // Imported snippets are data, never HTML or JavaScript to execute.
 export function extractAdSenseCode(code: string) {
-  if (code.length > 20000) throw new Error("The code exceeds 20,000 characters.");
+  if (code.length > 20000) throw new Error("Le code dépasse 20 000 caractères.");
   const publishers = [...new Set(code.match(/ca-pub-\d{16}(?!\d)/g) ?? [])];
   const slots = [...new Set([...code.matchAll(/data-ad-slot\s*=\s*["'](\d{1,20})["']/g)].map((match) => match[1]))];
-  if (publishers.length !== 1 || slots.length > 1) throw new Error("Paste one Google AdSense ad unit’s code, including its publisher ID.");
+  if (publishers.length !== 1 || slots.length > 1) throw new Error("Collez le code d’un seul bloc Google AdSense, avec son identifiant éditeur.");
   const publisher = publishers[0];
-  if (!publisher) throw new Error("AdSense ID not found.");
+  if (!publisher) throw new Error("Identifiant AdSense introuvable.");
   return { publisher_id: publisher, ad_slot: slots[0] ?? "" };
 }
 
@@ -64,7 +64,7 @@ export const advertisingSettingsQueryOptions = queryOptions({
   queryKey: ["advertising", "settings"],
   queryFn: async () => {
     const { data, error } = await supabase.from("advertising_settings").select("*").eq("id", true).single();
-    if (error) throw new Error("Advertising settings could not be loaded.");
+    if (error) throw new Error("Les réglages publicitaires n’ont pas pu être chargés.");
     return data;
   },
   staleTime: 60_000,
@@ -76,7 +76,7 @@ export function advertisementsQueryOptions(admin = false) {
       let query = supabase.from("advertising_placements").select("*").order("placement").limit(AD_PLACEMENTS.length);
       if (!admin) query = query.eq("enabled", true);
       const { data, error } = await query;
-      if (error) throw new Error("Ad placements could not be loaded.");
+      if (error) throw new Error("Les emplacements publicitaires n’ont pas pu être chargés.");
       return data;
     },
     staleTime: 60_000,

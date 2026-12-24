@@ -46,10 +46,10 @@ function CommentForm({
   const [draft, setDraft] = useState(existing?.body ?? "");
   const save = useMutation({
     mutationFn: async () => {
-      if (!user) throw new Error("Sign in to comment.");
+      if (!user) throw new Error("Connectez-vous pour commenter.");
       const parsed = reviewSchema.safeParse({ body: draft });
       if (!parsed.success)
-        throw new Error(parsed.error.issues[0]?.message ?? "Check your comment.");
+        throw new Error(parsed.error.issues[0]?.message ?? "Vérifiez votre commentaire.");
       const result = existing
         ? await supabase
             .from("new_car_reviews")
@@ -76,7 +76,7 @@ function CommentForm({
       await client.invalidateQueries({ queryKey: reviewKey(target) });
       await client.invalidateQueries({ queryKey: ["admin", "reviews"] });
       onDone();
-      toast.success(parentId ? "Your reply has been posted." : "Your comment has been posted.");
+      toast.success(parentId ? "Votre réponse est publiée." : "Votre commentaire est publié.");
     },
     onError: (error) => toast.error(error.message),
   });
@@ -90,7 +90,7 @@ function CommentForm({
       }}
     >
       <Label htmlFor={id}>
-        {existing ? "Edit my comment" : parentId ? "Your reply" : "Your comment"}
+        {existing ? "Modifier mon commentaire" : parentId ? "Votre réponse" : "Votre commentaire"}
       </Label>
       <Textarea
         id={id}
@@ -102,21 +102,22 @@ function CommentForm({
         disabled={save.isPending}
       />
       <p className="text-xs text-muted-foreground">
-        Be respectful and do not advertise. Links and phone numbers are not allowed. Comments are published immediately.
+        Restez courtois, pas de publicité. Les liens et numéros de téléphone ne sont pas autorisés.
+        Publication directe.
       </p>
       <div className="flex flex-wrap gap-2">
         <Button type="submit" disabled={save.isPending}>
           {save.isPending
-            ? "Publishing…"
+            ? "Publication…"
             : existing
-              ? "Save my comment"
+              ? "Enregistrer mon commentaire"
               : parentId
-                ? "Post my reply"
-                : "Post my comment"}
+                ? "Publier ma réponse"
+                : "Publier mon commentaire"}
         </Button>
         {existing || parentId ? (
           <Button type="button" variant="outline" disabled={save.isPending} onClick={onDone}>
-            Cancel
+            Annuler
           </Button>
         ) : null}
       </div>
@@ -145,36 +146,36 @@ function CommentEntry({
         .eq("id", comment.id)
         .select("id")
         .single();
-      if (error || !data) throw new Error("The comment could not be deleted.");
+      if (error || !data) throw new Error("Le commentaire n’a pas pu être supprimé.");
     },
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: reviewKey(target) });
       await client.invalidateQueries({ queryKey: ["admin", "reviews"] });
-      toast.success("Comment deleted.");
+      toast.success("Commentaire supprimé.");
     },
     onError: (error) => toast.error(error.message),
   });
   const report = useMutation({
     mutationFn: async () => {
-      if (!user) throw new Error("Sign in to report a comment.");
+      if (!user) throw new Error("Connectez-vous pour signaler un commentaire.");
       const { error } = await supabase
         .from("new_car_review_reports")
         .insert({ review_id: comment.id, user_id: user.id });
       if (error && error.code !== "23505")
-        throw new Error("The report could not be sent.");
+        throw new Error("Le signalement n’a pas pu être envoyé.");
     },
     onSuccess: () => {
       setReported(true);
-      toast.success("Comment reported to the administrator.");
+      toast.success("Commentaire signalé à l’administrateur.");
     },
     onError: (error) => toast.error(error.message),
   });
   return (
-    <article aria-label={`Comment by ${comment.author_name}`} className="min-w-0">
+    <article aria-label={`Commentaire de ${comment.author_name}`} className="min-w-0">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="font-semibold [overflow-wrap:anywhere]">{comment.author_name}</h3>
         {comment.author_type !== "particulier" ? (
-          <span className="rounded-full bg-muted px-2 py-1 text-xs">Professional</span>
+          <span className="rounded-full bg-muted px-2 py-1 text-xs">Professionnel</span>
         ) : null}
         <span className="text-xs text-muted-foreground">{formatDate(comment.created_at)}</span>
       </div>
@@ -182,15 +183,15 @@ function CommentEntry({
       {hydrated && user ? (
         <div className="mt-3 flex flex-wrap gap-2">
           <Button size="sm" variant="outline" onClick={() => onReply(replyParentId(comment))}>
-            Reply
+            Répondre
           </Button>
           {comment.user_id === user.id ? (
             <>
               <Button size="sm" variant="ghost" onClick={() => setEditing(!editing)}>
-                Edit
+                Modifier
               </Button>
               <DeleteButton
-                label={comment.parent_id ? "my reply" : "my comment and its replies"}
+                label={comment.parent_id ? "ma réponse" : "mon commentaire et ses réponses"}
                 onConfirm={() => {
                   if (!remove.isPending) remove.mutate();
                 }}
@@ -203,7 +204,7 @@ function CommentEntry({
               disabled={reported || report.isPending}
               onClick={() => report.mutate()}
             >
-              {reported ? "Reported" : "Report"}
+              {reported ? "Signalé" : "Signaler"}
             </Button>
           )}
         </div>
@@ -230,11 +231,11 @@ function CommentThread({ comment, target }: { comment: Comment; target: ReviewTa
           />
         ))}
         {replies.isPending ? (
-          <p className="text-sm text-muted-foreground">Loading replies…</p>
+          <p className="text-sm text-muted-foreground">Chargement des réponses…</p>
         ) : null}
         {replies.isError ? (
           <Button variant="outline" onClick={() => void replies.refetch()}>
-            Retry loading replies
+            Réessayer les réponses
           </Button>
         ) : null}
         {replies.hasNextPage ? (
@@ -244,7 +245,7 @@ function CommentThread({ comment, target }: { comment: Comment; target: ReviewTa
             disabled={replies.isFetchingNextPage}
             onClick={() => void replies.fetchNextPage()}
           >
-            Load more replies
+            Voir plus de réponses
           </Button>
         ) : null}
         {replying ? (
@@ -263,36 +264,36 @@ export function NewCarReviews({ target, name }: { target: ReviewTarget; name: st
   const items = reviews.data.pages.flat();
   return (
     <section
-      aria-label="Member comments"
+      aria-label="Commentaires des membres"
       className="mt-10 max-w-3xl rounded-2xl border border-border bg-card p-4 sm:p-6"
     >
-      <h2 className="text-2xl font-bold">Member comments</h2>
+      <h2 className="text-2xl font-bold">Commentaires des membres</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         {name} ·{" "}
         {target.versionId
-          ? "Comments on this trim only"
-          : "Comments on this model"}
+          ? "Commentaires sur cette version uniquement"
+          : "Commentaires sur ce modèle"}
       </p>
       <p className="mt-4 font-semibold">
         {summary.total
-          ? `${summary.total} comment${summary.total > 1 ? "s" : ""}`
-          : "No comments yet"}
+          ? `${summary.total} commentaire${summary.total > 1 ? "s" : ""}`
+          : "Aucun commentaire pour le moment"}
       </p>
       {!hydrated || loading ? (
-        <p className="mt-5 text-sm text-muted-foreground">Loading form…</p>
+        <p className="mt-5 text-sm text-muted-foreground">Chargement du formulaire…</p>
       ) : !user ? (
         <Button asChild className="mt-5">
-          <Link to="/auth">Sign in to comment</Link>
+          <Link to="/auth">Se connecter pour commenter</Link>
         </Button>
       ) : own.isPending ? (
-        <p className="mt-5">Loading your comment…</p>
+        <p className="mt-5">Chargement de votre commentaire…</p>
       ) : own.isError ? (
         <Button className="mt-5" variant="outline" onClick={() => void own.refetch()}>
-          Retry loading form
+          Réessayer le formulaire
         </Button>
       ) : own.data ? (
         <p className="mt-5 text-sm text-muted-foreground">
-          You can edit your comment below and reply to other members.
+          Vous pouvez modifier votre commentaire ci-dessous et répondre aux autres membres.
         </p>
       ) : (
         <CommentForm target={target} onDone={() => {}} />
@@ -309,12 +310,12 @@ export function NewCarReviews({ target, name }: { target: ReviewTarget; name: st
           disabled={reviews.isFetchingNextPage}
           onClick={() => void reviews.fetchNextPage()}
         >
-          Load more comments
+          Voir plus de commentaires
         </Button>
       ) : null}
       {reviews.isFetchNextPageError ? (
         <p className="mt-3 text-sm text-destructive">
-          Unable to load more comments. Try again.
+          Impossible de charger les commentaires suivants. Réessayez.
         </p>
       ) : null}
     </section>

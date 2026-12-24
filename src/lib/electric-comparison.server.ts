@@ -11,7 +11,7 @@ import { readSpecs } from "@/lib/catalog";
 function createPublicClient() {
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  if (!url || !key) throw new Error("Public read configuration is unavailable.");
+  if (!url || !key) throw new Error("Configuration de lecture publique indisponible.");
 
   return createClient<Database>(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
@@ -76,8 +76,8 @@ function gatewayFailure(error: GatewayError): ComparisonSummaryResult {
   console.error("[Comparateur électrique] AI Gateway", error.toJSON());
   const message =
     error.code === "rate_limited"
-      ? "The comparison service is busy. Try again shortly."
-      : "The AI summary is temporarily unavailable. You can still view the table; try again later.";
+      ? "Le service de comparaison est très sollicité. Réessayez dans quelques instants."
+      : "Le résumé IA est momentanément indisponible. Le tableau reste consultable ; réessayez plus tard.";
   return { summary: null, error: message };
 }
 
@@ -90,14 +90,14 @@ export async function summarizeSelectedElectricVersions(
   } catch {
     return {
       summary: null,
-      error: "Specifications could not be read. Try again later.",
+      error: "Les fiches techniques n’ont pas pu être lues. Réessayez plus tard.",
     };
   }
 
   if (!versions) {
     return {
       summary: null,
-      error: "A selected trim is no longer available. Refresh the page and try again.",
+      error: "Une version sélectionnée n’est plus disponible. Actualisez la page et recommencez.",
     };
   }
 
@@ -105,7 +105,7 @@ export async function summarizeSelectedElectricVersions(
     const stream = await streamResponse({
       model: "openai/gpt-6-astra",
       instructions:
-        "You are a meticulous automotive adviser. Compare vehicle specifications without ever inventing data.",
+        "Tu es un conseiller automobile rigoureux. Tu compares des fiches techniques sans jamais inventer de donnée.",
       input: buildElectricComparisonPrompt(versions),
       reasoning: { effort: "low" },
       max_output_tokens: 1600,
@@ -122,13 +122,13 @@ export async function summarizeSelectedElectricVersions(
     if (refusal.trim()) {
       return {
         summary: null,
-        error: "AI could not summarize this selection. You can still view the table.",
+        error: "L’IA n’a pas pu résumer cette sélection. Le tableau reste consultable.",
       };
     }
     if (!text.trim()) {
       return {
         summary: null,
-        error: "AI returned no summary. Try again later.",
+        error: "L’IA n’a renvoyé aucun résumé. Réessayez plus tard.",
       };
     }
     return { summary: text.trim(), error: null };
@@ -137,7 +137,7 @@ export async function summarizeSelectedElectricVersions(
     console.error("[Comparateur électrique] Échec inattendu du résumé");
     return {
       summary: null,
-      error: "The AI summary is temporarily unavailable. You can still view the table.",
+      error: "Le résumé IA est momentanément indisponible. Le tableau reste consultable.",
     };
   }
 }

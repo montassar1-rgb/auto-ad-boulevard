@@ -1,4 +1,3 @@
-import { countryLabel } from "@/lib/export-countries";
 import { breadcrumbJsonLd, idFromParam, noindexHead, seoHead, slugParam, vehicleJsonLd } from "@/lib/seo";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -31,7 +30,6 @@ import {
   formatKm,
   formatPrice,
   listingQueryOptions,
-  colorLabel,
   optionLabel,
 } from "@/lib/listings";
 
@@ -40,16 +38,16 @@ export const Route = createFileRoute("/annonces/$id")({
   loader: ({ context, params }) =>
     context.queryClient.ensureQueryData(listingQueryOptions(idFromParam(params.id))),
   head: ({ loaderData }) => {
-    if (!loaderData) return noindexHead("Listing — Sayara");
+    if (!loaderData) return noindexHead("Annonce — Sayara");
     const l = loaderData;
     const used = l.condition !== "neuf";
     const path = `/annonces/${slugParam(l.title, l.id)}`;
     const title = `${l.title} — ${formatPrice(l.price, l.currency)} | Sayara`;
-    const description = `${l.brand} ${l.model} ${l.year}${used ? `, ${formatKm(l.mileage)}` : ", new"}, ${optionLabel(FUELS, l.fuel)}, in ${l.city}. ${formatPrice(l.price, l.currency)}. Sold by ${l.seller_name.replace(/\.$/, "")}.`;
+    const description = `${l.brand} ${l.model} ${l.year}${used ? `, ${formatKm(l.mileage)}` : ", neuve"}, ${optionLabel(FUELS, l.fuel)}, à ${l.city}. ${formatPrice(l.price, l.currency)}. Vendu par ${l.seller_name.replace(/\.$/, "")}.`;
     const section =
       l.seller_type === "export"
-        ? { name: "Export cars", path: "/export" }
-        : { name: "Used cars", path: "/annonces" };
+        ? { name: "Voiture Export", path: "/export" }
+        : { name: "Voitures d'occasion", path: "/annonces" };
     return seoHead({
       title,
       description,
@@ -71,30 +69,30 @@ export const Route = createFileRoute("/annonces/$id")({
           mileage: l.mileage,
           fuel: optionLabel(FUELS, l.fuel),
           gearbox: optionLabel(GEARBOXES, l.gearbox),
-          ...(l.color ? { color: colorLabel(l.color) } : {}),
+          ...(l.color ? { color: l.color } : {}),
           ...(l.body_type ? { bodyType: optionLabel(USED_BODY_TYPES, l.body_type) } : {}),
           used,
           sold: l.status === "sold",
           seller: { name: l.seller_name, professional: l.seller_type !== "particulier" },
         }),
-        breadcrumbJsonLd([{ name: "Home", path: "/" }, section, { name: l.title, path }]),
+        breadcrumbJsonLd([{ name: "Accueil", path: "/" }, section, { name: l.title, path }]),
       ],
     });
   },
   component: ListingPage,
   errorComponent: () => (
-    <Missing text="This listing could not be loaded. Reload the page to try again." />
+    <Missing text="Cette annonce n'a pas pu être chargée. Rechargez la page pour réessayer." />
   ),
-  notFoundComponent: () => <Missing text="This listing does not exist or is no longer online." />,
+  notFoundComponent: () => <Missing text="Cette annonce n'existe pas ou n'est plus en ligne." />,
 });
 
 function Missing({ text }: { text: string }) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-20 text-center">
-      <h1 className="text-2xl font-bold">Listing not found</h1>
+      <h1 className="text-2xl font-bold">Annonce introuvable</h1>
       <p className="mt-2 text-muted-foreground">{text}</p>
       <Button asChild className="mt-6">
-        <Link to="/annonces">View all listings</Link>
+        <Link to="/annonces">Voir toutes les annonces</Link>
       </Button>
     </div>
   );
@@ -114,49 +112,49 @@ function ListingPage() {
       ? [
           {
             icon: Globe,
-            label: "Country of origin",
-            value: listing.origin_country ? countryLabel(listing.origin_country) : "Not specified",
+            label: "Pays d’origine",
+            value: listing.origin_country ?? "Non renseigné",
           },
-          { icon: Car, label: "Status", value: optionLabel(CONDITIONS, listing.condition) },
+          { icon: Car, label: "État", value: optionLabel(CONDITIONS, listing.condition) },
         ]
       : []),
-    { icon: Car, label: "Brand", value: listing.brand },
-    { icon: Car, label: "Model", value: listing.model },
-    { icon: Car, label: "Vehicle colour", value: listing.color ? colorLabel(listing.color) : "Not specified" },
+    { icon: Car, label: "Marque", value: listing.brand },
+    { icon: Car, label: "Modèle", value: listing.model },
+    { icon: Car, label: "Couleur du véhicule", value: listing.color || "Non renseignée" },
     {
       icon: Car,
-      label: "Body type",
-      value: listing.body_type ? optionLabel(USED_BODY_TYPES, listing.body_type) : "Not specified",
+      label: "Type de carrosserie",
+      value: listing.body_type ? optionLabel(USED_BODY_TYPES, listing.body_type) : "Non renseigné",
     },
     {
       icon: Settings2,
-      label: "Engine capacity",
-      value: listing.engine_cc ? `${listing.engine_cc} cm³` : "Not specified",
+      label: "Cylindrée",
+      value: listing.engine_cc ? `${listing.engine_cc} cm³` : "Non renseignée",
     },
     {
       icon: Gauge,
-      label: "Tax horsepower",
-      value: listing.fiscal_hp ? `${listing.fiscal_hp} CV` : "Not specified",
+      label: "Puissance fiscale",
+      value: listing.fiscal_hp ? `${listing.fiscal_hp} CV` : "Non renseignée",
     },
-    { icon: Calendar, label: "Year", value: String(listing.year) },
-    { icon: Gauge, label: "Mileage", value: formatKm(listing.mileage) },
-    { icon: Fuel, label: "Fuel", value: optionLabel(FUELS, listing.fuel) },
+    { icon: Calendar, label: "Année", value: String(listing.year) },
+    { icon: Gauge, label: "Kilométrage", value: formatKm(listing.mileage) },
+    { icon: Fuel, label: "Carburant", value: optionLabel(FUELS, listing.fuel) },
     ...(listing.fuel === "electrique"
       ? [
-          { icon: Fuel, label: "Battery", value: listing.battery || "Not specified" },
+          { icon: Fuel, label: "Batterie", value: listing.battery || "Non renseignée" },
           {
             icon: Fuel,
-            label: "Standard charging time (AC)",
-            value: listing.recharge_ac || "Not specified",
+            label: "Temps de recharge normale (AC)",
+            value: listing.recharge_ac || "Non renseigné",
           },
           {
             icon: Fuel,
-            label: "Fast charging time (DC)",
-            value: listing.recharge_dc || "Not specified",
+            label: "Temps de recharge rapide (DC)",
+            value: listing.recharge_dc || "Non renseigné",
           },
         ]
       : []),
-    { icon: Settings2, label: "Transmission", value: optionLabel(GEARBOXES, listing.gearbox) },
+    { icon: Settings2, label: "Boîte", value: optionLabel(GEARBOXES, listing.gearbox) },
   ];
 
   return (
@@ -167,7 +165,7 @@ function ListingPage() {
         className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />{" "}
-        {exportSeller ? "Back to export cars" : "Back to listings"}
+        {exportSeller ? "Retour aux voitures export" : "Retour aux annonces"}
       </Link>
 
       <div className="mt-4 grid gap-5 sm:gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
@@ -223,7 +221,7 @@ function ListingPage() {
 
           <h2 className="mt-8 text-xl font-bold">Description</h2>
           <p className="mt-3 [overflow-wrap:anywhere] leading-relaxed whitespace-pre-line text-muted-foreground">
-            {listing.description || "The seller has not added a description."}
+            {listing.description || "Le vendeur n'a pas ajouté de description."}
           </p>
           </div>
         </div>
@@ -243,7 +241,7 @@ function ListingPage() {
             <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
               <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> <span className="min-w-0 [overflow-wrap:anywhere]">{listing.city}
               {listing.delegation ? ` · ${listing.delegation}` : ""}
-              {listing.origin_country ? `, ${countryLabel(listing.origin_country)}` : ""} · published on{" "}
+              {listing.origin_country ? `, ${listing.origin_country}` : ""} · publiée le{" "}
               {formatDate(listing.created_at)}</span>
             </p>
 
@@ -252,18 +250,18 @@ function ListingPage() {
               <p className="mt-2 [overflow-wrap:anywhere] text-lg font-semibold">{listing.seller_name}</p>
               <p className="text-sm text-muted-foreground">
                 {exportSeller
-                  ? "Professional seller abroad — vehicle for shipment to Tunisia"
+                  ? "Vendeur professionnel à l’étranger — véhicule à envoyer en Tunisie"
                   : garage
-                    ? "Professional seller"
-                    : "Private sale"}
+                    ? "Vendeur professionnel"
+                    : "Vente entre particuliers"}
               </p>
               {garage ? <ListingProfessional userId={listing.user_id} /> : null}
               {!listing.phone_visible || !listing.phone ? (
                 <div className="mt-4 rounded-xl border border-border bg-muted/30 p-4 text-center">
                   <PhoneOff className="mx-auto size-5 text-muted-foreground" aria-hidden="true" />
-                  <p className="mt-2 text-sm font-semibold">Phone number hidden by seller</p>
+                  <p className="mt-2 text-sm font-semibold">Numéro masqué par le vendeur</p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    The seller chose not to display their phone number on this listing.
+                    Le vendeur a choisi de ne pas afficher son téléphone sur cette annonce.
                   </p>
                 </div>
               ) : showPhone ? (
@@ -279,7 +277,7 @@ function ListingPage() {
                   className="mt-4 w-full"
                   onClick={() => setShowPhone(true)}
                 >
-                  <Phone /> Show phone number
+                  <Phone /> Afficher le numéro
                 </Button>
               )}
               <ContactSellerButton

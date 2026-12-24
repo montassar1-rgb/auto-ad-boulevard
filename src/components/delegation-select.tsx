@@ -31,10 +31,10 @@ export function DelegationSelect({
         <SelectContent>
           <SelectItem value="tous">
             {choices.length === 0
-              ? "Choose a city first"
+              ? "Choisissez d’abord une ville"
               : filter
-                ? "All districts"
-                : "Not specified"}
+                ? "Toutes les délégations"
+                : "Non renseignée"}
           </SelectItem>
           {choices.map((choice) => (
             <SelectItem key={choice} value={choice}>

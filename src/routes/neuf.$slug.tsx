@@ -24,13 +24,13 @@ export const Route = createFileRoute("/neuf/$slug")({
     return car;
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return noindexHead("New car — Sayara");
+    if (!loaderData) return noindexHead("Voiture neuve — Sayara");
     const car = loaderData;
     const name = `${car.brand} ${car.model}`;
     const path = `/neuf/${car.slug}`;
     return seoHead({
-      title: `New ${name} price in Tunisia: from ${formatPrice(car.price_from)} | Sayara`,
-      description: `Prices, trims and specifications for the new ${name} in Tunisia, from ${formatPrice(car.price_from)}.`,
+      title: `Prix ${name} neuve en Tunisie : à partir de ${formatPrice(car.price_from)} | Sayara`,
+      description: `Prix, versions et fiches techniques de la ${name} neuve en Tunisie, à partir de ${formatPrice(car.price_from)}.`,
       path,
       type: "article",
       image: car.image_url,
@@ -47,8 +47,8 @@ export const Route = createFileRoute("/neuf/$slug")({
           fromPrice: true,
         }),
         breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "New cars", path: "/neuf" },
+          { name: "Accueil", path: "/" },
+          { name: "Voitures neuves", path: "/neuf" },
           { name, path },
         ]),
       ],
@@ -56,18 +56,18 @@ export const Route = createFileRoute("/neuf/$slug")({
   },
   component: NewCarPage,
   errorComponent: () => (
-    <Missing text="This page could not be loaded. Reload to try again." />
+    <Missing text="Cette fiche n'a pas pu être chargée. Rechargez la page pour réessayer." />
   ),
-  notFoundComponent: () => <Missing text="This model is not in the catalog." />,
+  notFoundComponent: () => <Missing text="Ce modèle n'est pas ou plus au catalogue." />,
 });
 
 function Missing({ text }: { text: string }) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-20 text-center">
-      <h1 className="text-2xl font-bold">Model not found</h1>
+      <h1 className="text-2xl font-bold">Modèle introuvable</h1>
       <p className="mt-2 text-muted-foreground">{text}</p>
       <Button asChild className="mt-6">
-        <Link to="/neuf">View new cars</Link>
+        <Link to="/neuf">Voir les voitures neuves</Link>
       </Button>
     </div>
   );
@@ -80,11 +80,11 @@ function NewCarPage() {
   const { data: versions } = useSuspenseQuery(carVersionsQueryOptions(car.id));
 
   const specs = [
-    { label: "Category", value: optionLabel(BODY_TYPES, car.body_type) },
-    ...(car.fuel ? [{ label: "Fuel", value: optionLabel(FUELS, car.fuel) }] : []),
-    ...(car.gearbox ? [{ label: "Transmission", value: optionLabel(GEARBOXES, car.gearbox) }] : []),
-    ...(car.engine ? [{ label: "Engine", value: car.engine }] : []),
-    ...(car.power_hp ? [{ label: "Power", value: `${car.power_hp} ch` }] : []),
+    { label: "Catégorie", value: optionLabel(BODY_TYPES, car.body_type) },
+    ...(car.fuel ? [{ label: "Carburant", value: optionLabel(FUELS, car.fuel) }] : []),
+    ...(car.gearbox ? [{ label: "Boîte", value: optionLabel(GEARBOXES, car.gearbox) }] : []),
+    ...(car.engine ? [{ label: "Moteur", value: car.engine }] : []),
+    ...(car.power_hp ? [{ label: "Puissance", value: `${car.power_hp} ch` }] : []),
   ];
 
   return (
@@ -93,7 +93,7 @@ function NewCarPage() {
         to="/neuf"
         className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" /> All new cars
+        <ArrowLeft className="size-4" aria-hidden="true" /> Toutes les voitures neuves
       </Link>
 
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
@@ -101,7 +101,7 @@ function NewCarPage() {
 
         <div className="min-w-0">
           <span className="inline-flex rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground">
-            New
+            Neuf
           </span>
           <h1 className="mt-3 [overflow-wrap:anywhere] text-2xl font-extrabold sm:text-4xl">{name}</h1>
           {car.dealer_name ? (
@@ -110,11 +110,11 @@ function NewCarPage() {
               search={{ concessionnaire: car.dealer_name }}
               className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
             >
-              Dealership: {car.dealer_name}
+              Concessionnaire : {car.dealer_name}
             </Link>
           ) : null}
           <p className="mt-3 text-muted-foreground">
-            from{" "}
+            à partir de{" "}
             <span className="font-display text-3xl font-extrabold text-price">
               {formatPrice(car.price_from)}
             </span>
@@ -139,7 +139,7 @@ function NewCarPage() {
               search={{ marque: car.brand }}
               className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
             >
-              View {car.brand} d'occasion <ArrowRight className="size-4" aria-hidden="true" />
+              Voir les {car.brand} d'occasion <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           ) : null}
         </div>
@@ -147,7 +147,7 @@ function NewCarPage() {
 
       {car.description ? (
         <section className="mt-10 max-w-3xl">
-          <h2 className="text-xl font-bold">Overview</h2>
+          <h2 className="text-xl font-bold">Présentation</h2>
           <p className="mt-3 leading-relaxed whitespace-pre-line text-muted-foreground">
             {car.description}
           </p>
@@ -158,9 +158,9 @@ function NewCarPage() {
 
       {versions.length > 0 ? (
         <section className="mt-10 max-w-3xl">
-          <h2 className="text-xl font-bold">Trims and prices</h2>
+          <h2 className="text-xl font-bold">Versions et prix</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Choose a trim to view its available specifications.
+            Choisissez une version pour voir les caractéristiques disponibles.
           </p>
           <ul className="mt-3 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
             {versions.map((v) => (
@@ -172,7 +172,7 @@ function NewCarPage() {
                 >
                   <span className="min-w-0">
                     <span className="block [overflow-wrap:anywhere] font-medium">{v.name}</span>
-                    <span className="block text-sm text-primary">View specifications</span>
+                    <span className="block text-sm text-primary">Voir la fiche technique</span>
                   </span>
                   <span className="col-start-1 row-start-2 font-display font-bold text-price sm:col-start-auto sm:row-start-auto">{formatPrice(v.price)}</span>
                   <ChevronRight
@@ -186,13 +186,13 @@ function NewCarPage() {
         </section>
       ) : (
         <p className="mt-8 text-sm text-muted-foreground">
-          Confirm detailed trim prices with the dealership.
+          Les tarifs détaillés par version restent à confirmer auprès du concessionnaire.
         </p>
       )}
 
       <CatalogSource url={car.source_url} checkedAt={car.source_checked_at} />
       <p className="mt-8 text-sm text-muted-foreground">
-        Indicative prices; confirm with the dealership.
+        Prix indicatifs, à confirmer auprès du concessionnaire.
       </p>
       <Advertisement placement="model" />
       <NewCarReviews key={car.id} target={{ carId: car.id }} name={name} />

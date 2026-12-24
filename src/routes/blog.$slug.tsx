@@ -41,7 +41,7 @@ export const Route = createFileRoute("/blog/$slug")({
           section,
         }),
         breadcrumbJsonLd([
-          { name: "Home", path: "/" },
+          { name: "Accueil", path: "/" },
           { name: "Blog", path: "/blog" },
           { name: section, path: pathWithSearch("/blog", { rubrique: post.category }) },
           { name: post.title, path },
@@ -51,18 +51,18 @@ export const Route = createFileRoute("/blog/$slug")({
   },
   component: PostPage,
   errorComponent: () => (
-    <Missing text="This article could not be loaded. Reload the page to try again." />
+    <Missing text="Cet article n'a pas pu être chargé. Rechargez la page pour réessayer." />
   ),
-  notFoundComponent: () => <Missing text="This article does not exist or has been removed." />,
+  notFoundComponent: () => <Missing text="Cet article n'existe pas ou a été retiré." />,
 });
 
 function Missing({ text }: { text: string }) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-20 text-center">
-      <h1 className="text-2xl font-bold">Article not found</h1>
+      <h1 className="text-2xl font-bold">Article introuvable</h1>
       <p className="mt-2 text-muted-foreground">{text}</p>
       <Button asChild className="mt-6">
-        <Link to="/blog">View all articles</Link>
+        <Link to="/blog">Voir tous les articles</Link>
       </Button>
     </div>
   );
@@ -86,7 +86,7 @@ function PostPage() {
         to="/blog"
         className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" /> All articles
+        <ArrowLeft className="size-4" aria-hidden="true" /> Tous les articles
       </Link>
       <p className="mt-6 text-xs font-semibold tracking-wide text-primary uppercase">
         <Link to="/blog" search={{ rubrique: post.category }} className="hover:underline">
@@ -97,11 +97,11 @@ function PostPage() {
         {post.title}
       </h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        Published on <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
+        Publié le <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
         {post.updated_at ? (
           <>
             {" "}
-            · updated on <time dateTime={post.updated_at}>{formatDate(post.updated_at)}</time>
+            · mis à jour le <time dateTime={post.updated_at}>{formatDate(post.updated_at)}</time>
           </>
         ) : null}
       </p>

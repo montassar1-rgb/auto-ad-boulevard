@@ -23,7 +23,7 @@ import {
 import { formatPrice } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
 
-const TITLE = "New car trims — Sayara";
+const TITLE = "Versions d'une voiture neuve — Sayara";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const Route = createFileRoute("/_authenticated/admin_/versions/$carId")({
@@ -31,9 +31,9 @@ export const Route = createFileRoute("/_authenticated/admin_/versions/$carId")({
   head: () => ({
     meta: [
       { title: TITLE },
-      { name: "description", content: "Complete the specifications for each trim." },
+      { name: "description", content: "Complétez la fiche technique de chaque version." },
       { property: "og:title", content: TITLE },
-      { property: "og:description", content: "Complete the specifications for each trim." },
+      { property: "og:description", content: "Complétez la fiche technique de chaque version." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -66,23 +66,23 @@ function VersionsAdminPage() {
         to="/admin"
         className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" /> Site management
+        <ArrowLeft className="size-4" aria-hidden="true" /> Gestion du site
       </Link>
       {admin.isPending || (car.isPending && UUID.test(carId)) ? (
-        <p className="mt-6 text-muted-foreground">Loading…</p>
+        <p className="mt-6 text-muted-foreground">Chargement…</p>
       ) : admin.isError || car.isError ? (
         <p className="mt-6 text-muted-foreground">
-          This page could not be loaded. Reload to try again.
+          Cette page n'a pas pu être chargée. Rechargez-la pour réessayer.
         </p>
       ) : !admin.data ? (
         <div className="mt-6 rounded-xl border border-border bg-card p-6">
-          <h1 className="text-lg font-bold">Restricted access</h1>
+          <h1 className="text-lg font-bold">Accès réservé</h1>
           <p className="mt-2 text-muted-foreground">
-            This page is reserved for the site administrator.
+            Cette page est réservée à l'administrateur du site.
           </p>
         </div>
       ) : !car.data ? (
-        <p className="mt-6 text-muted-foreground">This car is no longer in the catalog.</p>
+        <p className="mt-6 text-muted-foreground">Cette voiture n'est plus au catalogue.</p>
       ) : (
         <VersionsEditor car={car.data} />
       )}
@@ -127,8 +127,8 @@ function VersionsEditor({
   const save = useMutation({
     mutationFn: async (form: FormData) => {
       const version = parseVersionForm(Object.fromEntries(form), car.fuel);
-      const duplicate = "A trim with this name already exists for this model.";
-      const failed = "Saving failed. Try again.";
+      const duplicate = "Une version porte déjà ce nom pour ce modèle.";
+      const failed = "L'enregistrement a échoué. Réessayez.";
       if (draft.editId) {
         const { data, error } = await supabase
           .from("new_car_versions")
@@ -145,7 +145,7 @@ function VersionsEditor({
       }
     },
     onSuccess: async () => {
-      toast.success(draft.editId ? "Trim updated." : "Trim added.");
+      toast.success(draft.editId ? "Version mise à jour." : "Version ajoutée.");
       open(null, null);
       await queryClient.invalidateQueries({ queryKey: ["new-cars"] });
     },
@@ -159,14 +159,14 @@ function VersionsEditor({
         .select("image_url,gallery_images")
         .eq("id", id)
         .maybeSingle();
-      if (readError) throw new Error("Deletion failed. Try again.");
+      if (readError) throw new Error("La suppression a échoué. Réessayez.");
       if (version) await removeStoredPhotos([version.image_url, ...version.gallery_images]);
       const { error } = await supabase.from("new_car_versions").delete().eq("id", id);
-      if (error) throw new Error("Deletion failed. Try again.");
+      if (error) throw new Error("La suppression a échoué. Réessayez.");
       return id;
     },
     onSuccess: async (id) => {
-      toast.success("Trim deleted.");
+      toast.success("Version supprimée.");
       if (draft.editId === id) open(null, null);
       if (albumId === id) setAlbumId(null);
       await queryClient.invalidateQueries({ queryKey: ["new-cars"] });
@@ -181,29 +181,30 @@ function VersionsEditor({
   return (
     <div className="mt-4 grid gap-8">
       <div>
-        <h1 className="text-3xl font-extrabold sm:text-4xl">Specifications and photos — {carName}</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Fiches et photos — {carName}</h1>
         <p className="mt-2 text-muted-foreground">
-          Add your photos, then click “Edit” to complete a trim’s specifications.
+          Ajoutez vos photos, puis cliquez sur « Modifier » pour remplir la fiche technique d’une
+          version.
         </p>
         <Link
           to="/neuf/$slug"
           params={{ slug: car.slug }}
           className="mt-2 inline-block text-sm font-semibold text-primary hover:underline"
         >
-          View model page
+          Voir la page du modèle
         </Link>
       </div>
 
       <CarGalleryEditor car={car} />
 
       <section>
-        <h2 className="text-xl font-bold">Published trims</h2>
+        <h2 className="text-xl font-bold">Versions en ligne</h2>
         {versions.isPending ? (
-          <p className="mt-3 text-muted-foreground">Loading…</p>
+          <p className="mt-3 text-muted-foreground">Chargement…</p>
         ) : versions.isError ? (
-          <p className="mt-3 text-muted-foreground">Trims could not be loaded.</p>
+          <p className="mt-3 text-muted-foreground">Les versions n'ont pas pu être chargées.</p>
         ) : versions.data.length === 0 ? (
-          <p className="mt-3 text-muted-foreground">No trims yet.</p>
+          <p className="mt-3 text-muted-foreground">Aucune version pour le moment.</p>
         ) : (
           <ul className="mt-3 grid gap-2">
             {versions.data.map((v) => (
@@ -216,26 +217,26 @@ function VersionsEditor({
                   <Button
                     variant="outline"
                     size="sm"
-                    aria-label={`Edit ${v.name}`}
+                    aria-label={`Modifier ${v.name}`}
                     onClick={() => open(v, v.id)}
                   >
-                    Edit
+                    Modifier
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
-                    aria-label={`Photo album for ${v.name}`}
+                    aria-label={`Album photo de ${v.name}`}
                     onClick={() => setAlbumId(v.id)}
                   >
-                    Photo album
+                    Album photo
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
-                    aria-label={`Duplicate ${v.name}`}
+                    aria-label={`Dupliquer ${v.name}`}
                     onClick={() => open(v, null)}
                   >
-                    Duplicate
+                    Dupliquer
                   </Button>
                   <DeleteButton label={v.name} onConfirm={() => remove.mutate(v.id)} />
                 </div>
@@ -258,7 +259,7 @@ function VersionsEditor({
             className="justify-self-start"
             onClick={() => setAlbumId(null)}
           >
-            Close trim photo album
+            Fermer l’album de la version
           </Button>
         </div>
       ) : null}
@@ -274,16 +275,17 @@ function VersionsEditor({
       >
         <div>
           <h2 className="text-xl font-bold">
-            {editing ? `Edit “ ${draft.source?.name ?? ""} »` : "New trim"}
+            {editing ? `Modifier « ${draft.source?.name ?? ""} »` : "Nouvelle version"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Only the name and price are required. Empty fields do not appear on the specification page.
+            Seuls le nom et le prix sont obligatoires. Les lignes laissées vides n'apparaissent pas
+            sur la fiche.
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="grid gap-1.5">
-            <Label htmlFor="version-name">Trim name</Label>
+            <Label htmlFor="version-name">Nom de la version</Label>
             <Input
               id="version-name"
               name="name"
@@ -293,7 +295,7 @@ function VersionsEditor({
             />
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="version-price">Price (TND)</Label>
+            <Label htmlFor="version-price">Prix (DT)</Label>
             <Input
               id="version-price"
               name="price"
@@ -339,7 +341,7 @@ function VersionsEditor({
           <fieldset key={g.value} className="grid min-w-0 gap-3">
             <legend className="mb-1 font-bold">{g.label}</legend>
             <Label htmlFor={`equip-${g.value}`} className="text-sm text-muted-foreground">
-              One equipment item per line; you can add details after its name.
+              Un équipement par ligne ; vous pouvez préciser ses caractéristiques après son nom.
             </Label>
             <Textarea
               id={`equip-${g.value}`}
@@ -353,11 +355,11 @@ function VersionsEditor({
 
         <div className="flex flex-wrap gap-2">
           <Button type="submit" disabled={save.isPending}>
-            {save.isPending ? "Saving…" : editing ? "Save" : "Add trim"}
+            {save.isPending ? "Enregistrement…" : editing ? "Enregistrer" : "Ajouter la version"}
           </Button>
           {draft.source ? (
             <Button type="button" variant="outline" onClick={() => open(null, null)}>
-              Cancel
+              Annuler
             </Button>
           ) : null}
         </div>

@@ -23,9 +23,9 @@ export function ListingPhotoPicker({ kept = [], onKeptChange, files, onFilesChan
     const next = [...files];
     for (const file of Array.from(list)) {
       if (!ACCEPTED_PHOTO_TYPES.includes(file.type)) {
-        toast.error(`${file.name} : unsupported format (JPG, PNG or WebP).`);
+        toast.error(`${file.name} : format non accepté (JPG, PNG ou WebP).`);
       } else if (file.size > MAX_PHOTO_BYTES) {
-        toast.error(`${file.name} exceeds 5 MB.`);
+        toast.error(`${file.name} dépasse 5 Mo.`);
       } else if (kept.length + next.length >= MAX_PHOTOS) {
         toast.error(`${MAX_PHOTOS} photos maximum.`);
         break;
@@ -52,7 +52,8 @@ export function ListingPhotoPicker({ kept = [], onKeptChange, files, onFilesChan
       <div>
         <h2 className="text-lg font-bold">Photos</h2>
         <p className="text-sm text-muted-foreground">
-          Up to {MAX_PHOTOS} photos (JPG, PNG or WebP, 5 MB max each). The first is the cover photo.
+          Jusqu'à {MAX_PHOTOS} photos (JPG, PNG ou WebP, 5 Mo max chacune). La première sert de
+          photo principale.
         </p>
       </div>
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
@@ -64,7 +65,7 @@ export function ListingPhotoPicker({ kept = [], onKeptChange, files, onFilesChan
             <img src={tile.src} alt={`Photo ${i + 1}`} className="size-full object-cover" />
             <button
               type="button"
-              aria-label={`Remove photo ${i + 1}`}
+              aria-label={`Retirer la photo ${i + 1}`}
               onClick={tile.remove}
               className="absolute top-1 right-1 cursor-pointer rounded-full bg-foreground/80 p-1 text-background"
             >
@@ -75,7 +76,7 @@ export function ListingPhotoPicker({ kept = [], onKeptChange, files, onFilesChan
         {total < MAX_PHOTOS ? (
           <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground hover:border-primary hover:text-primary">
             <ImagePlus className="size-6" aria-hidden="true" />
-            Add
+            Ajouter
             <input
               type="file"
               multiple

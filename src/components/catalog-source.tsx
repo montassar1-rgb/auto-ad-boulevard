@@ -16,13 +16,14 @@ export function CatalogSource({
         rel="noopener noreferrer"
         className="font-semibold text-primary underline underline-offset-4"
       >
-        Dealership source
+        Source du concessionnaire
       </a>
       {checkedAt ? (
-        <p className="mt-1">Accessed on {formatDate(`${checkedAt}T12:00:00Z`)}.</p>
+        <p className="mt-1">Consultée le {formatDate(`${checkedAt}T12:00:00Z`)}.</p>
       ) : null}
       <p className="mt-1">
-        Dealership prices, to be confirmed before purchase. Only information available in this source is included; other details are not yet provided.
+        Prix affichés par le concessionnaire, à confirmer avant achat. Seules les informations
+        disponibles dans cette source sont reprises ; les autres restent à compléter.
       </p>
     </aside>
   );

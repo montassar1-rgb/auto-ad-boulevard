@@ -41,13 +41,13 @@ function NavLinks() {
             type="button"
             className={`${navLink} flex items-center gap-1 rounded-sm py-2 focus-visible:outline-2 focus-visible:outline-ring ${isUsedCars ? "text-primary" : ""}`}
           >
-            Used cars <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+            Voitures d'occasion <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-72">
           <DropdownMenuItem asChild>
             <Link to="/annonces" search={{}}>
-              All listings
+              Toutes les annonces
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
@@ -63,22 +63,22 @@ function NavLinks() {
             type="button"
             className={`${navLink} flex items-center gap-1 rounded-sm py-2 focus-visible:outline-2 focus-visible:outline-ring ${isNewCars ? "text-primary" : ""}`}
           >
-            New cars <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+            Voitures Neuves <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-72">
           <DropdownMenuItem asChild>
             <Link to="/neuf" search={{}} hash="marques">
-              Browse by brand
+              Recherche par marque
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link to="/concessionnaires" search={{}}>
-              Browse by dealership
+              Recherche par concessionnaires
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link to="/comparateur-thermique">Car comparison</Link>
+            <Link to="/comparateur-thermique">Comparateur</Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -88,25 +88,25 @@ function NavLinks() {
             type="button"
             className={`${navLink} flex items-center gap-1 rounded-sm py-2 focus-visible:outline-2 focus-visible:outline-ring ${isElectricCars ? "text-primary" : ""}`}
           >
-            Electric cars <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+            Voitures électriques <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-72">
           <DropdownMenuItem asChild>
             <Link to="/neuf" search={{ carburant: "electrique" }} hash="marques">
-              Browse by brand
+              Recherche par marque
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link to="/comparateur-electrique">Electric car comparison</Link>
+            <Link to="/comparateur-electrique">Comparateur électrique</Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link to="/bornes-de-recharge" search={{}}>Charging stations</Link>
+            <Link to="/bornes-de-recharge" search={{}}>Listes des Bornes</Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <Link to="/export" search={{}} className={navLink} activeProps={{ className: "text-primary" }}>
-        Export cars
+        Voiture Export
       </Link>
       <Link to="/blog" className={navLink} activeProps={{ className: "text-primary" }}>
         Blog
@@ -131,7 +131,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 xl:max-w-7xl">
-        <Link to="/" className="flex shrink-0 items-center" aria-label="Sayara, home">
+        <Link to="/" className="flex shrink-0 items-center" aria-label="Sayara, accueil">
           <img
             src={logoLight.url}
             alt=""
@@ -141,14 +141,14 @@ export function SiteHeader() {
             className="h-8 w-auto max-w-[32vw] object-contain object-left sm:h-10 sm:max-w-none"
           />
         </Link>
-        <nav className="ml-4 hidden items-center gap-3 xl:flex" aria-label="Categories">
+        <nav className="ml-4 hidden items-center gap-3 xl:flex" aria-label="Rubriques">
           <NavLinks />
         </nav>
         <div className="ml-auto flex items-center gap-2">
           {loading ? null : user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" aria-label="My account">
+                <Button variant="outline" size="icon" aria-label="Mon compte">
                   <UserRound />
                 </Button>
               </DropdownMenuTrigger>
@@ -158,49 +158,49 @@ export function SiteHeader() {
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link to="/messages" search={{}}><MessageCircle /> My messages</Link>
+                  <Link to="/messages" search={{}}><MessageCircle /> Mes messages</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to="/mes-recherches"><Bell /> My alerts</Link>
+                  <Link to="/mes-recherches"><Bell /> Mes alertes</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link to="/mes-annonces">
-                    <Rows3 /> My listings
+                    <Rows3 /> Mes annonces
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link to="/mon-compte">
-                    <UserRoundCog /> My account
+                    <UserRoundCog /> Mon compte
                   </Link>
                 </DropdownMenuItem>
                 {admin.data ? (
                   <DropdownMenuItem asChild>
                     <Link to="/admin">
-                      <Settings /> Site management
+                      <Settings /> Gestion du site
                     </Link>
                   </DropdownMenuItem>
                 ) : null}
                 <DropdownMenuItem onSelect={() => void handleSignOut()}>
-                  <LogOut /> Sign out
+                  <LogOut /> Se déconnecter
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <Button asChild variant="ghost" className="px-2 sm:px-4">
-              <Link to="/auth">Sign in</Link>
+              <Link to="/auth">Connexion</Link>
             </Button>
           )}
           <Button asChild variant="highlight" className="px-2 sm:px-4">
             <Link to="/deposer">
-              <Plus /> <span className="hidden sm:inline">Post a listing</span>
-              <span className="sm:hidden">Post</span>
+              <Plus /> <span className="hidden sm:inline">Déposer une annonce</span>
+              <span className="sm:hidden">Déposer</span>
             </Link>
           </Button>
         </div>
       </div>
       <nav
         className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-border px-3 py-1.5 xl:hidden"
-        aria-label="Categories"
+        aria-label="Rubriques"
       >
         <NavLinks />
       </nav>

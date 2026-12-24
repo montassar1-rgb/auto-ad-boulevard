@@ -14,14 +14,14 @@ export function DealerContact({ dealerName }: { dealerName: string | null | unde
 
   return (
     <dl
-      aria-label={`Contact details for ${dealer.name}`}
+      aria-label={`Coordonnées de ${dealer.name}`}
       className="mt-3 grid gap-3 rounded-xl border border-border bg-card p-4 text-sm"
     >
       {dealer.address ? (
         <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
           <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           <div className="min-w-0">
-            <dt className="text-xs text-muted-foreground">Address</dt>
+            <dt className="text-xs text-muted-foreground">Adresse</dt>
             <dd className="font-medium whitespace-pre-line [overflow-wrap:anywhere]">
               {dealer.address}
             </dd>
@@ -32,7 +32,7 @@ export function DealerContact({ dealerName }: { dealerName: string | null | unde
         <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
           <Phone className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           <div className="min-w-0">
-            <dt className="text-xs text-muted-foreground">Phone</dt>
+            <dt className="text-xs text-muted-foreground">Téléphone</dt>
             <dd className="flex flex-wrap gap-x-4 gap-y-1">
               {dealer.phones.map((phone) => (
                 <a

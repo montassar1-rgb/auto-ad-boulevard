@@ -5,7 +5,7 @@ export function ProfessionalLogo({ url, name }: { url: string; name: string }) {
       {url ? (
         <img
           src={url}
-          alt={`Logo of ${name}`}
+          alt={`Logo de ${name}`}
           width={96}
           height={96}
           className="size-full object-contain"
