@@ -5,6 +5,6 @@
 - [x] Estimation indicative à partir des annonces similaires.
 - [x] Comparateur d’annonces d’occasion.
 - [x] Liens (menu, pied de page, fiche d’annonce), tests et vérification à l’écran.
-- [ ] Compléter les bornes depuis charge.tn sans doublons, avec leurs caractéristiques disponibles.
-- [ ] Conserver les filtres et les cartes, permettre la modification des informations dans l’administration.
-- [ ] Vérifier les données importées, les filtres et l’affichage sur ordinateur et téléphone.
+- [x] Compléter les bornes depuis charge.tn sans doublons, avec leurs caractéristiques disponibles.
+- [x] Conserver les filtres et les cartes, permettre la modification des informations dans l’administration.
+- [x] Vérifier les données importées, les filtres et l’affichage sur ordinateur et téléphone.
