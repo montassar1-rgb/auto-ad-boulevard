@@ -1,4 +1,7 @@
 # Current tasks
-- [x] Compteurs privés des vues, clics téléphone et messagerie.
-- [x] Affichage par annonce dans Mes annonces.
-- [x] 132 tests réussis ; vérification vendeur / visiteur sur téléphone, contrôle des accès et retrait de l’annonce de test.
+- [x] Mise en avant « À la une » / « Urgent » : demande du professionnel, activation, prolongation et retrait par l’administrateur, badges et section en tête de liste.
+- [x] Simulateur de crédit auto / leasing.
+- [x] Guide et estimateur des frais d’importation (Voiture Export).
+- [x] Estimation indicative à partir des annonces similaires.
+- [x] Comparateur d’annonces d’occasion.
+- [x] Liens (menu, pied de page, fiche d’annonce), tests et vérification à l’écran.

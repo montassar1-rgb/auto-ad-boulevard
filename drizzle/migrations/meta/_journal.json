@@ -323,6 +323,20 @@
       "when": 1798092386932,
       "tag": "0045_optimize_listing_statistics_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1798092927105,
+      "tag": "0046_listing_promotions",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1798093277035,
+      "tag": "0047_extend_listing_promotion",
+      "breakpoints": true
     }
   ]
 }

@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import { PromotionControls } from "@/components/promotion-controls";
 import { ListingStatusBadge } from "@/components/listing-status-badge";
 import { formatDate, formatPrice, sellerCanToggleSold, type Listing } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
@@ -197,6 +198,7 @@ function MyListingsPage() {
                       <div><dt className="text-muted-foreground">Clics messages</dt><dd className="font-semibold">{stats?.message_clicks ?? 0}</dd></div>
                     </dl>
                   )}
+                  {suspended.data ? null : <PromotionControls listing={l} userId={user.id} />}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {sellerCanToggleSold(l.status) && !suspended.data ? (

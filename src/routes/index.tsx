@@ -6,6 +6,7 @@ import { ArrowRight, Smartphone, User, Wrench } from "lucide-react";
 import { AppStoreLogo } from "@/components/app-store-logo";
 import heroAsset from "@/assets/cars/hero.jpg.asset.json";
 import { ListingCard } from "@/components/listing-card";
+import { FeaturedListings } from "@/components/featured-listings";
 import { NewCarCard } from "@/components/new-car-card";
 import { PostCard } from "@/components/post-card";
 import { Button } from "@/components/ui/button";
@@ -143,6 +144,8 @@ function Index() {
       ) : null}
 
       <div className="mx-auto max-w-6xl px-4"><Advertisement placement="home" /></div>
+
+      <FeaturedListings section="local" className="mx-auto max-w-6xl px-4 pt-16" />
 
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <div className="mb-6 flex items-end justify-between gap-4">

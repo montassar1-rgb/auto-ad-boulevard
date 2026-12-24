@@ -1,5 +1,6 @@
 import { BlogAdmin } from "@/components/admin-blog";
 import { AdvertisingAdmin } from "@/components/admin-advertising";
+import { PromotionsAdmin } from "@/components/admin-promotions";
 import { ReportsAdmin } from "@/components/admin-reports";
 import { ReviewsAdmin } from "@/components/admin-reviews";
 import { MobileAppLinksAdmin } from "@/components/admin-mobile-app-links";
@@ -126,6 +127,7 @@ function AdminPage() {
             <TabsTrigger value="neuf">Voitures neuves thermiques</TabsTrigger>
             <TabsTrigger value="electrique">Voitures neuves électriques</TabsTrigger>
             <TabsTrigger value="annonces">Annonces occasion / Export</TabsTrigger>
+            <TabsTrigger value="mises-en-avant">Mises en avant</TabsTrigger>
             <TabsTrigger value="comptes">Comptes</TabsTrigger>
             <TabsTrigger value="bornes">Bornes de recharge</TabsTrigger>
             <TabsTrigger value="avis">Commentaires</TabsTrigger>
@@ -135,6 +137,9 @@ function AdminPage() {
           </TabsList>
           <TabsContent value="publicites" className="mt-6">
             <AdvertisingAdmin />
+          </TabsContent>
+          <TabsContent value="mises-en-avant" className="mt-6">
+            <PromotionsAdmin />
           </TabsContent>
           <TabsContent value="applications" className="mt-6">
             <MobileAppLinksAdmin />

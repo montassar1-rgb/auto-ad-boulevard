@@ -343,6 +343,39 @@ export type Database = {
           },
         ]
       }
+      listing_promotion_requests: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          listing_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          listing_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          listing_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "listing_promotion_requests_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       listing_reports: {
         Row: {
           created_at: string
@@ -422,6 +455,7 @@ export type Database = {
           delegation: string | null
           description: string
           engine_cc: number | null
+          featured_until: string | null
           fiscal_hp: number | null
           fuel: string
           gearbox: string
@@ -439,6 +473,7 @@ export type Database = {
           seller_type: string
           status: string
           title: string
+          urgent_until: string | null
           user_id: string
           year: number
         }
@@ -455,6 +490,7 @@ export type Database = {
           delegation?: string | null
           description?: string
           engine_cc?: number | null
+          featured_until?: string | null
           fiscal_hp?: number | null
           fuel: string
           gearbox: string
@@ -472,6 +508,7 @@ export type Database = {
           seller_type: string
           status?: string
           title: string
+          urgent_until?: string | null
           user_id: string
           year: number
         }
@@ -487,6 +524,7 @@ export type Database = {
           delegation?: string | null
           description?: string
           engine_cc?: number | null
+          featured_until?: string | null
           fiscal_hp?: number | null
           fuel?: string
           gearbox?: string
@@ -504,6 +542,7 @@ export type Database = {
           seller_type?: string
           status?: string
           title?: string
+          urgent_until?: string | null
           user_id?: string
           year?: number
         }
@@ -970,6 +1009,10 @@ export type Database = {
           phone: string
           suspended: boolean
         }[]
+      }
+      admin_set_listing_promotion: {
+        Args: { _days: number; _kind: string; _listing_id: string }
+        Returns: undefined
       }
       has_role: {
         Args: {

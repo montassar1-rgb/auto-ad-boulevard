@@ -15,15 +15,19 @@ import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BornesDeRechargeRouteImport } from './routes/bornes-de-recharge'
 import { Route as ComparateurElectriqueRouteImport } from './routes/comparateur-electrique'
+import { Route as ComparateurOccasionRouteImport } from './routes/comparateur-occasion'
 import { Route as ComparateurThermiqueRouteImport } from './routes/comparateur-thermique'
 import { Route as ConcessionnairesRouteImport } from './routes/concessionnaires'
 import { Route as ConditionsUtilisationRouteImport } from './routes/conditions-utilisation'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EstimationRouteImport } from './routes/estimation'
 import { Route as ExportRouteImport } from './routes/export'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GuideImportRouteImport } from './routes/guide-import'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SimulateurCreditRouteImport } from './routes/simulateur-credit'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDeposerRouteImport } from './routes/_authenticated/deposer'
@@ -74,6 +78,11 @@ const ComparateurElectriqueRoute = ComparateurElectriqueRouteImport.update({
   path: '/comparateur-electrique',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComparateurOccasionRoute = ComparateurOccasionRouteImport.update({
+  id: '/comparateur-occasion',
+  path: '/comparateur-occasion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ComparateurThermiqueRoute = ComparateurThermiqueRouteImport.update({
   id: '/comparateur-thermique',
   path: '/comparateur-thermique',
@@ -99,6 +108,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EstimationRoute = EstimationRouteImport.update({
+  id: '/estimation',
+  path: '/estimation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExportRoute = ExportRouteImport.update({
   id: '/export',
   path: '/export',
@@ -109,6 +123,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuideImportRoute = GuideImportRouteImport.update({
+  id: '/guide-import',
+  path: '/guide-import',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   id: '/mentions-legales',
   path: '/mentions-legales',
@@ -117,6 +136,11 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimulateurCreditRoute = SimulateurCreditRouteImport.update({
+  id: '/simulateur-credit',
+  path: '/simulateur-credit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -231,15 +255,19 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/bornes-de-recharge': typeof BornesDeRechargeRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
+  '/comparateur-occasion': typeof ComparateurOccasionRoute
   '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
   '/conditions-utilisation': typeof ConditionsUtilisationRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
+  '/estimation': typeof EstimationRoute
   '/export': typeof ExportRoute
   '/faq': typeof FaqRoute
+  '/guide-import': typeof GuideImportRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/simulateur-credit': typeof SimulateurCreditRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
@@ -267,15 +295,19 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/bornes-de-recharge': typeof BornesDeRechargeRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
+  '/comparateur-occasion': typeof ComparateurOccasionRoute
   '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
   '/conditions-utilisation': typeof ConditionsUtilisationRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
+  '/estimation': typeof EstimationRoute
   '/export': typeof ExportRoute
   '/faq': typeof FaqRoute
+  '/guide-import': typeof GuideImportRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/simulateur-credit': typeof SimulateurCreditRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
@@ -305,15 +337,19 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/bornes-de-recharge': typeof BornesDeRechargeRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
+  '/comparateur-occasion': typeof ComparateurOccasionRoute
   '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
   '/conditions-utilisation': typeof ConditionsUtilisationRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
+  '/estimation': typeof EstimationRoute
   '/export': typeof ExportRoute
   '/faq': typeof FaqRoute
+  '/guide-import': typeof GuideImportRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/simulateur-credit': typeof SimulateurCreditRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/deposer': typeof AuthenticatedDeposerRoute
@@ -343,15 +379,19 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bornes-de-recharge'
     | '/comparateur-electrique'
+    | '/comparateur-occasion'
     | '/comparateur-thermique'
     | '/concessionnaires'
     | '/conditions-utilisation'
     | '/confidentialite'
     | '/contact'
+    | '/estimation'
     | '/export'
     | '/faq'
+    | '/guide-import'
     | '/mentions-legales'
     | '/reset-password'
+    | '/simulateur-credit'
     | '/sitemap.xml'
     | '/admin'
     | '/deposer'
@@ -379,15 +419,19 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bornes-de-recharge'
     | '/comparateur-electrique'
+    | '/comparateur-occasion'
     | '/comparateur-thermique'
     | '/concessionnaires'
     | '/conditions-utilisation'
     | '/confidentialite'
     | '/contact'
+    | '/estimation'
     | '/export'
     | '/faq'
+    | '/guide-import'
     | '/mentions-legales'
     | '/reset-password'
+    | '/simulateur-credit'
     | '/sitemap.xml'
     | '/admin'
     | '/deposer'
@@ -416,15 +460,19 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bornes-de-recharge'
     | '/comparateur-electrique'
+    | '/comparateur-occasion'
     | '/comparateur-thermique'
     | '/concessionnaires'
     | '/conditions-utilisation'
     | '/confidentialite'
     | '/contact'
+    | '/estimation'
     | '/export'
     | '/faq'
+    | '/guide-import'
     | '/mentions-legales'
     | '/reset-password'
+    | '/simulateur-credit'
     | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/_authenticated/deposer'
@@ -454,15 +502,19 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BornesDeRechargeRoute: typeof BornesDeRechargeRoute
   ComparateurElectriqueRoute: typeof ComparateurElectriqueRoute
+  ComparateurOccasionRoute: typeof ComparateurOccasionRoute
   ComparateurThermiqueRoute: typeof ComparateurThermiqueRoute
   ConcessionnairesRoute: typeof ConcessionnairesRoute
   ConditionsUtilisationRoute: typeof ConditionsUtilisationRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   ContactRoute: typeof ContactRoute
+  EstimationRoute: typeof EstimationRoute
   ExportRoute: typeof ExportRoute
   FaqRoute: typeof FaqRoute
+  GuideImportRoute: typeof GuideImportRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SimulateurCreditRoute: typeof SimulateurCreditRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AnnoncesIdRoute: typeof AnnoncesIdRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -519,6 +571,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComparateurElectriqueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/comparateur-occasion': {
+      id: '/comparateur-occasion'
+      path: '/comparateur-occasion'
+      fullPath: '/comparateur-occasion'
+      preLoaderRoute: typeof ComparateurOccasionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/comparateur-thermique': {
       id: '/comparateur-thermique'
       path: '/comparateur-thermique'
@@ -554,6 +613,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/estimation': {
+      id: '/estimation'
+      path: '/estimation'
+      fullPath: '/estimation'
+      preLoaderRoute: typeof EstimationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/export': {
       id: '/export'
       path: '/export'
@@ -568,6 +634,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guide-import': {
+      id: '/guide-import'
+      path: '/guide-import'
+      fullPath: '/guide-import'
+      preLoaderRoute: typeof GuideImportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mentions-legales': {
       id: '/mentions-legales'
       path: '/mentions-legales'
@@ -580,6 +653,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulateur-credit': {
+      id: '/simulateur-credit'
+      path: '/simulateur-credit'
+      fullPath: '/simulateur-credit'
+      preLoaderRoute: typeof SimulateurCreditRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -761,15 +841,19 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BornesDeRechargeRoute: BornesDeRechargeRoute,
   ComparateurElectriqueRoute: ComparateurElectriqueRoute,
+  ComparateurOccasionRoute: ComparateurOccasionRoute,
   ComparateurThermiqueRoute: ComparateurThermiqueRoute,
   ConcessionnairesRoute: ConcessionnairesRoute,
   ConditionsUtilisationRoute: ConditionsUtilisationRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
   ContactRoute: ContactRoute,
+  EstimationRoute: EstimationRoute,
   ExportRoute: ExportRoute,
   FaqRoute: FaqRoute,
+  GuideImportRoute: GuideImportRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SimulateurCreditRoute: SimulateurCreditRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AnnoncesIdRoute: AnnoncesIdRoute,
   BlogSlugRoute: BlogSlugRoute,

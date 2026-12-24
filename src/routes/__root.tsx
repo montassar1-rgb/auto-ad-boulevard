@@ -18,6 +18,7 @@ import { AdvertisingProvider } from "@/components/advertising-provider";
 import { AdvertisementPreviewProvider } from "@/components/advertisement-preview-context";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { CompareBar } from "@/components/compare-button";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -172,6 +173,7 @@ function RootComponent() {
             <Outlet />
           </main>
           <SiteFooter />
+          <CompareBar />
         </div>
       </AdvertisingProvider>
       </AdvertisementPreviewProvider>

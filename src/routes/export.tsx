@@ -5,6 +5,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Globe, Search } from "lucide-react";
 import { ListingCard } from "@/components/listing-card";
+import { FeaturedListings } from "@/components/featured-listings";
 import { ExportDemoListings } from "@/components/export-demo-listings";
 import { Pager } from "@/components/pager";
 import { Button } from "@/components/ui/button";
@@ -106,6 +107,13 @@ function ExportPage() {
             <Link to="/deposer">Publier une voiture</Link>
           </Button>
         </div>
+        <p className="text-sm lg:col-span-2">
+          Avant d’acheter, consultez le{" "}
+          <Link to="/guide-import" search={{}} className="font-medium text-primary underline">
+            guide d’importation et l’estimateur des frais
+          </Link>
+          .
+        </p>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Région d’origine">
@@ -180,6 +188,7 @@ function ExportPage() {
       </form>
 
       <ExportDemoListings />
+      {page === 1 && !hasFilters ? <FeaturedListings section="export" className="mt-8" /> : null}
 
       <p className="mt-6 text-muted-foreground">
         {data.count} voiture{data.count > 1 ? "s" : ""} export en ligne

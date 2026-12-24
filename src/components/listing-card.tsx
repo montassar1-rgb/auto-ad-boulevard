@@ -1,7 +1,9 @@
 import { slugParam } from "@/lib/seo";
 import { Link } from "@tanstack/react-router";
 import { Car, MapPin } from "lucide-react";
+import { CompareButton } from "@/components/compare-button";
 import { FavoriteButton } from "@/components/favorite-button";
+import { PromotionBadges } from "@/components/promotion-badges";
 import { SellerBadge } from "@/components/seller-badge";
 import { FUELS, formatKm, formatPrice, optionLabel, type ListingCardData } from "@/lib/listings";
 
@@ -32,6 +34,11 @@ export function ListingCard({ listing, eager = false, demonstration = false }: {
           </div>
         )}
         <SellerBadge type={listing.seller_type} className="absolute top-3 left-3 shadow-sm" />
+        <PromotionBadges
+          featuredUntil={listing.featured_until}
+          urgentUntil={listing.urgent_until}
+          className="absolute bottom-3 left-3"
+        />
         {demonstration ? (
           <span className="absolute right-3 bottom-3 rounded-full bg-card px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm">
             Exemple fictif
@@ -62,6 +69,9 @@ export function ListingCard({ listing, eager = false, demonstration = false }: {
     <div className="relative">
       <Link to="/annonces/$id" params={{ id: slugParam(listing.title, listing.id) }} className={`${className} h-full`}>{content}</Link>
       <FavoriteButton listingId={listing.id} className="absolute top-2 right-2" />
+      {listing.seller_type === "export" ? null : (
+        <CompareButton listingId={listing.id} className="absolute top-14 right-2" />
+      )}
     </div>
   );
 }

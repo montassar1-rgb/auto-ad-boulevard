@@ -15,7 +15,10 @@ import {
   PhoneOff,
   Settings2,
 } from "lucide-react";
+import { CompareButton } from "@/components/compare-button";
 import { FavoriteButton } from "@/components/favorite-button";
+import { ListingTools } from "@/components/listing-tools";
+import { PromotionBadges } from "@/components/promotion-badges";
 import { ReportListingButton } from "@/components/report-listing-button";
 import { ShareButtons } from "@/components/share-buttons";
 import { ListingViewTracker } from "@/components/listing-view-tracker";
@@ -240,6 +243,11 @@ function ListingPage() {
             {listing.status !== "active" ? (
               <ListingStatusBadge status={listing.status} className="mb-3" />
             ) : null}
+            <PromotionBadges
+              featuredUntil={listing.featured_until}
+              urgentUntil={listing.urgent_until}
+              className="mb-3"
+            />
             <h1 className="[overflow-wrap:anywhere] text-2xl leading-tight font-bold">{listing.title}</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {listing.brand} {listing.model}
@@ -306,7 +314,11 @@ function ListingPage() {
               {listing.status === "active" ? (
                 <FavoriteButton listingId={listing.id} full className="mt-3" />
               ) : null}
+              {listing.status === "active" && !exportSeller ? (
+                <CompareButton listingId={listing.id} full className="mt-3" />
+              ) : null}
             </div>
+            {listing.status === "active" ? <ListingTools listing={listing} /> : null}
             {listing.status === "active" ? <ShareButtons title={listing.title} /> : null}
             <ReportListingButton
               listingId={listing.id}

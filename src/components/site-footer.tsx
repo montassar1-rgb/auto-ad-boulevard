@@ -82,6 +82,10 @@ export function SiteFooter() {
       >
         <Link to="/a-propos" className={link}>À propos</Link>
         <Link to="/contact" className={link}>Contact</Link>
+        <Link to="/simulateur-credit" search={{}} className={link}>Simulateur de crédit</Link>
+        <Link to="/estimation" search={{}} className={link}>Estimer une voiture</Link>
+        <Link to="/comparateur-occasion" search={{}} className={link}>Comparateur d’occasions</Link>
+        <Link to="/guide-import" search={{}} className={link}>Guide d’importation</Link>
         <Link to="/faq" className={link}>Questions fréquentes</Link>
         <Link to="/mentions-legales" className={link}>Mentions légales</Link>
         <Link to="/conditions-utilisation" className={link}>Conditions d’utilisation</Link>

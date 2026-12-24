@@ -13,7 +13,7 @@ export type Listing = Tables<"listings">;
 
 // Lists only read what a card shows; the description and the technical fields stay on the detail page.
 export const LISTING_CARD_COLUMNS =
-  "id,images,seller_type,title,price,currency,year,condition,mileage,fuel,city,origin_country,seller_name";
+  "id,images,seller_type,title,price,currency,year,condition,mileage,fuel,city,origin_country,seller_name,featured_until,urgent_until";
 export type ListingCardData = Pick<
   Listing,
   | "id"
@@ -29,6 +29,8 @@ export type ListingCardData = Pick<
   | "city"
   | "origin_country"
   | "seller_name"
+  | "featured_until"
+  | "urgent_until"
 >;
 export type Profile = Tables<"profiles">;
 

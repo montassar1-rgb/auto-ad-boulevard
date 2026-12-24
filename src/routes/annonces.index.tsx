@@ -6,6 +6,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { VehicleSearchForm } from "@/components/vehicle-search-form";
 import { ListingCard } from "@/components/listing-card";
+import { FeaturedListings } from "@/components/featured-listings";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -138,6 +139,8 @@ function ListingsPage() {
           Effacer les filtres
         </Link>
       ) : null}
+
+      {page === 1 && !hasFilters ? <FeaturedListings section="local" className="mt-8" /> : null}
 
       {data.items.length === 0 ? (
         <p className="mt-8 rounded-xl border border-dashed border-border p-12 text-center text-muted-foreground">

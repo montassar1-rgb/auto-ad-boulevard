@@ -72,3 +72,6 @@ use the editor.
 - Contact messages, listing reports and favourites use browser Cloud queries under RLS: visitors may only insert contact messages, members report another seller's active listing once, favourites are owner-only; admin reads and clears reports and messages. Why: same single path as listings, with every rule enforced in the database.
 
 - Seller statistics use a private per-listing counter table with owner-only reads and a narrowly scoped increment RPC for active listings; no visitor identity is stored. Why: public listing columns must not disclose seller analytics or accept arbitrary total edits.
+
+- Listing promotions (`featured_until`, `urgent_until`) are written only by the admin through the `admin_set_listing_promotion` RPC; `set_listing_seller` discards seller-supplied values, and professionals only insert or delete rows in `listing_promotion_requests`. Why: a seller must not promote a listing without the owner's decision.
+- Credit, import, valuation and used-car comparison tools compute in the browser from pure functions in `src/lib` and public listing reads; the comparison selection lives in local storage and the address. Why: these tools store nothing and need no account.
