@@ -11,7 +11,7 @@ export function AppStoreLogo({ store }: AppStoreLogoProps) {
     return (
       <svg
         role="img"
-        aria-label="Logo Google Play"
+        aria-label="Google Play logo"
         viewBox="12 9 33 35"
         className="size-8 shrink-0"
       >
@@ -37,7 +37,7 @@ export function AppStoreLogo({ store }: AppStoreLogoProps) {
   return (
     <svg
       role="img"
-      aria-label="Logo Apple"
+      aria-label="Apple logo"
       viewBox="0 0 24 24"
       fill="currentColor"
       className="size-8 shrink-0"

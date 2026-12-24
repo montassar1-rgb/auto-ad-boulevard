@@ -22,7 +22,7 @@ function storeUrl(host: string, validPath: (url: URL) => boolean) {
       } catch {
         return false;
       }
-    }, "Indiquez un lien HTTPS valide vers la fiche de l’application dans le magasin correspondant.");
+    }, "Enter a valid HTTPS URL for the app in the corresponding store.");
 }
 
 export const mobileAppLinksSchema = z.object({
@@ -41,7 +41,7 @@ export const mobileAppLinksQueryOptions = queryOptions({
       .select("android_url,ios_url")
       .eq("id", true)
       .single();
-    if (error) throw new Error("Les liens des applications n’ont pas pu être chargés.");
+    if (error) throw new Error("App links could not be loaded.");
     return data;
   },
 });

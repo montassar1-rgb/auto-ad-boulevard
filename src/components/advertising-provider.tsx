@@ -67,7 +67,7 @@ export function GooglePrivacySettings() {
     const google = window as GoogleWindow;
     google.googlefc ??= { callbackQueue: [] };
     google.googlefc.callbackQueue.push({ CONSENT_API_READY: () => google.googlefc?.showRevocationMessage?.() });
-  }}>Paramètres de confidentialité publicitaire</button>;
+  }}>Advertising privacy settings</button>;
 }
 
 export function initializeGoogleAd(element: HTMLElement, publisher: string) {

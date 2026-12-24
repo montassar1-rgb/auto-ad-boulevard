@@ -82,10 +82,10 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
         .update(parsed.data)
         .eq("id", input.id)
         .select("id");
-      if (error || data.length === 0) throw new Error("L'enregistrement a échoué. Réessayez.");
+      if (error || data.length === 0) throw new Error("Saving failed. Try again.");
     },
     onSuccess: async () => {
-      toast.success("Compte mis à jour.");
+      toast.success("Account updated.");
       setEditing(null);
       await refresh();
     },
@@ -97,11 +97,11 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
       const result = input.suspended
         ? await supabase.from("suspended_accounts").insert({ user_id: input.id })
         : await supabase.from("suspended_accounts").delete().eq("user_id", input.id);
-      if (result.error) throw new Error("La modification a échoué. Réessayez.");
+      if (result.error) throw new Error("The update failed. Try again.");
       return input.suspended;
     },
     onSuccess: async (suspended) => {
-      toast.success(suspended ? "Compte suspendu." : "Compte réactivé.");
+      toast.success(suspended ? "Account suspended." : "Account reactivated.");
       await refresh();
     },
     onError: (e) => toast.error(e.message),
@@ -112,14 +112,14 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
       const result = input.approved
         ? await supabase.from("approved_professionals").insert({ user_id: input.id })
         : await supabase.from("approved_professionals").delete().eq("user_id", input.id);
-      if (result.error) throw new Error("La modification a échoué. Réessayez.");
+      if (result.error) throw new Error("The update failed. Try again.");
       return input.approved;
     },
     onSuccess: async (approved) => {
       toast.success(
         approved
-          ? "Compte approuvé : il peut déposer des annonces."
-          : "Approbation retirée : il ne peut plus déposer d’annonce.",
+          ? "Account approved: it can now post listings."
+          : "Approval removed: this account can no longer post listings.",
       );
       await refresh();
       await queryClient.invalidateQueries({ queryKey: ["professionals"] });
@@ -129,11 +129,9 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
 
   return (
     <section>
-      <h2 className="text-xl font-bold">Comptes utilisateurs</h2>
+      <h2 className="text-xl font-bold">User accounts</h2>
       <p className="text-sm text-muted-foreground">
-        Un compte suspendu ne peut plus publier et ses annonces en ligne sont masquées. Un
-        professionnel ou un vendeur export dépose des annonces seulement après votre approbation ;
-        un professionnel approuvé apparaît dans Showrooms.
+        Suspended accounts cannot post and their live listings are hidden. Professional and export sellers can post only after your approval; approved professionals appear in Showrooms.
       </p>
       <form
         className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem_auto] sm:items-end"
@@ -144,17 +142,17 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
         }}
       >
         <div className="grid gap-1.5">
-          <Label htmlFor="account-search">Nom, e-mail, téléphone ou ville</Label>
+          <Label htmlFor="account-search">Name, email, phone or city</Label>
           <Input id="account-search" name="q" type="search" maxLength={60} />
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="account-type-filter">Type de compte</Label>
+          <Label htmlFor="account-type-filter">Account type</Label>
           <Select value={type} onValueChange={setType}>
             <SelectTrigger id="account-type-filter" className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Tous les comptes</SelectItem>
+              <SelectItem value="all">All accounts</SelectItem>
               {ACCOUNT_TYPES.map((o) => (
                 <SelectItem key={o.value} value={o.value}>
                   {o.label}
@@ -164,21 +162,21 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
           </Select>
         </div>
         <Button type="submit" variant="outline">
-          Rechercher
+          Search
         </Button>
       </form>
 
       {accounts.isPending ? (
-        <p className="mt-4 text-muted-foreground">Chargement…</p>
+        <p className="mt-4 text-muted-foreground">Loading…</p>
       ) : accounts.isError ? (
-        <p className="mt-4 text-muted-foreground">Les comptes n'ont pas pu être chargés.</p>
+        <p className="mt-4 text-muted-foreground">Accounts could not be loaded.</p>
       ) : accounts.data.length === 0 ? (
-        <p className="mt-4 text-muted-foreground">Aucun compte ne correspond.</p>
+        <p className="mt-4 text-muted-foreground">No matching accounts.</p>
       ) : (
         <>
           <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
             {accounts.data.length} compte{accounts.data.length > 1 ? "s" : ""}
-            {accounts.data.length === 500 ? " (les 500 plus récents ; affinez la recherche)" : ""}
+            {accounts.data.length === 500 ? "(the 500 most recent; refine your search)" : ""}
           </p>
           <ul className="mt-2 grid gap-2">
             {accounts.data.map((a) => (
@@ -192,20 +190,20 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                     <SellerBadge type={a.account_type} />
                     {a.suspended ? (
                       <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
-                        Suspendu
+                        Suspended
                       </span>
                     ) : null}
                     {(a.account_type === "garage" || a.account_type === "export") && !a.approved ? (
                       <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
-                        À approuver
+                        Awaiting approval
                       </span>
                     ) : null}
                   </div>
                   <p className="truncate text-sm text-muted-foreground">
-                    {a.email || "E-mail inconnu"} · {a.phone} · {a.city}
+                    {a.email || "Unknown email"} · {a.phone} · {a.city}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Inscrit le {formatDate(a.created_at)} · {a.listings_count} annonce
+                    Joined on {formatDate(a.created_at)} · {a.listings_count} listing
                     {a.listings_count > 1 ? "s" : ""}
                   </p>
                 </div>
@@ -213,10 +211,10 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                   <Button
                     size="sm"
                     variant="outline"
-                    aria-label={`Modifier le compte ${a.display_name}`}
+                    aria-label={`Edit account ${a.display_name}`}
                     onClick={() => setEditing(a)}
                   >
-                    Modifier
+                    Edit
                   </Button>
                   {a.account_type === "garage" || a.account_type === "export" ? (
                     <Button
@@ -225,22 +223,22 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                       disabled={approve.isPending}
                       aria-label={
                         a.approved
-                          ? `Retirer l’approbation de ${a.display_name}`
-                          : `Approuver le professionnel ${a.display_name}`
+                          ? `Remove approval for ${a.display_name}`
+                          : `Approve professional seller ${a.display_name}`
                       }
                       onClick={() => approve.mutate({ id: a.id, approved: !a.approved })}
                     >
-                      {a.approved ? "Retirer l’approbation" : "Approuver"}
+                      {a.approved ? "Remove approval" : "Approve"}
                     </Button>
                   ) : null}
                   {a.suspended ? (
                     <Button
                       size="sm"
                       disabled={suspend.isPending}
-                      aria-label={`Réactiver le compte ${a.display_name}`}
+                      aria-label={`Reactivate account ${a.display_name}`}
                       onClick={() => suspend.mutate({ id: a.id, suspended: false })}
                     >
-                      Réactiver
+                      Reactivate
                     </Button>
                   ) : a.id !== adminId ? (
                     <AlertDialog>
@@ -248,25 +246,24 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                         <Button
                           size="sm"
                           variant="outline"
-                          aria-label={`Suspendre le compte ${a.display_name}`}
+                          aria-label={`Suspend account ${a.display_name}`}
                         >
-                          Suspendre
+                          Suspend
                         </Button>
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
-                          <AlertDialogTitle>Suspendre « {a.display_name} » ?</AlertDialogTitle>
+                          <AlertDialogTitle>Suspend “ {a.display_name} » ?</AlertDialogTitle>
                           <AlertDialogDescription>
-                            Ce compte ne pourra plus publier et ses annonces en ligne seront
-                            masquées. Vous pourrez le réactiver à tout moment.
+                            This account will no longer be able to post, and its live listings will be hidden. You can reactivate it at any time.
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                          <AlertDialogCancel>Annuler</AlertDialogCancel>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
                           <AlertDialogAction
                             onClick={() => suspend.mutate({ id: a.id, suspended: true })}
                           >
-                            Suspendre
+                            Suspend
                           </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>
@@ -282,9 +279,9 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
       <Dialog open={editing !== null} onOpenChange={(open) => (open ? null : setEditing(null))}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Modifier le compte</DialogTitle>
+            <DialogTitle>Edit account</DialogTitle>
             <DialogDescription>
-              {editing?.email || "Compte vendeur"} — le nom et le type sont repris sur ses annonces.
+              {editing?.email || "Seller account"} — the name and type appear on their listings.
             </DialogDescription>
           </DialogHeader>
           {editing ? (
@@ -302,11 +299,11 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
             >
               {editing.account_type === "export" ? (
                 <p className="text-sm text-muted-foreground">
-                  Type de compte : <span className="font-semibold text-foreground">Professionnel export</span>
+                  Account type: <span className="font-semibold text-foreground">Export professional</span>
                 </p>
               ) : (
                 <div className="grid gap-1.5">
-                  <Label htmlFor="account-type">Type de compte</Label>
+                  <Label htmlFor="account-type">Account type</Label>
                   <Select name="account_type" defaultValue={editing.account_type}>
                     <SelectTrigger id="account-type" className="w-full">
                       <SelectValue />
@@ -322,7 +319,7 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                 </div>
               )}
               <div className="grid gap-1.5">
-                <Label htmlFor="account-name">Nom affiché</Label>
+                <Label htmlFor="account-name">Display name</Label>
                 <Input
                   id="account-name"
                   name="display_name"
@@ -332,7 +329,7 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                 />
               </div>
               <div className="grid gap-1.5">
-                <Label htmlFor="account-phone">Téléphone</Label>
+                <Label htmlFor="account-phone">Phone</Label>
                 <Input
                   id="account-phone"
                   name="phone"
@@ -343,7 +340,7 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                 />
               </div>
               <div className="grid gap-1.5">
-                <Label htmlFor="account-city">Ville</Label>
+                <Label htmlFor="account-city">City</Label>
                 {editing.account_type === "export" ? (
                   <Input
                     id="account-city"
@@ -359,10 +356,10 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
               </div>
               <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setEditing(null)}>
-                  Annuler
+                  Cancel
                 </Button>
                 <Button type="submit" disabled={save.isPending}>
-                  Enregistrer
+                  Save
                 </Button>
               </DialogFooter>
             </form>

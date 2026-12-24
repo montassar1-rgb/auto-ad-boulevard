@@ -17,8 +17,8 @@ import {
 } from "@/lib/listings";
 import { removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
-const TITLE = "Modifier mon annonce — Sayara";
-const DESCRIPTION = "Modifiez le contenu, le prix et les photos de votre annonce.";
+const TITLE = "Edit my listing — Sayara";
+const DESCRIPTION = "Edit your listing’s content, price and photos.";
 
 export const Route = createFileRoute("/_authenticated/mes-annonces_/$id")({
   staticData: { sitemap: false },
@@ -59,19 +59,18 @@ function EditMyListingPage() {
         to="/mes-annonces"
         className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" /> Retour à mes annonces
+        <ArrowLeft className="size-4" aria-hidden="true" /> Back to my listings
       </Link>
-      <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">Modifier mon annonce</h1>
+      <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">Edit my listing</h1>
       {listing.isPending || suspended.isPending ? (
-        <p className="mt-6 text-muted-foreground">Chargement…</p>
+        <p className="mt-6 text-muted-foreground">Loading…</p>
       ) : listing.isError || listing.data.user_id !== user.id ? (
-        <p className="mt-6 text-muted-foreground">Cette annonce est introuvable.</p>
+        <p className="mt-6 text-muted-foreground">This listing could not be found.</p>
       ) : suspended.data ? (
         <div className="mt-6 rounded-xl border border-border bg-card p-6">
-          <h2 className="text-lg font-bold">Compte suspendu</h2>
+          <h2 className="text-lg font-bold">Account suspended</h2>
           <p className="mt-2 text-muted-foreground">
-            Votre compte a été suspendu par l'administrateur du site. Vous ne pouvez plus modifier
-            vos annonces.
+            Your account has been suspended by the site administrator. You can no longer edit your listings.
           </p>
         </div>
       ) : (
@@ -106,7 +105,7 @@ function EditForm({ listing }: { listing: Listing }) {
       if (error || !saved) {
         // The new files belong to no listing: they are withdrawn straight away.
         await removeStoredPhotos(uploaded).catch(() => undefined);
-        throw new Error("L'enregistrement a échoué. Réessayez.");
+        throw new Error("Saving failed. Try again.");
       }
       // Removed photos are deleted once the listing no longer shows them.
       // The listing is saved by now, so a failed clean-up must not report the save as failed.
@@ -120,8 +119,8 @@ function EditForm({ listing }: { listing: Listing }) {
       await queryClient.invalidateQueries({ queryKey: ["my-listings"] });
       toast.success(
         status === "pending"
-          ? "Modifications enregistrées. L'annonce sera visible dès sa validation par l'administrateur."
-          : "Modifications enregistrées.",
+          ? "Changes saved. The listing will be visible once approved by the administrator."
+          : "Changes saved.",
       );
       void navigate({ to: "/mes-annonces" });
     },
@@ -139,8 +138,7 @@ function EditForm({ listing }: { listing: Listing }) {
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card p-4">
         <ListingStatusBadge status={listing.status} />
         <p className="min-w-0 flex-1 text-sm text-muted-foreground">
-          Toute modification est vérifiée par l'administrateur : après l'enregistrement, l'annonce
-          repasse en attente et n'est plus visible sur le site jusqu'à sa validation.
+          All changes are reviewed by the administrator: after saving, your listing returns to pending and is hidden until approved.
         </p>
       </div>
 
@@ -161,7 +159,7 @@ function EditForm({ listing }: { listing: Listing }) {
       />
 
       <Button type="submit" size="lg" variant="highlight" disabled={save.isPending}>
-        {save.isPending ? "Enregistrement…" : "Enregistrer les modifications"}
+        {save.isPending ? "Saving…" : "Save changes"}
       </Button>
     </form>
   );

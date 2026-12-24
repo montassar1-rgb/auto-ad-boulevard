@@ -66,12 +66,12 @@ export function ListingsAdmin() {
         .update({ status: input.status })
         .eq("id", input.id)
         .select("id");
-      if (error || data.length === 0) throw new Error("La modification a échoué. Réessayez.");
+      if (error || data.length === 0) throw new Error("The update failed. Try again.");
       return input.status;
     },
     onSuccess: async (next) => {
       toast.success(
-        next === "active" ? "Annonce validée : elle est en ligne." : "Annonce refusée.",
+        next === "active" ? "Listing approved: it is now online." : "Listing rejected.",
       );
       await refresh();
     },
@@ -81,13 +81,13 @@ export function ListingsAdmin() {
   const remove = useMutation({
     mutationFn: async (id: string) => {
       const listing = await supabase.from("listings").select("images").eq("id", id).maybeSingle();
-      if (listing.error) throw new Error("La suppression a échoué. Réessayez.");
+      if (listing.error) throw new Error("Deletion failed. Try again.");
       if (listing.data) await removeStoredPhotos(listing.data.images);
       const { error } = await supabase.from("listings").delete().eq("id", id);
-      if (error) throw new Error("La suppression a échoué. Réessayez.");
+      if (error) throw new Error("Deletion failed. Try again.");
     },
     onSuccess: async () => {
-      toast.success("Annonce supprimée.");
+      toast.success("Listing deleted.");
       await refresh();
     },
     onError: (e) => toast.error(e.message),
@@ -97,14 +97,13 @@ export function ListingsAdmin() {
     <section>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold">Annonces d’occasion et Export</h2>
+          <h2 className="text-xl font-bold">Used and export listings</h2>
           <p className="text-sm text-muted-foreground">
-            Acceptez les annonces en attente pour les publier dans leur rubrique : occasion ou Export.
-            Les exemples fictifs de la page Export ne sont pas des annonces à valider.
+            Approve pending listings to publish them in Used cars or Export cars. Fictional examples on the Export page are not listings awaiting approval.
           </p>
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="listing-status-filter">Afficher</Label>
+          <Label htmlFor="listing-status-filter">Show</Label>
           <Select
             value={status}
             onValueChange={(value) => {
@@ -121,22 +120,22 @@ export function ListingsAdmin() {
                   {o.label}
                 </SelectItem>
               ))}
-              <SelectItem value="all">Toutes les annonces</SelectItem>
+              <SelectItem value="all">All listings</SelectItem>
             </SelectContent>
           </Select>
         </div>
       </div>
 
       {listings.isPending ? (
-        <p className="mt-4 text-muted-foreground">Chargement…</p>
+        <p className="mt-4 text-muted-foreground">Loading…</p>
       ) : listings.isError ? (
-        <p className="mt-4 text-muted-foreground">Les annonces n'ont pas pu être chargées.</p>
+        <p className="mt-4 text-muted-foreground">Listings could not be loaded.</p>
       ) : listings.data.items.length === 0 ? (
-        <p className="mt-4 text-muted-foreground">Aucune annonce dans cette liste.</p>
+        <p className="mt-4 text-muted-foreground">No listings in this list.</p>
       ) : (
         <>
           <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
-            {listings.data.count} annonce{listings.data.count > 1 ? "s" : ""}
+            {listings.data.count} listing{listings.data.count > 1 ? "s" : ""}
           </p>
           <ul className="mt-2 grid gap-2">
             {listings.data.items.map((l) => (
@@ -164,10 +163,10 @@ export function ListingsAdmin() {
                     <Button
                       size="sm"
                       disabled={decide.isPending}
-                      aria-label={`Accepter ${l.title}`}
+                      aria-label={`Approve ${l.title}`}
                       onClick={() => decide.mutate({ id: l.id, status: "active" })}
                     >
-                      Accepter
+                      Approve
                     </Button>
                   ) : null}
                   {l.status === "pending" || l.status === "active" ? (
@@ -175,19 +174,19 @@ export function ListingsAdmin() {
                       size="sm"
                       variant="outline"
                       disabled={decide.isPending}
-                      aria-label={`Refuser ${l.title}`}
+                      aria-label={`Reject ${l.title}`}
                       onClick={() => decide.mutate({ id: l.id, status: "rejected" })}
                     >
-                      {l.status === "active" ? "Retirer du site" : "Refuser"}
+                      {l.status === "active" ? "Remove from site" : "Reject"}
                     </Button>
                   ) : null}
                   <Button asChild size="sm" variant="outline">
                     <Link
                       to="/admin/annonces/$id"
                       params={{ id: l.id }}
-                      aria-label={`Modifier ${l.title}`}
+                      aria-label={`Edit ${l.title}`}
                     >
-                      Modifier
+                      Edit
                     </Link>
                   </Button>
                   <DeleteButton label={l.title} onConfirm={() => remove.mutate(l.id)} />

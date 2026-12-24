@@ -22,13 +22,13 @@ export type CarVersionRow = Tables<"new_car_versions">;
 type Option = { value: string; label: string };
 
 export const BODY_TYPES: Option[] = [
-  { value: "citadine", label: "Citadine" },
+  { value: "citadine", label: "City car" },
   { value: "compact", label: "Compact" },
-  { value: "berline", label: "Berline" },
+  { value: "berline", label: "Sedan" },
   { value: "suv", label: "SUV" },
   { value: "pickup", label: "Pick-up" },
-  { value: "utilitaire", label: "Utilitaire" },
-  { value: "monospace", label: "Monospace" },
+  { value: "utilitaire", label: "Commercial vehicle" },
+  { value: "monospace", label: "MPV" },
 ];
 
 // Blog categories are managed by the administrator and stored in Lovable Cloud.
@@ -46,89 +46,89 @@ type SpecField = { key: string; label: string; unit?: string; electricOnly?: boo
 // The lines of a version's spec sheet, in display order. Values are stored without their unit.
 export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
   {
-    title: "Caractéristiques",
+    title: "Specifications",
     fields: [
-      { key: "disponibilite", label: "Disponibilité" },
-      { key: "carrosserie", label: "Carrosserie" },
-      { key: "places", label: "Nombre de places" },
-      { key: "portes", label: "Nombre de portes" },
-      { key: "garantie", label: "Garantie" },
-      { key: "garantie_batterie", label: "Garantie batterie", electricOnly: true },
+      { key: "disponibilite", label: "Availability" },
+      { key: "carrosserie", label: "Body type" },
+      { key: "places", label: "Seats" },
+      { key: "portes", label: "Doors" },
+      { key: "garantie", label: "Warranty" },
+      { key: "garantie_batterie", label: "Battery warranty", electricOnly: true },
     ],
   },
   {
-    title: "Motorisation",
+    title: "Powertrain",
     fields: [
-      { key: "energie", label: "Énergie" },
-      { key: "moteurs_electriques", label: "Nombre de moteurs électriques", electricOnly: true },
-      { key: "batterie", label: "Batterie", electricOnly: true },
-      { key: "type_batterie", label: "Type de batterie", electricOnly: true },
-      { key: "moteur", label: "Moteur" },
-      { key: "cylindree", label: "Cylindrée", unit: "cm³" },
-      { key: "cylindres", label: "Nombre de cylindres" },
-      { key: "puissance", label: "Puissance", unit: "ch" },
-      { key: "puissance_fiscale", label: "Puissance fiscale", unit: "CV" },
-      { key: "couple", label: "Couple", unit: "Nm" },
+      { key: "energie", label: "Energy" },
+      { key: "moteurs_electriques", label: "Number of electric motors", electricOnly: true },
+      { key: "batterie", label: "Battery", electricOnly: true },
+      { key: "type_batterie", label: "Battery type", electricOnly: true },
+      { key: "moteur", label: "Engine" },
+      { key: "cylindree", label: "Engine capacity", unit: "cm³" },
+      { key: "cylindres", label: "Number of cylinders" },
+      { key: "puissance", label: "Power", unit: "ch" },
+      { key: "puissance_fiscale", label: "Tax horsepower", unit: "CV" },
+      { key: "couple", label: "Torque", unit: "Nm" },
     ],
   },
   {
     title: "Transmission",
     fields: [
-      { key: "boite", label: "Boîte de vitesses" },
-      { key: "rapports", label: "Rapports" },
+      { key: "boite", label: "Transmission" },
+      { key: "rapports", label: "Gears" },
       { key: "transmission", label: "Transmission" },
     ],
   },
   {
     title: "Dimensions",
     fields: [
-      { key: "longueur", label: "Longueur", unit: "mm" },
-      { key: "largeur", label: "Largeur", unit: "mm" },
-      { key: "hauteur", label: "Hauteur", unit: "mm" },
-      { key: "empattement", label: "Empattement", unit: "mm" },
-      { key: "coffre", label: "Volume du coffre", unit: "l" },
-      { key: "coffre_max", label: "Volume du coffre maximal", unit: "l" },
-      { key: "reservoir", label: "Réservoir", unit: "l" },
-      { key: "poids", label: "Poids à vide", unit: "kg" },
+      { key: "longueur", label: "Length", unit: "mm" },
+      { key: "largeur", label: "Width", unit: "mm" },
+      { key: "hauteur", label: "Height", unit: "mm" },
+      { key: "empattement", label: "Wheelbase", unit: "mm" },
+      { key: "coffre", label: "Boot capacity", unit: "l" },
+      { key: "coffre_max", label: "Maximum boot capacity", unit: "l" },
+      { key: "reservoir", label: "Fuel tank", unit: "l" },
+      { key: "poids", label: "Kerb weight", unit: "kg" },
     ],
   },
   {
-    title: "Performances",
+    title: "Performance",
     fields: [
-      { key: "acceleration", label: "0 à 100 km/h", unit: "s" },
-      { key: "vitesse_max", label: "Vitesse maximale", unit: "km/h" },
+      { key: "acceleration", label: "0 to 100 km/h", unit: "s" },
+      { key: "vitesse_max", label: "Top speed", unit: "km/h" },
       {
         key: "autonomie_electrique",
-        label: "Autonomie électrique (WLTP)",
+        label: "Electric range (WLTP)",
         unit: "km",
         electricOnly: true,
       },
       {
         key: "autonomie_electrique_nedc",
-        label: "Autonomie électrique (NEDC)",
+        label: "Electric range (NEDC)",
         unit: "km",
         electricOnly: true,
       },
     ],
   },
   {
-    title: "Consommation",
+    title: "Consumption",
     fields: [
-      { key: "conso_urbaine", label: "En ville", unit: "l/100 km" },
-      { key: "conso_extra_urbaine", label: "Sur route", unit: "l/100 km" },
-      { key: "conso_mixte", label: "Mixte", unit: "l/100 km" },
-      { key: "co2", label: "Émissions de CO₂", unit: "g/km" },
+      { key: "conso_urbaine", label: "City", unit: "l/100 km" },
+      { key: "conso_extra_urbaine", label: "Highway", unit: "l/100 km" },
+      { key: "conso_mixte", label: "Combined", unit: "l/100 km" },
+      { key: "co2", label: "CO₂ emissions", unit: "g/km" },
     ],
   },
 ];
 
 export const EQUIPMENT_GROUPS: Option[] = [
-  { value: "securite", label: "Équipements de sécurité" },
-  { value: "conduite", label: "Aides à la conduite" },
-  { value: "exterieur", label: "Équipements extérieurs" },
-  { value: "multimedia", label: "Audio et communication" },
-  { value: "confort", label: "Équipements intérieurs" },
-  { value: "fonctionnels", label: "Équipements fonctionnels" },
+  { value: "securite", label: "Safety equipment" },
+  { value: "conduite", label: "Driving assistance" },
+  { value: "exterieur", label: "Exterior equipment" },
+  { value: "multimedia", label: "Audio and communication" },
+  { value: "confort", label: "Interior equipment" },
+  { value: "fonctionnels", label: "Convenience equipment" },
 ];
 
 const CAR_COLUMNS = "id,slug,brand,model,body_type,fuel,gearbox,price_from,image_url";
@@ -161,11 +161,11 @@ export function parseVersionLines(text: string): CarVersion[] {
     const name = cut > 0 ? line.slice(0, cut).trim() : "";
     const price = cut > 0 ? Number(line.slice(cut + 1).replace(/\s/g, "")) : NaN;
     if (!name || !Number.isInteger(price) || price <= 0 || price > 99_999_999) {
-      throw new Error(`Version illisible : « ${line} ». Écrivez « Nom ; prix ».`);
+      throw new Error(`Invalid trim: “ ${line} ”. Enter “Name ; price”.`);
     }
     versions.push({ name, price });
   }
-  if (versions.length > 30) throw new Error("30 versions maximum.");
+  if (versions.length > 30) throw new Error("30 trims maximum.");
   return versions;
 }
 
@@ -191,25 +191,25 @@ export function specSectionsForEnergy(energy: string | undefined, fuel?: string 
   return SPEC_SECTIONS.map((section) => ({
     ...section,
     fields:
-      section.title === "Consommation" && normalized === "electrique"
+      section.title === "Consumption" && ["electrique", "electric"].includes(normalized)
         ? [
-            { key: "borne_recharge", label: "Borne de recharge", electricOnly: true },
+            { key: "borne_recharge", label: "Charging station", electricOnly: true },
             {
               key: "conso_electrique",
-              label: "Consommation électrique (WLTP)",
+              label: "Electric consumption (WLTP)",
               unit: "kWh/100 km",
               electricOnly: true,
             },
             {
               key: "recharge_max_ac",
-              label: "Capacité de recharge maximale (AC)",
+              label: "Maximum charging power (AC)",
               unit: "kW",
               electricOnly: true,
             },
-            { key: "recharge_ac", label: "Temps de recharge normale (AC)", electricOnly: true },
-            { key: "recharge_dc", label: "Temps de recharge rapide (DC)", electricOnly: true },
+            { key: "recharge_ac", label: "Standard charging time (AC)", electricOnly: true },
+            { key: "recharge_dc", label: "Fast charging time (DC)", electricOnly: true },
           ]
-        : section.fields.filter((field) => !field.electricOnly || normalized === "electrique"),
+        : section.fields.filter((field) => !field.electricOnly || ["electrique", "electric"].includes(normalized)),
   }));
 }
 
@@ -245,12 +245,12 @@ export function parseVersionForm(form: Record<string, unknown>, fuel?: string | 
     return typeof value === "string" ? value.trim() : "";
   };
   const name = text("name");
-  if (!name) throw new Error("Indiquez le nom de la version.");
+  if (!name) throw new Error("Enter the trim name.");
   const slug = slugify(name);
-  if (!slug) throw new Error("Le nom doit contenir des lettres ou des chiffres.");
+  if (!slug) throw new Error("The name must contain letters or numbers.");
   const price = Number(text("price").replace(/\s/g, ""));
   if (!Number.isInteger(price) || price <= 0 || price > 99_999_999)
-    throw new Error("Indiquez un prix valide, en nombre entier.");
+    throw new Error("Enter a valid price as a whole number.");
 
   const specs: Record<string, string> = {};
   for (const section of specSectionsForEnergy(text("spec_energie"), fuel)) {
@@ -268,7 +268,7 @@ export function parseVersionForm(form: Record<string, unknown>, fuel?: string | 
       .map((line) => line.trim())
       .filter(Boolean);
     if (items.length === 0) continue;
-    if (items.length > 40) throw new Error(`« ${group.label} » : 40 équipements maximum.`);
+    if (items.length > 40) throw new Error(`« ${group.label} ”: 40 equipment items maximum.`);
     equipment[group.value] = items;
   }
   return { name, slug, price, specs, equipment };
@@ -328,7 +328,7 @@ export function newCarBrandChoices(
   electricOnly: boolean,
 ): string[] {
   return [...new Set(electricOnly ? electricBrands : allBrands)].filter(
-    (brand) => brand !== "Autre",
+    (brand) => brand !== "Other",
   );
 }
 
@@ -507,69 +507,69 @@ export function isAdminQueryOptions(userId: string) {
 
 export const newCarFormSchema = z.object({
   dealer_name: z
-    .string("Choisissez un concessionnaire")
-    .refine((name) => DEALERS.some((d) => d.name === name), "Choisissez un concessionnaire"),
-  brand: z.string().refine((b) => BRANDS.includes(b), "Choisissez une marque"),
-  model: z.string().trim().min(1, "Indiquez le modèle").max(60, "Modèle trop long"),
+    .string("Choose a dealership")
+    .refine((name) => DEALERS.some((d) => d.name === name), "Choose a dealership"),
+  brand: z.string().refine((b) => BRANDS.includes(b), "Choose a brand"),
+  model: z.string().trim().min(1, "Enter a model").max(60, "Model name is too long"),
   body_type: z
     .string()
-    .refine((b) => BODY_TYPES.some((o) => o.value === b), "Choisissez la catégorie"),
-  fuel: z.string().refine((f) => FUELS.some((o) => o.value === f), "Choisissez le carburant"),
+    .refine((b) => BODY_TYPES.some((o) => o.value === b), "Choose a category"),
+  fuel: z.string().refine((f) => FUELS.some((o) => o.value === f), "Choose a fuel type"),
   gearbox: z
     .string()
-    .refine((g) => GEARBOXES.some((o) => o.value === g), "Choisissez la boîte de vitesses"),
+    .refine((g) => GEARBOXES.some((o) => o.value === g), "Choose a transmission"),
   price_from: z.coerce
-    .number("Prix invalide")
-    .int("Le prix doit être un nombre entier")
-    .positive("Le prix doit être supérieur à 0")
-    .max(99_999_999, "Prix trop élevé"),
-  engine: z.string().trim().max(80, "Motorisation trop longue"),
+    .number("Invalid price")
+    .int("The price must be a whole number")
+    .positive("The price must be greater than 0")
+    .max(99_999_999, "Price is too high"),
+  engine: z.string().trim().max(80, "Powertrain description is too long"),
   power_hp: z
     .string()
     .trim()
-    .regex(/^([1-9]\d{0,2}|1\d{3}|2000)?$/, "Puissance invalide"),
-  description: z.string().trim().max(3000, "Description trop longue (3000 caractères max)"),
-  versions: z.string().max(4000, "Liste de versions trop longue"),
+    .regex(/^([1-9]\d{0,2}|1\d{3}|2000)?$/, "Invalid power"),
+  description: z.string().trim().max(3000, "Description is too long (3,000 characters max)"),
+  versions: z.string().max(4000, "Trim list is too long"),
 });
 
 export const blogFormSchema = z.object({
   title: z
     .string()
     .trim()
-    .min(5, "Le titre doit faire au moins 5 caractères")
-    .max(140, "Le titre est trop long"),
+    .min(5, "The title must contain at least 5 characters")
+    .max(140, "The title is too long"),
   // The database checks that the category exists; the form only checks its shape.
-  category: z.string().max(60, "Choisissez une rubrique").regex(SLUG, "Choisissez une rubrique"),
+  category: z.string().max(60, "Choose a category").regex(SLUG, "Choose a category"),
   excerpt: z
     .string()
     .trim()
-    .min(10, "Le résumé doit faire au moins 10 caractères")
-    .max(300, "Résumé trop long (300 caractères max)"),
+    .min(10, "The excerpt must contain at least 10 characters")
+    .max(300, "Excerpt is too long (300 characters max)"),
   content: z
     .string()
     .trim()
-    .min(20, "Le texte de l'article est trop court")
-    .max(20000, "Article trop long (20 000 caractères max)"),
+    .min(20, "The article text is too short")
+    .max(20000, "Article is too long (20,000 characters max)"),
   slug: z
     .string()
     .trim()
-    .max(120, "Adresse trop longue (120 caractères max)")
-    .regex(OPTIONAL_SLUG, "L'adresse ne peut contenir que des minuscules, des chiffres et des tirets")
+    .max(120, "Address is too long (120 characters max)")
+    .regex(OPTIONAL_SLUG, "The URL slug may only contain lowercase letters, numbers and hyphens")
     .default(""),
   meta_title: z
     .string()
     .trim()
-    .max(70, "Titre pour Google trop long (70 caractères max)")
+    .max(70, "Google title is too long (70 characters max)")
     .default(""),
   meta_description: z
     .string()
     .trim()
-    .max(160, "Description pour Google trop longue (160 caractères max)")
+    .max(160, "Google description is too long (160 characters max)")
     .default(""),
   cover_alt: z
     .string()
     .trim()
-    .max(160, "Description de l'image trop longue (160 caractères max)")
+    .max(160, "Image description is too long (160 characters max)")
     .default(""),
 });
 
@@ -577,28 +577,28 @@ export const blogCategoryFormSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, "Le nom doit faire au moins 2 caractères")
-    .max(60, "Nom trop long (60 caractères max)"),
+    .min(2, "The name must contain at least 2 characters")
+    .max(60, "Name is too long (60 characters max)"),
   slug: z
     .string()
     .trim()
-    .max(60, "Adresse trop longue (60 caractères max)")
-    .regex(OPTIONAL_SLUG, "L'adresse ne peut contenir que des minuscules, des chiffres et des tirets")
+    .max(60, "Address is too long (60 characters max)")
+    .regex(OPTIONAL_SLUG, "The URL slug may only contain lowercase letters, numbers and hyphens")
     .default(""),
   description: z
     .string()
     .trim()
-    .max(300, "Description trop longue (300 caractères max)")
+    .max(300, "Description is too long (300 characters max)")
     .default(""),
   meta_title: z
     .string()
     .trim()
-    .max(70, "Titre pour Google trop long (70 caractères max)")
+    .max(70, "Google title is too long (70 characters max)")
     .default(""),
   position: z.coerce
-    .number("Ordre invalide")
-    .int("Ordre invalide")
-    .min(0, "Ordre invalide")
-    .max(999, "Ordre invalide")
+    .number("Invalid order")
+    .int("Invalid order")
+    .min(0, "Invalid order")
+    .max(999, "Invalid order")
     .default(0),
 });

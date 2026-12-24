@@ -21,7 +21,7 @@ export function CarGalleryEditor({
   versionName?: string;
 }) {
   const isVersion = versionName !== undefined;
-  const title = isVersion ? `Album photo — ${versionName}` : "Galerie photo du modèle";
+  const title = isVersion ? `Photo album — ${versionName}` : "Model photo gallery";
   const inputId = `gallery-photos-${car.id}`;
   const queryClient = useQueryClient();
   const [files, setFiles] = useState<File[]>([]);
@@ -42,7 +42,7 @@ export function CarGalleryEditor({
         .select("id");
       if (error || data.length === 0) {
         await discardUploadedCarPhotos(uploaded);
-        throw new Error("La galerie n’a pas pu être enregistrée. Réessayez.");
+        throw new Error("The gallery could not be saved. Try again.");
       }
     },
     onSuccess: async (_, { add }) => {
@@ -50,7 +50,7 @@ export function CarGalleryEditor({
         setFiles([]);
         setInputKey((k) => k + 1);
       }
-      toast.success("Galerie enregistrée.");
+      toast.success("Gallery saved.");
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["new-cars"] }),
         queryClient.invalidateQueries({ queryKey: ["admin", "new-car", car.id] }),
@@ -64,9 +64,9 @@ export function CarGalleryEditor({
         <h2 className="text-xl font-bold">{title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           {isVersion
-            ? "Ces photos apparaissent uniquement sur cette version, indépendamment du modèle et des autres versions."
-            : "Ces photos apparaissent uniquement sur la page du modèle. Chaque version possède son propre album."}{" "}
-          La première est la photo principale.
+            ? "These photos appear only on this trim, independently of the model and other trims."
+            : "These photos appear only on the model page. Each trim has its own album."}{" "}
+          The first photo is the cover.
         </p>
       </div>
       {images.length ? (
@@ -75,7 +75,7 @@ export function CarGalleryEditor({
             <li key={url} className="overflow-hidden rounded-xl border border-border">
               <img
                 src={url}
-                alt={`Photo ${i + 1} ${isVersion ? `de ${versionName}` : "du modèle"}`}
+                alt={`Photo ${i + 1} ${isVersion ? `for ${versionName}` : "for the model"}`}
                 width={400}
                 height={300}
                 loading="lazy"
@@ -83,7 +83,7 @@ export function CarGalleryEditor({
               />
               <div className="grid gap-2 p-3">
                 <p className="text-sm font-semibold">
-                  {i === 0 ? "Photo principale" : `Photo ${i + 1}`}
+                  {i === 0 ? "Cover photo" : `Photo ${i + 1}`}
                 </p>
                 {i > 0 ? (
                   <Button
@@ -92,9 +92,9 @@ export function CarGalleryEditor({
                     size="sm"
                     disabled={save.isPending}
                     onClick={() => save.mutate({ next: [url, ...images.filter((x) => x !== url)] })}
-                    aria-label={`Définir la photo ${i + 1} comme principale`}
+                    aria-label={`Set photo ${i + 1} as cover`}
                   >
-                    Définir comme principale
+                    Set as cover
                   </Button>
                 ) : null}
                 <Button
@@ -103,16 +103,16 @@ export function CarGalleryEditor({
                   size="sm"
                   disabled={save.isPending}
                   onClick={() => save.mutate({ next: images.filter((x) => x !== url) })}
-                  aria-label={`Retirer la photo ${i + 1}`}
+                  aria-label={`Remove photo ${i + 1}`}
                 >
-                  Retirer
+                  Remove
                 </Button>
               </div>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">Aucune photo ajoutée.</p>
+        <p className="text-sm text-muted-foreground">No photos added.</p>
       )}
       <form
         onSubmit={(e) => {
@@ -121,7 +121,7 @@ export function CarGalleryEditor({
         }}
         className="grid gap-3"
       >
-        <Label htmlFor={inputId}>Ajouter des photos à la galerie</Label>
+        <Label htmlFor={inputId}>Add photos to the gallery</Label>
         <Input
           key={inputKey}
           id={inputId}
@@ -132,16 +132,15 @@ export function CarGalleryEditor({
           onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
         />
         <p className="text-sm text-muted-foreground">
-          JPG, PNG ou WebP · 5 Mo par photo · 12 photos maximum. Publiez uniquement des photos que
-          vous avez le droit d’utiliser.
+          JPG, PNG or WebP · 5 MB per photo · 12 photos maximum. Only publish photos you have permission to use.
         </p>
-        {files.length ? <p className="text-sm">{files.length} photo(s) sélectionnée(s)</p> : null}
+        {files.length ? <p className="text-sm">{files.length} photo(s) selected</p> : null}
         <Button
           type="submit"
           disabled={save.isPending || files.length === 0}
           className="justify-self-start"
         >
-          {save.isPending ? "Enregistrement…" : "Ajouter les photos"}
+          {save.isPending ? "Saving…" : "Add photos"}
         </Button>
       </form>
     </section>

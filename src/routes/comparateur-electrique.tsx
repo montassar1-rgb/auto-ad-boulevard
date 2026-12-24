@@ -3,9 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ElectricComparator } from "@/components/electric-comparator";
 import { electricComparisonQueryOptions } from "@/lib/electric-comparison";
 
-const TITLE = "Comparateur de voitures électriques en Tunisie | Sayara";
+const TITLE = "Compare electric cars in Tunisia | Sayara";
 const DESCRIPTION =
-  "Comparez la batterie, l’autonomie WLTP et la recharge de deux ou trois voitures électriques neuves, avec un résumé des différences par IA.";
+  "Compare the battery, WLTP range and charging of two or three new electric cars, with an AI summary of the differences.";
 
 export const Route = createFileRoute("/comparateur-electrique")({
   staticData: { sitemap: true },
@@ -14,11 +14,11 @@ export const Route = createFileRoute("/comparateur-electrique")({
   component: ElectricComparisonPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">
-      Le comparateur électrique n’a pas pu être chargé. Rechargez la page pour réessayer.
+      The electric car comparison could not be loaded. Reload the page to try again.
     </p>
   ),
   notFoundComponent: () => (
-    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page introuvable.</p>
+    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page not found.</p>
   ),
 });
 
@@ -27,12 +27,11 @@ function ElectricComparisonPage() {
     <div className="mx-auto max-w-6xl px-4 py-8">
       <header className="rounded-3xl bg-primary p-8 text-primary-foreground sm:p-10">
         <p className="text-sm font-semibold tracking-widest uppercase text-primary-foreground/75">
-          Voitures électriques · Sayara
+          Electric cars · Sayara
         </p>
-        <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">Comparateur électrique</h1>
+        <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">Electric car comparison</h1>
         <p className="mt-4 max-w-2xl text-primary-foreground/80">
-          Sélectionnez deux ou trois versions pour comparer leurs batteries, leur autonomie et
-          leurs temps de recharge, puis obtenez un résumé clair des différences.
+          Select two or three trims to compare their batteries, range and charging times, then get a clear summary of the differences.
         </p>
       </header>
       <ElectricComparator />

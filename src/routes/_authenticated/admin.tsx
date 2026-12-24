@@ -43,7 +43,7 @@ import {
 } from "@/lib/listings";
 import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
-const TITLE = "Gestion du site — Sayara";
+const TITLE = "Site management — Sayara";
 
 const TABS = ["articles", "neuf", "electrique", "annonces", "comptes", "bornes", "avis", "applications", "publicites"];
 
@@ -71,13 +71,13 @@ export const Route = createFileRoute("/_authenticated/admin")({
       {
         name: "description",
         content:
-          "Gérez les articles, les voitures neuves, les annonces d’occasion et Export les comptes et les bornes de recharge.",
+          "Manage articles, new cars, used and export listings, accounts and charging stations.",
       },
       { property: "og:title", content: TITLE },
       {
         property: "og:description",
         content:
-          "Gérez les articles, les voitures neuves, les annonces d’occasion et Export les comptes et les bornes de recharge.",
+          "Manage articles, new cars, used and export listings, accounts and charging stations.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -95,21 +95,21 @@ function AdminPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Gestion du site</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Site management</h1>
       {admin.isPending ? (
-        <p className="mt-6 text-muted-foreground">Chargement…</p>
+        <p className="mt-6 text-muted-foreground">Loading…</p>
       ) : admin.isError ? (
         <p className="mt-6 text-muted-foreground">
-          Vos droits n'ont pas pu être vérifiés. Rechargez la page pour réessayer.
+          Your permissions could not be verified. Reload the page to try again.
         </p>
       ) : !admin.data ? (
         <div className="mt-6 rounded-xl border border-border bg-card p-6">
-          <h2 className="text-lg font-bold">Accès réservé</h2>
+          <h2 className="text-lg font-bold">Restricted access</h2>
           <p className="mt-2 text-muted-foreground">
-            Cette page est réservée à l'administrateur du site.
+            This page is reserved for the site administrator.
           </p>
           <Button asChild className="mt-4">
-            <Link to="/">Retour à l'accueil</Link>
+            <Link to="/">Back to home</Link>
           </Button>
         </div>
       ) : (
@@ -121,15 +121,15 @@ function AdminPage() {
           className="mt-6"
         >
           <TabsList className="h-auto flex-wrap justify-start">
-            <TabsTrigger value="articles">Blog : articles et rubriques</TabsTrigger>
-            <TabsTrigger value="neuf">Voitures neuves thermiques</TabsTrigger>
-            <TabsTrigger value="electrique">Voitures neuves électriques</TabsTrigger>
-            <TabsTrigger value="annonces">Annonces occasion / Export</TabsTrigger>
-            <TabsTrigger value="comptes">Comptes</TabsTrigger>
-            <TabsTrigger value="bornes">Bornes de recharge</TabsTrigger>
-            <TabsTrigger value="avis">Commentaires</TabsTrigger>
-            <TabsTrigger value="applications">Applications</TabsTrigger>
-            <TabsTrigger value="publicites">Publicités</TabsTrigger>
+            <TabsTrigger value="articles">Blog: articles and categories</TabsTrigger>
+            <TabsTrigger value="neuf">New combustion-engine cars</TabsTrigger>
+            <TabsTrigger value="electrique">New electric cars</TabsTrigger>
+            <TabsTrigger value="annonces">Used / Export listings</TabsTrigger>
+            <TabsTrigger value="comptes">Accounts</TabsTrigger>
+            <TabsTrigger value="bornes">Charging stations</TabsTrigger>
+            <TabsTrigger value="avis">Comments</TabsTrigger>
+            <TabsTrigger value="applications">Apps</TabsTrigger>
+            <TabsTrigger value="publicites">Advertisements</TabsTrigger>
           </TabsList>
           <TabsContent value="publicites" className="mt-6">
             <AdvertisingAdmin />
@@ -168,14 +168,14 @@ function AdminPage() {
 async function uploadOptionalPhoto(userId: string, value: FormDataEntryValue | null) {
   if (!(value instanceof File) || value.size === 0) return "";
   if (!ACCEPTED_PHOTO_TYPES.includes(value.type))
-    throw new Error("Format de photo non accepté (JPG, PNG ou WebP).");
-  if (value.size > MAX_PHOTO_BYTES) throw new Error("La photo dépasse 5 Mo.");
+    throw new Error("Unsupported photo format (JPG, PNG or WebP).");
+  if (value.size > MAX_PHOTO_BYTES) throw new Error("The photo exceeds 5 MB.");
   const [url] = await uploadListingPhotos(userId, [value]);
   return url ?? "";
 }
 
 function saveError(code: string, duplicate: string): Error {
-  return new Error(code === "23505" ? duplicate : "L'enregistrement a échoué. Réessayez.");
+  return new Error(code === "23505" ? duplicate : "Saving failed. Try again.");
 }
 
 const row =
@@ -215,14 +215,14 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
       const { versions: versionLines, power_hp, ...car } = parsed.data;
       const versions = parseVersionLines(versionLines);
       const slug = slugify(`${car.brand} ${car.model}`);
-      if (!slug) throw new Error("Le modèle doit contenir des lettres ou des chiffres.");
+      if (!slug) throw new Error("The model must contain letters or numbers.");
       const image_url = await uploadOptionalPhoto(userId, form.get("photo"));
       const { data: created, error } = await supabase
         .from("new_cars")
         .insert({ ...car, slug, image_url, power_hp: power_hp ? Number(power_hp) : null })
         .select("id")
         .single();
-      if (error) throw saveError(error.code, "Ce modèle est déjà au catalogue.");
+      if (error) throw saveError(error.code, "This model is already in the catalog.");
       if (versions.length > 0) {
         const { error: versionsError } = await supabase.from("new_car_versions").insert(
           versions.map((v) => ({
@@ -234,12 +234,12 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
         );
         if (versionsError)
           throw new Error(
-            "La voiture est ajoutée, mais ses versions n'ont pas pu être enregistrées. Ajoutez-les avec le bouton « Versions ».",
+            "The car was added, but its trims could not be saved. Add them using the “Trims” button.",
           );
       }
     },
     onSuccess: async () => {
-      toast.success("Voiture ajoutée au catalogue.");
+      toast.success("Car added to catalog.");
       setFormKey((k) => k + 1);
       await refresh();
     },
@@ -256,19 +256,19 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
         .select("image_url, gallery_images")
         .eq("id", id)
         .maybeSingle();
-      if (car.error) throw new Error("La suppression a échoué. Réessayez.");
+      if (car.error) throw new Error("Deletion failed. Try again.");
       const versions = await supabase
         .from("new_car_versions")
         .select("image_url,gallery_images")
         .eq("car_id", id);
-      if (versions.error) throw new Error("La suppression a échoué. Réessayez.");
+      if (versions.error) throw new Error("Deletion failed. Try again.");
       await removeStoredPhotos(versions.data.flatMap((v) => [v.image_url, ...v.gallery_images]));
       if (car.data) await removeStoredPhotos([car.data.image_url, ...car.data.gallery_images]);
       const { error } = await supabase.from("new_cars").delete().eq("id", id);
-      if (error) throw new Error("La suppression a échoué. Réessayez.");
+      if (error) throw new Error("Deletion failed. Try again.");
     },
     onSuccess: async () => {
-      toast.success("Voiture retirée du catalogue.");
+      toast.success("Car removed from catalog.");
       await refresh();
     },
     onError: (e) => toast.error(e.message),
@@ -285,15 +285,15 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
         className="grid gap-4 rounded-2xl border border-border bg-card p-5"
       >
         <h2 className="text-xl font-bold">
-          {electricOnly ? "Nouvelle voiture neuve électrique" : "Nouvelle voiture neuve thermique"}
+          {electricOnly ? "New electric car" : "New combustion-engine car"}
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <BrandModelFields idPrefix="car-" brands={BRANDS.filter((b) => b !== "Autre")} />
+          <BrandModelFields idPrefix="car-" brands={BRANDS.filter((b) => b !== "Other")} />
           <div className="grid gap-1.5">
-            <Label htmlFor="car-dealer">Concessionnaire</Label>
+            <Label htmlFor="car-dealer">Dealership</Label>
             <Select name="dealer_name" required>
               <SelectTrigger id="car-dealer" className="w-full">
-                <SelectValue placeholder="Choisissez un concessionnaire" />
+                <SelectValue placeholder="Choose a dealership" />
               </SelectTrigger>
               <SelectContent>
                 {[...DEALERS]
@@ -307,7 +307,7 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
             </Select>
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="car-body">Catégorie</Label>
+            <Label htmlFor="car-body">Category</Label>
             <Select name="body_type" defaultValue="citadine">
               <SelectTrigger id="car-body" className="w-full">
                 <SelectValue />
@@ -322,7 +322,7 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
             </Select>
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="car-price">Prix à partir de (DT)</Label>
+            <Label htmlFor="car-price">Starting price (TND)</Label>
             <Input
               id="car-price"
               name="price_from"
@@ -334,11 +334,11 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
             />
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="car-fuel">Carburant</Label>
+            <Label htmlFor="car-fuel">Fuel</Label>
             {electricOnly ? (
               <>
                 <input type="hidden" name="fuel" value="electrique" />
-                <Input id="car-fuel" value="Électrique" readOnly />
+                <Input id="car-fuel" value="Electric" readOnly />
               </>
             ) : (
               <Select name="fuel" defaultValue="essence">
@@ -356,7 +356,7 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
             )}
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="car-gearbox">Boîte de vitesses</Label>
+            <Label htmlFor="car-gearbox">Transmission</Label>
             <Select name="gearbox" defaultValue="manuelle">
               <SelectTrigger id="car-gearbox" className="w-full">
                 <SelectValue />
@@ -371,24 +371,24 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
             </Select>
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="car-engine">Moteur (facultatif)</Label>
+            <Label htmlFor="car-engine">Engine (optional)</Label>
             <Input id="car-engine" name="engine" maxLength={80} placeholder="1.6 T-GDI" />
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor="car-power">Puissance en ch (facultatif)</Label>
+            <Label htmlFor="car-power">Power in ch (optional)</Label>
             <Input id="car-power" name="power_hp" inputMode="numeric" maxLength={4} />
           </div>
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="car-photo">Photo (facultative)</Label>
+          <Label htmlFor="car-photo">Photo (optional)</Label>
           <Input id="car-photo" name="photo" type="file" accept={ACCEPTED_PHOTO_TYPES.join(",")} />
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="car-description">Présentation (facultative)</Label>
+          <Label htmlFor="car-description">Overview (optional)</Label>
           <Textarea id="car-description" name="description" maxLength={3000} rows={4} />
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="car-versions">Versions et prix (facultatif)</Label>
+          <Label htmlFor="car-versions">Trims and prices (optional)</Label>
           <Textarea
             id="car-versions"
             name="versions"
@@ -396,28 +396,27 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
             placeholder={"1.6 T-GDI Style ; 149900\n1.6 T-GDI GT Line ; 169900"}
           />
           <p className="text-sm text-muted-foreground">
-            Une version par ligne, écrite « Nom ; prix ». Vous compléterez ensuite la fiche de
-            chaque version avec le bouton « Versions ».
+            One trim per line, as “Name ; price”. Complete each trim’s specifications using the “Trims” button.
           </p>
         </div>
         <Button type="submit" disabled={add.isPending} className="justify-self-start">
-          {add.isPending ? "Ajout…" : "Ajouter au catalogue"}
+          {add.isPending ? "Adding…" : "Add to catalog"}
         </Button>
       </form>
 
       <section>
         <h2 className="text-xl font-bold">
-          {electricOnly ? "Voitures électriques au catalogue" : "Voitures thermiques au catalogue"}
+          {electricOnly ? "Electric cars in the catalog" : "Combustion-engine cars in the catalog"}
         </h2>
         {cars.isPending ? (
-          <p className="mt-3 text-muted-foreground">Chargement…</p>
+          <p className="mt-3 text-muted-foreground">Loading…</p>
         ) : cars.isError ? (
-          <p className="mt-3 text-muted-foreground">Le catalogue n'a pas pu être chargé.</p>
+          <p className="mt-3 text-muted-foreground">The catalog could not be loaded.</p>
         ) : cars.data.length === 0 ? (
           <p className="mt-3 text-muted-foreground">
             {electricOnly
-              ? "Aucune voiture neuve électrique pour le moment."
-              : "Aucune voiture neuve thermique pour le moment."}
+              ? "No new electric cars yet."
+              : "No new combustion-engine cars yet."}
           </p>
         ) : (
           <ul className="mt-3 grid gap-2">
@@ -432,7 +431,7 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
                     {c.brand} {c.model}
                   </Link>
                   <p className="text-sm text-muted-foreground">
-                    à partir de {formatPrice(c.price_from)}
+                    from {formatPrice(c.price_from)}
                   </p>
                   <p className="text-sm text-muted-foreground">{c.dealer_name}</p>
                 </div>
@@ -441,9 +440,9 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
                     <Link
                       to="/admin/versions/$carId"
                       params={{ carId: c.id }}
-                      aria-label={`Versions de ${c.brand} ${c.model}`}
+                      aria-label={`Trims for ${c.brand} ${c.model}`}
                     >
-                      Fiches et photos
+                      Specifications and photos
                     </Link>
                   </Button>
                   <DeleteButton

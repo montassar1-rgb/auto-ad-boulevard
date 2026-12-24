@@ -52,7 +52,7 @@ export function BlogAdmin({ userId }: { userId: string }) {
     <Tabs defaultValue="articles">
       <TabsList>
         <TabsTrigger value="articles">Articles</TabsTrigger>
-        <TabsTrigger value="rubriques">Rubriques</TabsTrigger>
+        <TabsTrigger value="rubriques">Categories</TabsTrigger>
       </TabsList>
       <TabsContent value="articles" className="mt-6">
         <PostsAdmin userId={userId} />
@@ -68,8 +68,8 @@ export function BlogAdmin({ userId }: { userId: string }) {
 async function uploadCover(userId: string, value: FormDataEntryValue | null) {
   if (!(value instanceof File) || value.size === 0) return "";
   if (!ACCEPTED_PHOTO_TYPES.includes(value.type))
-    throw new Error("Format de photo non accepté (JPG, PNG ou WebP).");
-  if (value.size > MAX_PHOTO_BYTES) throw new Error("La photo dépasse 5 Mo.");
+    throw new Error("Unsupported photo format (JPG, PNG or WebP).");
+  if (value.size > MAX_PHOTO_BYTES) throw new Error("The photo exceeds 5 MB.");
   const [url] = await uploadListingPhotos(userId, [value]);
   return url ?? "";
 }
@@ -146,7 +146,7 @@ function PostsAdmin({ userId }: { userId: string }) {
         .select(EDIT_COLUMNS)
         .eq("id", id)
         .maybeSingle();
-      if (error || !data) throw new Error("L'article n'a pas pu être ouvert. Réessayez.");
+      if (error || !data) throw new Error("The article could not be opened. Try again.");
       return data;
     },
     onSuccess: (post) => {
@@ -168,10 +168,10 @@ function PostsAdmin({ userId }: { userId: string }) {
       const failure = (code: string | undefined) =>
         new Error(
           code === "23505"
-            ? "Un autre article utilise déjà cette adresse. Choisissez-en une autre."
+            ? "Another article already uses this URL slug. Choose another one."
             : code === "23503"
-              ? "Cette rubrique n'existe plus. Choisissez-en une autre."
-              : "L'enregistrement a échoué. Réessayez.",
+              ? "This category no longer exists. Choose another one."
+              : "Saving failed. Try again.",
         );
       if (editing) {
         const cover_url =
@@ -188,12 +188,12 @@ function PostsAdmin({ userId }: { userId: string }) {
         // The replaced image is withdrawn; a failed cleanup must not undo a saved article.
         if (editing.cover_url && editing.cover_url !== cover_url)
           await removeStoredPhotos([editing.cover_url]).catch(() => undefined);
-        return "Article modifié.";
+        return "Article updated.";
       }
       const slug = typedSlug || slugify(fields.title);
       if (!slug) {
         await discard();
-        throw new Error("Le titre doit contenir des lettres ou des chiffres.");
+        throw new Error("The title must contain letters or numbers.");
       }
       const { error } = await supabase
         .from("blog_posts")
@@ -202,7 +202,7 @@ function PostsAdmin({ userId }: { userId: string }) {
         await discard();
         throw failure(error.code);
       }
-      return "Article publié.";
+      return "Article published.";
     },
     onSuccess: async (message) => {
       toast.success(message);
@@ -217,13 +217,13 @@ function PostsAdmin({ userId }: { userId: string }) {
     mutationFn: async (id: string) => {
       const post = await supabase.from("blog_posts").select("cover_url").eq("id", id).maybeSingle();
       const { error } = await supabase.from("blog_posts").delete().eq("id", id);
-      if (error) throw new Error("La suppression a échoué. Réessayez.");
+      if (error) throw new Error("Deletion failed. Try again.");
       if (post.data?.cover_url)
         await removeStoredPhotos([post.data.cover_url]).catch(() => undefined);
       return id;
     },
     onSuccess: async (id) => {
-      toast.success("Article supprimé.");
+      toast.success("Article deleted.");
       if (editing?.id === id) setEditing(null);
       await refresh();
     },
@@ -236,12 +236,12 @@ function PostsAdmin({ userId }: { userId: string }) {
     <div className="grid gap-8">
       <div ref={formTop} className="scroll-mt-32">
         {categories.isPending ? (
-          <p className="text-muted-foreground">Chargement…</p>
+          <p className="text-muted-foreground">Loading…</p>
         ) : categories.isError ? (
-          <p className="text-muted-foreground">Les rubriques n'ont pas pu être chargées.</p>
+          <p className="text-muted-foreground">Categories could not be loaded.</p>
         ) : !firstCategory ? (
           <p className="rounded-xl border border-dashed border-border p-6 text-muted-foreground">
-            Créez d'abord une rubrique dans l'onglet « Rubriques » pour publier un article.
+            Create a category in the “Categories” tab before publishing an article.
           </p>
         ) : (
           <form
@@ -253,10 +253,10 @@ function PostsAdmin({ userId }: { userId: string }) {
             className="grid gap-4 rounded-2xl border border-border bg-card p-5"
           >
             <h2 className="text-xl font-bold">
-              {editing ? "Modifier l'article" : "Nouvel article"}
+              {editing ? "Edit article" : "New article"}
             </h2>
             <div className="grid gap-1.5">
-              <Label htmlFor="post-title">Titre</Label>
+              <Label htmlFor="post-title">Title</Label>
               <Input
                 id="post-title"
                 name="title"
@@ -267,7 +267,7 @@ function PostsAdmin({ userId }: { userId: string }) {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
-                <Label htmlFor="post-category">Rubrique</Label>
+                <Label htmlFor="post-category">Category</Label>
                 <Select name="category" defaultValue={editing?.category ?? firstCategory}>
                   <SelectTrigger id="post-category" className="w-full">
                     <SelectValue />
@@ -283,7 +283,7 @@ function PostsAdmin({ userId }: { userId: string }) {
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="post-photo">
-                  {editing?.cover_url ? "Remplacer l'image" : "Image (facultative)"}
+                  {editing?.cover_url ? "Replace image" : "Image (optional)"}
                 </Label>
                 <Input
                   id="post-photo"
@@ -296,11 +296,11 @@ function PostsAdmin({ userId }: { userId: string }) {
             {editing?.cover_url ? (
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" name="remove_cover" className="size-4 accent-primary" />
-                Retirer l'image actuelle
+                Remove current image
               </label>
             ) : null}
             <div className="grid gap-1.5">
-              <Label htmlFor="post-cover-alt">Description de l'image</Label>
+              <Label htmlFor="post-cover-alt">Image description</Label>
               <Input
                 id="post-cover-alt"
                 name="cover_alt"
@@ -309,12 +309,11 @@ function PostsAdmin({ userId }: { userId: string }) {
                 aria-describedby="post-cover-alt-hint"
               />
               <p id="post-cover-alt-hint" className="text-sm text-muted-foreground">
-                Décrivez ce que montre l'image, par exemple « Peugeot 208 blanche vue de face ».
-                Google et les lecteurs malvoyants lisent ce texte.
+                Describe the image, for example “White Peugeot 208 viewed from the front”. Google and screen readers use this text.
               </p>
             </div>
             <div className="grid gap-1.5">
-              <Label htmlFor="post-excerpt">Résumé</Label>
+              <Label htmlFor="post-excerpt">Excerpt</Label>
               <Textarea
                 id="post-excerpt"
                 name="excerpt"
@@ -325,7 +324,7 @@ function PostsAdmin({ userId }: { userId: string }) {
               />
             </div>
             <div className="grid gap-1.5">
-              <Label htmlFor="post-content">Texte de l'article</Label>
+              <Label htmlFor="post-content">Article text</Label>
               <Textarea
                 id="post-content"
                 name="content"
@@ -335,25 +334,23 @@ function PostsAdmin({ userId }: { userId: string }) {
                 defaultValue={editing?.content ?? ""}
               />
               <p className="text-sm text-muted-foreground">
-                Laissez une ligne vide entre deux paragraphes. Pour un intertitre, commencez le
-                paragraphe par « ## ».
+                Leave a blank line between paragraphs. Start a paragraph with “##” for a subheading.
               </p>
             </div>
 
             <fieldset className="grid gap-4 rounded-xl border border-border p-4">
-              <legend className="px-1 text-sm font-bold">Référencement sur Google</legend>
+              <legend className="px-1 text-sm font-bold">Google search settings</legend>
               {editing ? (
                 <p className="text-sm text-muted-foreground">
-                  Adresse de l'article :{" "}
+                  Article URL:{" "}
                   <span className="font-medium break-all text-foreground">
                     {SITE_HOST}/blog/{editing.slug}
                   </span>
-                  . Elle ne change pas après la publication, pour ne pas perdre les visiteurs
-                  venus de Google.
+                  . It remains unchanged after publication so visitors from Google can still find it.
                 </p>
               ) : (
                 <div className="grid gap-1.5">
-                  <Label htmlFor="post-slug">Adresse de l'article (facultative)</Label>
+                  <Label htmlFor="post-slug">Article URL slug (optional)</Label>
                   <Input
                     id="post-slug"
                     name="slug"
@@ -362,41 +359,40 @@ function PostsAdmin({ userId }: { userId: string }) {
                     aria-describedby="post-slug-hint"
                   />
                   <p id="post-slug-hint" className="text-sm text-muted-foreground">
-                    Minuscules, chiffres et tirets uniquement. Laissez vide pour la créer à partir
-                    du titre. Elle ne pourra plus être modifiée ensuite.
+                    Lowercase letters, numbers and hyphens only. Leave blank to generate from the title. It cannot be changed later.
                   </p>
                 </div>
               )}
               <CountedField
                 id="post-meta-title"
                 name="meta_title"
-                label="Titre pour Google"
+                label="Google title"
                 max={70}
                 defaultValue={editing?.meta_title ?? ""}
-                hint="50 à 60 caractères conseillés. Laissez vide pour utiliser le titre de l'article."
+                hint="50–60 characters recommended. Leave blank to use the article title."
               />
               <CountedField
                 id="post-meta-description"
                 name="meta_description"
-                label="Description pour Google"
+                label="Google description"
                 max={160}
                 multiline
                 defaultValue={editing?.meta_description ?? ""}
-                hint="120 à 160 caractères conseillés. Laissez vide pour utiliser le résumé."
+                hint="120–160 characters recommended. Leave blank to use the excerpt."
               />
             </fieldset>
 
             <div className="flex flex-wrap gap-2">
               <Button type="submit" disabled={save.isPending}>
                 {save.isPending
-                  ? "Enregistrement…"
+                  ? "Saving…"
                   : editing
-                    ? "Enregistrer les modifications"
-                    : "Publier l'article"}
+                    ? "Save changes"
+                    : "Publish article"}
               </Button>
               {editing ? (
                 <Button type="button" variant="outline" onClick={() => setEditing(null)}>
-                  Annuler
+                  Cancel
                 </Button>
               ) : null}
             </div>
@@ -405,13 +401,13 @@ function PostsAdmin({ userId }: { userId: string }) {
       </div>
 
       <section>
-        <h2 className="text-xl font-bold">Articles en ligne</h2>
+        <h2 className="text-xl font-bold">Published articles</h2>
         {posts.isPending ? (
-          <p className="mt-3 text-muted-foreground">Chargement…</p>
+          <p className="mt-3 text-muted-foreground">Loading…</p>
         ) : posts.isError ? (
-          <p className="mt-3 text-muted-foreground">Les articles n'ont pas pu être chargés.</p>
+          <p className="mt-3 text-muted-foreground">Articles could not be loaded.</p>
         ) : posts.data.length === 0 ? (
-          <p className="mt-3 text-muted-foreground">Aucun article pour le moment.</p>
+          <p className="mt-3 text-muted-foreground">No articles yet.</p>
         ) : (
           <ul className="mt-3 grid gap-2">
             {posts.data.map((p) => (
@@ -433,11 +429,11 @@ function PostsAdmin({ userId }: { userId: string }) {
                   <Button
                     variant="outline"
                     size="sm"
-                    aria-label={`Modifier ${p.title}`}
+                    aria-label={`Edit ${p.title}`}
                     disabled={startEdit.isPending}
                     onClick={() => startEdit.mutate(p.id)}
                   >
-                    Modifier
+                    Edit
                   </Button>
                   <DeleteButton label={p.title} onConfirm={() => remove.mutate(p.id)} />
                 </div>
@@ -465,8 +461,8 @@ function CategoriesAdmin() {
       const failure = (code: string | undefined) =>
         new Error(
           code === "23505"
-            ? "Une rubrique porte déjà ce nom ou cette adresse."
-            : "L'enregistrement a échoué. Réessayez.",
+            ? "A category already uses this name or URL slug."
+            : "Saving failed. Try again.",
         );
       if (editing) {
         const { data, error } = await supabase
@@ -475,13 +471,13 @@ function CategoriesAdmin() {
           .eq("slug", editing.slug)
           .select("slug");
         if (error || !data?.length) throw failure(error?.code);
-        return "Rubrique modifiée.";
+        return "Category updated.";
       }
       const slug = typedSlug || slugify(fields.name).slice(0, 60).replace(/-+$/, "");
-      if (!slug) throw new Error("Le nom doit contenir des lettres ou des chiffres.");
+      if (!slug) throw new Error("The name must contain letters or numbers.");
       const { error } = await supabase.from("blog_categories").insert({ ...fields, slug });
       if (error) throw failure(error.code);
-      return "Rubrique ajoutée.";
+      return "Category added.";
     },
     onSuccess: async (message) => {
       toast.success(message);
@@ -498,13 +494,13 @@ function CategoriesAdmin() {
       if (error)
         throw new Error(
           error.code === "23503"
-            ? "Cette rubrique contient encore des articles. Déplacez-les dans une autre rubrique ou supprimez-les d'abord."
-            : "La suppression a échoué. Réessayez.",
+            ? "This category still contains articles. Move them to another category or delete them first."
+            : "Deletion failed. Try again.",
         );
       return slug;
     },
     onSuccess: async (slug) => {
-      toast.success("Rubrique supprimée.");
+      toast.success("Category deleted.");
       if (editing?.slug === slug) setEditing(null);
       await queryClient.invalidateQueries({ queryKey: ["blog"] });
     },
@@ -523,11 +519,11 @@ function CategoriesAdmin() {
           className="grid gap-4 rounded-2xl border border-border bg-card p-5"
         >
           <h2 className="text-xl font-bold">
-            {editing ? "Modifier la rubrique" : "Nouvelle rubrique"}
+            {editing ? "Edit category" : "New category"}
           </h2>
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_8rem]">
             <div className="grid gap-1.5">
-              <Label htmlFor="category-name">Nom</Label>
+              <Label htmlFor="category-name">Name</Label>
               <Input
                 id="category-name"
                 name="name"
@@ -538,7 +534,7 @@ function CategoriesAdmin() {
               />
             </div>
             <div className="grid gap-1.5">
-              <Label htmlFor="category-position">Ordre</Label>
+              <Label htmlFor="category-position">Order</Label>
               <Input
                 id="category-position"
                 name="position"
@@ -551,15 +547,15 @@ function CategoriesAdmin() {
           </div>
           {editing ? (
             <p className="text-sm text-muted-foreground">
-              Adresse de la rubrique :{" "}
+              Category URL:{" "}
               <span className="font-medium break-all text-foreground">
                 {SITE_HOST}/blog?rubrique={editing.slug}
               </span>
-              . Elle ne change pas après la création.
+              . It remains unchanged after creation.
             </p>
           ) : (
             <div className="grid gap-1.5">
-              <Label htmlFor="category-slug">Adresse de la rubrique (facultative)</Label>
+              <Label htmlFor="category-slug">Category URL slug (optional)</Label>
               <Input
                 id="category-slug"
                 name="slug"
@@ -568,8 +564,7 @@ function CategoriesAdmin() {
                 aria-describedby="category-slug-hint"
               />
               <p id="category-slug-hint" className="text-sm text-muted-foreground">
-                Minuscules, chiffres et tirets uniquement. Laissez vide pour la créer à partir du
-                nom. Elle ne pourra plus être modifiée ensuite.
+                Lowercase letters, numbers and hyphens only. Leave blank to generate from the name. It cannot be changed later.
               </p>
             </div>
           )}
@@ -580,27 +575,27 @@ function CategoriesAdmin() {
             max={300}
             multiline
             defaultValue={editing?.description ?? ""}
-            hint="Affichée en haut de la rubrique et proposée à Google. 120 à 160 caractères conseillés."
+            hint="Displayed at the top of the category and provided to Google. 120–160 characters recommended."
           />
           <CountedField
             id="category-meta-title"
             name="meta_title"
-            label="Titre pour Google"
+            label="Google title"
             max={70}
             defaultValue={editing?.meta_title ?? ""}
-            hint="50 à 60 caractères conseillés. Laissez vide pour utiliser le nom de la rubrique."
+            hint="50–60 characters recommended. Leave blank to use the category name."
           />
           <div className="flex flex-wrap gap-2">
             <Button type="submit" disabled={save.isPending}>
               {save.isPending
-                ? "Enregistrement…"
+                ? "Saving…"
                 : editing
-                  ? "Enregistrer les modifications"
-                  : "Ajouter la rubrique"}
+                  ? "Save changes"
+                  : "Add category"}
             </Button>
             {editing ? (
               <Button type="button" variant="outline" onClick={() => setEditing(null)}>
-                Annuler
+                Cancel
               </Button>
             ) : null}
           </div>
@@ -608,13 +603,13 @@ function CategoriesAdmin() {
       </div>
 
       <section>
-        <h2 className="text-xl font-bold">Rubriques du blog</h2>
+        <h2 className="text-xl font-bold">Blog categories</h2>
         {categories.isPending ? (
-          <p className="mt-3 text-muted-foreground">Chargement…</p>
+          <p className="mt-3 text-muted-foreground">Loading…</p>
         ) : categories.isError ? (
-          <p className="mt-3 text-muted-foreground">Les rubriques n'ont pas pu être chargées.</p>
+          <p className="mt-3 text-muted-foreground">Categories could not be loaded.</p>
         ) : categories.data.length === 0 ? (
-          <p className="mt-3 text-muted-foreground">Aucune rubrique pour le moment.</p>
+          <p className="mt-3 text-muted-foreground">No categories yet.</p>
         ) : (
           <ul className="mt-3 grid gap-2">
             {categories.data.map((c) => (
@@ -628,20 +623,20 @@ function CategoriesAdmin() {
                     {c.name}
                   </Link>
                   <p className="truncate text-sm text-muted-foreground">
-                    {c.description || "Sans description"}
+                    {c.description || "No description"}
                   </p>
                 </div>
                 <div className="flex shrink-0 flex-wrap justify-end gap-2">
                   <Button
                     variant="outline"
                     size="sm"
-                    aria-label={`Modifier ${c.name}`}
+                    aria-label={`Edit ${c.name}`}
                     onClick={() => {
                       setEditing(c);
                       formTop.current?.scrollIntoView({ block: "start" });
                     }}
                   >
-                    Modifier
+                    Edit
                   </Button>
                   <DeleteButton label={c.name} onConfirm={() => remove.mutate(c.slug)} />
                 </div>

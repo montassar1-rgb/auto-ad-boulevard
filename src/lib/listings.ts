@@ -35,17 +35,22 @@ export type Profile = Tables<"profiles">;
 type Option = { value: string; label: string };
 
 export const FUELS: Option[] = [
-  { value: "essence", label: "Essence" },
+  { value: "essence", label: "Petrol" },
   { value: "diesel", label: "Diesel" },
-  { value: "hybride", label: "Hybride" },
-  { value: "electrique", label: "Électrique" },
-  { value: "gpl", label: "GPL" },
+  { value: "hybride", label: "Hybrid" },
+  { value: "electrique", label: "Electric" },
+  { value: "gpl", label: "LPG" },
 ];
 
 export const GEARBOXES: Option[] = [
-  { value: "manuelle", label: "Manuelle" },
-  { value: "automatique", label: "Automatique" },
+  { value: "manuelle", label: "Manual" },
+  { value: "automatique", label: "Automatic" },
 ];
+
+const COLOR_LABELS: Record<string, string> = {
+  Blanc: "White", Noir: "Black", Gris: "Grey", Argent: "Silver", Bleu: "Blue",
+  Rouge: "Red", Vert: "Green", Marron: "Brown", Jaune: "Yellow", Violet: "Purple", Autre: "Other",
+};
 
 export const VEHICLE_COLORS: Option[] = [
   "Blanc",
@@ -61,44 +66,48 @@ export const VEHICLE_COLORS: Option[] = [
   "Orange",
   "Violet",
   "Autre",
-].map((value) => ({ value, label: value }));
+].map((value) => ({ value, label: colorLabel(value) }));
+
+export function colorLabel(value: string): string {
+  return COLOR_LABELS[value] ?? value;
+}
 
 export const USED_BODY_TYPES: Option[] = [
-  { value: "citadine", label: "Citadine" },
+  { value: "citadine", label: "City car" },
   { value: "compact", label: "Compact" },
-  { value: "berline", label: "Berline" },
+  { value: "berline", label: "Sedan" },
   { value: "suv", label: "SUV / 4×4" },
-  { value: "break", label: "Break" },
-  { value: "coupe", label: "Coupé" },
-  { value: "cabriolet", label: "Cabriolet" },
-  { value: "monospace", label: "Monospace" },
-  { value: "utilitaire", label: "Utilitaire" },
+  { value: "break", label: "Estate" },
+  { value: "coupe", label: "Coupe" },
+  { value: "cabriolet", label: "Convertible" },
+  { value: "monospace", label: "MPV" },
+  { value: "utilitaire", label: "Commercial vehicle" },
   { value: "pick-up", label: "Pick-up" },
-  { value: "autre", label: "Autre" },
+  { value: "autre", label: "Other" },
 ];
 
 export const SELLER_TYPES: Option[] = [
-  { value: "particulier", label: "Particulier" },
-  { value: "garage", label: "Professionnel" },
+  { value: "particulier", label: "Private seller" },
+  { value: "garage", label: "Professional" },
 ];
 
 // Export professionals sell from abroad and appear only in the « Voiture Export » section.
 export const ACCOUNT_TYPES: Option[] = [
   ...SELLER_TYPES,
-  { value: "export", label: "Professionnel export" },
+  { value: "export", label: "Export professional" },
 ];
 
 export const CONDITIONS: Option[] = [
-  { value: "occasion", label: "Occasion" },
-  { value: "neuf", label: "Neuf" },
+  { value: "occasion", label: "Used" },
+  { value: "neuf", label: "New" },
 ];
 
 export const LISTING_STATUSES: Option[] = [
-  { value: "pending", label: "En attente de validation" },
-  { value: "active", label: "En ligne" },
-  { value: "sold", label: "Vendue" },
-  { value: "rejected", label: "Refusée" },
-  { value: "suspended", label: "Suspendue" },
+  { value: "pending", label: "Pending approval" },
+  { value: "active", label: "Online" },
+  { value: "sold", label: "Sold" },
+  { value: "rejected", label: "Rejected" },
+  { value: "suspended", label: "Suspended" },
 ];
 
 // A seller only switches a validated listing between online and sold; the administrator decides the rest.
@@ -110,8 +119,8 @@ export function optionLabel(options: Option[], value: string): string {
   return options.find((o) => o.value === value)?.label ?? value;
 }
 
-const numberFormat = new Intl.NumberFormat("fr-FR");
-const dateFormat = new Intl.DateTimeFormat("fr-FR", {
+const numberFormat = new Intl.NumberFormat("en-GB");
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "long",
   year: "numeric",
@@ -125,7 +134,7 @@ function group(n: number): string {
 
 // Export professionals price in the currency of their choice; every other listing is in dinars.
 export const CURRENCIES: Option[] = [
-  { value: "TND", label: "Dinar tunisien (DT)" },
+  { value: "TND", label: "Tunisian dinar (TND)" },
   { value: "EUR", label: "Euro (€)" },
   { value: "USD", label: "Dollar ($)" },
 ];
@@ -413,7 +422,7 @@ export function similarListingsQueryOptions(listing: Listing) {
         );
       const results = await Promise.all(queries);
       for (const result of results)
-        if (result.error) throw new Error("Les annonces similaires n’ont pas pu être chargées.");
+        if (result.error) throw new Error("Similar listings could not be loaded.");
       return rankSimilarListings(
         listing,
         results.flatMap((result) => result.data ?? []),
@@ -427,17 +436,17 @@ const optionalPositive = (max: number) =>
     (value) => (value === "" || value == null ? null : value),
     z.coerce
       .number()
-      .int("Indiquez un nombre entier")
-      .min(1, "La valeur doit être positive")
-      .max(max, "Valeur trop élevée")
+      .int("Enter a whole number")
+      .min(1, "The value must be positive")
+      .max(max, "Value is too high")
       .nullable(),
   );
 
 const phone = z
   .string()
   .trim()
-  .regex(/^\+?[\d ]{6,19}$/, "Numéro de téléphone invalide");
-const city = z.string().trim().min(2, "Indiquez la ville").max(60, "Ville trop longue");
+  .regex(/^\+?[\d ]{6,19}$/, "Invalid phone number");
+const city = z.string().trim().min(2, "Enter a city").max(60, "City name is too long");
 
 export const MAX_PHOTOS = 6;
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -452,33 +461,33 @@ export const listingFormSchema = z
     title: z
       .string()
       .trim()
-      .min(5, "Le titre doit faire au moins 5 caractères")
-      .max(100, "Le titre est trop long"),
-    brand: z.string().refine((b) => BRANDS.includes(b), "Choisissez une marque"),
-    model: z.string().trim().min(1, "Indiquez le modèle").max(60, "Modèle trop long"),
+      .min(5, "The title must contain at least 5 characters")
+      .max(100, "The title is too long"),
+    brand: z.string().refine((b) => BRANDS.includes(b), "Choose a brand"),
+    model: z.string().trim().min(1, "Enter a model").max(60, "Model name is too long"),
     year: z.coerce
-      .number("Année invalide")
-      .int("Année invalide")
-      .min(1950, "Année invalide")
-      .max(MAX_LISTING_YEAR, `L'année ne peut pas dépasser ${MAX_LISTING_YEAR}`),
+      .number("Invalid year")
+      .int("Invalid year")
+      .min(1950, "Invalid year")
+      .max(MAX_LISTING_YEAR, `The year cannot exceed ${MAX_LISTING_YEAR}`),
     mileage: z.coerce
-      .number("Kilométrage invalide")
-      .int("Kilométrage invalide")
-      .min(0, "Kilométrage invalide")
-      .max(2_000_000, "Kilométrage invalide"),
+      .number("Invalid mileage")
+      .int("Invalid mileage")
+      .min(0, "Invalid mileage")
+      .max(2_000_000, "Invalid mileage"),
     fuel: z
       .string()
-      .refine((f) => FUELS.some((o) => o.value === f), "Choisissez le carburant")
+      .refine((f) => FUELS.some((o) => o.value === f), "Choose a fuel type")
       .default(LISTING_DEFAULTS.fuel),
     gearbox: z
       .string()
-      .refine((g) => GEARBOXES.some((o) => o.value === g), "Choisissez la boîte de vitesses")
+      .refine((g) => GEARBOXES.some((o) => o.value === g), "Choose a transmission")
       .default(LISTING_DEFAULTS.gearbox),
     color: z
       .string()
       .refine(
         (v) => v === "" || VEHICLE_COLORS.some((o) => o.value === v),
-        "Choisissez une couleur",
+        "Choose a colour",
       )
       .optional()
       .transform((v) => v || null),
@@ -486,18 +495,18 @@ export const listingFormSchema = z
       .string()
       .refine(
         (v) => v === "" || USED_BODY_TYPES.some((o) => o.value === v),
-        "Choisissez une carrosserie",
+        "Choose a body type",
       )
       .optional()
       .transform((v) => v || null),
     // The database keeps « neuf » only for export professionals.
     condition: z
       .string()
-      .refine((v) => CONDITIONS.some((o) => o.value === v), "Choisissez l'état du véhicule")
+      .refine((v) => CONDITIONS.some((o) => o.value === v), "Choose the vehicle condition")
       .default("occasion"),
     currency: z
       .string()
-      .refine((v) => CURRENCIES.some((o) => o.value === v), "Choisissez la monnaie du prix")
+      .refine((v) => CURRENCIES.some((o) => o.value === v), "Choose the price currency")
       .default("TND"),
     engine_cc: optionalPositive(20000),
     fiscal_hp: optionalPositive(200),
@@ -517,10 +526,10 @@ export const listingFormSchema = z
       .optional()
       .transform((v) => v || null),
     price: z.coerce
-      .number("Prix invalide")
-      .int("Le prix doit être un nombre entier")
-      .positive("Le prix doit être supérieur à 0")
-      .max(99_999_999, "Prix trop élevé"),
+      .number("Invalid price")
+      .int("The price must be a whole number")
+      .positive("The price must be greater than 0")
+      .max(99_999_999, "Price is too high"),
     city,
     delegation: z
       .string()
@@ -533,10 +542,10 @@ export const listingFormSchema = z
       .enum(["true", "false"])
       .default("true")
       .transform((value) => value === "true"),
-    description: z.string().trim().max(3000, "Description trop longue (3000 caractères max)"),
+    description: z.string().trim().max(3000, "Description is too long (3,000 characters max)"),
   })
   .refine((value) => !value.delegation || delegationsOf(value.city).includes(value.delegation), {
-    message: "Choisissez une délégation de la ville sélectionnée",
+    message: "Choose a district within the selected city",
     path: ["delegation"],
   })
   .transform((value) =>
@@ -553,8 +562,8 @@ export const listingFormSchema = z
 export const profileFieldsSchema = z.object({
   account_type: z
     .string()
-    .refine((t) => ACCOUNT_TYPES.some((o) => o.value === t), "Choisissez le type de compte"),
-  display_name: z.string().trim().min(2, "Indiquez un nom").max(80, "Nom trop long"),
+    .refine((t) => ACCOUNT_TYPES.some((o) => o.value === t), "Choose an account type"),
+  display_name: z.string().trim().min(2, "Enter a name").max(80, "Name is too long"),
   phone,
   city,
   country: z.string().optional(),
@@ -563,7 +572,7 @@ export const profileFieldsSchema = z.object({
 // An export professional must say which country the cars ship from; other accounts have none.
 export const profileFormSchema = profileFieldsSchema
   .refine((v) => v.account_type !== "export" || EXPORT_COUNTRIES.includes(v.country ?? ""), {
-    message: "Choisissez votre pays",
+    message: "Choose your country",
     path: ["country"],
   })
   .transform((v) => ({
@@ -572,7 +581,7 @@ export const profileFormSchema = profileFieldsSchema
   }));
 
 export function firstError(error: z.ZodError): string {
-  return error.issues[0]?.message ?? "Vérifiez les informations saisies";
+  return error.issues[0]?.message ?? "Check the details you entered";
 }
 
 /** Choosing professional status requests approval; it never creates an approval row. */

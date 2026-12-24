@@ -47,7 +47,7 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
         const { error } = await supabase.storage
           .from("professional-logos")
           .upload(path, logo, { contentType: logo.type });
-        if (error) throw new Error("Le logo n’a pas pu être envoyé. Réessayez.");
+        if (error) throw new Error("The logo could not be uploaded. Try again.");
         uploaded = path;
       }
       const { data, error } = await supabase
@@ -57,7 +57,7 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
         .select("id");
       if (error || !data?.length) {
         if (uploaded) await supabase.storage.from("professional-logos").remove([uploaded]);
-        throw new Error("Votre fiche n’a pas pu être enregistrée. Réessayez.");
+        throw new Error("Your profile could not be saved. Try again.");
       }
       if (profile.logo_path && profile.logo_path !== path) {
         const cleanup = await supabase.storage
@@ -65,7 +65,7 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
           .remove([profile.logo_path]);
         if (cleanup.error)
           toast.warning(
-            "Fiche enregistrée, mais l’ancien logo n’a pas pu être retiré du stockage.",
+            "Profile saved, but the old logo could not be removed from storage.",
           );
       }
     },
@@ -77,7 +77,7 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
         client.invalidateQueries({ queryKey: ["professionals"] }),
         client.invalidateQueries({ queryKey: ["professional-logo"] }),
       ]);
-      toast.success("Fiche professionnelle enregistrée.");
+      toast.success("Professional profile saved.");
     },
     onError: (e) => toast.error(e.message),
   });
@@ -89,14 +89,13 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
         save.mutate(new FormData(e.currentTarget));
       }}
     >
-      <h2 className="text-lg font-bold">Ma fiche professionnelle</h2>
+      <h2 className="text-lg font-bold">My professional profile</h2>
       <p className="text-sm text-muted-foreground">
-        Présentez votre entreprise dans l’annuaire des professionnels. Votre nom, votre ville et
-        votre téléphone proviennent de « Mes informations ».
+        Present your business in the professional directory. Your name, city and phone come from “My details”.
       </p>
       <ProfessionalLogo url={remove ? "" : (logo.data ?? "")} name={profile.display_name} />
       <div className="grid gap-1.5">
-        <Label htmlFor="professional-logo">Logo de l’entreprise</Label>
+        <Label htmlFor="professional-logo">Business logo</Label>
         <Input
           id="professional-logo"
           type="file"
@@ -111,12 +110,12 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
             } catch (error) {
               e.target.value = "";
               setFile(null);
-              toast.error(error instanceof Error ? error.message : "Logo invalide");
+              toast.error(error instanceof Error ? error.message : "Invalid logo");
             }
           }}
         />
         <p className="text-xs text-muted-foreground">
-          JPG, PNG ou WebP, 2 Mo maximum. Utilisez un logo que vous êtes autorisé à publier.
+          JPG, PNG or WebP, 2 MB maximum. Use a logo you have permission to publish.
         </p>
       </div>
       {profile.logo_path && !remove ? (
@@ -129,11 +128,11 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
             setFile(null);
           }}
         >
-          Retirer le logo
+          Remove logo
         </Button>
       ) : null}
       <div className="grid gap-1.5">
-        <Label htmlFor="professional-address">Adresse complète de l’entreprise</Label>
+        <Label htmlFor="professional-address">Full business address</Label>
         <Input
           id="professional-address"
           name="full_address"
@@ -141,18 +140,18 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
           minLength={5}
           maxLength={300}
           defaultValue={profile.full_address}
-          placeholder="Numéro, rue, quartier, code postal et ville"
+          placeholder="Number, street, neighbourhood, postal code and city"
           autoComplete="street-address"
         />
       </div>
       <p className="rounded-lg bg-accent p-3 text-sm text-accent-foreground">
         {approved.data === false
-          ? "Votre fiche est en attente d’approbation par l’administrateur : elle apparaîtra dans l’annuaire Showrooms dès son accord. "
-          : "Votre fiche apparaît dans l’annuaire Showrooms. "}
-        Votre logo, votre adresse complète, votre nom et votre téléphone y sont visibles par tous.
+          ? "Your profile is awaiting administrator approval: it will appear in Showrooms once approved."
+          : "Your profile appears in the Showrooms directory."}
+        Your logo, full address, name and phone are visible to everyone there.
       </p>
       <Button type="submit" className="justify-self-start" disabled={save.isPending}>
-        {save.isPending ? "Enregistrement…" : "Enregistrer ma fiche professionnelle"}
+        {save.isPending ? "Saving…" : "Save my professional profile"}
       </Button>
     </form>
   );

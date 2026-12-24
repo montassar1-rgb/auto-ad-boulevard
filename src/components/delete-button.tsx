@@ -15,18 +15,18 @@ export function DeleteButton(props: { label: string; onConfirm: () => void }) {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="outline" size="sm" aria-label={`Supprimer ${props.label}`}>
-          Supprimer
+        <Button variant="outline" size="sm" aria-label={`Delete ${props.label}`}>
+          Delete
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Supprimer « {props.label} » ?</AlertDialogTitle>
-          <AlertDialogDescription>Cette action est définitive.</AlertDialogDescription>
+          <AlertDialogTitle>Delete “ {props.label} » ?</AlertDialogTitle>
+          <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Annuler</AlertDialogCancel>
-          <AlertDialogAction onClick={props.onConfirm}>Supprimer</AlertDialogAction>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={props.onConfirm}>Delete</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

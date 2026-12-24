@@ -8,9 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ProfessionalLogo } from "@/components/professional-logo";
 import { parseProfessionalSearch, professionalsQueryOptions } from "@/lib/professionals";
-const title = "Showrooms et vendeurs professionnels de voitures en Tunisie | Sayara";
+const title = "Showrooms and professional car sellers in Tunisia | Sayara";
 const description =
-  "Découvrez les vendeurs professionnels en Tunisie, leurs adresses, leurs coordonnées et leurs annonces de voitures d’occasion.";
+  "Discover professional sellers in Tunisia, their addresses, contact details and used car listings.";
 export const Route = createFileRoute("/professionnels/")({
   staticData: { sitemap: true },
   validateSearch: parseProfessionalSearch,
@@ -21,10 +21,10 @@ export const Route = createFileRoute("/professionnels/")({
   component: ProfessionalsPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16">
-      L’annuaire n’a pas pu être chargé. Rechargez la page pour réessayer.
+      The directory could not be loaded. Reload the page to try again.
     </p>
   ),
-  notFoundComponent: () => <p className="p-8">Page introuvable.</p>,
+  notFoundComponent: () => <p className="p-8">Page not found.</p>,
 });
 function ProfessionalsPage() {
   const search = Route.useSearch();
@@ -34,10 +34,10 @@ function ProfessionalsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="rounded-2xl border border-border bg-card p-6 sm:p-10">
-        <p className="text-sm font-semibold text-primary">L’annuaire Sayara</p>
-        <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Professionnels de l’automobile</h1>
+        <p className="text-sm font-semibold text-primary">The Sayara directory</p>
+        <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Automotive professionals</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Trouvez un vendeur professionnel près de chez vous et découvrez ses voitures d’occasion.
+          Find a professional seller near you and discover their used cars.
         </p>
       </div>
       <form
@@ -50,23 +50,23 @@ function ProfessionalsPage() {
         }}
       >
         <div className="grid gap-1.5">
-          <Label htmlFor="professional-search">Nom du professionnel</Label>
+          <Label htmlFor="professional-search">Professional seller name</Label>
           <Input
             id="professional-search"
             name="q"
             defaultValue={search.q ?? ""}
-            placeholder="Rechercher une entreprise"
+            placeholder="Search for a business"
           />
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="professional-city-search">Ville</Label>
+          <Label htmlFor="professional-city-search">City</Label>
           <CitySelect
             id="professional-city-search"
             name="ville"
             defaultValue={search.ville ?? ""}
           />
         </div>
-        <Button type="submit">Rechercher</Button>
+        <Button type="submit">Search</Button>
       </form>
       {search.q || search.ville ? (
         <Link
@@ -74,12 +74,12 @@ function ProfessionalsPage() {
           search={{}}
           className="mt-3 inline-block text-sm font-medium text-primary"
         >
-          Effacer les filtres
+          Clear filters
         </Link>
       ) : null}
       <p className="mt-6 text-sm text-muted-foreground">
-        {data.count} professionnel{data.count > 1 ? "s" : ""}
-        {search.q || search.ville ? " pour votre recherche" : " dans l’annuaire"}
+        {data.count} professional{data.count > 1 ? "s" : ""}
+        {search.q || search.ville ? "for your search" : "in the directory"}
       </p>
       <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {data.items.map((p) => (
@@ -92,7 +92,7 @@ function ProfessionalsPage() {
             <p className="mt-2 flex gap-2 text-sm text-muted-foreground">
               <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span className="break-words">
-                {p.full_address || "Adresse complète à renseigner"} · {p.city}
+                {p.full_address || "Full address not yet provided"} · {p.city}
               </span>
             </p>
             <a
@@ -103,11 +103,11 @@ function ProfessionalsPage() {
               {p.phone}
             </a>
             <p className="mt-4 text-sm text-muted-foreground">
-              {p.listings_count} annonce{p.listings_count > 1 ? "s" : ""} en ligne
+              {p.listings_count} listing{p.listings_count > 1 ? "s" : ""} online
             </p>
             <Button asChild variant="outline" className="mt-5">
               <Link to="/professionnels/$id" params={{ id: slugParam(p.display_name, p.id) }} search={{}}>
-                Voir les annonces <ArrowRight />
+                View listings <ArrowRight />
               </Link>
             </Button>
           </article>
@@ -116,8 +116,8 @@ function ProfessionalsPage() {
       {!data.items.length ? (
         <p className="mt-4 rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">
           {search.q || search.ville
-            ? "Aucun professionnel ne correspond à votre recherche."
-            : "Aucun professionnel dans l’annuaire pour le moment."}
+            ? "No professionals match your search."
+            : "No professionals in the directory yet."}
         </p>
       ) : null}
       {page > 1 || data.count > 12 ? (
@@ -127,7 +127,7 @@ function ProfessionalsPage() {
             disabled={page <= 1}
             onClick={() => void navigate({ to: ".", search: { ...search, page: page - 1 } })}
           >
-            Précédent
+            Previous
           </Button>
           <span>Page {page}</span>
           <Button
@@ -135,18 +135,17 @@ function ProfessionalsPage() {
             disabled={page * 12 >= data.count}
             onClick={() => void navigate({ to: ".", search: { ...search, page: page + 1 } })}
           >
-            Suivant
+            Next
           </Button>
         </div>
       ) : null}
       <section className="mt-10 rounded-2xl bg-accent p-6">
-        <h2 className="text-xl font-bold">Vous êtes un professionnel ?</h2>
+        <h2 className="text-xl font-bold">Are you a professional seller?</h2>
         <p className="mt-2 text-muted-foreground">
-          Ajoutez votre logo et votre adresse dans « Mon compte » pour compléter votre fiche et
-          présenter vos véhicules.
+          Add your logo and address in “My account” to complete your profile and showcase your cars.
         </p>
         <Button asChild className="mt-4">
-          <Link to="/mon-compte">Créer ma fiche professionnelle</Link>
+          <Link to="/mon-compte">Create my professional profile</Link>
         </Button>
       </section>
     </div>

@@ -67,10 +67,10 @@ export function VehicleSearchForm({
         disabled={extra.disabled ?? false}
       >
         <SelectTrigger id={`${id}-${name}`} className="w-full">
-          <SelectValue placeholder={extra.empty ?? "Tous"} />
+          <SelectValue placeholder={extra.empty ?? "All"} />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="tous">{extra.empty ?? "Tous"}</SelectItem>
+          <SelectItem value="tous">{extra.empty ?? "All"}</SelectItem>
           {options.map((o) => (
             <SelectItem key={o.value} value={o.value}>
               {o.label}
@@ -97,7 +97,7 @@ export function VehicleSearchForm({
   return (
     <form
       key={JSON.stringify(search)}
-      aria-label="Recherche de véhicules"
+      aria-label="Vehicle search"
       onSubmit={(e) => {
         e.preventDefault();
         onSearch(Object.fromEntries(new FormData(e.currentTarget)));
@@ -116,26 +116,26 @@ export function VehicleSearchForm({
       >
         {select(
           "marque",
-          "Marque",
+          "Brand",
           BRANDS.map((b) => ({ value: b, label: b })),
           { onValueChange: setBrand },
         )}
         {mode === "occasion"
           ? select(
               "modele",
-              "Modèle",
+              "Model",
               modelOptions.map((m) => ({ value: m, label: m })),
               modelOptions.length > 0
                 ? {}
-                : { disabled: true, empty: "Choisissez d'abord la marque" },
+                : { disabled: true, empty: "Choose a brand first" },
             )
           : null}
         {mode === "occasion"
-          ? select("vendeur", "Vendeur", SELLER_TYPES)
-          : select("categorie", "Catégorie", BODY_TYPES)}
+          ? select("vendeur", "Seller", SELLER_TYPES)
+          : select("categorie", "Category", BODY_TYPES)}
         {primaryFilter === "ville" ? (
           <div className="grid min-w-0 gap-1.5">
-            <Label htmlFor={`${id}-ville`}>Ville</Label>
+            <Label htmlFor={`${id}-ville`}>City</Label>
             <CitySelect
               id={`${id}-ville`}
               name="ville"
@@ -144,11 +144,11 @@ export function VehicleSearchForm({
             />
           </div>
         ) : (
-          input("prixMax", "Budget max (DT)", "number", "Votre budget")
+          input("prixMax", "Max budget (TND)", "number", "Your budget")
         )}
         {mode === "occasion" && showDelegation ? (
           <div className="grid min-w-0 gap-1.5">
-            <Label htmlFor={`${id}-delegation`}>Délégation</Label>
+            <Label htmlFor={`${id}-delegation`}>District</Label>
             <DelegationSelect
               key={city}
               id={`${id}-delegation`}
@@ -159,7 +159,7 @@ export function VehicleSearchForm({
           </div>
         ) : null}
         <Button type="submit">
-          <Search aria-hidden="true" /> Rechercher
+          <Search aria-hidden="true" /> Search
         </Button>
       </div>
       <details
@@ -167,26 +167,26 @@ export function VehicleSearchForm({
         className="mt-4 border-t border-border pt-3"
       >
         <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary">
-          <SlidersHorizontal className="size-4" aria-hidden="true" /> Plus de filtres
+          <SlidersHorizontal className="size-4" aria-hidden="true" /> More filters
         </summary>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {select("carburant", "Carburant", FUELS, { onValueChange: setFuel })}
-          {select("boite", "Boîte de vitesses", GEARBOXES)}
-          {input("prixMin", "Prix min (DT)")}
+          {select("carburant", "Fuel", FUELS, { onValueChange: setFuel })}
+          {select("boite", "Transmission", GEARBOXES)}
+          {input("prixMin", "Min price (TND)")}
           {mode === "occasion" && fuel === "electrique" ? (
             <fieldset className="grid min-w-0 gap-4 rounded-xl border border-border p-4 sm:col-span-2 lg:col-span-3 sm:grid-cols-3">
-              <legend className="px-2 text-sm font-semibold">Batterie et recharge</legend>
+              <legend className="px-2 text-sm font-semibold">Battery and charging</legend>
               {[
-                { name: "batterie", label: "Batterie", placeholder: "Ex. : 60 kWh" },
+                { name: "batterie", label: "Battery", placeholder: "E.g. 60 kWh" },
                 {
                   name: "recharge_ac",
-                  label: "Temps de recharge normale (AC)",
-                  placeholder: "Ex. : 7 h",
+                  label: "Standard charging time (AC)",
+                  placeholder: "E.g. 7 h",
                 },
                 {
                   name: "recharge_dc",
-                  label: "Temps de recharge rapide (DC)",
-                  placeholder: "Ex. : 30 min",
+                  label: "Fast charging time (DC)",
+                  placeholder: "E.g. 30 min",
                 },
               ].map((field) => (
                 <div key={field.name} className="grid min-w-0 gap-1.5">
@@ -200,25 +200,24 @@ export function VehicleSearchForm({
                 </div>
               ))}
               <p className="text-sm text-muted-foreground sm:col-span-3">
-                Recherche par texte dans les informations de l’annonce. Tous les critères doivent
-                correspondre ; les champs non renseignés sont exclus des résultats filtrés.
+                Search within listing details. All criteria must match; missing fields are excluded from filtered results.
               </p>
             </fieldset>
           ) : null}
           {mode === "occasion" ? (
             <>
-              {input("q", "Mot-clé", "text")}
-              {select("couleur", "Couleur du véhicule", VEHICLE_COLORS)}
-              {select("carrosserie", "Type de carrosserie", USED_BODY_TYPES)}
-              {input("cylindreeMin", "Cylindrée min (cm³)")}
-              {input("cylindreeMax", "Cylindrée max (cm³)")}
-              {input("puissanceMin", "Puissance fiscale min (CV)")}
-              {input("puissanceMax", "Puissance fiscale max (CV)")}
-              {input("anneeMax", "Année max")}
-              {input("kmMin", "Kilométrage min (km)")}
+              {input("q", "Keyword", "text")}
+              {select("couleur", "Vehicle colour", VEHICLE_COLORS)}
+              {select("carrosserie", "Body type", USED_BODY_TYPES)}
+              {input("cylindreeMin", "Min engine capacity (cm³)")}
+              {input("cylindreeMax", "Max engine capacity (cm³)")}
+              {input("puissanceMin", "Min tax horsepower (CV)")}
+              {input("puissanceMax", "Max tax horsepower (CV)")}
+              {input("anneeMax", "Max year")}
+              {input("kmMin", "Min mileage (km)")}
               {primaryFilter !== "ville" ? (
                 <div className="grid min-w-0 gap-1.5">
-                  <Label htmlFor={`${id}-ville`}>Ville</Label>
+                  <Label htmlFor={`${id}-ville`}>City</Label>
                   <CitySelect
                     id={`${id}-ville`}
                     name="ville"
@@ -226,18 +225,18 @@ export function VehicleSearchForm({
                   />
                 </div>
               ) : null}
-              {input("anneeMin", "Année min")}
-              {input("kmMax", "Kilométrage max (km)")}
+              {input("anneeMin", "Min year")}
+              {input("kmMax", "Max mileage (km)")}
             </>
           ) : null}
           {select(
             "tri",
-            "Trier par",
+            "Sort by",
             [
-              { value: "prix-croissant", label: "Prix croissant" },
-              { value: "prix-decroissant", label: "Prix décroissant" },
+              { value: "prix-croissant", label: "Price: low to high" },
+              { value: "prix-decroissant", label: "Price: high to low" },
             ],
-            { empty: "Plus récentes" },
+            { empty: "Newest first" },
           )}
         </div>
       </details>

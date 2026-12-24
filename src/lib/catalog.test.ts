@@ -19,18 +19,18 @@ describe("voitures neuves et blog", () => {
   it("organise les douze rubriques dans l’ordre demandé", () => {
     expect([...SPEC_SECTIONS.map((s) => s.title), ...EQUIPMENT_GROUPS.map((g) => g.label)]).toEqual(
       [
-        "Caractéristiques",
-        "Motorisation",
+        "Specifications",
+        "Powertrain",
         "Transmission",
         "Dimensions",
-        "Performances",
-        "Consommation",
-        "Équipements de sécurité",
-        "Aides à la conduite",
-        "Équipements extérieurs",
-        "Audio et communication",
-        "Équipements intérieurs",
-        "Équipements fonctionnels",
+        "Performance",
+        "Consumption",
+        "Safety equipment",
+        "Driving assistance",
+        "Exterior equipment",
+        "Audio and communication",
+        "Interior equipment",
+        "Convenience equipment",
       ],
     );
   });
@@ -61,49 +61,49 @@ describe("voitures neuves et blog", () => {
         multimedia: ["Bluetooth", "Caméra de recul"],
       }),
     ).toEqual([
-      { key: "securite", label: "Équipements de sécurité", items: ["ABS"] },
-      { key: "exterieur", label: "Équipements extérieurs", items: ["Jantes aluminium"] },
+      { key: "securite", label: "Safety equipment", items: ["ABS"] },
+      { key: "exterieur", label: "Exterior equipment", items: ["Jantes aluminium"] },
       {
         key: "multimedia",
-        label: "Audio et communication",
+        label: "Audio and communication",
         items: ["Bluetooth", "Caméra de recul"],
       },
-      { key: "confort", label: "Équipements intérieurs", items: ["Sellerie tissu"] },
+      { key: "confort", label: "Interior equipment", items: ["Sellerie tissu"] },
     ]);
   });
 
   it("remplace la consommation par les temps de recharge uniquement en électrique", () => {
-    for (const energy of ["Électrique", "electrique", " ÉLECTRIQUE "]) {
+    for (const energy of ["Electric", "electrique", " ÉLECTRIQUE "]) {
       expect(
-        specSectionsForEnergy(energy).find((section) => section.title === "Consommation")?.fields,
+        specSectionsForEnergy(energy).find((section) => section.title === "Consumption")?.fields,
       ).toEqual([
-        { key: "borne_recharge", label: "Borne de recharge", electricOnly: true },
+        { key: "borne_recharge", label: "Charging station", electricOnly: true },
         {
           key: "conso_electrique",
-          label: "Consommation électrique (WLTP)",
+          label: "Electric consumption (WLTP)",
           unit: "kWh/100 km",
           electricOnly: true,
         },
         {
           key: "recharge_max_ac",
-          label: "Capacité de recharge maximale (AC)",
+          label: "Maximum charging power (AC)",
           unit: "kW",
           electricOnly: true,
         },
-        { key: "recharge_ac", label: "Temps de recharge normale (AC)", electricOnly: true },
-        { key: "recharge_dc", label: "Temps de recharge rapide (DC)", electricOnly: true },
+        { key: "recharge_ac", label: "Standard charging time (AC)", electricOnly: true },
+        { key: "recharge_dc", label: "Fast charging time (DC)", electricOnly: true },
       ]);
     }
-    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable", ""]) {
+    for (const energy of ["Petrol", "Diesel", "Hybrid", "Hybride rechargeable", ""]) {
       expect(
         specSectionsForEnergy(energy)
-          .find((section) => section.title === "Consommation")
+          .find((section) => section.title === "Consumption")
           ?.fields.map((field) => field.key),
       ).toEqual(["conso_urbaine", "conso_extra_urbaine", "conso_mixte", "co2"]);
     }
     expect(
       specSectionsForEnergy("", "electrique")
-        .find((section) => section.title === "Consommation")
+        .find((section) => section.title === "Consumption")
         ?.fields.map((field) => field.key),
     ).toEqual([
       "borne_recharge",
@@ -126,22 +126,22 @@ describe("voitures neuves et blog", () => {
     const form = {
       name: "38.88 KWH",
       price: "51900",
-      spec_energie: "Électrique",
+      spec_energie: "Electric",
       ...Object.fromEntries(Object.entries(details).map(([key, value]) => [`spec_${key}`, value])),
     };
     const version = parseVersionForm(form);
-    expect(version.specs).toEqual({ energie: "Électrique", ...details });
+    expect(version.specs).toEqual({ energie: "Electric", ...details });
     const rows = filledSpecSections(version.specs).flatMap((section) => section.rows);
     expect(rows.map((row) => [row.key, row.value])).toEqual([
       ["garantie_batterie", "8 ans ou 200.000 km"],
-      ["energie", "Électrique"],
+      ["energie", "Electric"],
       ["moteurs_electriques", "1"],
       ["autonomie_electrique", "300 km"],
       ["borne_recharge", "Offerte"],
       ["conso_electrique", "13.5 kWh/100 km"],
       ["recharge_max_ac", "7 kW"],
     ]);
-    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable"]) {
+    for (const energy of ["Petrol", "Diesel", "Hybrid", "Hybride rechargeable"]) {
       expect(parseVersionForm({ ...form, spec_energie: energy }).specs).toEqual({
         energie: energy,
       });
@@ -162,7 +162,7 @@ describe("voitures neuves et blog", () => {
     const form = {
       name: "Version électrique",
       price: "120000",
-      spec_energie: "Électrique",
+      spec_energie: "Electric",
       spec_recharge_ac: " 7 h 30 ",
       spec_recharge_dc: "30 min (10 à 80 %)",
       spec_conso_urbaine: "5",
@@ -172,7 +172,7 @@ describe("voitures neuves et blog", () => {
     };
     const version = parseVersionForm(form);
     expect(version.specs).toEqual({
-      energie: "Électrique",
+      energie: "Electric",
       recharge_ac: "7 h 30",
       recharge_dc: "30 min (10 à 80 %)",
     });
@@ -184,28 +184,28 @@ describe("voitures neuves et blog", () => {
     };
     expect(
       filledSpecSections({ ...version.specs, ...oldSpecs }).find(
-        (section) => section.title === "Consommation",
+        (section) => section.title === "Consumption",
       )?.rows,
     ).toEqual([
-      { key: "recharge_ac", label: "Temps de recharge normale (AC)", value: "7 h 30" },
-      { key: "recharge_dc", label: "Temps de recharge rapide (DC)", value: "30 min (10 à 80 %)" },
+      { key: "recharge_ac", label: "Standard charging time (AC)", value: "7 h 30" },
+      { key: "recharge_dc", label: "Fast charging time (DC)", value: "30 min (10 à 80 %)" },
     ]);
     expect(parseVersionForm({ ...form, spec_energie: "Diesel" }).specs).toEqual({
       energie: "Diesel",
       ...oldSpecs,
     });
     expect(
-      filledSpecSections({ ...version.specs, ...oldSpecs, energie: "Essence" })
-        .find((section) => section.title === "Consommation")
+      filledSpecSections({ ...version.specs, ...oldSpecs, energie: "Petrol" })
+        .find((section) => section.title === "Consumption")
         ?.rows.map((row) => row.key),
     ).toEqual(Object.keys(oldSpecs));
     expect(
       filledSpecSections({
-        energie: "Électrique",
+        energie: "Electric",
         ...oldSpecs,
         recharge_ac: "",
         recharge_dc: "",
-      }).some((section) => section.title === "Consommation"),
+      }).some((section) => section.title === "Consumption"),
     ).toBe(false);
   });
 
@@ -216,36 +216,36 @@ describe("voitures neuves et blog", () => {
       spec_autonomie_electrique: "300",
       spec_autonomie_electrique_nedc: "350",
     };
-    for (const energy of ["Électrique", ""]) {
+    for (const energy of ["Electric", ""]) {
       const version = parseVersionForm({ ...form, spec_energie: energy }, "electrique");
       expect(version.specs["autonomie_electrique_nedc"]).toBe("350");
       expect(version.specs["autonomie_electrique"]).toBe("300");
       expect(
         filledSpecSections(version.specs, "electrique")
-          .find((section) => section.title === "Performances")?.rows,
+          .find((section) => section.title === "Performance")?.rows,
       ).toEqual([
-        { key: "autonomie_electrique", label: "Autonomie électrique (WLTP)", value: "300 km" },
-        { key: "autonomie_electrique_nedc", label: "Autonomie électrique (NEDC)", value: "350 km" },
+        { key: "autonomie_electrique", label: "Electric range (WLTP)", value: "300 km" },
+        { key: "autonomie_electrique_nedc", label: "Electric range (NEDC)", value: "350 km" },
       ]);
     }
-    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable"]) {
+    for (const energy of ["Petrol", "Diesel", "Hybrid", "Hybride rechargeable"]) {
       const version = parseVersionForm({ ...form, spec_energie: energy });
       expect(version.specs["autonomie_electrique_nedc"]).toBeUndefined();
       expect(filledSpecSections({ energie: energy, autonomie_electrique_nedc: "350" }))
-        .toEqual([{ title: "Motorisation", rows: [{ key: "energie", label: "Énergie", value: energy }] }]);
+        .toEqual([{ title: "Powertrain", rows: [{ key: "energie", label: "Energy", value: energy }] }]);
     }
-    expect(filledSpecSections({ energie: "Électrique" }).some(
+    expect(filledSpecSections({ energie: "Electric" }).some(
       (section) => section.rows.some((row) => row.key === "autonomie_electrique_nedc"),
     )).toBe(false);
   });
 
   it("réserve les champs batterie aux motorisations électriques", () => {
-    for (const energy of ["Électrique", "electrique", " ÉLECTRIQUE "]) {
+    for (const energy of ["Electric", "electrique", " ÉLECTRIQUE "]) {
       const fields = specSectionsForEnergy(energy).flatMap((section) => section.fields);
       expect(fields.map((field) => field.key)).toContain("batterie");
       expect(fields.map((field) => field.key)).toContain("type_batterie");
     }
-    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable", ""]) {
+    for (const energy of ["Petrol", "Diesel", "Hybrid", "Hybride rechargeable", ""]) {
       const fields = specSectionsForEnergy(energy).flatMap((section) => section.fields);
       expect(fields.some((field) => field.electricOnly)).toBe(false);
     }
@@ -255,7 +255,7 @@ describe("voitures neuves et blog", () => {
         .some((f) => f.key === "batterie"),
     ).toBe(true);
     expect(
-      specSectionsForEnergy("Essence", "electrique")
+      specSectionsForEnergy("Petrol", "electrique")
         .flatMap((s) => s.fields)
         .some((f) => f.electricOnly),
     ).toBe(false);
@@ -263,41 +263,41 @@ describe("voitures neuves et blog", () => {
 
   it("enregistre et affiche les batteries renseignées uniquement en électrique", () => {
     const form = {
-      name: "Électrique",
+      name: "Electric",
       price: "120000",
-      spec_energie: "Électrique",
+      spec_energie: "Electric",
       spec_batterie: "60 kWh",
       spec_type_batterie: "Lithium-ion",
     };
     const version = parseVersionForm(form);
     expect(version.specs).toEqual({
-      energie: "Électrique",
+      energie: "Electric",
       batterie: "60 kWh",
       type_batterie: "Lithium-ion",
     });
     expect(filledSpecSections(version.specs)[0]?.rows).toEqual([
-      { key: "energie", label: "Énergie", value: "Électrique" },
-      { key: "batterie", label: "Batterie", value: "60 kWh" },
-      { key: "type_batterie", label: "Type de batterie", value: "Lithium-ion" },
+      { key: "energie", label: "Energy", value: "Electric" },
+      { key: "batterie", label: "Battery", value: "60 kWh" },
+      { key: "type_batterie", label: "Battery type", value: "Lithium-ion" },
     ]);
-    expect(parseVersionForm({ ...form, spec_energie: "Essence" }).specs).toEqual({
-      energie: "Essence",
+    expect(parseVersionForm({ ...form, spec_energie: "Petrol" }).specs).toEqual({
+      energie: "Petrol",
     });
     expect(filledSpecSections({ ...version.specs, energie: "Diesel" })[0]?.rows).toEqual([
-      { key: "energie", label: "Énergie", value: "Diesel" },
+      { key: "energie", label: "Energy", value: "Diesel" },
     ]);
     expect(
       filledSpecSections({ batterie: "60 kWh", type_batterie: "LFP" }, "electrique")[0]?.rows,
     ).toHaveLength(2);
     expect(
-      filledSpecSections({ energie: "Électrique", batterie: "", type_batterie: "" })[0]?.rows,
+      filledSpecSections({ energie: "Electric", batterie: "", type_batterie: "" })[0]?.rows,
     ).toHaveLength(1);
   });
   it("n’affiche que les marques ayant un modèle électrique dans la recherche électrique", () => {
     expect(
-      newCarBrandChoices(["Audi", "Bako", "BYD", "Autre"], ["Bako", "Bako", "BYD"], true),
+      newCarBrandChoices(["Audi", "Bako", "BYD", "Other"], ["Bako", "Bako", "BYD"], true),
     ).toEqual(["Bako", "BYD"]);
-    expect(newCarBrandChoices(["Audi", "Bako", "Autre"], ["Bako"], false)).toEqual([
+    expect(newCarBrandChoices(["Audi", "Bako", "Other"], ["Bako"], false)).toEqual([
       "Audi",
       "Bako",
     ]);
@@ -406,9 +406,9 @@ describe("voitures neuves et blog", () => {
   });
 
   it("valide une rubrique du blog", () => {
-    const parsed = blogCategoryFormSchema.safeParse({ name: " Voitures électriques ", position: "5" });
+    const parsed = blogCategoryFormSchema.safeParse({ name: "Electric cars", position: "5" });
     expect(parsed.success).toBe(true);
-    expect(parsed.data).toMatchObject({ name: "Voitures électriques", slug: "", position: 5 });
+    expect(parsed.data).toMatchObject({ name: "Electric cars", slug: "", position: 5 });
     expect(blogCategoryFormSchema.safeParse({ name: "A" }).success).toBe(false);
     expect(blogCategoryFormSchema.safeParse({ name: "Essais", slug: "Essais Auto" }).success).toBe(
       false,
@@ -423,7 +423,7 @@ describe("voitures neuves et blog", () => {
       name: " 1.0 L Style ",
       price: "53 500",
       spec_puissance: "67",
-      spec_boite: " Manuelle ",
+      spec_boite: "Manual",
       spec_couple: "",
       equip_securite: "ABS\n\n  Airbags frontaux \n",
       equip_confort: "",
@@ -432,7 +432,7 @@ describe("voitures neuves et blog", () => {
       name: "1.0 L Style",
       slug: "1-0-l-style",
       price: 53500,
-      specs: { puissance: "67", boite: "Manuelle" },
+      specs: { puissance: "67", boite: "Manual" },
       equipment: { securite: ["ABS", "Airbags frontaux"] },
     });
     expect(() => parseVersionForm({ name: "", price: "53500" })).toThrow();
@@ -441,11 +441,11 @@ describe("voitures neuves et blog", () => {
   });
 
   it("n'affiche que les lignes renseignées, avec leur unité", () => {
-    expect(filledSpecSections({ puissance: "67", boite: "Manuelle", inconnu: "x" })).toEqual([
-      { title: "Motorisation", rows: [{ key: "puissance", label: "Puissance", value: "67 ch" }] },
+    expect(filledSpecSections({ puissance: "67", boite: "Manual", inconnu: "x" })).toEqual([
+      { title: "Powertrain", rows: [{ key: "puissance", label: "Power", value: "67 ch" }] },
       {
         title: "Transmission",
-        rows: [{ key: "boite", label: "Boîte de vitesses", value: "Manuelle" }],
+        rows: [{ key: "boite", label: "Transmission", value: "Manual" }],
       },
     ]);
     expect(filledSpecSections(null)).toEqual([]);

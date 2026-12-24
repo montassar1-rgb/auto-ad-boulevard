@@ -18,13 +18,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { EXPORT_COUNTRIES, EXPORT_REGIONS, countriesOfRegion } from "@/lib/export-countries";
+import { countryLabel, EXPORT_COUNTRIES, EXPORT_REGIONS, countriesOfRegion } from "@/lib/export-countries";
 import { exportListingsQueryOptions, parseExportSearch, type ExportSearch } from "@/lib/export";
 import { BRANDS, CONDITIONS, CURRENCIES, FUELS, PAGE_SIZE } from "@/lib/listings";
 
-const TITLE = "Voiture Export — Europe, Chine, Corée du Sud et Golfe | Sayara";
+const TITLE = "Export cars — Europe, China, South Korea and Gulf countries | Sayara";
 const DESCRIPTION =
-  "Voitures neuves et d’occasion proposées par des vendeurs professionnels en Europe, en Chine, en Corée du Sud et dans les pays du Golfe, à envoyer en Tunisie.";
+  "New and used cars from professional sellers in Europe, China, South Korea and Gulf countries, for shipment to Tunisia.";
 
 export const Route = createFileRoute("/export")({
   staticData: { sitemap: true },
@@ -36,15 +36,15 @@ export const Route = createFileRoute("/export")({
   component: ExportPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">
-      Les voitures export n'ont pas pu être chargées. Rechargez la page pour réessayer.
+      Export cars could not be loaded. Reload the page to try again.
     </p>
   ),
   notFoundComponent: () => (
-    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page introuvable.</p>
+    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page not found.</p>
   ),
 });
 
-const REGION_TABS = [{ value: "tous", label: "Toutes les régions" }, ...EXPORT_REGIONS];
+const REGION_TABS = [{ value: "tous", label: "All regions" }, ...EXPORT_REGIONS];
 
 function ExportPage() {
   const search = Route.useSearch();
@@ -88,27 +88,25 @@ function ExportPage() {
       <div className="grid gap-6 rounded-2xl border border-border bg-card p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-sm font-semibold text-primary">
-            <Globe className="size-4 shrink-0" aria-hidden="true" /> Europe · Chine · Corée du Sud · Pays du Golfe
+            <Globe className="size-4 shrink-0" aria-hidden="true" /> Europe · China · South Korea · Gulf countries
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Voiture Export</h1>
+          <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Export cars</h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            Des voitures neuves et d’occasion proposées par des vendeurs professionnels à
-            l’étranger, à envoyer en Tunisie. Contactez directement le vendeur pour le prix final et
-            les conditions d’envoi.
+            New and used cars from professional sellers abroad, for shipment to Tunisia. Contact the seller directly for the final price and shipping terms.
           </p>
         </div>
         <div className="rounded-xl bg-accent p-5 lg:max-w-xs">
-          <p className="font-semibold">Vous êtes un professionnel à l’étranger ?</p>
+          <p className="font-semibold">Are you a professional seller abroad?</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Créez un compte « Professionnel export » et publiez vos voitures.
+            Create an “Export professional” account and post your cars.
           </p>
           <Button asChild variant="highlight" className="mt-3">
-            <Link to="/deposer">Publier une voiture</Link>
+            <Link to="/deposer">Publish a car</Link>
           </Button>
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Région d’origine">
+      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Region of origin">
         {REGION_TABS.map((tab) => {
           const active = (search.region ?? "tous") === tab.value;
           return (
@@ -136,7 +134,7 @@ function ExportPage() {
 
       <form
         key={JSON.stringify(search)}
-        aria-label="Recherche de voitures export"
+        aria-label="Export car search"
         onSubmit={(e) => {
           e.preventDefault();
           const values = Object.fromEntries(new FormData(e.currentTarget));
@@ -146,36 +144,35 @@ function ExportPage() {
       >
         {select(
           "pays",
-          "Pays d’origine",
-          countries.map((c) => ({ value: c, label: c })),
-          "Tous les pays",
+          "Country of origin",
+          countries.map((c) => ({ value: c, label: countryLabel(c) })),
+          "All countries",
         )}
-        {select("etat", "État", CONDITIONS, "Neuf et occasion")}
+        {select("etat", "Status", CONDITIONS, "New and used")}
         {select(
           "marque",
-          "Marque",
+          "Brand",
           BRANDS.map((b) => ({ value: b, label: b })),
-          "Toutes les marques",
+          "All brands",
         )}
-        {select("carburant", "Carburant", FUELS, "Tous")}
-        {select("devise", "Monnaie du prix", CURRENCIES, "Toutes les monnaies")}
+        {select("carburant", "Fuel", FUELS, "All")}
+        {select("devise", "Price currency", CURRENCIES, "All currencies")}
         <div className="grid min-w-0 gap-1.5">
-          <Label htmlFor="export-prixMax">Budget max</Label>
+          <Label htmlFor="export-prixMax">Max budget</Label>
           <Input
             id="export-prixMax"
             name="prixMax"
             type="number"
             min={0}
-            placeholder="Dans la monnaie choisie"
+            placeholder="In the selected currency"
             defaultValue={search.prixMax ?? ""}
           />
         </div>
         <Button type="submit" className="lg:col-start-4">
-          <Search aria-hidden="true" /> Rechercher
+          <Search aria-hidden="true" /> Search
         </Button>
         <p className="text-sm text-muted-foreground sm:col-span-2 lg:col-span-4">
-          Les prix sont affichés dans la monnaie choisie par chaque vendeur ; le budget s’applique
-          une fois la monnaie sélectionnée.
+          Prices are shown in each seller’s chosen currency; the budget filter applies once a currency is selected.
         </p>
       </form>
 
@@ -183,12 +180,12 @@ function ExportPage() {
 
       <p className="mt-6 text-muted-foreground">
         {data.count} voiture{data.count > 1 ? "s" : ""} export en ligne
-        {hasFilters ? " pour votre recherche" : ""}.
+        {hasFilters ? "for your search" : ""}.
         {hasFilters ? (
           <>
             {" "}
             <Link to="/export" search={{}} className="font-medium text-primary hover:underline">
-              Effacer les filtres
+              Clear filters
             </Link>
           </>
         ) : null}
@@ -197,8 +194,8 @@ function ExportPage() {
       {data.items.length === 0 ? (
         <p className="mt-6 rounded-xl border border-dashed border-border p-12 text-center text-muted-foreground">
           {hasFilters
-            ? "Aucune voiture export ne correspond à votre recherche."
-            : "Aucune voiture export pour le moment. Les annonces des vendeurs apparaîtront ici après validation."}
+            ? "No export cars match your search."
+            : "No export cars yet. Seller listings will appear here after approval."}
         </p>
       ) : (
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

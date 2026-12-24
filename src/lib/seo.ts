@@ -111,7 +111,7 @@ export function websiteJsonLd(): JsonLd[] {
       "@type": "WebSite",
       name: SITE_NAME,
       url: `${SITE_URL}/`,
-      inLanguage: "fr-TN",
+      inLanguage: "en-TN",
       potentialAction: {
         "@type": "SearchAction",
         target: `${SITE_URL}/annonces?q={search_term_string}`,
@@ -206,7 +206,6 @@ export function articleJsonLd(input: {
     datePublished: input.publishedAt,
     ...(input.modifiedAt ? { dateModified: input.modifiedAt } : {}),
     ...(input.section ? { articleSection: input.section } : {}),
-    inLanguage: "fr-TN",
     ...(input.image.startsWith("https://") ? { image: [input.image] } : {}),
     author: organization,
     publisher: organization,

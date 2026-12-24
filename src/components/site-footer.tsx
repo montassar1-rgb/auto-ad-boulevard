@@ -12,7 +12,7 @@ export function SiteFooter() {
     <footer className="mt-16 bg-brand-ink text-brand-ink-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Link to="/" className="block w-fit" aria-label="Sayara, accueil">
+          <Link to="/" className="block w-fit" aria-label="Sayara, home">
             <img
               src={logoDark.url}
               alt=""
@@ -22,32 +22,31 @@ export function SiteFooter() {
             />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-ink-foreground/65">
-            Votre prochain véhicule, au même endroit. Voitures neuves, annonces d’occasion et
-            conseils auto, entre particuliers et professionnels.
+            Your next car, all in one place. New cars, used listings and advice, from private sellers and professionals.
           </p>
         </div>
-        <nav aria-label="Acheter une voiture" className="flex flex-col gap-3">
-          <h2 className="font-bold">Acheter une voiture</h2>
+        <nav aria-label="Buy a car" className="flex flex-col gap-3">
+          <h2 className="font-bold">Buy a car</h2>
           <Link to="/neuf" className={link}>
-            Voitures neuves
+            New cars
           </Link>
           <Link to="/annonces" className={link}>
-            Voitures d’occasion
+            Used cars
           </Link>
           <Link to="/annonces" search={{ vendeur: "particulier" }} className={link}>
-            Annonces de particuliers
+            Private seller listings
           </Link>
           <Link to="/professionnels" search={{}} className={link}>
-            Annuaire des professionnels
+            Professional directory
           </Link>
           <Link to="/annonces" search={{ vendeur: "garage" }} className={link}>
-            Annonces de professionnels
+            Professional listings
           </Link>
         </nav>
-        <nav aria-label="Le magazine auto" className="flex flex-col gap-3">
-          <h2 className="font-bold">Le magazine auto</h2>
+        <nav aria-label="The car magazine" className="flex flex-col gap-3">
+          <h2 className="font-bold">The car magazine</h2>
           <Link to="/blog" className={link}>
-            Tous les articles
+            All articles
           </Link>
           {categories.map((category) => (
             <Link
@@ -60,26 +59,26 @@ export function SiteFooter() {
             </Link>
           ))}
         </nav>
-        <nav aria-label="Vendre sur Sayara" className="flex flex-col gap-3">
-          <h2 className="font-bold">Vendre sur Sayara</h2>
+        <nav aria-label="Sell on Sayara" className="flex flex-col gap-3">
+          <h2 className="font-bold">Sell on Sayara</h2>
           <Link to="/deposer" className={link}>
-            Déposer une annonce
+            Post a listing
           </Link>
           <Link to="/mes-annonces" className={link}>
-            Gérer mes annonces
+            Manage my listings
           </Link>
           <Link to="/auth" className={link}>
-            Connexion / Inscription
+            Sign in / Sign up
           </Link>
           <Link to="/" className={link}>
-            Accueil
+            Home
           </Link>
         </nav>
       </div>
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-brand-ink-foreground/15 px-4 py-5 text-xs text-brand-ink-foreground/60">
-        <p>© Sayara — Le rendez-vous automobile.</p>
+        <p>© Sayara — Your automotive destination.</p>
         <GooglePrivacySettings />
-        <p>Particuliers & professionnels</p>
+        <p>Private sellers &amp; professionals</p>
       </div>
     </footer>
   );

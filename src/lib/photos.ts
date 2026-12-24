@@ -38,17 +38,17 @@ export async function uploadListingPhotos(userId: string, files: File[]): Promis
   const paths: string[] = [];
   try {
     for (const original of files) {
-      if (!EXT[original.type]) throw new Error("Format de photo non accepté (JPG, PNG ou WebP)");
+      if (!EXT[original.type]) throw new Error("Unsupported photo format (JPG, PNG or WebP)");
       const file = await compressPhoto(original);
       const ext = EXT[file.type];
       const path = `${userId}/${crypto.randomUUID()}.${ext}`;
       const upload = await supabase.storage
         .from("listing-photos")
         .upload(path, file, { contentType: file.type });
-      if (upload.error) throw new Error("L'envoi d'une photo a échoué");
+      if (upload.error) throw new Error("A photo upload failed");
       paths.push(path);
       const signed = await supabase.storage.from("listing-photos").createSignedUrl(path, TEN_YEARS);
-      if (signed.error) throw new Error("L'envoi d'une photo a échoué");
+      if (signed.error) throw new Error("A photo upload failed");
       urls.push(signed.data.signedUrl);
     }
   } catch (error) {
@@ -78,6 +78,6 @@ export function storedPhotoPaths(urls: string[]): Record<string, string[]> {
 export async function removeStoredPhotos(urls: string[]) {
   for (const [bucket, paths] of Object.entries(storedPhotoPaths(urls))) {
     const { error } = await supabase.storage.from(bucket).remove(paths);
-    if (error) throw new Error("Les photos n'ont pas pu être supprimées. Réessayez.");
+    if (error) throw new Error("Photos could not be deleted. Try again.");
   }
 }

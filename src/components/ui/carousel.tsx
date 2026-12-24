@@ -195,7 +195,7 @@ const CarouselPrevious = React.forwardRef<HTMLButtonElement, React.ComponentProp
         {...props}
       >
         <ArrowLeft className="h-4 w-4" />
-        <span className="sr-only">Annonce précédente</span>
+        <span className="sr-only">Previous listing</span>
       </Button>
     );
   },
@@ -223,7 +223,7 @@ const CarouselNext = React.forwardRef<HTMLButtonElement, React.ComponentProps<ty
         {...props}
       >
         <ArrowRight className="h-4 w-4" />
-        <span className="sr-only">Annonce suivante</span>
+        <span className="sr-only">Next listing</span>
       </Button>
     );
   },

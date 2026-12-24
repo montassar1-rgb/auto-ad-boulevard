@@ -12,7 +12,7 @@ export function savedSearchCriteria(search: ListingSearch): ListingSearch {
   }
   return criteria;
 }
-export const savedSearchName = z.string().trim().min(1, "Donnez un nom à votre recherche.").max(80, "Le nom est limité à 80 caractères.");
+export const savedSearchName = z.string().trim().min(1, "Give your search a name.").max(80, "The name is limited to 80 characters.");
 export function savedSearchesQueryOptions(userId: string) {
   return queryOptions({
     queryKey: ["saved-searches", userId],

@@ -26,20 +26,20 @@ export async function advertisementPreviewPath(placement: AdPlacementId): Promis
   if (path) return path;
   if (placement === "blog") {
     const { data, error } = await supabase.from("blog_posts").select("slug").lte("published_at", new Date().toISOString()).order("published_at", { ascending: false }).order("id").limit(1);
-    if (error) throw new Error("L’article d’aperçu n’a pas pu être chargé.");
-    if (!data[0]) throw new Error("Publiez un article pour voir cet emplacement sur une vraie page.");
+    if (error) throw new Error("The preview article could not be loaded.");
+    if (!data[0]) throw new Error("Publish an article to preview this placement on an actual page.");
     return `/blog/${encodeURIComponent(data[0].slug)}`;
   }
   if (placement === "version") {
     const { data, error } = await supabase.from("new_car_versions").select("slug,new_cars!inner(slug)").order("id").limit(1);
-    if (error) throw new Error("La fiche d’aperçu n’a pas pu être chargée.");
+    if (error) throw new Error("The preview page could not be loaded.");
     const version = data[0];
-    if (!version) throw new Error("Ajoutez une version pour voir cet emplacement sur une vraie fiche.");
+    if (!version) throw new Error("Add a trim to preview this placement on an actual specification page.");
     return `/neuf/${encodeURIComponent(version.new_cars.slug)}/${encodeURIComponent(version.slug)}`;
   }
   const { data, error } = await supabase.from("new_cars").select("slug").order("brand").order("id").limit(1);
-  if (error) throw new Error("Le modèle d’aperçu n’a pas pu être chargé.");
-  if (!data[0]) throw new Error("Ajoutez un modèle pour voir cet emplacement sur une vraie page.");
+  if (error) throw new Error("The preview model could not be loaded.");
+  if (!data[0]) throw new Error("Add a model to preview this placement on an actual page.");
   return `/neuf/${encodeURIComponent(data[0].slug)}`;
 }
 
@@ -56,21 +56,21 @@ export async function advertisementPreviewPages(placement: AdPlacementId, page =
   const start = page * PREVIEW_PAGE_SIZE;
   if (placement === "blog") {
     const { data, error } = await supabase.from("blog_posts").select("slug,title,content").lte("published_at", new Date().toISOString()).order("published_at", { ascending: false }).order("id").range(start, start + PREVIEW_PAGE_SIZE - 1);
-    if (error) throw new Error("Les articles d’aperçu n’ont pas pu être chargés.");
+    if (error) throw new Error("Preview articles could not be loaded.");
     return data.filter((item) => !longArticle || blogAdvertisementPosition(item.content) !== null).map((item) => ({ path: `/blog/${encodeURIComponent(item.slug)}`, label: item.title }));
   }
   if (placement === "version") {
     const { data, error } = await supabase.from("new_car_versions").select("slug,name,new_cars!inner(slug,brand,model)").order("id").range(start, start + PREVIEW_PAGE_SIZE - 1);
-    if (error) throw new Error("Les fiches d’aperçu n’ont pas pu être chargées.");
+    if (error) throw new Error("Preview pages could not be loaded.");
     return data.map((item) => ({ path: `/neuf/${encodeURIComponent(item.new_cars.slug)}/${encodeURIComponent(item.slug)}`, label: `${item.new_cars.brand} ${item.new_cars.model} — ${item.name}` }));
   }
   if (placement === "model") {
     const { data, error } = await supabase.from("new_cars").select("slug,brand,model").order("brand").order("id").range(start, start + PREVIEW_PAGE_SIZE - 1);
-    if (error) throw new Error("Les modèles d’aperçu n’ont pas pu être chargés.");
+    if (error) throw new Error("Preview models could not be loaded.");
     return data.map((item) => ({ path: `/neuf/${encodeURIComponent(item.slug)}`, label: `${item.brand} ${item.model}` }));
   }
   const path = await advertisementPreviewPath(placement);
-  return placement === "new_list" ? [{ path, label: "Toutes les voitures neuves" }, { path: "/neuf?carburant=electrique", label: "Voitures neuves électriques" }] : [{ path, label: "Page réelle de cet emplacement" }];
+  return placement === "new_list" ? [{ path, label: "All new cars" }, { path: "/neuf?carburant=electrique", label: "New electric cars" }] : [{ path, label: "Actual page for this placement" }];
 }
 
 export function baseAdvertisementPlacement(placement: AdPlacementId): AdPlacementId {
@@ -83,6 +83,6 @@ export function baseAdvertisementPlacement(placement: AdPlacementId): AdPlacemen
 
 export async function hasMoreBlogPreviewPages(page: number): Promise<boolean> {
   const { count, error } = await supabase.from("blog_posts").select("id", { count: "exact", head: true }).lte("published_at", new Date().toISOString());
-  if (error) throw new Error("Le nombre d’articles n’a pas pu être chargé.");
+  if (error) throw new Error("The article count could not be loaded.");
   return (count ?? 0) > (page + 1) * PREVIEW_PAGE_SIZE;
 }

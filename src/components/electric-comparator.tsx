@@ -30,7 +30,7 @@ export function ElectricComparator() {
     onError: () =>
       setResult({
         summary: null,
-        error: "Le résumé IA n’a pas pu être généré. Réessayez plus tard.",
+        error: "The AI summary could not be generated. Try again later.",
       }),
   });
 
@@ -67,22 +67,22 @@ export function ElectricComparator() {
         </span>
         <div className="min-w-0">
           <h2 id="electric-comparator-title" className="text-xl font-bold">
-            Comparateur électrique
+            Electric car comparison
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Comparez la batterie, l’autonomie et la recharge de deux ou trois versions.
+            Compare the battery, range and charging of two or three trims.
           </p>
         </div>
       </div>
 
       {versions.length < 2 ? (
         <p className="mt-5 rounded-xl bg-muted p-4 text-sm text-muted-foreground">
-          Le comparateur sera disponible lorsqu’au moins deux versions électriques seront publiées.
+          Comparison will be available once at least two electric trims are published.
         </p>
       ) : (
         <>
           <fieldset className="mt-5">
-            <legend className="sr-only">Versions électriques à comparer</legend>
+            <legend className="sr-only">Electric trims to compare</legend>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {versions.map((version) => {
                 const checked = selectedIds.includes(version.id);
@@ -126,10 +126,10 @@ export function ElectricComparator() {
               ) : (
                 <Sparkles aria-hidden="true" />
               )}
-              {summary.isPending ? "Analyse en cours…" : "Résumer les différences avec l’IA"}
+              {summary.isPending ? "Analyzing…" : "Summarize differences with AI"}
             </Button>
             <span className="text-sm text-muted-foreground">
-              {selected.length}/{MAX_COMPARISON_VERSIONS} versions sélectionnées
+              {selected.length}/{MAX_COMPARISON_VERSIONS} selected trims
             </span>
           </div>
 
@@ -137,12 +137,12 @@ export function ElectricComparator() {
             <div className="mt-6 max-w-full overflow-x-auto rounded-xl border border-border">
               <table className="w-full min-w-[620px] border-collapse text-sm">
                 <caption className="sr-only">
-                  Différences de batterie, autonomie et recharge entre les versions sélectionnées
+                  Battery, range and charging differences between selected trims
                 </caption>
                 <thead className="bg-muted">
                   <tr>
                     <th scope="col" className="p-3 text-left font-semibold">
-                      Critère
+                      Criterion
                     </th>
                     {selected.map((version) => (
                       <th key={version.id} scope="col" className="p-3 text-left font-semibold">
@@ -175,13 +175,13 @@ export function ElectricComparator() {
             </div>
           ) : (
             <p className="mt-5 text-sm text-muted-foreground">
-              Sélectionnez au moins deux versions pour afficher le tableau.
+              Select at least two trims to display the table.
             </p>
           )}
 
           {summary.isPending ? (
             <p role="status" className="mt-5 rounded-xl bg-muted p-4 text-sm">
-              L’IA analyse les informations renseignées dans les fiches…
+              AI is analyzing the specifications…
             </p>
           ) : null}
           {result?.error ? (
@@ -193,14 +193,13 @@ export function ElectricComparator() {
             <div className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4">
               <h3 className="flex items-center gap-2 font-semibold">
                 <Sparkles className="size-4 text-primary" aria-hidden="true" />
-                Résumé des différences
+                Summary of differences
               </h3>
               <p className="mt-2 whitespace-pre-wrap text-sm leading-6">{result.summary}</p>
             </div>
           ) : null}
           <p className="mt-4 text-xs text-muted-foreground">
-            Le résumé IA utilise uniquement les fiches Sayara. « Non renseigné » signifie que la
-            donnée n’a pas encore été ajoutée par l’administrateur.
+            The AI summary uses only Sayara specifications. “Not specified” means the administrator has not added that information yet.
           </p>
         </>
       )}

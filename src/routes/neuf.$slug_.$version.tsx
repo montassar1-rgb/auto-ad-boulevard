@@ -33,14 +33,14 @@ export const Route = createFileRoute("/neuf/$slug_/$version")({
     return { car, version };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return noindexHead("Fiche technique — Sayara");
+    if (!loaderData) return noindexHead("Specifications — Sayara");
     const { car, version } = loaderData;
     const name = `${car.brand} ${car.model} ${version.name}`;
     const path = `/neuf/${car.slug}/${version.slug}`;
     const image = version.image_url || car.image_url;
     return seoHead({
-      title: `${name} : prix et fiche technique en Tunisie | Sayara`,
-      description: `Fiche technique, équipements et prix de la ${name} neuve en Tunisie : ${formatPrice(version.price)}.`,
+      title: `${name} : price and specifications in Tunisia | Sayara`,
+      description: `Specifications, equipment and price for the ${name} new in Tunisia: ${formatPrice(version.price)}.`,
       path,
       type: "article",
       image,
@@ -56,8 +56,8 @@ export const Route = createFileRoute("/neuf/$slug_/$version")({
           used: false,
         }),
         breadcrumbJsonLd([
-          { name: "Accueil", path: "/" },
-          { name: "Voitures neuves", path: "/neuf" },
+          { name: "Home", path: "/" },
+          { name: "New cars", path: "/neuf" },
           { name: `${car.brand} ${car.model}`, path: `/neuf/${car.slug}` },
           { name: version.name, path },
         ]),
@@ -66,18 +66,18 @@ export const Route = createFileRoute("/neuf/$slug_/$version")({
   },
   component: VersionPage,
   errorComponent: () => (
-    <Missing text="Cette fiche n'a pas pu être chargée. Rechargez la page pour réessayer." />
+    <Missing text="This page could not be loaded. Reload to try again." />
   ),
-  notFoundComponent: () => <Missing text="Cette version n'est pas ou plus au catalogue." />,
+  notFoundComponent: () => <Missing text="This trim is not in the catalog." />,
 });
 
 function Missing({ text }: { text: string }) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-20 text-center">
-      <h1 className="text-2xl font-bold">Version introuvable</h1>
+      <h1 className="text-2xl font-bold">Trim not found</h1>
       <p className="mt-2 text-muted-foreground">{text}</p>
       <Button asChild className="mt-6">
-        <Link to="/neuf">Voir les voitures neuves</Link>
+        <Link to="/neuf">View new cars</Link>
       </Button>
     </div>
   );
@@ -108,7 +108,7 @@ function VersionPage() {
       <header className="mt-4 grid items-center gap-5 sm:gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <div className="min-w-0">
           <span className="inline-flex rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground">
-            Fiche technique
+            Specifications
           </span>
           <h1 className="mt-3 [overflow-wrap:anywhere] text-2xl leading-tight font-extrabold sm:text-4xl">
             {carName} <span className="text-primary">{version.name}</span>
@@ -122,7 +122,7 @@ function VersionPage() {
               search={{ concessionnaire: car.dealer_name }}
               className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
             >
-              Concessionnaire : {car.dealer_name}
+              Dealership: {car.dealer_name}
             </Link>
           ) : null}
           <DealerContact dealerName={car.dealer_name} />
@@ -139,7 +139,7 @@ function VersionPage() {
 
       {sections.length === 0 && equipment.length === 0 ? (
         <p className="mt-8 rounded-xl border border-border bg-card p-5 text-muted-foreground">
-          La fiche technique de cette version n'est pas encore renseignée.
+          Specifications have not been added for this trim yet.
         </p>
       ) : null}
 
@@ -195,7 +195,7 @@ function VersionPage() {
 
       {others.length > 0 ? (
         <section className="mt-10 max-w-3xl">
-          <h2 className="text-xl font-bold">Autres versions</h2>
+          <h2 className="text-xl font-bold">Other trims</h2>
           <ul className="mt-3 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
             {others.map((v) => (
               <li key={v.id}>
@@ -215,7 +215,7 @@ function VersionPage() {
 
       <CatalogSource url={version.source_url} checkedAt={version.source_checked_at} />
       <p className="mt-8 text-sm text-muted-foreground">
-        Prix et caractéristiques indicatifs, à confirmer auprès du concessionnaire.
+        Indicative prices and specifications; confirm with the dealership.
       </p>
       <Advertisement placement="version" />
       <NewCarReviews

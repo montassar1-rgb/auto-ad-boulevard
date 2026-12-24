@@ -26,7 +26,7 @@ afterEach(() => {
 
 describe("albums indépendants du neuf", () => {
   for (const version of [false, true]) {
-    it(`enregistre uniquement l’album ${version ? "de la version" : "du modèle"} ciblé`, async () => {
+    it(`enregistre uniquement l’album ${version ? "de la version" : "for the model"} ciblé`, async () => {
       mocks.from.mockReturnValue({ update: mocks.update });
       mocks.update.mockReturnValue({ eq: mocks.eq });
       mocks.eq.mockReturnValue({ select: mocks.select });
@@ -41,7 +41,7 @@ describe("albums indépendants du neuf", () => {
           />
         </QueryClientProvider>,
       );
-      fireEvent.click(screen.getByRole("button", { name: "Définir la photo 2 comme principale" }));
+      fireEvent.click(screen.getByRole("button", { name: "Set photo 2 as cover" }));
       await waitFor(() => expect(mocks.select).toHaveBeenCalledWith("id"));
       expect(mocks.from).toHaveBeenCalledExactlyOnceWith(version ? "new_car_versions" : "new_cars");
       expect(mocks.eq).toHaveBeenCalledWith("id", "album-id");

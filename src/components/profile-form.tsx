@@ -15,27 +15,27 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { EXPORT_REGIONS } from "@/lib/export-countries";
+import { countryLabel, EXPORT_REGIONS } from "@/lib/export-countries";
 import { supabase } from "@/integrations/supabase/client";
 import { firstError, signupProfileFormSchema } from "@/lib/listings";
 
 const TYPES = [
   {
     value: "particulier",
-    label: "Particulier",
-    text: "Je vends ma propre voiture.",
+    label: "Private seller",
+    text: "I am selling my own car.",
     icon: User,
   },
   {
     value: "garage",
-    label: "Professionnel",
-    text: "Je demande un compte professionnel, soumis à la validation de l’administrateur.",
+    label: "Professional",
+    text: "I am requesting a professional account, subject to administrator approval.",
     icon: Wrench,
   },
   {
     value: "export",
-    label: "Professionnel export",
-    text: "Je suis un professionnel en Europe, en Chine, en Corée du Sud ou dans un pays du Golfe et j’envoie des voitures en Tunisie. Compte soumis à la validation de l’administrateur.",
+    label: "Export professional",
+    text: "I am a professional in Europe, China, South Korea or a Gulf country and ship cars to Tunisia. Account subject to administrator approval.",
     icon: Globe,
   },
 ];
@@ -49,7 +49,7 @@ export function ProfileForm({ userId }: { userId: string }) {
       const parsed = signupProfileFormSchema.safeParse(Object.fromEntries(form));
       if (!parsed.success) throw new Error(firstError(parsed.error));
       const { error } = await supabase.from("profiles").insert({ id: userId, ...parsed.data });
-      if (error) throw new Error("Votre profil n'a pas pu être enregistré. Réessayez.");
+      if (error) throw new Error("Your profile could not be saved. Try again.");
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["profile", userId] });
@@ -67,7 +67,7 @@ export function ProfileForm({ userId }: { userId: string }) {
       className="grid gap-5 rounded-2xl border border-border bg-card p-6 shadow-card"
     >
       <fieldset>
-        <legend className="mb-2 text-sm font-medium">Vous êtes…</legend>
+        <legend className="mb-2 text-sm font-medium">You are…</legend>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TYPES.map((t) => (
             <label
@@ -92,13 +92,11 @@ export function ProfileForm({ userId }: { userId: string }) {
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">
-        Les choix « Professionnel » et « Professionnel export » envoient une demande : votre compte
-        reste en attente de validation par l’administrateur avant de déposer une annonce (et
-        d’apparaître dans Showrooms pour un professionnel).
+        Choosing “Professional” or “Export professional” submits a request: your account requires administrator approval before posting listings (and appearing in Showrooms for professionals).
       </p>
       <div className="grid gap-1.5">
         <Label htmlFor="display_name">
-          {type === "particulier" ? "Votre nom (affiché sur vos annonces)" : "Nom de l’entreprise"}
+          {type === "particulier" ? "Your name (displayed on your listings)" : "Business name"}
         </Label>
         <Input
           id="display_name"
@@ -106,13 +104,13 @@ export function ProfileForm({ userId }: { userId: string }) {
           required
           maxLength={80}
           placeholder={
-            type === "export" ? "Euro Cars Export" : type === "garage" ? "Professionnel du Centre" : "Sami B."
+            type === "export" ? "Euro Cars Export" : type === "garage" ? "Central Motors" : "Sami B."
           }
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1.5">
-          <Label htmlFor="profile-phone">Téléphone</Label>
+          <Label htmlFor="profile-phone">Phone</Label>
           <Input
             id="profile-phone"
             name="phone"
@@ -123,7 +121,7 @@ export function ProfileForm({ userId }: { userId: string }) {
           />
         </div>
         <div className="grid gap-1.5">
-          <Label htmlFor="profile-city">Ville</Label>
+          <Label htmlFor="profile-city">City</Label>
           {type === "export" ? (
             <Input id="profile-city" name="city" required minLength={2} maxLength={60} />
           ) : (
@@ -132,10 +130,10 @@ export function ProfileForm({ userId }: { userId: string }) {
         </div>
         {type === "export" ? (
         <div className="grid gap-1.5">
-          <Label htmlFor="profile-country">Pays</Label>
+          <Label htmlFor="profile-country">Country</Label>
           <Select name="country" required>
             <SelectTrigger id="profile-country" className="w-full">
-              <SelectValue placeholder="Choisir un pays" />
+              <SelectValue placeholder="Choose a country" />
             </SelectTrigger>
             <SelectContent>
               {EXPORT_REGIONS.map((region) => (
@@ -143,7 +141,7 @@ export function ProfileForm({ userId }: { userId: string }) {
                   <SelectLabel>{region.label}</SelectLabel>
                   {region.countries.map((c) => (
                     <SelectItem key={c} value={c}>
-                      {c}
+                      {countryLabel(c)}
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -155,12 +153,11 @@ export function ProfileForm({ userId }: { userId: string }) {
       </div>
       {type === "export" ? (
         <p className="text-sm text-muted-foreground">
-          Vos voitures, neuves ou d’occasion, apparaîtront dans la rubrique « Voiture Export » après
-          validation par l’administrateur. Le pays choisi est affiché sur chacune de vos annonces.
+          Your new or used cars will appear in “Export cars” after administrator approval. The selected country appears on each listing.
         </p>
       ) : null}
       <Button type="submit" size="lg" disabled={save.isPending}>
-        Continuer
+        Continue
       </Button>
     </form>
   );

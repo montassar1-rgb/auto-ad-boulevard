@@ -27,12 +27,12 @@ export const Route = createFileRoute("/professionnels/$id")({
     return professional;
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return noindexHead("Professionnel — Sayara");
+    if (!loaderData) return noindexHead("Professional — Sayara");
     const p = loaderData;
     const path = `/professionnels/${slugParam(p.display_name, p.id)}`;
     return seoHead({
-      title: `${p.display_name} — Vendeur professionnel à ${p.city} | Sayara`,
-      description: `Voitures d’occasion proposées par ${p.display_name}, à ${p.city}${p.full_address ? ` : ${p.full_address}` : ""}.`,
+      title: `${p.display_name} — Professional seller in ${p.city} | Sayara`,
+      description: `Used cars from ${p.display_name}, in ${p.city}${p.full_address ? ` : ${p.full_address}` : ""}.`,
       path,
       jsonLd: [
         {
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/professionnels/$id")({
           },
         },
         breadcrumbJsonLd([
-          { name: "Accueil", path: "/" },
+          { name: "Home", path: "/" },
           { name: "Showrooms", path: "/professionnels" },
           { name: p.display_name, path },
         ]),
@@ -56,14 +56,14 @@ export const Route = createFileRoute("/professionnels/$id")({
   },
   component: ProfessionalPage,
   errorComponent: () => (
-    <p className="p-8">La fiche n’a pas pu être chargée. Rechargez la page pour réessayer.</p>
+    <p className="p-8">The page could not be loaded. Reload to try again.</p>
   ),
   notFoundComponent: () => (
     <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-2xl font-bold">Professionnel introuvable</h1>
-      <p className="mt-2 text-muted-foreground">Cette fiche n’existe pas ou n’est plus publiée.</p>
+      <h1 className="text-2xl font-bold">Professional not found</h1>
+      <p className="mt-2 text-muted-foreground">This page does not exist or is no longer published.</p>
       <Link to="/professionnels" search={{}} className="mt-4 inline-block text-primary">
-        Retour aux professionnels
+        Back to professionals
       </Link>
     </div>
   ),
@@ -78,17 +78,17 @@ function ProfessionalPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <Link to="/professionnels" search={{}} className="text-sm text-muted-foreground">
-        Retour aux professionnels
+        Back to professionals
       </Link>
       <section className="mt-5 grid gap-6 rounded-2xl border border-border bg-card p-6 sm:flex sm:items-center">
         <ProfessionalLogo url={p.logo_url} name={p.display_name} />
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-primary">Vendeur professionnel</p>
+          <p className="text-sm font-semibold text-primary">Professional seller</p>
           <h1 className="mt-1 text-3xl font-extrabold break-words">{p.display_name}</h1>
           <p className="mt-3 flex gap-2 text-muted-foreground">
             <MapPin className="mt-1 size-4 shrink-0" aria-hidden="true" />
             <span className="break-words">
-              {p.full_address || "Adresse complète à renseigner"} · {p.city}
+              {p.full_address || "Full address not yet provided"} · {p.city}
             </span>
           </p>
           <Button asChild className="mt-4">
@@ -99,9 +99,9 @@ function ProfessionalPage() {
           </Button>
         </div>
       </section>
-      <h2 className="mt-8 text-2xl font-bold">Ses annonces de voitures d’occasion</h2>
+      <h2 className="mt-8 text-2xl font-bold">Their used car listings</h2>
       <p className="mt-2 text-muted-foreground">
-        {data.count} annonce{data.count > 1 ? "s" : ""} en ligne
+        {data.count} listing{data.count > 1 ? "s" : ""} online
       </p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {data.items.map((l, i) => (
@@ -110,7 +110,7 @@ function ProfessionalPage() {
       </div>
       {!data.items.length ? (
         <p className="mt-6 rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">
-          Aucune annonce en ligne pour le moment.
+          No live listings yet.
         </p>
       ) : null}
       {page > 1 || data.count > 12 ? (
@@ -120,7 +120,7 @@ function ProfessionalPage() {
             disabled={page <= 1}
             onClick={() => void navigate({ to: ".", search: { page: page - 1 } })}
           >
-            Précédent
+            Previous
           </Button>
           <span>Page {page}</span>
           <Button
@@ -128,7 +128,7 @@ function ProfessionalPage() {
             disabled={page * 12 >= data.count}
             onClick={() => void navigate({ to: ".", search: { page: page + 1 } })}
           >
-            Suivant
+            Next
           </Button>
         </div>
       ) : null}

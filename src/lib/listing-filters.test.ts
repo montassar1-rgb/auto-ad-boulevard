@@ -56,7 +56,7 @@ describe("filtres envoyés au catalogue d’occasion", () => {
     const options = listingsQueryOptions({
       marque: "Peugeot",
       modele: "208",
-      couleur: "Bleu",
+      couleur: "Blue",
       boite: "manuelle",
       anneeMin: 2018,
       anneeMax: 2024,
@@ -78,7 +78,7 @@ describe("filtres envoyés au catalogue d’occasion", () => {
       ["neq", "seller_type", "export"],
       ["eq", "brand", "Peugeot"],
       ["ilike", "model", "208"],
-      ["eq", "color", "Bleu"],
+      ["eq", "color", "Blue"],
       ["eq", "gearbox", "manuelle"],
       ["eq", "body_type", "citadine"],
       ["eq", "fuel", "essence"],

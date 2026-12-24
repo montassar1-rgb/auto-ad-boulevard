@@ -67,9 +67,9 @@ describe("voiture export", () => {
   });
 
   it("affiche le prix dans la monnaie de l’annonce", () => {
-    expect(formatPrice(18000)).toBe("18 000 DT");
-    expect(formatPrice(18000, "EUR")).toBe("18 000 €");
-    expect(formatPrice(18000, "USD")).toBe("18 000 $");
+    expect(formatPrice(18000)).toBe("18,000 DT");
+    expect(formatPrice(18000, "EUR")).toBe("18,000 €");
+    expect(formatPrice(18000, "USD")).toBe("18,000 $");
   });
 
   it("écarte un pays hors région et un budget sans monnaie", () => {

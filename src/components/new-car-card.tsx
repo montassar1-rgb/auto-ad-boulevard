@@ -35,17 +35,17 @@ export function NewCarCard({
           ) : (
             <div className="flex size-full flex-col items-center justify-center gap-2 text-muted-foreground">
               <Car className="size-10" aria-hidden="true" />
-              <span className="text-xs">Photo officielle à venir</span>
+              <span className="text-xs">Official photo coming soon</span>
             </div>
           )}
           <span className="absolute top-3 left-3 rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground shadow-sm">
-            Neuf
+            New
           </span>
           {car.fuel === "electrique" ? (
             <span
               role="img"
-              aria-label="Voiture électrique"
-              title="Voiture électrique"
+              aria-label="Electric car"
+              title="Electric car"
               className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full border border-current bg-card text-price shadow-sm"
             >
               <PlugZap className="size-5" aria-hidden="true" />
@@ -66,7 +66,7 @@ export function NewCarCard({
             </p>
           ) : null}
           <p className="mt-auto pt-2 text-sm text-muted-foreground">
-            à partir de{" "}
+            from{" "}
             <span className="font-display text-xl font-bold text-price">
               {formatPrice(car.price_from)}
             </span>

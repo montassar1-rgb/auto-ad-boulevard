@@ -23,13 +23,13 @@ export const professionalDetailsSchema = z.object({
   full_address: z
     .string()
     .trim()
-    .min(5, "Indiquez votre adresse complète.")
-    .max(300, "Adresse trop longue"),
+    .min(5, "Enter your full address.")
+    .max(300, "Address is too long"),
 });
 export function validateProfessionalLogo(file: File) {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type))
-    throw new Error("Choisissez un logo JPG, PNG ou WebP.");
-  if (file.size > 2 * 1024 * 1024) throw new Error("Le logo doit peser au maximum 2 Mo.");
+    throw new Error("Choose a JPG, PNG or WebP logo.");
+  if (file.size > 2 * 1024 * 1024) throw new Error("The logo must be no larger than 2 MB.");
 }
 export async function logoUrl(path: string): Promise<string> {
   if (!path) return "";
@@ -49,7 +49,7 @@ async function fetchProfessionals(
     _city: search.ville ?? "",
     _offset: ((search.page ?? 1) - 1) * 12,
   });
-  if (error) throw new Error("Les professionnels n’ont pas pu être chargés.");
+  if (error) throw new Error("Professional sellers could not be loaded.");
   let count = data[0]?.total_count ?? 0;
   if (!data.length && (search.page ?? 1) > 1) {
     const firstPage = await supabase.rpc("public_professionals", {
@@ -58,7 +58,7 @@ async function fetchProfessionals(
       _city: search.ville ?? "",
       _offset: 0,
     });
-    if (firstPage.error) throw new Error("Les professionnels n’ont pas pu être chargés.");
+    if (firstPage.error) throw new Error("Professional sellers could not be loaded.");
     count = firstPage.data[0]?.total_count ?? 0;
   }
   return {
@@ -102,7 +102,7 @@ export function professionalListingsQueryOptions(id: string, page: number) {
         .order("id")
         .range((page - 1) * 12, page * 12 - 1);
       if (error && error.code !== "PGRST103")
-        throw new Error("Les annonces n’ont pas pu être chargées.");
+        throw new Error("Listings could not be loaded.");
       return { items: data ?? [], count: count ?? 0 };
     },
   });

@@ -12,9 +12,9 @@ import {
   parseBlogSearch,
 } from "@/lib/catalog";
 
-const TITLE = "Blog auto en Tunisie : actualités, essais et conseils | Sayara";
+const TITLE = "Car blog in Tunisia: news, reviews and advice | Sayara";
 const DESCRIPTION =
-  "Actualités automobiles, nouveautés, essais et conseils pour bien acheter ou vendre votre voiture.";
+  "Car news, new releases, reviews and advice to help you buy or sell your car.";
 
 export const Route = createFileRoute("/blog/")({
   staticData: { sitemap: true },
@@ -38,14 +38,14 @@ export const Route = createFileRoute("/blog/")({
     if (category) {
       const path = pathWithSearch("/blog", { rubrique: category.slug, page: pageParam });
       return seoHead({
-        title: `${category.meta_title || `${category.name} — Blog auto en Tunisie | Sayara`}${suffix}`,
+        title: `${category.meta_title || `${category.name} — Car blog in Tunisia | Sayara`}${suffix}`,
         description:
           category.description ||
-          `Tous les articles de la rubrique ${category.name} du blog auto Sayara.`,
+          `All articles in this category ${category.name} from the Sayara car blog.`,
         path,
         jsonLd: [
           breadcrumbJsonLd([
-            { name: "Accueil", path: "/" },
+            { name: "Home", path: "/" },
             { name: "Blog", path: "/blog" },
             { name: category.name, path: pathWithSearch("/blog", { rubrique: category.slug }) },
           ]),
@@ -61,11 +61,11 @@ export const Route = createFileRoute("/blog/")({
   component: BlogPage,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">
-      Les articles n'ont pas pu être chargés. Rechargez la page pour réessayer.
+      Articles could not be loaded. Reload the page to try again.
     </p>
   ),
   notFoundComponent: () => (
-    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page introuvable.</p>
+    <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">Page not found.</p>
   ),
 });
 
@@ -96,16 +96,16 @@ function BlogPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="text-3xl font-extrabold sm:text-4xl">
-        {category ? category.name : "Le blog auto"}
+        {category ? category.name : "The car blog"}
       </h1>
       <p className="mt-2 max-w-3xl text-muted-foreground">
         {category?.description ||
-          "Actualités, nouveautés, essais et conseils pour acheter ou vendre votre voiture."}
+          "News, new releases, reviews and advice for buying or selling your car."}
       </p>
 
-      <nav className="mt-6 flex flex-wrap gap-2" aria-label="Rubriques">
+      <nav className="mt-6 flex flex-wrap gap-2" aria-label="Categories">
         <Link to="/blog" className={cn(chip, search.rubrique ? chipOff : chipOn)}>
-          Tout
+          All
         </Link>
         {categories.map((c) => (
           <Link
@@ -122,7 +122,7 @@ function BlogPage() {
 
       {data.items.length === 0 ? (
         <p className="mt-8 rounded-xl border border-dashed border-border p-12 text-center text-muted-foreground">
-          Aucun article dans cette rubrique pour le moment.
+          No articles in this category yet.
         </p>
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

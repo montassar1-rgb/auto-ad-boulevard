@@ -9,8 +9,8 @@ import { Label } from "@/components/ui/label";
 import { chargingStationsQueryOptions } from "@/lib/charging-stations";
 import { delegationsOf, GOVERNORATE_NAMES } from "@/lib/governorates";
 
-const TITLE = "Bornes de recharge en Tunisie : liste par gouvernorat | Sayara";
-const DESCRIPTION = "Consultez la liste des bornes de recharge en Tunisie, recherchez un lieu par gouvernorat et délégation et ouvrez son emplacement pour préparer votre trajet.";
+const TITLE = "Charging stations in Tunisia: browse by governorate | Sayara";
+const DESCRIPTION = "Browse charging stations in Tunisia, search by governorate and district, and open a location to plan your journey.";
 
 export const Route = createFileRoute("/bornes-de-recharge")({
   staticData: { sitemap: true },
@@ -24,8 +24,8 @@ export const Route = createFileRoute("/bornes-de-recharge")({
   loader: async ({ context, deps }) => {
     await context.queryClient.ensureQueryData(chargingStationsQueryOptions(deps.q, deps.region, deps.delegation, deps.page));
   },
-  errorComponent: () => <p className="mx-auto max-w-6xl p-8">La liste des bornes n’a pas pu être chargée. Rechargez la page pour réessayer.</p>,
-  notFoundComponent: () => <p className="p-8">Page introuvable.</p>,
+  errorComponent: () => <p className="mx-auto max-w-6xl p-8">Charging stations could not be loaded. Reload the page to try again.</p>,
+  notFoundComponent: () => <p className="p-8">Page not found.</p>,
   head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/bornes-de-recharge" }),
   component: ChargingStationsPage,
 });
@@ -52,12 +52,12 @@ function ChargingStationsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <header className="rounded-3xl bg-primary p-8 text-primary-foreground sm:p-10">
-        <p className="text-sm font-semibold tracking-widest uppercase text-primary-foreground/75">Voitures électriques · Sayara</p>
-        <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">Listes des Bornes</h1>
-        <p className="mt-4 max-w-2xl text-primary-foreground/85">Trouvez un point de recharge en Tunisie et préparez votre prochain trajet électrique.</p>
+        <p className="text-sm font-semibold tracking-widest uppercase text-primary-foreground/75">Electric cars · Sayara</p>
+        <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">Charging stations</h1>
+        <p className="mt-4 max-w-2xl text-primary-foreground/85">Find a charging station in Tunisia and plan your next electric journey.</p>
         <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
-          <span className="rounded-full bg-primary-foreground/15 px-4 py-2">Liste des points de recharge</span>
-          <span className="rounded-full bg-primary-foreground/15 px-4 py-2">Du Grand Tunis au Sud</span>
+          <span className="rounded-full bg-primary-foreground/15 px-4 py-2">Charging station directory</span>
+          <span className="rounded-full bg-primary-foreground/15 px-4 py-2">From Greater Tunis to the south</span>
         </div>
       </header>
 
@@ -76,17 +76,17 @@ function ChargingStationsPage() {
           ...(selectedDelegation ? { delegation: selectedDelegation } : {}),
         } });
       }}>
-        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-search">Nom ou emplacement</Label><Input id="charging-search" name="q" defaultValue={q} placeholder="Ex. Shell, La Marsa, hôtel…" /></div>
-        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-region">Gouvernorat</Label><select id="charging-region" name="region" defaultValue={region || "all"} onChange={(event) => changeRegion(event.target.value)} className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">Tous les gouvernorats</option>{regions.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
-        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-delegation">Délégation</Label><select id="charging-delegation" name="delegation" defaultValue={delegation || "all"} disabled={!region} className="disabled:cursor-not-allowed disabled:opacity-60 h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">{region ? "Toutes les délégations" : "Choisissez un gouvernorat"}</option>{delegations.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
-        <Button type="submit"><Search aria-hidden="true" /> Rechercher</Button>
-        <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{}}>Réinitialiser</Link></Button>
+        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-search">Name or location</Label><Input id="charging-search" name="q" defaultValue={q} placeholder="E.g. Shell, La Marsa, hotel…" /></div>
+        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-region">Governorate</Label><select id="charging-region" name="region" defaultValue={region || "all"} onChange={(event) => changeRegion(event.target.value)} className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">All governorates</option>{regions.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
+        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-delegation">District</Label><select id="charging-delegation" name="delegation" defaultValue={delegation || "all"} disabled={!region} className="disabled:cursor-not-allowed disabled:opacity-60 h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">{region ? "All districts" : "Choose a governorate"}</option>{delegations.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
+        <Button type="submit"><Search aria-hidden="true" /> Search</Button>
+        <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{}}>Reset</Link></Button>
       </form>
 
       <div className="mt-6 rounded-xl bg-muted/50 p-4 text-sm leading-relaxed text-muted-foreground">
-        Liste gérée par l’administrateur Sayara, initialement établie à partir de Borne de Recharge Tunisie. Confirmez l’accès, les horaires, le tarif, la puissance et les prises auprès du lieu avant de vous déplacer ; Sayara ne dispose pas de leur disponibilité en temps réel.
+        Managed by the Sayara administrator, initially compiled from Borne de Recharge Tunisie. Confirm access, opening hours, prices, power and connectors with the location before visiting; Sayara does not provide real-time availability.
       </div>
-      <h2 className="mt-8 text-2xl font-bold" aria-live="polite">{data.total} lieu{data.total > 1 ? "x" : ""} de recharge</h2>
+      <h2 className="mt-8 text-2xl font-bold" aria-live="polite">{data.total} lieu{data.total > 1 ? "x" : ""} charging</h2>
       {stations.length ? (
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {stations.map((station) => (
@@ -96,25 +96,25 @@ function ChargingStationsPage() {
                 <PlugZap className="size-6 shrink-0 text-primary" aria-hidden="true" />
               </div>
               <h3 className="text-lg font-bold">{station.name}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{station.address || "Point de recharge référencé."}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{station.address || "Listed charging location."}</p>
               {station.note ? <p className="mt-3 text-sm text-muted-foreground">{station.note}</p> : null}
-              {station.source_url ? <a href={station.source_url} target="_blank" rel="noopener noreferrer" className="mt-3 text-sm text-primary underline">Source du lieu</a> : null}
-              <div className="mt-auto pt-5"><Button asChild variant="outline" className="w-full"><a href={station.maps_url} target="_blank" rel="noopener noreferrer" aria-label={`Voir l’emplacement de ${station.name}`}><Navigation aria-hidden="true" /> Voir l’emplacement</a></Button></div>
+              {station.source_url ? <a href={station.source_url} target="_blank" rel="noopener noreferrer" className="mt-3 text-sm text-primary underline">Location source</a> : null}
+              <div className="mt-auto pt-5"><Button asChild variant="outline" className="w-full"><a href={station.maps_url} target="_blank" rel="noopener noreferrer" aria-label={`View location of ${station.name}`}><Navigation aria-hidden="true" /> View location</a></Button></div>
             </article>
           ))}
         </div>
-      ) : <p className="mt-5 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">Aucun lieu ne correspond à votre recherche. Essayez un autre gouvernorat, une autre délégation ou un autre nom.</p>}
+      ) : <p className="mt-5 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">No locations match your search. Try another governorate, district or name.</p>}
 
-      <nav aria-label="Pagination des bornes" className="mt-6 flex items-center justify-center gap-4">
-        {page > 1 ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, page: page - 1 }}>Précédent</Link></Button> : null}
-        <span className="text-sm text-muted-foreground">Page {page} sur {Math.max(1, Math.ceil(data.total / 12))}</span>
-        {page * 12 < data.total ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, page: page + 1 }}>Suivant</Link></Button> : null}
+      <nav aria-label="Charging station pagination" className="mt-6 flex items-center justify-center gap-4">
+        {page > 1 ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, page: page - 1 }}>Previous</Link></Button> : null}
+        <span className="text-sm text-muted-foreground">Page {page} on {Math.max(1, Math.ceil(data.total / 12))}</span>
+        {page * 12 < data.total ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, page: page + 1 }}>Next</Link></Button> : null}
       </nav>
 
-      <section className="mt-10 grid gap-5 rounded-2xl border border-border bg-card p-6 sm:grid-cols-3" aria-label="Conseils avant la recharge">
-        <div><MapPin className="size-6 text-primary" aria-hidden="true" /><h2 className="mt-3 font-bold">Repérez votre arrêt</h2><p className="mt-2 text-sm text-muted-foreground">Consultez l’emplacement et prévoyez une alternative sur votre trajet.</p></div>
-        <div><PlugZap className="size-6 text-primary" aria-hidden="true" /><h2 className="mt-3 font-bold">Vérifiez la compatibilité</h2><p className="mt-2 text-sm text-muted-foreground">Confirmez le connecteur AC ou DC et la puissance acceptée par votre véhicule.</p></div>
-        <div><ShieldCheck className="size-6 text-primary" aria-hidden="true" /><h2 className="mt-3 font-bold">Confirmez l’accès</h2><p className="mt-2 text-sm text-muted-foreground">Certains lieux peuvent réserver l’accès à leurs clients. Renseignez-vous avant votre départ.</p></div>
+      <section className="mt-10 grid gap-5 rounded-2xl border border-border bg-card p-6 sm:grid-cols-3" aria-label="Before charging">
+        <div><MapPin className="size-6 text-primary" aria-hidden="true" /><h2 className="mt-3 font-bold">Find your charging stop</h2><p className="mt-2 text-sm text-muted-foreground">Check the location and plan a backup along your route.</p></div>
+        <div><PlugZap className="size-6 text-primary" aria-hidden="true" /><h2 className="mt-3 font-bold">Check compatibility</h2><p className="mt-2 text-sm text-muted-foreground">Check the AC or DC connector and the power supported by your vehicle.</p></div>
+        <div><ShieldCheck className="size-6 text-primary" aria-hidden="true" /><h2 className="mt-3 font-bold">Confirm access</h2><p className="mt-2 text-sm text-muted-foreground">Some locations may restrict access to their customers. Check before setting off.</p></div>
       </section>
     </div>
   );

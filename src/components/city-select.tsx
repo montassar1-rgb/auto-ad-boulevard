@@ -63,12 +63,12 @@ export function CitySelect({
         required={required}
       >
         <SelectTrigger id={id} className="w-full min-w-0">
-          <SelectValue placeholder="Choisir une ville" />
+          <SelectValue placeholder="Choose a city" />
         </SelectTrigger>
         <SelectContent>
-          {!required ? <SelectItem value="tous">Toutes les villes</SelectItem> : null}
+          {!required ? <SelectItem value="tous">All cities</SelectItem> : null}
           {legacy && legacy !== "tous" ? (
-            <SelectItem value={legacy}>{legacy} (valeur actuelle)</SelectItem>
+            <SelectItem value={legacy}>{legacy} (current value)</SelectItem>
           ) : null}
           {CITIES.map((city) => (
             <SelectItem key={city} value={city}>

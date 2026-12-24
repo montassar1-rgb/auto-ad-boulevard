@@ -14,10 +14,10 @@ import { AdvertisementPreviewDialog } from "@/components/advertisement-preview-d
 export function AdvertisingAdmin() {
   const settings = useQuery(advertisingSettingsQueryOptions);
   const ads = useQuery(advertisementsQueryOptions(true));
-  if (settings.isPending || ads.isPending) return <p>Chargement des publicités…</p>;
-  if (settings.isError || ads.isError) return <div><p>Les publicités n’ont pas pu être chargées.</p><Button variant="outline" onClick={() => { void settings.refetch(); void ads.refetch(); }}>Réessayer</Button></div>;
+  if (settings.isPending || ads.isPending) return <p>Loading ads…</p>;
+  if (settings.isError || ads.isError) return <div><p>Ads could not be loaded.</p><Button variant="outline" onClick={() => { void settings.refetch(); void ads.refetch(); }}>Try again</Button></div>;
   return <div className="grid gap-6">
-    <div><h2 className="text-2xl font-bold">Publicités</h2><p className="mt-2 text-muted-foreground">Quatorze emplacements discrets, avec activation indépendante. Les nouveaux emplacements sont désactivés au départ. Choisissez AdSense ou une bannière de partenaire pour chacun. Aucun emplacement vide n’apparaît sur le site.</p></div>
+    <div><h2 className="text-2xl font-bold">Advertisements</h2><p className="mt-2 text-muted-foreground">Fourteen unobtrusive placements, each enabled separately. New placements are disabled by default. Choose AdSense or a partner banner for each. Empty placements are never shown on the site.</p></div>
     <GoogleConfiguration key={`${settings.data.publisher_id}-${settings.data.consent_published}`} settings={settings.data} />
     {AD_PLACEMENTS.map((placement) => {
       const ad = ads.data.find((item) => item.placement === placement.id);
@@ -35,21 +35,21 @@ function GoogleConfiguration({ settings }: { settings: AdvertisingSettings }) {
       const parsed = advertisingSettingsSchema.safeParse({ publisher_id: publisher, consent_published: confirmed });
       if (!parsed.success) throw new Error(firstError(parsed.error));
       const { error } = await supabase.from("advertising_settings").update(parsed.data).eq("id", true).select("id").single();
-      if (error) throw new Error("Les réglages Google n’ont pas pu être enregistrés.");
+      if (error) throw new Error("Google settings could not be saved.");
     },
-    onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ["advertising"] }); toast.success("Réglages Google enregistrés."); },
+    onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ["advertising"] }); toast.success("Google settings saved."); },
     onError: (error) => toast.error(error.message),
   });
   return <form className="grid gap-4 rounded-2xl border border-border bg-card p-5" onSubmit={(event) => { event.preventDefault(); save.mutate(); }}>
-    <h3 className="text-xl font-bold">Configuration Google AdSense</h3>
-    <p className="text-sm text-muted-foreground">Ajoutez Sayara à votre compte AdSense et faites approuver le site. Dans Google AdSense → Confidentialité et messages, publiez votre message de consentement avec son lien vers votre politique de confidentialité. La diffusion reste bloquée si le consentement Google n’est pas disponible ou est refusé. Les publicités Google ne s’affichent jamais dans l’aperçu Lovable.</p>
-    <Label htmlFor="google-code">Code Google pour récupérer l’identifiant éditeur</Label>
-    <Textarea id="google-code" value={code} onChange={(event) => setCode(event.target.value)} maxLength={20000} rows={3} placeholder="Collez ici le code fourni dans votre compte Google AdSense." />
-    <Button type="button" variant="outline" className="justify-self-start" disabled={!code.trim()} onClick={() => { try { setPublisher(extractAdSenseCode(code).publisher_id); setConfirmed(false); setCode(""); toast.success("Identifiant éditeur récupéré. Enregistrez les réglages."); } catch (error) { toast.error(error instanceof Error ? error.message : "Code non reconnu."); } }}>Récupérer l’identifiant Google</Button>
-    <div className="grid gap-1.5"><Label htmlFor="google-publisher">Identifiant éditeur AdSense</Label><Input id="google-publisher" value={publisher} onChange={(event) => { setPublisher(event.target.value); setConfirmed(false); }} placeholder="Votre identifiant ca-pub-…" /></div>
-    <div className="flex items-start gap-3"><Checkbox id="google-consent" checked={confirmed} onCheckedChange={(value) => setConfirmed(value === true)} /><Label htmlFor="google-consent" className="leading-relaxed">J’ai publié dans Google AdSense les messages de consentement pour ce site.</Label></div>
-    <p className="text-xs text-muted-foreground">Seuls les identifiants sont conservés. Le code collé n’est jamais exécuté. Le compte et les messages Google restent sous votre responsabilité.</p>
-    <Button type="submit" disabled={save.isPending} className="justify-self-start">{save.isPending ? "Enregistrement…" : "Enregistrer les réglages Google"}</Button>
+    <h3 className="text-xl font-bold">Google AdSense settings</h3>
+    <p className="text-sm text-muted-foreground">Add Sayara to your AdSense account and get the site approved. In Google AdSense → Privacy &amp; messaging, publish your consent message with a link to your privacy policy. Ads remain blocked if Google consent is unavailable or refused. Google ads never appear in the Lovable preview.</p>
+    <Label htmlFor="google-code">Google code to extract the publisher ID</Label>
+    <Textarea id="google-code" value={code} onChange={(event) => setCode(event.target.value)} maxLength={20000} rows={3} placeholder="Paste the code from your Google AdSense account here." />
+    <Button type="button" variant="outline" className="justify-self-start" disabled={!code.trim()} onClick={() => { try { setPublisher(extractAdSenseCode(code).publisher_id); setConfirmed(false); setCode(""); toast.success("Publisher ID extracted. Save the settings."); } catch (error) { toast.error(error instanceof Error ? error.message : "Code not recognized."); } }}>Extract Google ID</Button>
+    <div className="grid gap-1.5"><Label htmlFor="google-publisher">AdSense publisher ID</Label><Input id="google-publisher" value={publisher} onChange={(event) => { setPublisher(event.target.value); setConfirmed(false); }} placeholder="Your ca-pub-… ID" /></div>
+    <div className="flex items-start gap-3"><Checkbox id="google-consent" checked={confirmed} onCheckedChange={(value) => setConfirmed(value === true)} /><Label htmlFor="google-consent" className="leading-relaxed">I have published this site’s consent messages in Google AdSense.</Label></div>
+    <p className="text-xs text-muted-foreground">Only IDs are stored. Pasted code is never executed. You remain responsible for your Google account and consent messages.</p>
+    <Button type="submit" disabled={save.isPending} className="justify-self-start">{save.isPending ? "Saving…" : "Save Google settings"}</Button>
   </form>;
 }
 function PlacementEditor({ ad, settings, label, description }: { ad: Advertisement; settings: AdvertisingSettings; label: string; description: string }) {
@@ -67,39 +67,39 @@ function PlacementEditor({ ad, settings, label, description }: { ad: Advertiseme
     mutationFn: async () => {
       const parsed = advertisementSchema.safeParse({ enabled, provider, ad_slot: slot, image_url: image, target_url: target, alt_text: alt });
       if (!parsed.success) throw new Error(firstError(parsed.error));
-      if (enabled && provider === "adsense" && (!settings.publisher_id || !settings.consent_published)) throw new Error("Enregistrez d’abord les réglages Google et publiez les messages de consentement.");
+      if (enabled && provider === "adsense" && (!settings.publisher_id || !settings.consent_published)) throw new Error("Save Google settings and publish your consent messages first.");
       const { error } = await supabase.from("advertising_placements").update(parsed.data).eq("placement", ad.placement).select("placement").single();
-      if (error) throw new Error("La publicité n’a pas pu être enregistrée. Vérifiez vos droits et réessayez.");
+      if (error) throw new Error("The ad could not be saved. Check your permissions and try again.");
     },
-    onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ["advertising"] }); toast.success(`Publicité « ${label} » enregistrée.`); },
+    onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ["advertising"] }); toast.success(`Advertisement “ ${label} ” saved.`); },
     onError: (error) => toast.error(error.message),
   });
-  return <form aria-label={`Publicité — ${label}`} className="grid gap-4 rounded-2xl border border-border bg-card p-5" onSubmit={(event) => { event.preventDefault(); save.mutate(); }}>
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="text-lg font-bold">{label}</h3><p className="mt-1 text-sm text-muted-foreground">{description}</p></div><span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">{ad.enabled ? "Activée" : "Désactivée"}</span></div>
-    <div className="grid gap-1.5"><Label htmlFor={`${prefix}-provider`}>Type de publicité</Label><select id={`${prefix}-provider`} value={provider} onChange={(event) => setProvider(event.target.value)} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"><option value="partner">Bannière partenaire</option><option value="adsense">Google AdSense</option></select></div>
+  return <form aria-label={`Advertisement — ${label}`} className="grid gap-4 rounded-2xl border border-border bg-card p-5" onSubmit={(event) => { event.preventDefault(); save.mutate(); }}>
+    <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="text-lg font-bold">{label}</h3><p className="mt-1 text-sm text-muted-foreground">{description}</p></div><span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">{ad.enabled ? "Enabled" : "Disabled"}</span></div>
+    <div className="grid gap-1.5"><Label htmlFor={`${prefix}-provider`}>Ad type</Label><select id={`${prefix}-provider`} value={provider} onChange={(event) => setProvider(event.target.value)} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"><option value="partner">Partner banner</option><option value="adsense">Google AdSense</option></select></div>
     {provider === "adsense" ? <>
-      <Label htmlFor={`${prefix}-code`}>Code du bloc Google AdSense</Label><Textarea id={`${prefix}-code`} value={code} onChange={(event) => setCode(event.target.value)} maxLength={20000} rows={3} />
+      <Label htmlFor={`${prefix}-code`}>Google AdSense ad unit code</Label><Textarea id={`${prefix}-code`} value={code} onChange={(event) => setCode(event.target.value)} maxLength={20000} rows={3} />
       <Button type="button" variant="outline" className="justify-self-start" disabled={!code.trim()} onClick={() => {
         try {
           const extracted = extractAdSenseCode(code);
-          if (extracted.publisher_id !== settings.publisher_id) throw new Error("L’identifiant du bloc diffère des réglages Google. Enregistrez d’abord le bon identifiant éditeur.");
-          if (!extracted.ad_slot) throw new Error("Collez le code d’un bloc publicitaire, pas uniquement le code général du site.");
-          setSlot(extracted.ad_slot); setCode(""); toast.success("Numéro du bloc récupéré. Enregistrez cet emplacement.");
-        } catch (error) { toast.error(error instanceof Error ? error.message : "Code non reconnu."); }
-      }}>Récupérer le numéro du bloc</Button>
-      <div className="grid gap-1.5"><Label htmlFor={`${prefix}-slot`}>Numéro du bloc AdSense</Label><Input id={`${prefix}-slot`} value={slot} onChange={(event) => setSlot(event.target.value)} inputMode="numeric" maxLength={20} /></div>
-      <p className="text-xs text-muted-foreground">Utilisez un bloc Display adaptable. Google n’est pas chargé dans l’aperçu ; la diffusion réelle dépend de votre compte, des messages de consentement et de Google.</p>
+          if (extracted.publisher_id !== settings.publisher_id) throw new Error("The ad unit’s publisher ID differs from Google settings. Save the correct publisher ID first.");
+          if (!extracted.ad_slot) throw new Error("Paste an ad unit’s code, not just the general site code.");
+          setSlot(extracted.ad_slot); setCode(""); toast.success("Ad unit ID extracted. Save this placement.");
+        } catch (error) { toast.error(error instanceof Error ? error.message : "Code not recognized."); }
+      }}>Extract ad unit ID</Button>
+      <div className="grid gap-1.5"><Label htmlFor={`${prefix}-slot`}>AdSense ad unit ID</Label><Input id={`${prefix}-slot`} value={slot} onChange={(event) => setSlot(event.target.value)} inputMode="numeric" maxLength={20} /></div>
+      <p className="text-xs text-muted-foreground">Use a responsive Display ad unit. Google is not loaded in the preview; actual ad serving depends on your account, consent messages and Google.</p>
     </> : <>
-      <div className="grid gap-1.5"><Label htmlFor={`${prefix}-image`}>Lien HTTPS de l’image</Label><Input id={`${prefix}-image`} type="url" value={image} onChange={(event) => setImage(event.target.value)} maxLength={2000} /></div>
-      <div className="grid gap-1.5"><Label htmlFor={`${prefix}-target`}>Lien du partenaire</Label><Input id={`${prefix}-target`} type="url" value={target} onChange={(event) => setTarget(event.target.value)} maxLength={2000} /></div>
-      <div className="grid gap-1.5"><Label htmlFor={`${prefix}-alt`}>Texte alternatif de la bannière</Label><Input id={`${prefix}-alt`} value={alt} onChange={(event) => setAlt(event.target.value)} maxLength={160} /></div>
-      <p className="text-xs text-muted-foreground">Format conseillé : 970 × 250 px, texte lisible sur téléphone. Utilisez une image que vous avez le droit de diffuser.</p>
-      {safeAdvertisingUrl(image) ? <div><p className="mb-2 text-xs text-muted-foreground">Aperçu de la bannière</p><img src={image} alt={alt || "Aperçu de la bannière"} width={970} height={250} referrerPolicy="no-referrer" loading="lazy" className="aspect-[970/250] w-full rounded-lg border border-border object-contain" /></div> : null}
+      <div className="grid gap-1.5"><Label htmlFor={`${prefix}-image`}>Image HTTPS URL</Label><Input id={`${prefix}-image`} type="url" value={image} onChange={(event) => setImage(event.target.value)} maxLength={2000} /></div>
+      <div className="grid gap-1.5"><Label htmlFor={`${prefix}-target`}>Partner URL</Label><Input id={`${prefix}-target`} type="url" value={target} onChange={(event) => setTarget(event.target.value)} maxLength={2000} /></div>
+      <div className="grid gap-1.5"><Label htmlFor={`${prefix}-alt`}>Banner alternative text</Label><Input id={`${prefix}-alt`} value={alt} onChange={(event) => setAlt(event.target.value)} maxLength={160} /></div>
+      <p className="text-xs text-muted-foreground">Recommended size: 970 × 250 px, with text readable on phones. Use an image you have permission to publish.</p>
+      {safeAdvertisingUrl(image) ? <div><p className="mb-2 text-xs text-muted-foreground">Banner preview</p><img src={image} alt={alt || "Banner preview"} width={970} height={250} referrerPolicy="no-referrer" loading="lazy" className="aspect-[970/250] w-full rounded-lg border border-border object-contain" /></div> : null}
     </>}
-    <div className="flex items-center gap-3"><Checkbox id={`${prefix}-enabled`} checked={enabled} onCheckedChange={(value) => setEnabled(value === true)} /><Label htmlFor={`${prefix}-enabled`}>Activer cet emplacement</Label></div>
+    <div className="flex items-center gap-3"><Checkbox id={`${prefix}-enabled`} checked={enabled} onCheckedChange={(value) => setEnabled(value === true)} /><Label htmlFor={`${prefix}-enabled`}>Enable this placement</Label></div>
     <div className="flex flex-wrap gap-3">
       {placementId ? <AdvertisementPreviewDialog label={label} draft={{ kind: "sayara-ad-preview", placement: placementId, provider: provider === "adsense" ? "adsense" : "partner", image_url: image, alt_text: alt }} setImage={setImage} setAlt={setAlt} /> : null}
-      <Button type="submit" disabled={save.isPending}>{save.isPending ? "Enregistrement…" : "Enregistrer cet emplacement"}</Button>
+      <Button type="submit" disabled={save.isPending}>{save.isPending ? "Saving…" : "Save placement"}</Button>
     </div>
   </form>;
 }
