@@ -1,44 +1,44 @@
-/** Side-view silhouettes; stored body-type values and accessible labels stay unchanged. */
+/** Modern side profiles; stored body-type values and accessible labels stay unchanged. */
 const silhouettes: Record<string, { body: string; windows: string }> = {
   citadine: {
-    body: "M5 25 8 19 19 17 29 8 48 8 57 13 61 24 61 30H5Z",
-    windows: "M23 17 31 10H39V17ZM42 10H48L54 14 55 17H42Z",
+    body: "M8 29V20Q8 17 11 16L17 8Q19 6 23 6H43Q48 6 51 10L58 17 69 19Q74 20 75 25V29H68Q67 22 61 22T54 29H25Q24 22 18 22T11 29Z",
+    windows: "M16 16 21 9H31V16ZM34 9H42Q46 9 49 12L53 16H34Z",
   },
   compact: {
-    body: "M4 25 8 20 21 17 31 9H51L60 16 64 24V30H4Z",
-    windows: "M25 17 33 11H42V17ZM45 11H50L57 17H45Z",
+    body: "M5 29V21L8 18 15 8Q17 6 22 6H43Q48 6 52 10L61 17 73 20 77 25V29H68Q67 22 61 22T54 29H25Q24 22 18 22T11 29Z",
+    windows: "M14 16 19 9H31V16ZM34 9H42Q46 9 49 12L55 16H34Z",
   },
   berline: {
-    body: "M3 25 7 20 21 17 31 9H48L59 17 69 20 71 26V30H3Z",
-    windows: "M25 17 33 11H41V17ZM44 11H47L55 17H44Z",
+    body: "M3 29V23Q3 20 7 19L17 17 27 9Q30 7 35 7H47Q51 7 54 10L64 17 75 19Q79 20 80 25V29H68Q67 22 61 22T54 29H25Q24 22 18 22T11 29Z",
+    windows: "M22 17 30 10H38V17ZM41 10H47Q49 10 51 12L57 17H41Z",
   },
   suv: {
-    body: "M3 24 6 17 18 15 27 5H54L65 12 68 22V30H3Z",
-    windows: "M22 15 29 8H38V15ZM41 8H51V15H41ZM54 9 61 14V15H54Z",
+    body: "M4 29V16L9 6Q10 4 14 4H47Q51 4 54 8L62 15 74 18Q79 19 79 24V29H68Q67 22 61 22T54 29H25Q24 22 18 22T11 29Z",
+    windows: "M10 14 14 7H23V14ZM26 7H37V14H26ZM40 7H47L55 14H40Z",
   },
   break: {
-    body: "M3 25 7 20 20 17 30 8H61L67 18 70 25V30H3Z",
-    windows: "M24 17 32 10H40V17ZM43 10H51V17H43ZM54 10H59L63 17H54Z",
+    body: "M3 29V20L8 8Q9 6 13 6H46Q50 6 53 9L63 17 75 19Q79 20 80 25V29H68Q67 22 61 22T54 29H25Q24 22 18 22T11 29Z",
+    windows: "M9 16 12 9H23V16ZM26 9H37V16H26ZM40 9H46L56 16H40Z",
   },
   coupe: {
-    body: "M3 26 7 21 21 18 33 11H46L59 18 69 21 71 27V30H3Z",
-    windows: "M26 18 35 13H42V18ZM45 13 54 18H45Z",
+    body: "M3 29V24Q3 21 7 20L18 18 31 11Q35 9 40 9H46Q51 9 55 13L63 18 76 21 80 25V29H68Q67 22 61 22T54 29H25Q24 22 18 22T11 29Z",
+    windows: "M25 18 34 12H41V18ZM44 12H46Q49 12 52 15L56 18H44Z",
   },
   cabriolet: {
-    body: "M3 26 7 21 22 18 29 11 32 12 29 18H55L58 16 67 20 71 26V30H3Z",
-    windows: "M24 18 29 13 30 13 27 18Z",
+    body: "M3 29V23L7 20 19 18 23 16H44L50 9 53 10 57 18 75 20Q79 21 80 25V29H68Q67 22 61 22T54 29H25Q24 22 18 22T11 29Z",
+    windows: "M46 18 51 12 54 18ZM25 16V13H30V16ZM36 16V13H41V16Z",
   },
   monospace: {
-    body: "M4 25 8 19 17 15 27 5H57L66 12 69 24V30H4Z",
-    windows: "M21 16 29 8H37V16ZM40 8H50V16H40ZM53 8H56L62 13V16H53Z",
+    body: "M4 29V12L7 5Q8 3 12 3H44Q49 3 53 8L66 17 75 20Q79 21 79 25V29H68Q67 22 61 22T54 29H25Q24 22 18 22T11 29Z",
+    windows: "M10 15V7H23V15ZM26 6H38V15H26ZM41 6H44Q47 6 50 10L56 15H41Z",
   },
   utilitaire: {
-    body: "M3 25 7 17 17 14 25 5H65L69 11V30H3Z",
-    windows: "M20 15 27 8H35V16H20Z",
+    body: "M4 29V7Q4 3 8 3H49Q52 3 54 7L63 17 73 19Q78 20 79 25V29H68Q67 22 61 22T54 29H25Q24 22 18 22T11 29Z",
+    windows: "M39 6H48Q50 6 51 9L57 16H39Z",
   },
   pickup: {
-    body: "M3 25 6 18 18 15 27 6H43L49 15H69V30H3Z",
-    windows: "M22 15 29 9H35V15ZM38 9H41L45 15H38Z",
+    body: "M3 29V16H27V6Q27 4 30 4H46Q49 4 52 8L59 16 74 18Q79 19 80 25V29H68Q67 22 61 22T54 29H25Q24 22 18 22T11 29Z",
+    windows: "M30 7H37V15H30ZM40 7H46L53 15H40Z",
   },
 };
 
@@ -51,18 +51,19 @@ export function BodyTypeLabel({ value, label }: { value: string; label: string }
         data-testid={`body-icon-${value}`}
         aria-hidden="true"
         focusable="false"
-        viewBox="0 0 74 40"
-        className="h-7 w-14 shrink-0 text-muted-foreground"
+        viewBox="0 0 84 40"
+        className="h-7 w-16 shrink-0 text-foreground/75"
         fill="none"
       >
-        <path d={shape.body} fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" />
-        <path d={shape.windows} fill="currentColor" fillOpacity="0.7" />
-        <path d="M8 24H65M37 20H40" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1" />
-        <path d="M4 23H8M65 22H68" stroke="currentColor" strokeWidth="2" />
-        {[16, 57].map((cx) => (
+        <path d={shape.body} fill="currentColor" fillOpacity="0.1" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d={shape.windows} fill="currentColor" fillOpacity="0.8" />
+        <path d="M28 27H51M35 20H39" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.3" strokeLinecap="round" />
+        <path d="M5 21H9M74 22H78" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        {[18, 61].map((cx) => (
           <g key={cx}>
-            <circle cx={cx} cy="30" r="5.5" fill="var(--popover)" stroke="currentColor" strokeWidth="2.5" />
-            <circle cx={cx} cy="30" r="2" fill="currentColor" />
+            <circle cx={cx} cy="29" r="5" fill="currentColor" />
+            <circle cx={cx} cy="29" r="2.5" fill="var(--background)" />
+            <circle cx={cx} cy="29" r="1" fill="currentColor" />
           </g>
         ))}
       </svg>
