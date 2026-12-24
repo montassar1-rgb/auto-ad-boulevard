@@ -1,15 +1,27 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { lovable } from "@/integrations/lovable";
+import { supabase } from "@/integrations/supabase/client";
+
+// Lovable's sign-in broker lives at /~oauth, a path only Lovable's own hosting serves.
+// Anywhere else (Hostinger), Google sign-in goes straight through the backend.
+function isLovableHost(host: string) {
+  return /(^|\.)(lovable\.app|lovableproject\.com|lovable\.dev)$/.test(host.toLowerCase());
+}
+
+function signInWithGoogle() {
+  const origin = window.location.origin;
+  return isLovableHost(window.location.hostname)
+    ? lovable.auth.signInWithOAuth("google", { redirect_uri: origin })
+    : supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: origin } });
+}
 
 export function GoogleButton() {
   const [busy, setBusy] = useState(false);
 
   async function handleClick() {
     setBusy(true);
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
-    });
+    const result = await signInWithGoogle();
     if (result.error) {
       toast.error("Google sign-in failed. Try again.");
     }
