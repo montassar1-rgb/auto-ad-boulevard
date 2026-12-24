@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { CitySelect } from "@/components/city-select";
+import { BodyTypeLabel } from "@/components/body-type-label";
 import { DelegationSelect } from "@/components/delegation-select";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -72,8 +73,10 @@ export function VehicleSearchForm({
         <SelectContent>
           <SelectItem value="tous">{extra.empty ?? "Tous"}</SelectItem>
           {options.map((o) => (
-            <SelectItem key={o.value} value={o.value}>
-              {o.label}
+            <SelectItem key={o.value} value={o.value} textValue={o.label}>
+              {name === "carrosserie" || name === "categorie" ? (
+                <BodyTypeLabel value={o.value} label={o.label} />
+              ) : o.label}
             </SelectItem>
           ))}
         </SelectContent>

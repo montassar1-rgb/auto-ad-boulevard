@@ -6,6 +6,7 @@ import { ReviewsAdmin } from "@/components/admin-reviews";
 import { MobileAppLinksAdmin } from "@/components/admin-mobile-app-links";
 import { ChargingStationsAdmin } from "@/components/admin-charging-stations";
 import { BrandModelFields } from "@/components/brand-model-fields";
+import { BodyTypeLabel } from "@/components/body-type-label";
 import { DEALERS } from "@/lib/dealers";
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -324,8 +325,8 @@ function CarsAdmin({ userId, electricOnly }: { userId: string; electricOnly: boo
               </SelectTrigger>
               <SelectContent>
                 {BODY_TYPES.map((o) => (
-                  <SelectItem key={o.value} value={o.value}>
-                    {o.label}
+                  <SelectItem key={o.value} value={o.value} textValue={o.label}>
+                    <BodyTypeLabel value={o.value} label={o.label} />
                   </SelectItem>
                 ))}
               </SelectContent>

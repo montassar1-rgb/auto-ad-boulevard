@@ -1,4 +1,5 @@
 import { BrandModelFields } from "@/components/brand-model-fields";
+import { BodyTypeLabel } from "@/components/body-type-label";
 import { useState } from "react";
 import { CitySelect } from "@/components/city-select";
 import { DelegationSelect } from "@/components/delegation-select";
@@ -153,8 +154,8 @@ export function VehicleFields({
               </SelectTrigger>
               <SelectContent>
                 {options.map((o) => (
-                  <SelectItem key={o.value} value={o.value}>
-                    {o.label}
+                  <SelectItem key={o.value} value={o.value} textValue={o.label}>
+                    {name === "body_type" ? <BodyTypeLabel value={o.value} label={o.label} /> : o.label}
                   </SelectItem>
                 ))}
               </SelectContent>
