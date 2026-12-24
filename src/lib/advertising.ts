@@ -103,7 +103,7 @@ export function permitsGoogleAds(consent: TcfConsent, success: boolean, gpc = fa
 
 // An allowlist deliberately prevents live Google requests in every editor preview.
 export function isLiveAdvertisingHost(host: string) {
-  return host.toLowerCase() === "auto-ad-boulevard.lovable.app";
+  return ["sayara.tn", "www.sayara.tn", "auto-ad-boulevard.lovable.app"].includes(host.toLowerCase());
 }
 
 export function isAdvertisingPage(pathname: string) {
