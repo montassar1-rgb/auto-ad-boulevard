@@ -26,7 +26,7 @@ export function BodyTypeLabel({ value, label }: { value: string; label: string }
           aria-hidden="true"
           width={160}
           height={70}
-          className="ml-auto h-5 w-12 shrink-0 object-contain"
+          className="ml-auto h-6 w-14 shrink-0 object-contain"
         />
       )}
     </span>
