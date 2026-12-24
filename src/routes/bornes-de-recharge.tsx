@@ -6,23 +6,27 @@ import { MapPin, Navigation, PlugZap, Search, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { chargingStationsQueryOptions } from "@/lib/charging-stations";
+import { chargingOperatorsQueryOptions, chargingStationsQueryOptions } from "@/lib/charging-stations";
 import { delegationsOf, GOVERNORATE_NAMES } from "@/lib/governorates";
 
 const TITLE = "Bornes de recharge en Tunisie : liste par gouvernorat | Sayara";
-const DESCRIPTION = "Consultez la liste des bornes de recharge en Tunisie, recherchez un lieu par gouvernorat et délégation et ouvrez son emplacement pour préparer votre trajet.";
+const DESCRIPTION = "Consultez la liste des bornes de recharge en Tunisie, recherchez un lieu par opérateur, gouvernorat et délégation et ouvrez son emplacement pour préparer votre trajet.";
 
 export const Route = createFileRoute("/bornes-de-recharge")({
   staticData: { sitemap: true },
-  validateSearch: (s: Record<string, unknown>): { q?: string; region?: string; delegation?: string; page?: number } => ({
+  validateSearch: (s: Record<string, unknown>): { q?: string; region?: string; delegation?: string; page?: number; operator?: string } => ({
+    ...(typeof s["operator"] === "string" && s["operator"].trim() ? { operator: s["operator"].trim() } : {}),
     ...(typeof s["q"] === "string" && s["q"].trim() ? { q: s["q"].trim() } : {}),
     ...(typeof s["region"] === "string" && s["region"].trim() ? { region: s["region"] } : {}),
     ...(typeof s["delegation"] === "string" && s["delegation"].trim() ? { delegation: s["delegation"] } : {}),
     ...(Number(s["page"]) > 1 ? { page: Math.floor(Number(s["page"])) } : {}),
   }),
-  loaderDeps: ({ search }) => ({ q: search.q ?? "", region: search.region ?? "", delegation: search.delegation ?? "", page: search.page ?? 1 }),
+  loaderDeps: ({ search }) => ({ q: search.q ?? "", region: search.region ?? "", delegation: search.delegation ?? "", page: search.page ?? 1, operator: search.operator ?? "" }),
   loader: async ({ context, deps }) => {
-    await context.queryClient.ensureQueryData(chargingStationsQueryOptions(deps.q, deps.region, deps.delegation, deps.page));
+    await Promise.all([
+      context.queryClient.ensureQueryData(chargingStationsQueryOptions(deps.q, deps.region, deps.delegation, deps.page, deps.operator)),
+      context.queryClient.ensureQueryData(chargingOperatorsQueryOptions()),
+    ]);
   },
   errorComponent: () => <p className="mx-auto max-w-6xl p-8">La liste des bornes n’a pas pu être chargée. Rechargez la page pour réessayer.</p>,
   notFoundComponent: () => <p className="p-8">Page introuvable.</p>,
@@ -31,10 +35,12 @@ export const Route = createFileRoute("/bornes-de-recharge")({
 });
 
 function ChargingStationsPage() {
-  const { q = "", region = "", delegation = "", page = 1 } = Route.useSearch();
+  const { q = "", region = "", delegation = "", page = 1, operator = "" } = Route.useSearch();
   const navigate = Route.useNavigate();
   const formRef = useRef<HTMLFormElement>(null);
-  const { data } = useSuspenseQuery(chargingStationsQueryOptions(q, region, delegation, page));
+  const { data } = useSuspenseQuery(chargingStationsQueryOptions(q, region, delegation, page, operator));
+  const { data: operatorNames } = useSuspenseQuery(chargingOperatorsQueryOptions());
+  const operators = [...new Set([...operatorNames, ...(operator ? [operator] : [])])];
   const stations = data.rows;
   const regions = [...new Set([...GOVERNORATE_NAMES, ...(region ? [region] : [])])];
   const delegations = [...new Set([...delegationsOf(region), ...(delegation ? [delegation] : [])])];
@@ -43,9 +49,12 @@ function ChargingStationsPage() {
     const currentQuery = formRef.current ? new FormData(formRef.current).get("q") : q;
     const query = typeof currentQuery === "string" ? currentQuery.trim() : q;
     const selectedRegion = value === "all" ? "" : value;
+    const operatorValue = formRef.current ? new FormData(formRef.current).get("operator") : operator;
+    const selectedOperator = typeof operatorValue === "string" && operatorValue !== "all" ? operatorValue : "";
     void navigate({ to: ".", search: {
       ...(query ? { q: query } : {}),
       ...(selectedRegion ? { region: selectedRegion } : {}),
+      ...(selectedOperator ? { operator: selectedOperator } : {}),
     } });
   }
 
@@ -61,22 +70,26 @@ function ChargingStationsPage() {
         </div>
       </header>
 
-      <form ref={formRef} key={`${q}:${region}:${delegation}`} className="mt-8 grid items-end gap-4 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_180px_180px_auto_auto]" onSubmit={(event) => {
+      <form ref={formRef} key={`${q}:${region}:${delegation}:${operator}`} className="mt-8 grid items-end gap-4 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-4" onSubmit={(event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
         const value = form.get("q");
         const regionValue = form.get("region");
         const delegationValue = form.get("delegation");
+        const operatorValue = form.get("operator");
         const query = typeof value === "string" ? value.trim() : "";
         const selectedRegion = typeof regionValue === "string" && regionValue !== "all" ? regionValue : "";
         const selectedDelegation = typeof delegationValue === "string" && delegationValue !== "all" ? delegationValue : "";
+        const selectedOperator = typeof operatorValue === "string" && operatorValue !== "all" ? operatorValue : "";
         void navigate({ to: ".", search: {
           ...(query ? { q: query } : {}),
           ...(selectedRegion ? { region: selectedRegion } : {}),
           ...(selectedDelegation ? { delegation: selectedDelegation } : {}),
+          ...(selectedOperator ? { operator: selectedOperator } : {}),
         } });
       }}>
         <div className="grid min-w-0 gap-2"><Label htmlFor="charging-search">Nom ou emplacement</Label><Input id="charging-search" name="q" defaultValue={q} placeholder="Ex. Shell, La Marsa, hôtel…" /></div>
+        <div className="grid min-w-0 gap-2"><Label htmlFor="charging-operator">Opérateur</Label><select id="charging-operator" name="operator" defaultValue={operator || "all"} className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">Tous les opérateurs</option>{operators.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
         <div className="grid min-w-0 gap-2"><Label htmlFor="charging-region">Gouvernorat</Label><select id="charging-region" name="region" defaultValue={region || "all"} onChange={(event) => changeRegion(event.target.value)} className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">Tous les gouvernorats</option>{regions.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
         <div className="grid min-w-0 gap-2"><Label htmlFor="charging-delegation">Délégation</Label><select id="charging-delegation" name="delegation" defaultValue={delegation || "all"} disabled={!region} className="disabled:cursor-not-allowed disabled:opacity-60 h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring"><option value="all">{region ? "Toutes les délégations" : "Choisissez un gouvernorat"}</option>{delegations.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
         <Button type="submit"><Search aria-hidden="true" /> Rechercher</Button>
@@ -106,12 +119,12 @@ function ChargingStationsPage() {
             </article>
           ))}
         </div>
-      ) : <p className="mt-5 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">Aucun lieu ne correspond à votre recherche. Essayez un autre gouvernorat, une autre délégation ou un autre nom.</p>}
+      ) : <p className="mt-5 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">Aucun lieu ne correspond à votre recherche. Essayez un autre opérateur, un autre gouvernorat, une autre délégation ou un autre nom.</p>}
 
       <nav aria-label="Pagination des bornes" className="mt-6 flex items-center justify-center gap-4">
-        {page > 1 ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, page: page - 1 }}>Précédent</Link></Button> : null}
+        {page > 1 ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, operator, page: page - 1 }}>Précédent</Link></Button> : null}
         <span className="text-sm text-muted-foreground">Page {page} sur {Math.max(1, Math.ceil(data.total / 12))}</span>
-        {page * 12 < data.total ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, page: page + 1 }}>Suivant</Link></Button> : null}
+        {page * 12 < data.total ? <Button asChild variant="outline"><Link to="/bornes-de-recharge" search={{ q, region, delegation, operator, page: page + 1 }}>Suivant</Link></Button> : null}
       </nav>
 
       <section className="mt-10 grid gap-5 rounded-2xl border border-border bg-card p-6 sm:grid-cols-3" aria-label="Conseils avant la recharge">

@@ -26,14 +26,36 @@ export function chargingSearchWords(query: string) {
   return query.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr")
     .replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean).slice(0, 10);
 }
-export function chargingStationsQueryOptions(q = "", region = "", delegation = "", page = 1) {
+export function chargingOperatorsQueryOptions() {
   return queryOptions({
-    queryKey: ["charging-stations", q, region, delegation, page],
+    queryKey: ["charging-stations", "operators"],
+    queryFn: async () => {
+      const names = new Set<string>();
+      let offset = 0;
+      while (true) {
+        const { data, error } = await supabase.from("charging_stations")
+          .select("id,operator_name").neq("operator_name", "")
+          .order("id").range(offset, offset + 199);
+        if (error) throw new Error("Les opérateurs n’ont pas pu être chargés.");
+        if (!data.length) break;
+        for (const station of data) if (station.operator_name) names.add(station.operator_name);
+        offset += data.length;
+      }
+      return [...names].sort((a, b) => a.localeCompare(b, "fr"));
+    },
+    staleTime: 60_000,
+  });
+}
+
+export function chargingStationsQueryOptions(q = "", region = "", delegation = "", page = 1, operator = "") {
+  return queryOptions({
+    queryKey: ["charging-stations", q, region, delegation, page, operator],
     queryFn: async () => {
       let query = supabase.from("charging_stations")
         .select("id,name,region,delegation,address,maps_url,note,source_url,created_at,search_text,charging_details,operator_name,tariff,source_id", { count: "exact" });
       if (region) query = query.eq("region", region);
       if (delegation) query = query.eq("delegation", delegation);
+      if (operator) query = query.eq("operator_name", operator);
       for (const word of chargingSearchWords(q)) query = query.like("search_text", `%${word}%`);
       const size = 12;
       const start = (Math.max(1, page) - 1) * size;
