@@ -236,6 +236,8 @@ export function VehicleSearchForm({
             [
               { value: "prix-croissant", label: "Prix croissant" },
               { value: "prix-decroissant", label: "Prix décroissant" },
+              { value: "annee-recent", label: "Année la plus récente" },
+              { value: "km-croissant", label: "Kilométrage le plus bas" },
             ],
             { empty: "Plus récentes" },
           )}

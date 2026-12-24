@@ -11,17 +11,24 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BornesDeRechargeRouteImport } from './routes/bornes-de-recharge'
 import { Route as ComparateurElectriqueRouteImport } from './routes/comparateur-electrique'
 import { Route as ComparateurThermiqueRouteImport } from './routes/comparateur-thermique'
 import { Route as ConcessionnairesRouteImport } from './routes/concessionnaires'
+import { Route as ConditionsUtilisationRouteImport } from './routes/conditions-utilisation'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExportRouteImport } from './routes/export'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDeposerRouteImport } from './routes/_authenticated/deposer'
 import { Route as AuthenticatedMesAnnoncesRouteImport } from './routes/_authenticated/mes-annonces'
+import { Route as AuthenticatedMesFavorisRouteImport } from './routes/_authenticated/mes-favoris'
 import { Route as AuthenticatedMesRecherchesRouteImport } from './routes/_authenticated/mes-recherches'
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
 import { Route as AuthenticatedMonCompteRouteImport } from './routes/_authenticated/mon-compte'
@@ -45,6 +52,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -72,9 +84,34 @@ const ConcessionnairesRoute = ConcessionnairesRouteImport.update({
   path: '/concessionnaires',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConditionsUtilisationRoute = ConditionsUtilisationRouteImport.update({
+  id: '/conditions-utilisation',
+  path: '/conditions-utilisation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExportRoute = ExportRouteImport.update({
   id: '/export',
   path: '/export',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -103,6 +140,11 @@ const AuthenticatedMesAnnoncesRoute =
     path: '/mes-annonces',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedMesFavorisRoute = AuthenticatedMesFavorisRouteImport.update({
+  id: '/mes-favoris',
+  path: '/mes-favoris',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedMesRecherchesRoute =
   AuthenticatedMesRecherchesRouteImport.update({
     id: '/mes-recherches',
@@ -185,17 +227,24 @@ const AuthenticatedAdminVersionsCarIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
   '/auth': typeof AuthRoute
   '/bornes-de-recharge': typeof BornesDeRechargeRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
   '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
+  '/conditions-utilisation': typeof ConditionsUtilisationRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
   '/export': typeof ExportRoute
+  '/faq': typeof FaqRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/mes-favoris': typeof AuthenticatedMesFavorisRoute
   '/mes-recherches': typeof AuthenticatedMesRecherchesRoute
   '/messages': typeof AuthenticatedMessagesRoute
   '/mon-compte': typeof AuthenticatedMonCompteRoute
@@ -214,17 +263,24 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
   '/auth': typeof AuthRoute
   '/bornes-de-recharge': typeof BornesDeRechargeRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
   '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
+  '/conditions-utilisation': typeof ConditionsUtilisationRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
   '/export': typeof ExportRoute
+  '/faq': typeof FaqRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/mes-favoris': typeof AuthenticatedMesFavorisRoute
   '/mes-recherches': typeof AuthenticatedMesRecherchesRoute
   '/messages': typeof AuthenticatedMessagesRoute
   '/mon-compte': typeof AuthenticatedMonCompteRoute
@@ -245,17 +301,24 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/a-propos': typeof AProposRoute
   '/auth': typeof AuthRoute
   '/bornes-de-recharge': typeof BornesDeRechargeRoute
   '/comparateur-electrique': typeof ComparateurElectriqueRoute
   '/comparateur-thermique': typeof ComparateurThermiqueRoute
   '/concessionnaires': typeof ConcessionnairesRoute
+  '/conditions-utilisation': typeof ConditionsUtilisationRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
   '/export': typeof ExportRoute
+  '/faq': typeof FaqRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/deposer': typeof AuthenticatedDeposerRoute
   '/_authenticated/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/_authenticated/mes-favoris': typeof AuthenticatedMesFavorisRoute
   '/_authenticated/mes-recherches': typeof AuthenticatedMesRecherchesRoute
   '/_authenticated/messages': typeof AuthenticatedMessagesRoute
   '/_authenticated/mon-compte': typeof AuthenticatedMonCompteRoute
@@ -276,17 +339,24 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/a-propos'
     | '/auth'
     | '/bornes-de-recharge'
     | '/comparateur-electrique'
     | '/comparateur-thermique'
     | '/concessionnaires'
+    | '/conditions-utilisation'
+    | '/confidentialite'
+    | '/contact'
     | '/export'
+    | '/faq'
+    | '/mentions-legales'
     | '/reset-password'
     | '/sitemap.xml'
     | '/admin'
     | '/deposer'
     | '/mes-annonces'
+    | '/mes-favoris'
     | '/mes-recherches'
     | '/messages'
     | '/mon-compte'
@@ -305,17 +375,24 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/a-propos'
     | '/auth'
     | '/bornes-de-recharge'
     | '/comparateur-electrique'
     | '/comparateur-thermique'
     | '/concessionnaires'
+    | '/conditions-utilisation'
+    | '/confidentialite'
+    | '/contact'
     | '/export'
+    | '/faq'
+    | '/mentions-legales'
     | '/reset-password'
     | '/sitemap.xml'
     | '/admin'
     | '/deposer'
     | '/mes-annonces'
+    | '/mes-favoris'
     | '/mes-recherches'
     | '/messages'
     | '/mon-compte'
@@ -335,17 +412,24 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/a-propos'
     | '/auth'
     | '/bornes-de-recharge'
     | '/comparateur-electrique'
     | '/comparateur-thermique'
     | '/concessionnaires'
+    | '/conditions-utilisation'
+    | '/confidentialite'
+    | '/contact'
     | '/export'
+    | '/faq'
+    | '/mentions-legales'
     | '/reset-password'
     | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/_authenticated/deposer'
     | '/_authenticated/mes-annonces'
+    | '/_authenticated/mes-favoris'
     | '/_authenticated/mes-recherches'
     | '/_authenticated/messages'
     | '/_authenticated/mon-compte'
@@ -366,12 +450,18 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AProposRoute: typeof AProposRoute
   AuthRoute: typeof AuthRoute
   BornesDeRechargeRoute: typeof BornesDeRechargeRoute
   ComparateurElectriqueRoute: typeof ComparateurElectriqueRoute
   ComparateurThermiqueRoute: typeof ComparateurThermiqueRoute
   ConcessionnairesRoute: typeof ConcessionnairesRoute
+  ConditionsUtilisationRoute: typeof ConditionsUtilisationRoute
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
+  ContactRoute: typeof ContactRoute
   ExportRoute: typeof ExportRoute
+  FaqRoute: typeof FaqRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AnnoncesIdRoute: typeof AnnoncesIdRoute
@@ -399,6 +489,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -436,11 +533,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConcessionnairesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/conditions-utilisation': {
+      id: '/conditions-utilisation'
+      path: '/conditions-utilisation'
+      fullPath: '/conditions-utilisation'
+      preLoaderRoute: typeof ConditionsUtilisationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/export': {
       id: '/export'
       path: '/export'
       fullPath: '/export'
       preLoaderRoute: typeof ExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -476,6 +608,13 @@ declare module '@tanstack/react-router' {
       path: '/mes-annonces'
       fullPath: '/mes-annonces'
       preLoaderRoute: typeof AuthenticatedMesAnnoncesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mes-favoris': {
+      id: '/_authenticated/mes-favoris'
+      path: '/mes-favoris'
+      fullPath: '/mes-favoris'
+      preLoaderRoute: typeof AuthenticatedMesFavorisRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/mes-recherches': {
@@ -590,6 +729,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDeposerRoute: typeof AuthenticatedDeposerRoute
   AuthenticatedMesAnnoncesRoute: typeof AuthenticatedMesAnnoncesRoute
+  AuthenticatedMesFavorisRoute: typeof AuthenticatedMesFavorisRoute
   AuthenticatedMesRecherchesRoute: typeof AuthenticatedMesRecherchesRoute
   AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
   AuthenticatedMonCompteRoute: typeof AuthenticatedMonCompteRoute
@@ -602,6 +742,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDeposerRoute: AuthenticatedDeposerRoute,
   AuthenticatedMesAnnoncesRoute: AuthenticatedMesAnnoncesRoute,
+  AuthenticatedMesFavorisRoute: AuthenticatedMesFavorisRoute,
   AuthenticatedMesRecherchesRoute: AuthenticatedMesRecherchesRoute,
   AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
   AuthenticatedMonCompteRoute: AuthenticatedMonCompteRoute,
@@ -616,12 +757,18 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AProposRoute: AProposRoute,
   AuthRoute: AuthRoute,
   BornesDeRechargeRoute: BornesDeRechargeRoute,
   ComparateurElectriqueRoute: ComparateurElectriqueRoute,
   ComparateurThermiqueRoute: ComparateurThermiqueRoute,
   ConcessionnairesRoute: ConcessionnairesRoute,
+  ConditionsUtilisationRoute: ConditionsUtilisationRoute,
+  ConfidentialiteRoute: ConfidentialiteRoute,
+  ContactRoute: ContactRoute,
   ExportRoute: ExportRoute,
+  FaqRoute: FaqRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AnnoncesIdRoute: AnnoncesIdRoute,

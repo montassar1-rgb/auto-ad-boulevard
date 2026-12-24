@@ -1,5 +1,6 @@
 import { BlogAdmin } from "@/components/admin-blog";
 import { AdvertisingAdmin } from "@/components/admin-advertising";
+import { ReportsAdmin } from "@/components/admin-reports";
 import { ReviewsAdmin } from "@/components/admin-reviews";
 import { MobileAppLinksAdmin } from "@/components/admin-mobile-app-links";
 import { ChargingStationsAdmin } from "@/components/admin-charging-stations";
@@ -45,7 +46,7 @@ import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos, uploadListingPhotos } from "@
 
 const TITLE = "Gestion du site — Sayara";
 
-const TABS = ["articles", "neuf", "electrique", "annonces", "comptes", "bornes", "avis", "applications", "publicites"];
+const TABS = ["articles", "neuf", "electrique", "annonces", "comptes", "bornes", "avis", "signalements", "applications", "publicites"];
 
 export const Route = createFileRoute("/_authenticated/admin")({
   staticData: { sitemap: false },
@@ -128,6 +129,7 @@ function AdminPage() {
             <TabsTrigger value="comptes">Comptes</TabsTrigger>
             <TabsTrigger value="bornes">Bornes de recharge</TabsTrigger>
             <TabsTrigger value="avis">Commentaires</TabsTrigger>
+            <TabsTrigger value="signalements">Signalements et messages</TabsTrigger>
             <TabsTrigger value="applications">Applications</TabsTrigger>
             <TabsTrigger value="publicites">Publicités</TabsTrigger>
           </TabsList>
@@ -136,6 +138,9 @@ function AdminPage() {
           </TabsContent>
           <TabsContent value="applications" className="mt-6">
             <MobileAppLinksAdmin />
+          </TabsContent>
+          <TabsContent value="signalements" className="mt-6">
+            <ReportsAdmin />
           </TabsContent>
           <TabsContent value="avis" className="mt-6">
             <ReviewsAdmin />

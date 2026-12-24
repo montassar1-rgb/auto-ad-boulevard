@@ -10,10 +10,15 @@ import {
   Gauge,
   Globe,
   MapPin,
+  MessageCircle,
   Phone,
   PhoneOff,
   Settings2,
 } from "lucide-react";
+import { FavoriteButton } from "@/components/favorite-button";
+import { ReportListingButton } from "@/components/report-listing-button";
+import { ShareButtons } from "@/components/share-buttons";
+import { whatsappNumber } from "@/lib/share";
 import { ListingProfessional } from "@/components/listing-professional";
 import { ContactSellerButton } from "@/components/contact-seller-button";
 import { ListingStatusBadge } from "@/components/listing-status-badge";
@@ -106,6 +111,7 @@ function ListingPage() {
   const image = listing.images[current] ?? listing.images[0];
   const garage = listing.seller_type === "garage";
   const exportSeller = listing.seller_type === "export";
+  const whatsapp = listing.phone_visible && listing.phone ? whatsappNumber(listing.phone) : null;
 
   const specs = [
     ...(exportSeller
@@ -265,11 +271,20 @@ function ListingPage() {
                   </p>
                 </div>
               ) : showPhone ? (
-                <Button asChild size="lg" className="mt-4 w-full">
-                  <a href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}>
-                    <Phone /> {listing.phone}
-                  </a>
-                </Button>
+                <>
+                  <Button asChild size="lg" className="mt-4 w-full">
+                    <a href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}>
+                      <Phone /> {listing.phone}
+                    </a>
+                  </Button>
+                  {whatsapp ? (
+                    <Button asChild size="lg" variant="outline" className="mt-3 w-full">
+                      <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">
+                        <MessageCircle /> Contacter sur WhatsApp
+                      </a>
+                    </Button>
+                  ) : null}
+                </>
               ) : (
                 <Button
                   size="lg"
@@ -285,7 +300,16 @@ function ListingPage() {
                 sellerId={listing.user_id}
                 status={listing.status}
               />
+              {listing.status === "active" ? (
+                <FavoriteButton listingId={listing.id} full className="mt-3" />
+              ) : null}
             </div>
+            {listing.status === "active" ? <ShareButtons title={listing.title} /> : null}
+            <ReportListingButton
+              listingId={listing.id}
+              sellerId={listing.user_id}
+              status={listing.status}
+            />
           </div>
         </aside>
       </div>

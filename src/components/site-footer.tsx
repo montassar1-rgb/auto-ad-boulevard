@@ -76,6 +76,17 @@ export function SiteFooter() {
           </Link>
         </nav>
       </div>
+      <nav
+        aria-label="Informations"
+        className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-3 border-t border-brand-ink-foreground/15 px-4 py-5"
+      >
+        <Link to="/a-propos" className={link}>À propos</Link>
+        <Link to="/contact" className={link}>Contact</Link>
+        <Link to="/faq" className={link}>Questions fréquentes</Link>
+        <Link to="/mentions-legales" className={link}>Mentions légales</Link>
+        <Link to="/conditions-utilisation" className={link}>Conditions d’utilisation</Link>
+        <Link to="/confidentialite" className={link}>Confidentialité</Link>
+      </nav>
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-brand-ink-foreground/15 px-4 py-5 text-xs text-brand-ink-foreground/60">
         <p>© Sayara — Le rendez-vous automobile.</p>
         <GooglePrivacySettings />

@@ -1,6 +1,6 @@
 import { Link, useMatchRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, ChevronDown, LogOut, MessageCircle, Plus, Rows3, Settings, UserRound, UserRoundCog } from "lucide-react";
+import { Bell, ChevronDown, Heart, LogOut, MessageCircle, Plus, Rows3, Settings, UserRound, UserRoundCog } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -162,6 +162,9 @@ export function SiteHeader() {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link to="/mes-recherches"><Bell /> Mes alertes</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/mes-favoris"><Heart /> Mes favoris</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link to="/mes-annonces">

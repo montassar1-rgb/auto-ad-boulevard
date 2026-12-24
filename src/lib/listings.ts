@@ -174,6 +174,21 @@ export type ListingSearch = {
   recharge_dc?: string;
 };
 
+const LISTING_SORTS: Record<string, { column: "price" | "year" | "mileage"; ascending: boolean }> = {
+  "prix-croissant": { column: "price", ascending: true },
+  "prix-decroissant": { column: "price", ascending: false },
+  "annee-recent": { column: "year", ascending: false },
+  "km-croissant": { column: "mileage", ascending: true },
+};
+
+// Newest first unless the visitor picked another order.
+export function listingOrder(tri: string | undefined): {
+  column: "price" | "year" | "mileage" | "created_at";
+  ascending: boolean;
+} {
+  return (tri ? LISTING_SORTS[tri] : undefined) ?? { column: "created_at", ascending: false };
+}
+
 export function parseListingSearch(s: Record<string, unknown>): ListingSearch {
   const out: ListingSearch = {};
   const q = s["q"];
@@ -209,7 +224,7 @@ export function parseListingSearch(s: Record<string, unknown>): ListingSearch {
     if (typeof value === "string" && options.some((o) => o.value === value)) out[key] = value;
   }
   const tri = s["tri"];
-  if (tri === "prix-croissant" || tri === "prix-decroissant") out.tri = tri;
+  if (typeof tri === "string" && tri in LISTING_SORTS) out.tri = tri;
   for (const key of [
     "prixMin",
     "anneeMin",
@@ -294,7 +309,7 @@ export function listingsQueryOptions(search: ListingSearch) {
         }
       }
       const { data, error, count } = await query
-        .order(search.tri ? "price" : "created_at", { ascending: search.tri === "prix-croissant" })
+        .order(listingOrder(search.tri).column, { ascending: listingOrder(search.tri).ascending })
         .order("id")
         .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
       if (error) {
