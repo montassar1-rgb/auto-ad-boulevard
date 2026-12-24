@@ -1,0 +1,5 @@
+ALTER TABLE public.charging_stations ADD COLUMN charging_details text NOT NULL DEFAULT '' CHECK (length(charging_details) <= 2000), ADD COLUMN operator_name text NOT NULL DEFAULT '' CHECK (length(operator_name) <= 200), ADD COLUMN tariff text NOT NULL DEFAULT '' CHECK (length(tariff) <= 500), ADD COLUMN source_id text;
+CREATE UNIQUE INDEX charging_stations_source_id_idx ON public.charging_stations(source_id) WHERE source_id IS NOT NULL;
+CREATE TABLE public.charging_station_import (source_id text PRIMARY KEY, name text NOT NULL, region text NOT NULL, delegation text NOT NULL, address text NOT NULL, maps_url text NOT NULL, note text NOT NULL, source_url text NOT NULL, charging_details text NOT NULL, operator_name text NOT NULL, tariff text NOT NULL);
+GRANT ALL ON public.charging_station_import TO service_role;
+ALTER TABLE public.charging_station_import ENABLE ROW LEVEL SECURITY;

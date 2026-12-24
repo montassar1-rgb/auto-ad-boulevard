@@ -27,7 +27,7 @@ export function ChargingStationsAdmin() {
     setGovernorate(station?.region ?? ""); setDelegation(station?.delegation ?? "");
   }
   const governorates = [...new Set([...GOVERNORATE_NAMES, ...(governorate ? [governorate] : [])])];
-  const delegations = [...new Set([...delegationsOf(governorate), ...(delegation ? [delegation] : [])])];
+  const delegations = [...new Set([...delegationsOf(governorate), "Non renseignée", ...(delegation ? [delegation] : [])])];
   const selectClass = "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 text-sm shadow-sm outline-hidden focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-60";
   async function refresh() {
     await queryClient.invalidateQueries({ queryKey: ["charging-stations"] });
@@ -67,6 +67,8 @@ export function ChargingStationsAdmin() {
     { name: "address", label: "Adresse", required: false },
     { name: "maps_url", label: "Lien d’emplacement (HTTPS)", required: true },
     { name: "source_url", label: "Lien source (facultatif)", required: false },
+    { name: "operator_name", label: "Opérateur (facultatif)", required: false },
+    { name: "tariff", label: "Tarif (facultatif)", required: false },
   ] as const;
   return <div className="grid gap-8">
     <form key={`${editing?.id ?? "new"}:${formKey}`} className="grid gap-4 rounded-2xl border border-border bg-card p-5" onSubmit={(event) => {
@@ -78,7 +80,8 @@ export function ChargingStationsAdmin() {
         <div className="grid gap-1.5"><Label htmlFor="station-region">Gouvernorat</Label><select id="station-region" name="region" required value={governorate} onChange={(event) => { setGovernorate(event.target.value); setDelegation(""); }} className={selectClass}><option value="">Choisir un gouvernorat</option>{governorates.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
         <div className="grid gap-1.5"><Label htmlFor="station-delegation">Délégation</Label><select id="station-delegation" name="delegation" required disabled={!governorate} value={delegation} onChange={(event) => setDelegation(event.target.value)} className={selectClass}><option value="">{governorate ? "Choisir une délégation" : "Choisissez d’abord un gouvernorat"}</option>{delegations.map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
       </div>
-      {fields.map((field) => <div key={field.name} className="grid gap-1.5"><Label htmlFor={`station-${field.name}`}>{field.label}</Label><Input id={`station-${field.name}`} name={field.name} required={field.required} defaultValue={editing?.[field.name] ?? ""} type={field.name.endsWith("url") ? "url" : "text"} maxLength={field.name === "name" ? 200 : 1000} /></div>)}
+      {fields.map((field) => <div key={field.name} className="grid gap-1.5"><Label htmlFor={`station-${field.name}`}>{field.label}</Label><Input id={`station-${field.name}`} name={field.name} required={field.required} defaultValue={editing?.[field.name] ?? ""} type={field.name.endsWith("url") ? "url" : "text"} maxLength={field.name === "name" || field.name === "operator_name" ? 200 : field.name === "tariff" ? 500 : 1000} /></div>)}
+      <div className="grid gap-1.5"><Label htmlFor="station-charging_details">Puissance et prises (facultatives)</Label><Textarea id="station-charging_details" name="charging_details" defaultValue={editing?.charging_details ?? ""} placeholder="Ex. 2 × CCS · 60 kW" maxLength={2000} rows={3} /></div>
       <div className="grid gap-1.5"><Label htmlFor="station-note">Note (facultative)</Label><Textarea id="station-note" name="note" defaultValue={editing?.note ?? ""} maxLength={2000} rows={3} /></div>
       <div className="flex flex-wrap gap-3"><Button type="submit" disabled={save.isPending}>{save.isPending ? "Enregistrement…" : "Enregistrer la borne"}</Button>{editing ? <Button type="button" variant="outline" disabled={save.isPending} onClick={() => openForm(null)}>Annuler la modification</Button> : null}</div>
     </form>

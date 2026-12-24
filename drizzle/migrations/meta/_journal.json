@@ -337,6 +337,20 @@
       "when": 1798093277035,
       "tag": "0047_extend_listing_promotion",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1798110556865,
+      "tag": "0048_charging_station_source_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1798110688712,
+      "tag": "0049_retire_charging_station_import",
+      "breakpoints": true
     }
   ]
 }

@@ -84,7 +84,7 @@ function ChargingStationsPage() {
       </form>
 
       <div className="mt-6 rounded-xl bg-muted/50 p-4 text-sm leading-relaxed text-muted-foreground">
-        Liste gérée par l’administrateur Sayara, initialement établie à partir de Borne de Recharge Tunisie. Confirmez l’accès, les horaires, le tarif, la puissance et les prises auprès du lieu avant de vous déplacer ; Sayara ne dispose pas de leur disponibilité en temps réel.
+        Liste gérée par l’administrateur Sayara, complétée à partir de <a href="https://charge.tn/villes" target="_blank" rel="noopener noreferrer" className="text-primary underline">charge.tn</a> le 24 décembre 2026. Confirmez l’accès, les horaires, le tarif, la puissance et les prises auprès du lieu avant de vous déplacer ; Sayara ne dispose pas de leur disponibilité en temps réel. Les informations absentes de la source restent non renseignées.
       </div>
       <h2 className="mt-8 text-2xl font-bold" aria-live="polite">{data.total} lieu{data.total > 1 ? "x" : ""} de recharge</h2>
       {stations.length ? (
@@ -92,11 +92,16 @@ function ChargingStationsPage() {
           {stations.map((station) => (
             <article key={station.id} className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5">
               <div className="mb-4 flex items-start justify-between gap-3">
-                <div className="flex min-w-0 flex-wrap gap-2"><span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{station.region}</span><span className="rounded-full border border-border px-3 py-1 text-xs font-semibold">{station.delegation}</span></div>
+                <div className="flex min-w-0 flex-wrap gap-2"><span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">{station.region}</span><span className="rounded-full border border-border px-3 py-1 text-xs font-semibold">{station.delegation === "Non renseignée" ? "Délégation à confirmer" : station.delegation}</span></div>
                 <PlugZap className="size-6 shrink-0 text-primary" aria-hidden="true" />
               </div>
               <h3 className="text-lg font-bold">{station.name}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{station.address || "Point de recharge référencé."}</p>
+              <dl className="mt-3 grid gap-2 text-sm">
+                <div><dt className="font-semibold">Puissance et prises</dt><dd className="whitespace-pre-line text-muted-foreground">{station.charging_details || "Non renseignées"}</dd></div>
+                {station.operator_name ? <div><dt className="font-semibold">Opérateur</dt><dd className="text-muted-foreground">{station.operator_name}</dd></div> : null}
+                <div><dt className="font-semibold">Tarif</dt><dd className="text-muted-foreground">{station.tariff || "Non renseigné"}</dd></div>
+              </dl>
               {station.note ? <p className="mt-3 text-sm text-muted-foreground">{station.note}</p> : null}
               {station.source_url ? <a href={station.source_url} target="_blank" rel="noopener noreferrer" className="mt-3 text-sm text-primary underline">Source du lieu</a> : null}
               <div className="mt-auto pt-5"><Button asChild variant="outline" className="w-full"><a href={station.maps_url} target="_blank" rel="noopener noreferrer" aria-label={`Voir l’emplacement de ${station.name}`}><Navigation aria-hidden="true" /> Voir l’emplacement</a></Button></div>

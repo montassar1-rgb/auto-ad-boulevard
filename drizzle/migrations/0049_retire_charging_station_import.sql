@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.charging_station_import IS 'DEPRECATED: completed charge.tn import staging; no app reads or writes.';

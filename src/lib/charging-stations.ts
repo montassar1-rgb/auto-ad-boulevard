@@ -15,7 +15,10 @@ export const chargingStationSchema = z.object({
   maps_url: httpsUrl,
   note: z.string().trim().max(2000).default(""),
   source_url: z.union([httpsUrl, z.literal("")]).default(""),
-}).refine((station) => delegationsOf(station.region).includes(station.delegation), {
+  charging_details: z.string().trim().max(2000).default(""),
+  operator_name: z.string().trim().max(200).default(""),
+  tariff: z.string().trim().max(500).default(""),
+}).refine((station) => station.delegation === "Non renseignée" || delegationsOf(station.region).includes(station.delegation), {
   message: "Cette délégation n’appartient pas au gouvernorat choisi.",
   path: ["delegation"],
 });
@@ -28,7 +31,7 @@ export function chargingStationsQueryOptions(q = "", region = "", delegation = "
     queryKey: ["charging-stations", q, region, delegation, page],
     queryFn: async () => {
       let query = supabase.from("charging_stations")
-        .select("id,name,region,delegation,address,maps_url,note,source_url,created_at,search_text", { count: "exact" });
+        .select("id,name,region,delegation,address,maps_url,note,source_url,created_at,search_text,charging_details,operator_name,tariff,source_id", { count: "exact" });
       if (region) query = query.eq("region", region);
       if (delegation) query = query.eq("delegation", delegation);
       for (const word of chargingSearchWords(q)) query = query.like("search_text", `%${word}%`);

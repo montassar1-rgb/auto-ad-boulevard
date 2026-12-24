@@ -173,43 +173,98 @@ export type Database = {
           },
         ]
       }
+      charging_station_import: {
+        Row: {
+          address: string
+          charging_details: string
+          delegation: string
+          maps_url: string
+          name: string
+          note: string
+          operator_name: string
+          region: string
+          source_id: string
+          source_url: string
+          tariff: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          charging_details: string
+          delegation: string
+          maps_url: string
+          name: string
+          note: string
+          operator_name: string
+          region: string
+          source_id: string
+          source_url: string
+          tariff: string
+        }
+        Update: {
+          address?: string
+          charging_details?: string
+          delegation?: string
+          maps_url?: string
+          name?: string
+          note?: string
+          operator_name?: string
+          region?: string
+          source_id?: string
+          source_url?: string
+          tariff?: string
+        }
+        Relationships: []
+      }
       charging_stations: {
         Row: {
           address: string
+          charging_details: string
           created_at: string
           delegation: string
           id: string
           maps_url: string
           name: string
           note: string
+          operator_name: string
           region: string
           search_text: string | null
+          source_id: string | null
           source_url: string
+          tariff: string
         }
         ComputedFields: never
         Insert: {
           address?: string
+          charging_details?: string
           created_at?: string
           delegation?: string
           id?: string
           maps_url: string
           name: string
           note?: string
+          operator_name?: string
           region: string
           search_text?: never
+          source_id?: string | null
           source_url?: string
+          tariff?: string
         }
         Update: {
           address?: string
+          charging_details?: string
           created_at?: string
           delegation?: string
           id?: string
           maps_url?: string
           name?: string
           note?: string
+          operator_name?: string
           region?: string
           search_text?: never
+          source_id?: string | null
           source_url?: string
+          tariff?: string
         }
         Relationships: []
       }

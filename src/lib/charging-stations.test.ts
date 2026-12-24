@@ -26,4 +26,15 @@ describe("bornes modifiables", () => {
     expect(chargingStationSchema.safeParse(station).success).toBe(false);
     expect(chargingStationSchema.safeParse({ ...station, delegation: "El Mourouj" }).success).toBe(true);
   });
+  it("conserve les informations absentes sans inventer une délégation ni une puissance", () => {
+    const result = chargingStationSchema.parse({ name: "Borne", region: "Sfax", delegation: "Non renseignée", maps_url: "https://www.google.com/maps" });
+    expect(result.charging_details).toBe("");
+    expect(result.tariff).toBe("");
+    expect(result.delegation).toBe("Non renseignée");
+  });
+  it("enregistre les puissances, prises, opérateur et tarif sans en altérer le contenu", () => {
+    const details = { charging_details: "2 × CCS · 60 kW\nType 2 · 22 kW", operator_name: "TotalEnergies", tariff: "0,5 DT/kWh" };
+    const result = chargingStationSchema.parse({ name: "Borne", region: "Tunis", delegation: "La Marsa", maps_url: "https://www.google.com/maps", ...details });
+    expect(result).toMatchObject(details);
+  });
 });
