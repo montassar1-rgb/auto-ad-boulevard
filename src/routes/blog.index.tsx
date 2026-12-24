@@ -38,16 +38,16 @@ export const Route = createFileRoute("/blog/")({
     if (category) {
       const path = pathWithSearch("/blog", { rubrique: category.slug, page: pageParam });
       return seoHead({
-        title: `${category.meta_title || `${category.name} — Car blog in Tunisia | Sayara`}${suffix}`,
+        title: `${category.meta_title || `${categoryName(loaderData ?? [], category.slug)} — Car blog in Tunisia | Sayara`}${suffix}`,
         description:
           category.description ||
-          `All articles in this category ${category.name} from the Sayara car blog.`,
+          `All articles in this category ${categoryName(loaderData ?? [], category.slug)} from the Sayara car blog.`,
         path,
         jsonLd: [
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Blog", path: "/blog" },
-            { name: category.name, path: pathWithSearch("/blog", { rubrique: category.slug }) },
+            { name: categoryName(loaderData ?? [], category.slug), path: pathWithSearch("/blog", { rubrique: category.slug }) },
           ]),
         ],
       });
@@ -96,7 +96,7 @@ function BlogPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="text-3xl font-extrabold sm:text-4xl">
-        {category ? category.name : "The car blog"}
+        {category ? categoryName(categories, category.slug) : "The car blog"}
       </h1>
       <p className="mt-2 max-w-3xl text-muted-foreground">
         {category?.description ||
@@ -115,7 +115,7 @@ function BlogPage() {
             className={cn(chip, search.rubrique === c.slug ? chipOn : chipOff)}
             {...(search.rubrique === c.slug ? { "aria-current": "page" as const } : {})}
           >
-            {c.name}
+            {categoryName(categories, c.slug)}
           </Link>
         ))}
       </nav>

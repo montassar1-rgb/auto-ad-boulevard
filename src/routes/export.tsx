@@ -179,7 +179,7 @@ function ExportPage() {
       <ExportDemoListings />
 
       <p className="mt-6 text-muted-foreground">
-        {data.count} voiture{data.count > 1 ? "s" : ""} export en ligne
+        {data.count} export car{data.count > 1 ? "s" : ""} online
         {hasFilters ? "for your search" : ""}.
         {hasFilters ? (
           <>

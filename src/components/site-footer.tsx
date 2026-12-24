@@ -1,7 +1,7 @@
 import { GooglePrivacySettings } from "@/components/advertising-provider";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { blogCategoriesQueryOptions } from "@/lib/catalog";
+import { blogCategoriesQueryOptions, categoryName } from "@/lib/catalog";
 import logoDark from "@/assets/brand/sayara-logo-on-dark.png.asset.json";
 
 const link =
@@ -55,7 +55,7 @@ export function SiteFooter() {
               search={{ rubrique: category.slug }}
               className={link}
             >
-              {category.name}
+              {categoryName(categories, category.slug)}
             </Link>
           ))}
         </nav>

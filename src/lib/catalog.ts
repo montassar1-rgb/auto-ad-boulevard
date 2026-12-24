@@ -38,7 +38,12 @@ export type BlogCategory = Pick<
 >;
 
 export function categoryName(categories: BlogCategory[], slug: string): string {
-  return categories.find((c) => c.slug === slug)?.name ?? slug;
+  const name = categories.find((c) => c.slug === slug)?.name ?? slug;
+  // Translate standard category labels without renaming records or changing their URLs.
+  const standardLabels: Record<string, string> = {
+    "Actualités": "News", "Nouveautés": "New releases", Essais: "Reviews", Conseils: "Advice",
+  };
+  return standardLabels[name] ?? name;
 }
 
 type SpecField = { key: string; label: string; unit?: string; electricOnly?: boolean };

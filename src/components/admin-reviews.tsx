@@ -62,7 +62,7 @@ export function ReviewsAdmin() {
         </div>
       ) : (
         <>
-          <p className="mt-4 text-sm">{reviews.data.count} commentaires</p>
+          <p className="mt-4 text-sm">{reviews.data.count} comments</p>
           <div className="mt-4 space-y-4">
             {reviews.data.items.map((review) => (
               <article key={review.id} className="rounded-xl border border-border bg-card p-4">
@@ -70,7 +70,7 @@ export function ReviewsAdmin() {
                   <h3 className="font-bold">{review.author_name}</h3>
                   {review.new_car_review_reports.length ? (
                     <span className="rounded-full bg-destructive/10 px-2 py-1 text-xs font-semibold text-destructive">
-                      {review.new_car_review_reports.length} signalement(s)
+                      {review.new_car_review_reports.length} report(s)
                     </span>
                   ) : null}
                 </div>

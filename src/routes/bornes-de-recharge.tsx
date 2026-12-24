@@ -86,7 +86,7 @@ function ChargingStationsPage() {
       <div className="mt-6 rounded-xl bg-muted/50 p-4 text-sm leading-relaxed text-muted-foreground">
         Managed by the Sayara administrator, initially compiled from Borne de Recharge Tunisie. Confirm access, opening hours, prices, power and connectors with the location before visiting; Sayara does not provide real-time availability.
       </div>
-      <h2 className="mt-8 text-2xl font-bold" aria-live="polite">{data.total} lieu{data.total > 1 ? "x" : ""} charging</h2>
+      <h2 className="mt-8 text-2xl font-bold" aria-live="polite">{data.total} charging location{data.total > 1 ? "s" : ""}</h2>
       {stations.length ? (
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {stations.map((station) => (
