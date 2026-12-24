@@ -84,7 +84,7 @@ function ChargingStationsPage() {
       </form>
 
       <div className="mt-6 rounded-xl bg-muted/50 p-4 text-sm leading-relaxed text-muted-foreground">
-        Liste gérée par l’administrateur Sayara, complétée à partir de <a href="https://charge.tn/villes" target="_blank" rel="noopener noreferrer" className="text-primary underline">charge.tn</a> le 24 décembre 2026. Confirmez l’accès, les horaires, le tarif, la puissance et les prises auprès du lieu avant de vous déplacer ; Sayara ne dispose pas de leur disponibilité en temps réel. Les informations absentes de la source restent non renseignées.
+        Liste gérée par l’administrateur Sayara. Confirmez l’accès, les horaires, la puissance et les prises auprès du lieu avant de vous déplacer ; Sayara ne dispose pas de leur disponibilité en temps réel. Les informations absentes restent non renseignées.
       </div>
       <h2 className="mt-8 text-2xl font-bold" aria-live="polite">{data.total} lieu{data.total > 1 ? "x" : ""} de recharge</h2>
       {stations.length ? (
@@ -100,10 +100,8 @@ function ChargingStationsPage() {
               <dl className="mt-3 grid gap-2 text-sm">
                 <div><dt className="font-semibold">Puissance et prises</dt><dd className="whitespace-pre-line text-muted-foreground">{station.charging_details || "Non renseignées"}</dd></div>
                 {station.operator_name ? <div><dt className="font-semibold">Opérateur</dt><dd className="text-muted-foreground">{station.operator_name}</dd></div> : null}
-                <div><dt className="font-semibold">Tarif</dt><dd className="text-muted-foreground">{station.tariff || "Non renseigné"}</dd></div>
               </dl>
-              {station.note ? <p className="mt-3 text-sm text-muted-foreground">{station.note}</p> : null}
-              {station.source_url ? <a href={station.source_url} target="_blank" rel="noopener noreferrer" className="mt-3 text-sm text-primary underline">Source du lieu</a> : null}
+              {station.note ? <p className="mt-3 text-sm text-muted-foreground">{station.note.replace(/ selon charge\.tn/gi, "")}</p> : null}
               <div className="mt-auto pt-5"><Button asChild variant="outline" className="w-full"><a href={station.maps_url} target="_blank" rel="noopener noreferrer" aria-label={`Voir l’emplacement de ${station.name}`}><Navigation aria-hidden="true" /> Voir l’emplacement</a></Button></div>
             </article>
           ))}
