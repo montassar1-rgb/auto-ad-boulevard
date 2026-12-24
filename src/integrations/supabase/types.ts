@@ -379,6 +379,36 @@ export type Database = {
           },
         ]
       }
+      listing_statistics: {
+        Row: {
+          listing_id: string
+          message_clicks: number
+          phone_clicks: number
+          views: number
+        }
+        ComputedFields: never
+        Insert: {
+          listing_id: string
+          message_clicks?: number
+          phone_clicks?: number
+          views?: number
+        }
+        Update: {
+          listing_id?: string
+          message_clicks?: number
+          phone_clicks?: number
+          views?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "listing_statistics_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: true
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       listings: {
         Row: {
           battery: string | null
@@ -983,6 +1013,10 @@ export type Database = {
           phone: string
           total_count: number
         }[]
+      }
+      record_listing_interaction: {
+        Args: { _kind: string; _listing_id: string }
+        Returns: undefined
       }
       start_listing_conversation: {
         Args: { _listing_id: string }

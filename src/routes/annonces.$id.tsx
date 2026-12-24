@@ -18,6 +18,8 @@ import {
 import { FavoriteButton } from "@/components/favorite-button";
 import { ReportListingButton } from "@/components/report-listing-button";
 import { ShareButtons } from "@/components/share-buttons";
+import { ListingViewTracker } from "@/components/listing-view-tracker";
+import { recordListingInteraction } from "@/lib/listing-statistics";
 import { whatsappNumber } from "@/lib/share";
 import { ListingProfessional } from "@/components/listing-professional";
 import { ContactSellerButton } from "@/components/contact-seller-button";
@@ -165,6 +167,7 @@ function ListingPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
+      <ListingViewTracker id={listing.id} sellerId={listing.user_id} status={listing.status} />
       <Link
         to={exportSeller ? "/export" : "/annonces"}
         search={{}}
@@ -273,7 +276,7 @@ function ListingPage() {
               ) : showPhone ? (
                 <>
                   <Button asChild size="lg" className="mt-4 w-full">
-                    <a href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`}>
+                    <a href={`tel:${listing.phone.replace(/[^\d+]/g, "")}`} onClick={() => void recordListingInteraction(listing.id, "phone")}>
                       <Phone /> {listing.phone}
                     </a>
                   </Button>

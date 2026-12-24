@@ -70,3 +70,5 @@ use the editor.
 - Saved-search alerts are private rows created by a database trigger when a non-export listing becomes active; email delivery needs a verified sender domain. Why: matches must be server-enforced and the UI must not promise emails before sending exists.
 
 - Contact messages, listing reports and favourites use browser Cloud queries under RLS: visitors may only insert contact messages, members report another seller's active listing once, favourites are owner-only; admin reads and clears reports and messages. Why: same single path as listings, with every rule enforced in the database.
+
+- Seller statistics use a private per-listing counter table with owner-only reads and a narrowly scoped increment RPC for active listings; no visitor identity is stored. Why: public listing columns must not disclose seller analytics or accept arbitrary total edits.

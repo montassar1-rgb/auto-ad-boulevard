@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { canContactSeller } from "@/lib/messaging";
+import { recordListingInteraction } from "@/lib/listing-statistics";
 
 export function ContactSellerButton({ listingId, sellerId, status }: { listingId: string; sellerId: string; status: string }) {
   const { user, loading } = useAuth();
@@ -22,12 +23,12 @@ export function ContactSellerButton({ listingId, sellerId, status }: { listingId
   });
   if (!hydrated || loading || !canContactSeller(user?.id ?? null, sellerId, status)) return null;
   return user ? (
-    <Button className="mt-3 w-full" variant="outline" size="lg" disabled={start.isPending} onClick={() => start.mutate()}>
+    <Button className="mt-3 w-full" variant="outline" size="lg" disabled={start.isPending} onClick={() => { void recordListingInteraction(listingId, "message"); start.mutate(); }}>
       <MessageCircle /> {start.isPending ? "Ouverture…" : "Envoyer un message"}
     </Button>
   ) : (
     <div className="mt-3">
-      <Button asChild className="w-full" variant="outline" size="lg"><Link to="/auth"><MessageCircle /> Envoyer un message</Link></Button>
+      <Button asChild className="w-full" variant="outline" size="lg"><Link to="/auth" onClick={() => void recordListingInteraction(listingId, "message")}><MessageCircle /> Envoyer un message</Link></Button>
       <p className="mt-2 text-center text-xs text-muted-foreground">Connectez-vous pour échanger avec le vendeur.</p>
     </div>
   );

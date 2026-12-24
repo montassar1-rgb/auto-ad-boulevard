@@ -1,0 +1,1 @@
+ALTER POLICY "Sellers read own statistics" ON public.listing_statistics USING (listing_id IN (SELECT id FROM public.listings WHERE user_id = (SELECT auth.uid())));

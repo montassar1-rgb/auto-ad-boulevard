@@ -18,6 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ListingStatusBadge } from "@/components/listing-status-badge";
 import { formatDate, formatPrice, sellerCanToggleSold, type Listing } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
+import { listingStatisticsQueryOptions } from "@/lib/listing-statistics";
 
 export const Route = createFileRoute("/_authenticated/mes-annonces")({
   staticData: { sitemap: false },
@@ -62,6 +63,8 @@ function MyListingsPage() {
       return data;
     },
   });
+
+  const statistics = useQuery(listingStatisticsQueryOptions(user.id, listings.data?.map((l) => l.id) ?? []));
 
   const suspended = useQuery({
     queryKey: ["suspended", user.id],
@@ -126,6 +129,7 @@ function MyListingsPage() {
         </Button>
       </div>
 
+      <p className="mt-4 text-sm text-muted-foreground">Statistiques depuis leur activation : ouvertures de fiche, clics sur le téléphone et « Envoyer un message ». Ce ne sont pas des visiteurs uniques, des appels aboutis ou des messages envoyés. Vos propres visites ne sont pas comptées.</p>
       {listings.isPending ? (
         <p className="mt-8 text-muted-foreground">Chargement…</p>
       ) : listings.isError ? (
@@ -144,6 +148,7 @@ function MyListingsPage() {
           {listings.data.map((l) => {
             const sold = l.status === "sold";
             const image = l.images[0];
+            const stats = statistics.data?.find((row) => row.listing_id === l.id);
             return (
               <li
                 key={l.id}
@@ -183,6 +188,15 @@ function MyListingsPage() {
                       Votre compte est suspendu : cette annonce est masquée.
                     </p>
                   ) : null}
+                  {statistics.isPending ? <p className="mt-3 text-sm text-muted-foreground">Chargement des statistiques…</p> : statistics.isError ? (
+                    <button type="button" className="mt-3 text-sm text-primary underline" onClick={() => void statistics.refetch()}>Réessayer les statistiques</button>
+                  ) : (
+                    <dl aria-label="Statistiques de l’annonce" className="mt-3 grid grid-cols-3 gap-2 text-sm">
+                      <div><dt className="text-muted-foreground">Vues</dt><dd className="font-semibold">{stats?.views ?? 0}</dd></div>
+                      <div><dt className="text-muted-foreground">Clics téléphone</dt><dd className="font-semibold">{stats?.phone_clicks ?? 0}</dd></div>
+                      <div><dt className="text-muted-foreground">Clics messages</dt><dd className="font-semibold">{stats?.message_clicks ?? 0}</dd></div>
+                    </dl>
+                  )}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {sellerCanToggleSold(l.status) && !suspended.data ? (
