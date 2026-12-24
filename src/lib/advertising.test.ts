@@ -31,6 +31,8 @@ describe("publicités administrables", () => {
   it("ne diffuse jamais Google dans les aperçus, brouillons et localhost", () => {
     for (const host of ["localhost", "id-preview--project.lovable.app", "id-preview-6--project.lovable.app", "preview-abc--project.lovable.app", "live--project.workspace.lovable.app", "auto-ad-boulevard.lovable.app.evil.com"]) expect(isLiveAdvertisingHost(host)).toBe(false);
     expect(isLiveAdvertisingHost("auto-ad-boulevard.lovable.app")).toBe(true);
+    expect(isLiveAdvertisingHost("sayara.tn")).toBe(true);
+    expect(isLiveAdvertisingHost("sayara.tn.evil.com")).toBe(false);
   });
 });
 describe("pages publicitaires", () => {
