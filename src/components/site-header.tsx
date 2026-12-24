@@ -28,8 +28,7 @@ function NavLinks() {
     matchRoute({ to: "/annonces", fuzzy: true }) ||
     matchRoute({ to: "/professionnels", fuzzy: true }) ||
     matchRoute({ to: "/comparateur-occasion", fuzzy: true }) ||
-    matchRoute({ to: "/estimation", fuzzy: true }) ||
-    matchRoute({ to: "/simulateur-credit", fuzzy: true }),
+    matchRoute({ to: "/estimation", fuzzy: true }),
   );
   const isNewCars = Boolean(
     (!isElectricCars && matchRoute({ to: "/neuf", fuzzy: true })) ||
@@ -66,11 +65,6 @@ function NavLinks() {
           <DropdownMenuItem asChild>
             <Link to="/estimation" search={{}}>
               Estimer une voiture
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link to="/simulateur-credit" search={{}}>
-              Simulateur de crédit
             </Link>
           </DropdownMenuItem>
         </DropdownMenuContent>

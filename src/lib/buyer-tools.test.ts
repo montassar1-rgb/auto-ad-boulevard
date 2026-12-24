@@ -1,29 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { simulateFinance } from "./finance";
 import { estimateImport, fcrShare, importVatRate } from "./import-estimate";
 import { valuationFromPrices } from "./valuation";
 import { canRequestPromotion, isPromoted } from "./promotions";
 import { parseCompareIds, toggleCompared } from "./compare";
-
-describe("simulateur de crédit", () => {
-  it("calcule la mensualité d’un crédit à mensualités constantes", () => {
-    const r = simulateFinance({ price: 40000, deposit: 10000, months: 60, annualRate: 10 });
-    expect(r?.financed).toBe(30000);
-    expect(r?.monthly).toBeCloseTo(637.41, 2);
-    expect(r?.cost).toBeCloseTo(637.41 * 60 - 30000, 0);
-  });
-  it("répartit simplement le montant sans intérêt et refuse un apport qui couvre le prix", () => {
-    expect(simulateFinance({ price: 40000, deposit: 10000, months: 60, annualRate: 0 })?.monthly).toBe(500);
-    expect(simulateFinance({ price: 40000, deposit: 40000, months: 60, annualRate: 10 })).toBeNull();
-  });
-  it("réduit la mensualité d’un leasing avec valeur résiduelle", () => {
-    const loan = simulateFinance({ price: 40000, deposit: 10000, months: 60, annualRate: 10 });
-    const lease = simulateFinance({ price: 40000, deposit: 10000, months: 60, annualRate: 10, residualPercent: 10 });
-    expect(lease?.residual).toBe(4000);
-    expect(lease?.monthly ?? 0).toBeLessThan(loan?.monthly ?? 0);
-    expect(simulateFinance({ price: 40000, deposit: 10000, months: 60, annualRate: 0, residualPercent: 10 })?.monthly).toBeCloseTo(26000 / 60, 6);
-  });
-});
 
 describe("frais d’importation", () => {
   const base = { price: 10000, exchangeRate: 3, shipping: 2000, engineCc: 1400, customsDutyRate: 0, regime: "commun" };

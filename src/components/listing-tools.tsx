@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Calculator, Ship, TrendingUp } from "lucide-react";
+import { Ship, TrendingUp } from "lucide-react";
 import type { Listing } from "@/lib/listings";
 
 const link =
@@ -11,11 +11,6 @@ export function ListingTools({ listing }: { listing: Listing }) {
   return (
     <nav aria-label="Outils pour cette annonce" className="mt-5 grid gap-2 border-t border-border pt-5">
       <p className="text-sm font-semibold">Outils</p>
-      {listing.currency === "TND" ? (
-        <Link to="/simulateur-credit" search={{ prix: listing.price }} className={link}>
-          <Calculator aria-hidden="true" /> Simuler un crédit ou un leasing
-        </Link>
-      ) : null}
       {exportSeller ? (
         <Link
           to="/guide-import"
