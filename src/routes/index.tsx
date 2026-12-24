@@ -56,7 +56,7 @@ function Index() {
 
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-14 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
+      <section className="mx-auto hidden max-w-6xl items-center gap-10 px-4 pt-10 pb-14 md:grid lg:grid-cols-[1.05fr_1fr] lg:pt-16">
         <div>
           <p className="mb-4 inline-flex rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground">
             Particuliers & professionnels, au même endroit
