@@ -12,6 +12,14 @@ export type Dealer = {
 };
 export const DEALERS: Dealer[] = [
   {
+    name: "Syllectum Cars & Trucks",
+    address: "Route express Gammarth, Immeuble Le Pôle",
+    phones: ["51 059 059"],
+    contactSourceUrl: "https://www.automobile.tn/fr/neuf/concessionnaires/syllectum-cars-trucks",
+    sourceUrl: "https://www.automobile.tn/fr/neuf/sinotruk",
+    brands: ["Sinotruk"],
+  },
+  {
     name: "TransVet",
     address: "11, rue de Mercure, Zone industrielle Ben Arous – 2013 Tunisie",
     phones: ["79 396 396"],

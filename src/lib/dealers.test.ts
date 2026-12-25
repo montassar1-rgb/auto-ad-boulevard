@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { DEALERS, searchDealers } from "./dealers";
 
 describe("recherche par concessionnaires", () => {
+  it("retrouve Syllectum Cars & Trucks pour les modèles Sinotruk importés", () => {
+    expect(searchDealers("Sinotruk").map((d) => d.name)).toEqual(["Syllectum Cars & Trucks"]);
+  });
+
   it("retrouve TransVet pour les modèles BAIC importés", () => {
     expect(searchDealers("BAIC").map((d) => d.name)).toEqual(["TransVet"]);
   });
