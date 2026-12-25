@@ -128,7 +128,7 @@ function NewCarsPage() {
       </header>
       <div id="marques" className="scroll-mt-32">
       {searchForm}
-      {!search.marque ? (
+      {!showModels ? (
         <section className="mt-8" aria-label="Choisir une marque">
           <h2 className="text-xl font-bold">Les voitures neuves par marque</h2>
           <nav
