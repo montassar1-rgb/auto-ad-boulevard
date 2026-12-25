@@ -8,6 +8,7 @@ import {
   filledSpecSections,
   newCarBrandChoices,
   meetsMinimumWltp,
+  meetsChargingType,
   newCarFormSchema,
   parseNewCarSearch,
   parseVersionForm,
@@ -17,6 +18,33 @@ import {
 } from "./catalog";
 
 describe("voitures neuves et blog", () => {
+  it("conserve le type de recharge uniquement dans la recherche électrique", () => {
+    for (const typeRecharge of ["ac", "dc", "ac-dc", "rapide"])
+      expect(parseNewCarSearch({ carburant: "electrique", typeRecharge })).toEqual({ carburant: "electrique", typeRecharge });
+    expect(parseNewCarSearch({ carburant: "electrique", typeRecharge: "inconnu" })).toEqual({ carburant: "electrique" });
+    expect(parseNewCarSearch({ carburant: "essence", typeRecharge: "ac" })).toEqual({ carburant: "essence" });
+  });
+
+  it("recherche AC selon le temps ou la puissance AC renseignée", () => {
+    expect(meetsChargingType({ recharge_ac: "6 heures" }, "ac")).toBe(true);
+    expect(meetsChargingType({ recharge_max_ac: "11" }, "ac")).toBe(true);
+    expect(meetsChargingType({ recharge_dc: "30 minutes" }, "ac")).toBe(false);
+    expect(meetsChargingType({ recharge_ac: "Non renseigné" }, "ac")).toBe(false);
+  });
+  it("recherche DC et recharge rapide selon le temps DC renseigné", () => {
+    for (const type of ["dc", "rapide"]) {
+      expect(meetsChargingType({ recharge_dc: "30 minutes" }, type)).toBe(true);
+      expect(meetsChargingType({ recharge_ac: "6 heures" }, type)).toBe(false);
+      expect(meetsChargingType({ recharge_dc: "Non disponible" }, type)).toBe(false);
+    }
+  });
+  it("exige AC et DC sur la même version pour AC+DC", () => {
+    expect(meetsChargingType({ recharge_ac: "6 heures", recharge_dc: "30 minutes" }, "ac-dc")).toBe(true);
+    expect(meetsChargingType({ recharge_max_ac: "11", recharge_dc: "30 minutes" }, "ac-dc")).toBe(true);
+    expect(meetsChargingType({ recharge_ac: "6 heures" }, "ac-dc")).toBe(false);
+    expect(meetsChargingType({ recharge_dc: "30 minutes" }, "ac-dc")).toBe(false);
+    expect(meetsChargingType(null, "ac-dc")).toBe(false);
+  });
   it("conserve l’autonomie minimale uniquement dans la recherche électrique", () => {
     expect(parseNewCarSearch({ carburant: "electrique", autonomieMin: "400" })).toEqual({
       carburant: "electrique", autonomieMin: 400,

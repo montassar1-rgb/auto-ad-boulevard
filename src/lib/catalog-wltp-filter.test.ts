@@ -26,6 +26,27 @@ import { newCarsQueryOptions } from "./catalog";
 
 describe("recherche du neuf par autonomie WLTP", () => {
   beforeEach(() => { calls.length = 0; state.batches = []; });
+  it("combine autonomie et recharge sur une même version, sans croiser deux versions", async () => {
+    state.batches = [[
+      { car_id: "croise", specs: { autonomie_electrique: "600", recharge_ac: "6 heures" } },
+      { car_id: "croise", specs: { autonomie_electrique: "300", recharge_dc: "30 minutes" } },
+      { car_id: "valide", specs: { autonomie_electrique: "600", recharge_dc: "30 minutes" } },
+    ]];
+    const fn = newCarsQueryOptions({ carburant: "electrique", autonomieMin: 500, typeRecharge: "dc" }).queryFn;
+    if (typeof fn !== "function") throw new Error("Recherche absente");
+    await fn({} as Parameters<typeof fn>[0]);
+    expect(calls).toContainEqual(["new_cars", "in", "id", ["valide"]]);
+  });
+  it("filtre la recharge même sans seuil d’autonomie", async () => {
+    state.batches = [[
+      { car_id: "ac", specs: { recharge_ac: "6 heures" } },
+      { car_id: "dc", specs: { recharge_dc: "30 minutes" } },
+    ]];
+    const fn = newCarsQueryOptions({ carburant: "electrique", typeRecharge: "rapide" }).queryFn;
+    if (typeof fn !== "function") throw new Error("Recherche absente");
+    await fn({} as Parameters<typeof fn>[0]);
+    expect(calls).toContainEqual(["new_cars", "in", "id", ["dc"]]);
+  });
   it("lit toutes les versions avant de paginer les modèles et combine les critères", async () => {
     state.batches = [
       [{ car_id: "court", specs: { autonomie_electrique: "70" } }],

@@ -21,7 +21,7 @@ import {
   VEHICLE_COLORS,
   USED_BODY_TYPES,
 } from "@/lib/listings";
-import { BODY_TYPES } from "@/lib/catalog";
+import { BODY_TYPES, CHARGING_TYPES, WLTP_MINIMUMS } from "@/lib/catalog";
 import { modelsForBrand } from "@/lib/vehicle-models";
 
 export function VehicleSearchForm({
@@ -176,9 +176,11 @@ export function VehicleSearchForm({
         </summary>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {electricNew
-            ? input("autonomieMin", "Autonomie minimale (WLTP)", "number", "En km")
+            ? select("autonomieMin", "Autonomie minimale (WLTP)", WLTP_MINIMUMS.map((km) => ({ value: String(km), label: `${km} km` })), { empty: "Toutes les autonomies" })
             : select("carburant", "Carburant", FUELS, { onValueChange: setFuel })}
-          {select("boite", "Boîte de vitesses", GEARBOXES)}
+          {electricNew
+            ? select("typeRecharge", "Type de recharge", CHARGING_TYPES, { empty: "Tous les types" })
+            : select("boite", "Boîte de vitesses", GEARBOXES)}
           {input("prixMin", "Prix min (DT)")}
           {mode === "occasion" && fuel === "electrique" ? (
             <fieldset className="grid min-w-0 gap-4 rounded-xl border border-border p-4 sm:col-span-2 lg:col-span-3 sm:grid-cols-3">

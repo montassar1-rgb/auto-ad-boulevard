@@ -21,6 +21,14 @@ export type CarVersionRow = Tables<"new_car_versions">;
 
 type Option = { value: string; label: string };
 
+export const WLTP_MINIMUMS = [70, 150, 250, 300, 400, 500, 600, 700];
+export const CHARGING_TYPES: Option[] = [
+  { value: "ac", label: "AC" },
+  { value: "dc", label: "DC" },
+  { value: "ac-dc", label: "AC+DC" },
+  { value: "rapide", label: "Recharge rapide" },
+];
+
 export const BODY_TYPES: Option[] = [
   { value: "citadine", label: "Citadine" },
   { value: "compact", label: "Compact" },
@@ -285,6 +293,7 @@ export type NewCarSearch = {
   prixMin?: number;
   prixMax?: number;
   autonomieMin?: number;
+  typeRecharge?: string;
   tri?: string;
 };
 export type BlogSearch = { rubrique?: string; page?: number };
@@ -314,6 +323,10 @@ export function parseNewCarSearch(s: Record<string, unknown>): NewCarSearch {
   const autonomieMin = Number(s["autonomieMin"]);
   if (out.carburant === "electrique" && Number.isFinite(autonomieMin) && autonomieMin > 0)
     out.autonomieMin = autonomieMin;
+  const typeRecharge = s["typeRecharge"];
+  if (out.carburant === "electrique" && typeof typeRecharge === "string" &&
+    CHARGING_TYPES.some((type) => type.value === typeRecharge))
+    out.typeRecharge = typeRecharge;
   return out;
 }
 
@@ -350,8 +363,8 @@ export function newCarsQueryOptions(search: NewCarSearch) {
       if (search.categorie) query = query.eq("body_type", search.categorie);
       if (search.prixMin) query = query.gte("price_from", search.prixMin);
       if (search.prixMax) query = query.lte("price_from", search.prixMax);
-      if (search.carburant === "electrique" && search.autonomieMin) {
-        // WLTP belongs to versions. Read all ranges, then paginate the matching models,
+      if (search.carburant === "electrique" && (search.autonomieMin || search.typeRecharge)) {
+        // WLTP and charging belong to versions. Read all ranges, then paginate matching models,
         // never filter just the current model page or compare JSON strings lexically.
         const matchingIds = new Set<string>();
         let offset = 0;
@@ -371,7 +384,8 @@ export function newCarsQueryOptions(search: NewCarSearch) {
           if (versionsError) throw new Error(versionsError.message);
           if (versions.length === 0) break;
           for (const version of versions) {
-            if (meetsMinimumWltp(version.specs, search.autonomieMin))
+            if ((!search.autonomieMin || meetsMinimumWltp(version.specs, search.autonomieMin)) &&
+              (!search.typeRecharge || meetsChargingType(version.specs, search.typeRecharge)))
               matchingIds.add(version.car_id);
           }
           offset += versions.length;
@@ -396,6 +410,20 @@ export function meetsMinimumWltp(specsValue: unknown, minimum: number): boolean 
   const value = readSpecs(specsValue)["autonomie_electrique"]?.trim().replace(",", ".");
   if (!value || !/^\d+(?:\.\d+)?$/.test(value)) return false;
   return Number(value) >= minimum;
+}
+
+export function meetsChargingType(specsValue: unknown, type: string): boolean {
+  const specs = readSpecs(specsValue);
+  const provided = (key: string) => {
+    const value = specs[key]?.trim().toLowerCase();
+    return Boolean(value && !["-", "—", "0", "non", "non renseigné", "non disponible", "indisponible", "aucune", "n/a"].includes(value));
+  };
+  const ac = provided("recharge_ac") || provided("recharge_max_ac");
+  const dc = provided("recharge_dc");
+  if (type === "ac") return ac;
+  if (type === "dc" || type === "rapide") return dc;
+  if (type === "ac-dc") return ac && dc;
+  return false;
 }
 
 export const electricNewCarBrandsQueryOptions = queryOptions({
