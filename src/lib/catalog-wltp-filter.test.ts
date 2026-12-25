@@ -22,10 +22,19 @@ vi.mock("@/integrations/supabase/client", () => ({
     },
   },
 }));
-import { BATTERY_CAPACITIES, electricNewCarChoicesQueryOptions, newCarChoicesQueryOptions, meetsBatteryCapacity, newCarsQueryOptions, parseNewCarSearch } from "./catalog";
+import { BATTERY_CAPACITIES, electricNewCarChoicesQueryOptions, featuredNewCarsQueryOptions, newCarChoicesQueryOptions, meetsBatteryCapacity, newCarsQueryOptions, parseNewCarSearch } from "./catalog";
 
 describe("recherche du neuf par autonomie WLTP", () => {
   beforeEach(() => { calls.length = 0; state.batches = []; state.choices = []; });
+  it("alimente la sélection de l’accueil depuis toutes les pages du catalogue", async () => {
+    state.choices = [[{ brand: "Audi", model: "A3" }], [{ brand: "Isuzu", model: "DMAX" }]];
+    const fn = featuredNewCarsQueryOptions.queryFn;
+    if (typeof fn !== "function") throw new Error("Sélection absente");
+    expect(await fn({} as Parameters<typeof fn>[0])).toEqual([{ brand: "Audi", model: "A3" }, { brand: "Isuzu", model: "DMAX" }]);
+    expect(calls).toContainEqual(["new_cars", "order", "id"]);
+    expect(calls).toContainEqual(["new_cars", "range", 1, 500]);
+    expect(calls).toContainEqual(["new_cars", "range", 2, 501]);
+  });
   it("lit toutes les marques enregistrées sans limiter au carburant électrique ni à la première page", async () => {
     state.choices = [[{ brand: "Isuzu", model: "DMAX" }], [{ brand: "Audi", model: "A3" }]];
     const fn = newCarChoicesQueryOptions.queryFn;

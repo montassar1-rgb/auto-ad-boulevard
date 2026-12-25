@@ -500,14 +500,20 @@ export const electricNewCarChoicesQueryOptions = catalogChoicesQueryOptions(true
 export const featuredNewCarsQueryOptions = queryOptions({
   queryKey: ["new-cars", "featured"],
   queryFn: async (): Promise<NewCarSummary[]> => {
-    const { data, error } = await supabase
-      .from("new_cars")
-      .select(CAR_COLUMNS)
-      .order("created_at", { ascending: false })
-      .order("id")
-      .limit(4);
-    if (error) throw new Error(error.message);
-    return data;
+    const cars: NewCarSummary[] = [];
+    let offset = 0;
+    while (true) {
+      const { data, error } = await supabase
+        .from("new_cars")
+        .select(CAR_COLUMNS)
+        .order("id")
+        .range(offset, offset + 499);
+      if (error) throw new Error(error.message);
+      if (data.length === 0) break;
+      cars.push(...data);
+      offset += data.length;
+    }
+    return cars;
   },
 });
 

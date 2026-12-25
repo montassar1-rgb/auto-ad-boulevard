@@ -1,4 +1,3 @@
 # Current tasks
-- [x] Vérifier les deux modèles Isuzu et leurs trois versions sans photo.
-- [x] Générer cinq illustrations en studio clair et les ajouter sans remplacer les photos existantes.
-- [x] Vérifier les cinq fiches, les deux cartes, les deux vues de chaque album et un album sur téléphone dans l’aperçu.
+- [x] Afficher une sélection aléatoire du catalogue neuf dans un carrousel sur l’accueil.
+- [x] Vérifier la sélection aléatoire après rechargement, les 12 modèles distincts, les illustrations visibles, le défilement et les liens sur ordinateur et téléphone.

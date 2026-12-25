@@ -7,7 +7,7 @@ import { AppStoreLogo } from "@/components/app-store-logo";
 import heroAsset from "@/assets/cars/hero.jpg.asset.json";
 import { ListingCard } from "@/components/listing-card";
 import { FeaturedListings } from "@/components/featured-listings";
-import { NewCarCard } from "@/components/new-car-card";
+import { HomeNewCars } from "@/components/home-new-cars";
 import { PostCard } from "@/components/post-card";
 import { Button } from "@/components/ui/button";
 import { VehicleSearchForm } from "@/components/vehicle-search-form";
@@ -125,22 +125,7 @@ function Index() {
       </section>
 
       {newCars.length > 0 ? (
-        <section className="mx-auto max-w-6xl px-4 pt-16">
-          <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-bold sm:text-3xl">Voitures neuves</h2>
-            <Link
-              to="/neuf"
-              className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline"
-            >
-              Tous les modèles <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {newCars.map((car) => (
-              <NewCarCard key={car.id} car={car} compact />
-            ))}
-          </div>
-        </section>
+        <HomeNewCars cars={newCars} />
       ) : null}
 
       <div className="mx-auto max-w-6xl px-4"><Advertisement placement="home" /></div>
