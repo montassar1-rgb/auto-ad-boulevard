@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Ajouter les modèles non électriques et non hybrides de Citroën, Cupra, BMW, Changan, Chery et Chevrolet avec leurs versions, sans photos ni bloc source public.
+- [x] Vérifier les fiches enregistrées et leur affichage à l’écran.
 - [x] Ajouter les trois modèles BAIC et leurs quatre versions non électriques, sans photos ni bloc source public.
 - [x] Vérifier les sept fiches, les prix et le concessionnaire TransVet.
 - [x] Importer les Audi non électriques et leurs six versions ; conserver une seule A3, les liens et photos existants.

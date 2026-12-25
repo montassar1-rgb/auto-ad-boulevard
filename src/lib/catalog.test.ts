@@ -414,6 +414,8 @@ describe("voitures neuves et blog", () => {
     expect(parseNewCarSearch({ categorie: "compact" })).toEqual({ categorie: "compact" });
     expect(newCarFormSchema.parse({ ...car, body_type: "cabriolet" }).body_type).toBe("cabriolet");
     expect(parseNewCarSearch({ categorie: "cabriolet" })).toEqual({ categorie: "cabriolet" });
+    expect(newCarFormSchema.parse({ ...car, body_type: "coupe" }).body_type).toBe("coupe");
+    expect(parseNewCarSearch({ categorie: "coupe" })).toEqual({ categorie: "coupe" });
     expect(newCarFormSchema.safeParse({ ...car, price_from: "0" }).success).toBe(false);
     expect(newCarFormSchema.safeParse({ ...car, brand: "Inconnue" }).success).toBe(false);
     expect(newCarFormSchema.safeParse({ ...car, dealer_name: "" }).success).toBe(false);
