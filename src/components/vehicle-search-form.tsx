@@ -21,7 +21,7 @@ import {
   VEHICLE_COLORS,
   USED_BODY_TYPES,
 } from "@/lib/listings";
-import { BODY_TYPES, CHARGING_TYPES, WLTP_MINIMUMS } from "@/lib/catalog";
+import { BATTERY_CAPACITIES, BODY_TYPES, CHARGING_TYPES, WLTP_MINIMUMS } from "@/lib/catalog";
 import { modelsForBrand } from "@/lib/vehicle-models";
 
 export function VehicleSearchForm({
@@ -182,6 +182,9 @@ export function VehicleSearchForm({
             ? select("typeRecharge", "Type de recharge", CHARGING_TYPES, { empty: "Tous les types" })
             : select("boite", "Boîte de vitesses", GEARBOXES)}
           {input("prixMin", "Prix min (DT)")}
+          {electricNew
+            ? select("capaciteBatterie", "Capacité de batterie", BATTERY_CAPACITIES, { empty: "Toutes les capacités" })
+            : null}
           {mode === "occasion" && fuel === "electrique" ? (
             <fieldset className="grid min-w-0 gap-4 rounded-xl border border-border p-4 sm:col-span-2 lg:col-span-3 sm:grid-cols-3">
               <legend className="px-2 text-sm font-semibold">Batterie et recharge</legend>

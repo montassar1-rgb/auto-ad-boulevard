@@ -22,6 +22,13 @@ export type CarVersionRow = Tables<"new_car_versions">;
 type Option = { value: string; label: string };
 
 export const WLTP_MINIMUMS = [70, 150, 250, 300, 400, 500, 600, 700];
+export const BATTERY_CAPACITIES: Option[] = [
+  { value: "jusqua-40", label: "jusqu'à 40 kWh" },
+  { value: "40-60", label: "40 - 60 kWh" },
+  { value: "60-80", label: "60 - 80 kWh" },
+  { value: "80-100", label: "80 - 100 kWh" },
+  { value: "plus-100", label: "plus de 100 kWh" },
+];
 export const CHARGING_TYPES: Option[] = [
   { value: "ac", label: "AC" },
   { value: "dc", label: "DC" },
@@ -294,6 +301,7 @@ export type NewCarSearch = {
   prixMax?: number;
   autonomieMin?: number;
   typeRecharge?: string;
+  capaciteBatterie?: string;
   tri?: string;
 };
 export type BlogSearch = { rubrique?: string; page?: number };
@@ -327,6 +335,10 @@ export function parseNewCarSearch(s: Record<string, unknown>): NewCarSearch {
   if (out.carburant === "electrique" && typeof typeRecharge === "string" &&
     CHARGING_TYPES.some((type) => type.value === typeRecharge))
     out.typeRecharge = typeRecharge;
+  const capaciteBatterie = s["capaciteBatterie"];
+  if (out.carburant === "electrique" && typeof capaciteBatterie === "string" &&
+    BATTERY_CAPACITIES.some((capacity) => capacity.value === capaciteBatterie))
+    out.capaciteBatterie = capaciteBatterie;
   return out;
 }
 
@@ -363,8 +375,8 @@ export function newCarsQueryOptions(search: NewCarSearch) {
       if (search.categorie) query = query.eq("body_type", search.categorie);
       if (search.prixMin) query = query.gte("price_from", search.prixMin);
       if (search.prixMax) query = query.lte("price_from", search.prixMax);
-      if (search.carburant === "electrique" && (search.autonomieMin || search.typeRecharge)) {
-        // WLTP and charging belong to versions. Read all ranges, then paginate matching models,
+      if (search.carburant === "electrique" && (search.autonomieMin || search.typeRecharge || search.capaciteBatterie)) {
+        // WLTP, charging and battery belong to versions. Read all ranges, then paginate matching models,
         // never filter just the current model page or compare JSON strings lexically.
         const matchingIds = new Set<string>();
         let offset = 0;
@@ -385,7 +397,8 @@ export function newCarsQueryOptions(search: NewCarSearch) {
           if (versions.length === 0) break;
           for (const version of versions) {
             if ((!search.autonomieMin || meetsMinimumWltp(version.specs, search.autonomieMin)) &&
-              (!search.typeRecharge || meetsChargingType(version.specs, search.typeRecharge)))
+              (!search.typeRecharge || meetsChargingType(version.specs, search.typeRecharge)) &&
+              (!search.capaciteBatterie || meetsBatteryCapacity(version.specs, search.capaciteBatterie)))
               matchingIds.add(version.car_id);
           }
           offset += versions.length;
@@ -410,6 +423,20 @@ export function meetsMinimumWltp(specsValue: unknown, minimum: number): boolean 
   const value = readSpecs(specsValue)["autonomie_electrique"]?.trim().replace(",", ".");
   if (!value || !/^\d+(?:\.\d+)?$/.test(value)) return false;
   return Number(value) >= minimum;
+}
+
+export function meetsBatteryCapacity(specsValue: unknown, range: string): boolean {
+  const raw = readSpecs(specsValue)["batterie"]?.trim().replace(",", ".");
+  if (!raw || !/^\d+(?:\.\d+)?(?:\s*kWh)?$/i.test(raw)) return false;
+  const capacity = Number.parseFloat(raw);
+  if (capacity <= 0) return false;
+  // Each boundary belongs to the lower range, with no gaps or double counting.
+  if (range === "jusqua-40") return capacity <= 40;
+  if (range === "40-60") return capacity > 40 && capacity <= 60;
+  if (range === "60-80") return capacity > 60 && capacity <= 80;
+  if (range === "80-100") return capacity > 80 && capacity <= 100;
+  if (range === "plus-100") return capacity > 100;
+  return false;
 }
 
 export function meetsChargingType(specsValue: unknown, type: string): boolean {

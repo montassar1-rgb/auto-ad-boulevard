@@ -22,10 +22,55 @@ vi.mock("@/integrations/supabase/client", () => ({
     },
   },
 }));
-import { newCarsQueryOptions } from "./catalog";
+import { BATTERY_CAPACITIES, meetsBatteryCapacity, newCarsQueryOptions, parseNewCarSearch } from "./catalog";
 
 describe("recherche du neuf par autonomie WLTP", () => {
   beforeEach(() => { calls.length = 0; state.batches = []; });
+  it.each([
+    ["jusqua-40", "40", "40.1"],
+    ["40-60", "60", "40"],
+    ["60-80", "80", "60"],
+    ["80-100", "100", "80"],
+    ["plus-100", "100.1", "100"],
+  ])("filtre la plage %s avec ses bornes", (range, included, excluded) => {
+    expect(meetsBatteryCapacity({ batterie: included }, range)).toBe(true);
+    expect(meetsBatteryCapacity({ batterie: excluded }, range)).toBe(false);
+  });
+  it("accepte les décimales et exclut les capacités absentes ou invalides", () => {
+    expect(meetsBatteryCapacity({ batterie: "60,2 kWh" }, "60-80")).toBe(true);
+    for (const batterie of ["", "0", "Non renseigné", "-", "60 ou 80"])
+      expect(meetsBatteryCapacity({ batterie }, "60-80")).toBe(false);
+    expect(meetsBatteryCapacity(null, "jusqua-40")).toBe(false);
+  });
+  it("valide les cinq plages uniquement pour la recherche électrique", () => {
+    for (const { value } of BATTERY_CAPACITIES)
+      expect(parseNewCarSearch({ carburant: "electrique", capaciteBatterie: value }))
+        .toEqual({ carburant: "electrique", capaciteBatterie: value });
+    expect(parseNewCarSearch({ carburant: "electrique", capaciteBatterie: "inconnu" })).toEqual({ carburant: "electrique" });
+    expect(parseNewCarSearch({ carburant: "essence", capaciteBatterie: "40-60" })).toEqual({ carburant: "essence" });
+  });
+  it("filtre la capacité sans autre critère électrique", async () => {
+    state.batches = [[
+      { car_id: "petite", specs: { batterie: "38,88" } },
+      { car_id: "grande", specs: { batterie: "60.2" } },
+      { car_id: "absente", specs: {} },
+    ]];
+    const fn = newCarsQueryOptions({ carburant: "electrique", capaciteBatterie: "jusqua-40" }).queryFn;
+    if (typeof fn !== "function") throw new Error("Recherche absente");
+    await fn({} as Parameters<typeof fn>[0]);
+    expect(calls).toContainEqual(["new_cars", "in", "id", ["petite"]]);
+  });
+  it("combine batterie, autonomie et recharge sur une même version", async () => {
+    state.batches = [[
+      { car_id: "croise", specs: { batterie: "60", autonomie_electrique: "300", recharge_dc: "30 min" } },
+      { car_id: "croise", specs: { batterie: "80", autonomie_electrique: "600", recharge_dc: "30 min" } },
+      { car_id: "valide", specs: { batterie: "60", autonomie_electrique: "600", recharge_dc: "30 min" } },
+    ]];
+    const fn = newCarsQueryOptions({ carburant: "electrique", capaciteBatterie: "40-60", autonomieMin: 500, typeRecharge: "dc" }).queryFn;
+    if (typeof fn !== "function") throw new Error("Recherche absente");
+    await fn({} as Parameters<typeof fn>[0]);
+    expect(calls).toContainEqual(["new_cars", "in", "id", ["valide"]]);
+  });
   it("combine autonomie et recharge sur une même version, sans croiser deux versions", async () => {
     state.batches = [[
       { car_id: "croise", specs: { autonomie_electrique: "600", recharge_ac: "6 heures" } },
