@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Car, PlugZap } from "lucide-react";
+import { Car, Leaf, PlugZap } from "lucide-react";
 import { BODY_TYPES, type NewCarSummary } from "@/lib/catalog";
 import { FUELS, GEARBOXES, formatPrice, optionLabel } from "@/lib/listings";
 import { NewCarCompareButton } from "@/components/new-car-compare-button";
@@ -41,14 +41,18 @@ export function NewCarCard({
           <span className="absolute top-3 left-3 rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-highlight-foreground shadow-sm">
             Neuf
           </span>
-          {car.fuel === "electrique" ? (
+          {car.fuel === "electrique" || car.fuel === "hybride" ? (
             <span
               role="img"
-              aria-label="Voiture électrique"
-              title="Voiture électrique"
+              aria-label={car.fuel === "hybride" ? "Voiture hybride" : "Voiture électrique"}
+              title={car.fuel === "hybride" ? "Voiture hybride" : "Voiture électrique"}
               className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full border border-current bg-card text-price shadow-sm"
             >
-              <PlugZap className="size-5" aria-hidden="true" />
+              {car.fuel === "hybride" ? (
+                <Leaf className="size-5" aria-hidden="true" />
+              ) : (
+                <PlugZap className="size-5" aria-hidden="true" />
+              )}
             </span>
           ) : null}
         </div>
