@@ -71,8 +71,8 @@ const chipOff = "border-border bg-card text-muted-foreground hover:text-foregrou
 function NewCarsPage() {
   const search = Route.useSearch();
   const electric = search.carburant === "electrique";
-  const showModels = !electric || Object.entries(search).some(
-    ([key, value]) => key !== "carburant" && key !== "page" && value !== undefined,
+  const showModels = Object.entries(search).some(
+    ([key, value]) => key !== "page" && !(electric && key === "carburant") && value !== undefined,
   );
   const navigate = Route.useNavigate();
   const { data } = useSuspenseQuery(newCarsQueryOptions(search));
@@ -93,6 +93,22 @@ function NewCarsPage() {
     });
   }
 
+  const searchForm = (
+    <VehicleSearchForm
+      key={JSON.stringify(search)}
+      mode="neuf"
+      electricNew={electric}
+      electricChoices={electricChoices}
+      search={search}
+      onSearch={(values) =>
+        void navigate({
+          to: ".",
+          search: parseNewCarSearch({ ...values, concessionnaire: search.concessionnaire }),
+        })
+      }
+    />
+  );
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <header className="rounded-3xl bg-primary p-8 text-primary-foreground sm:p-10">
@@ -110,8 +126,10 @@ function NewCarsPage() {
           découvrez chaque version en détail.
         </p>
       </header>
+      <div id={!electric ? "marques" : undefined} className="scroll-mt-32">
+      {!electric ? searchForm : null}
       {!search.marque ? (
-        <section id="marques" className="mt-8 scroll-mt-32" aria-label="Choisir une marque">
+        <section id={electric ? "marques" : undefined} className="mt-8 scroll-mt-32" aria-label="Choisir une marque">
           <h2 className="text-xl font-bold">Les voitures neuves par marque</h2>
           <nav
             className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6"
@@ -158,19 +176,8 @@ function NewCarsPage() {
           </nav>
         </section>
       ) : null}
-      <VehicleSearchForm
-        key={JSON.stringify(search)}
-        mode="neuf"
-        electricNew={electric}
-        electricChoices={electricChoices}
-        search={search}
-        onSearch={(values) =>
-          void navigate({
-            to: ".",
-            search: parseNewCarSearch({ ...values, concessionnaire: search.concessionnaire }),
-          })
-        }
-      />
+      {electric ? searchForm : null}
+      </div>
       {showModels ? <>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-bold">

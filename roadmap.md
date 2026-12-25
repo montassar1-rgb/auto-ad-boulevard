@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Masquer les modèles sur la page initiale du neuf et placer les filtres avant les logos ; vérifier la recherche et l’affichage sur téléphone.
 - [x] Adapter les marques et modèles du filtre électrique au catalogue, renommer la carrosserie et échanger budget et autonomie ; vérifier les recherches et l’affichage.
 - [x] Ajouter le filtre Capacité de batterie et vérifier les cinq plages et les recherches combinées sur ordinateur et téléphone.
 - [x] Ajouter les treize modèles électriques fournis et leurs 23 versions, sans nouvelles photos ni bloc source public.
