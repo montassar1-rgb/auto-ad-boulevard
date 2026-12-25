@@ -126,10 +126,10 @@ function NewCarsPage() {
           découvrez chaque version en détail.
         </p>
       </header>
-      <div id={!electric ? "marques" : undefined} className="scroll-mt-32">
-      {!electric ? searchForm : null}
+      <div id="marques" className="scroll-mt-32">
+      {searchForm}
       {!search.marque ? (
-        <section id={electric ? "marques" : undefined} className="mt-8 scroll-mt-32" aria-label="Choisir une marque">
+        <section className="mt-8" aria-label="Choisir une marque">
           <h2 className="text-xl font-bold">Les voitures neuves par marque</h2>
           <nav
             className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6"
@@ -176,7 +176,6 @@ function NewCarsPage() {
           </nav>
         </section>
       ) : null}
-      {electric ? searchForm : null}
       </div>
       {showModels ? <>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
