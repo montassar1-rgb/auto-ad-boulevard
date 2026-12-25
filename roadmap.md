@@ -1,6 +1,6 @@
 # Current tasks
-- [ ] Importer les Audi non électriques et leurs six versions ; conserver une seule A3, les liens et photos existants.
-- [ ] Vérifier les fiches Audi, les prix et l’absence de bloc source public ; ne pas modifier les Audi électriques.
+- [x] Importer les Audi non électriques et leurs six versions ; conserver une seule A3, les liens et photos existants.
+- [x] Vérifier les fiches Audi, les prix et l’absence de bloc source public ; ne pas modifier les Audi électriques.
 - [x] Masquer les modèles sur la page initiale du neuf et placer les filtres avant les logos ; vérifier la recherche et l’affichage sur téléphone.
 - [x] Adapter les marques et modèles du filtre électrique au catalogue, renommer la carrosserie et échanger budget et autonomie ; vérifier les recherches et l’affichage.
 - [x] Ajouter le filtre Capacité de batterie et vérifier les cinq plages et les recherches combinées sur ordinateur et téléphone.

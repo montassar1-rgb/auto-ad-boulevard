@@ -1,0 +1,1 @@
+DELETE FROM public.audi_catalog_import_staging WHERE payload IS NOT NULL; COMMENT ON TABLE public.audi_catalog_import_staging IS 'DEPRECATED: Audi non-electric catalog import completed on 2026-12-25; empty private staging table.';
