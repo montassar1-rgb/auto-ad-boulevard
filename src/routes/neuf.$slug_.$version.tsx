@@ -6,7 +6,6 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CatalogSource } from "@/components/catalog-source";
 import { CarGallery } from "@/components/car-gallery";
 import { DealerContact } from "@/components/dealer-contact";
 import { NewCarCompareButton } from "@/components/new-car-compare-button";
@@ -213,7 +212,6 @@ function VersionPage() {
         </section>
       ) : null}
 
-      <CatalogSource url={version.source_url} checkedAt={version.source_checked_at} />
       <p className="mt-8 text-sm text-muted-foreground">
         Prix et caractéristiques indicatifs, à confirmer auprès du concessionnaire.
       </p>

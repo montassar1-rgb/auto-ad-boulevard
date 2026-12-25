@@ -7,7 +7,6 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { CarGallery } from "@/components/car-gallery";
 import { Button } from "@/components/ui/button";
-import { CatalogSource } from "@/components/catalog-source";
 import { NewCarCompareButton } from "@/components/new-car-compare-button";
 import { BODY_TYPES, carVersionsQueryOptions, newCarQueryOptions } from "@/lib/catalog";
 import { BRANDS, FUELS, GEARBOXES, formatPrice, optionLabel } from "@/lib/listings";
@@ -190,7 +189,6 @@ function NewCarPage() {
         </p>
       )}
 
-      <CatalogSource url={car.source_url} checkedAt={car.source_checked_at} />
       <p className="mt-8 text-sm text-muted-foreground">
         Prix indicatifs, à confirmer auprès du concessionnaire.
       </p>
