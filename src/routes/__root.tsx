@@ -20,6 +20,9 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CompareBar } from "@/components/compare-button";
 import { Toaster } from "@/components/ui/sonner";
+import { GoogleAnalytics } from "@/components/google-analytics";
+import { CookieSettings, CookieSettingsButton } from "@/components/cookie-settings";
+import { consentDefaults } from "@/lib/consent-defaults";
 
 function NotFoundComponent() {
   return (
@@ -31,6 +34,7 @@ function NotFoundComponent() {
           Cette page n'existe pas ou a été déplacée.
         </p>
         <div className="mt-6">
+          <CookieSettingsButton />
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
@@ -60,6 +64,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           Un problème est survenu de notre côté. Réessayez ou revenez à l'accueil.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <CookieSettingsButton />
           <button
             onClick={() => {
               router.invalidate();
@@ -84,6 +89,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   staticData: { sitemap: false },
   head: () => ({
+    scripts: [{ children: consentDefaults }],
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -138,7 +144,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <GoogleAnalytics />
+        <div id="sayara-page">{children}</div>
+        <CookieSettings />
         <Scripts />
       </body>
     </html>

@@ -74,6 +74,15 @@ function Privacy() {
       </p>
       <h2>Cookies</h2>
       <p>
+        Avec votre accord, Google Analytics mesure les visites, les pages consultées et les
+        informations générales de navigateur et d’appareil. Il utilise notamment le cookie
+        « _ga » pour distinguer les visites. Le suivi Google Analytics est désactivé avant
+        votre accord, dans l’aperçu et sur les pages privées du site. Vous pouvez retirer
+        votre accord avec « Paramètres des cookies » en bas de page ; le signal Global
+        Privacy Control vaut refus. Les réglages publicitaires restent séparés.
+        Voir la <a href="https://support.google.com/analytics/answer/11593727?hl=fr" target="_blank" rel="noopener noreferrer">documentation de Google Analytics</a>.
+      </p>
+      <p>
         Notre hébergeur dépose un seul cookie strictement nécessaire. Il garantit que toutes les
         pages que vous chargez proviennent de la même version du site. Il ne contient aucune
         information sur vous et expire dans un délai de 7 jours.

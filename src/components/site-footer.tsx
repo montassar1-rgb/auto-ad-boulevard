@@ -1,4 +1,5 @@
 import { GooglePrivacySettings } from "@/components/advertising-provider";
+import { CookieSettingsButton } from "@/components/cookie-settings";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { blogCategoriesQueryOptions } from "@/lib/catalog";
@@ -93,6 +94,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-brand-ink-foreground/15 px-4 py-5 text-xs text-brand-ink-foreground/60">
         <p>© Sayara — Le rendez-vous automobile.</p>
         <GooglePrivacySettings />
+        <CookieSettingsButton />
         <p>Particuliers & professionnels</p>
       </div>
     </footer>
