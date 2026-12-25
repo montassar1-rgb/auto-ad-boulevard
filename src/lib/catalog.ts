@@ -293,6 +293,7 @@ export function parseVersionForm(form: Record<string, unknown>, fuel?: string | 
 export type NewCarSearch = {
   concessionnaire?: string;
   marque?: string;
+  modele?: string;
   page?: number;
   carburant?: string;
   boite?: string;
@@ -317,7 +318,7 @@ export function parseNewCarSearch(s: Record<string, unknown>): NewCarSearch {
   const dealer = s["concessionnaire"];
   if (typeof dealer === "string" && DEALERS.some((d) => d.name === dealer))
     out.concessionnaire = dealer;
-  for (const key of ["marque", "carburant", "boite", "tri"] as const) {
+  for (const key of ["marque", "modele", "carburant", "boite", "tri"] as const) {
     const value = parsed[key];
     if (value) out[key] = value;
   }
@@ -370,6 +371,7 @@ export function newCarsQueryOptions(search: NewCarSearch) {
       let query = supabase.from("new_cars").select(CAR_COLUMNS, { count: "exact" });
       if (search.concessionnaire) query = query.eq("dealer_name", search.concessionnaire);
       if (search.marque) query = query.eq("brand", search.marque);
+      if (search.modele) query = query.eq("model", search.modele);
       if (search.carburant) query = query.eq("fuel", search.carburant);
       if (search.boite) query = query.eq("gearbox", search.boite);
       if (search.categorie) query = query.eq("body_type", search.categorie);
@@ -453,18 +455,25 @@ export function meetsChargingType(specsValue: unknown, type: string): boolean {
   return false;
 }
 
-export const electricNewCarBrandsQueryOptions = queryOptions({
-  queryKey: ["new-cars", "brands", "electrique"],
-  queryFn: async (): Promise<string[]> => {
-    const { data, error } = await supabase
-      .from("new_cars")
-      .select("brand")
-      .eq("fuel", "electrique")
-      .order("brand")
-      .order("id")
-      .limit(1000);
-    if (error) throw new Error(error.message);
-    return data.map((car) => car.brand);
+export const electricNewCarChoicesQueryOptions = queryOptions({
+  queryKey: ["new-cars", "choices", "electrique"],
+  queryFn: async (): Promise<{ brand: string; model: string }[]> => {
+    const choices: { brand: string; model: string }[] = [];
+    let offset = 0;
+    while (true) {
+      const { data, error } = await supabase
+        .from("new_cars")
+        .select("brand,model")
+        .eq("fuel", "electrique")
+        .order("brand")
+        .order("id")
+        .range(offset, offset + 499);
+      if (error) throw new Error(error.message);
+      if (data.length === 0) break;
+      choices.push(...data);
+      offset += data.length;
+    }
+    return choices;
   },
 });
 

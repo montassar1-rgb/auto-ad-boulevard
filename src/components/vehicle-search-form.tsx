@@ -28,6 +28,7 @@ export function VehicleSearchForm({
   mode = "occasion",
   primaryFilter = "budget",
   electricNew = false,
+  electricChoices = [],
   showDelegation = false,
   search = {},
   onSearch,
@@ -35,6 +36,7 @@ export function VehicleSearchForm({
   mode?: "occasion" | "neuf";
   primaryFilter?: "budget" | "ville";
   electricNew?: boolean;
+  electricChoices?: { brand: string; model: string }[];
   showDelegation?: boolean;
   search?: { [key: string]: string | number };
   onSearch: (values: Record<string, unknown>) => void;
@@ -47,9 +49,11 @@ export function VehicleSearchForm({
   const [city, setCity] = useState(initialCity);
   const currentModel = search["modele"] === undefined ? undefined : String(search["modele"]);
   // The model list follows the chosen brand; a model typed in the address stays selectable.
-  const models = modelsForBrand(brand);
+  const models = electricNew
+    ? [...new Set(electricChoices.filter((car) => car.brand === brand).map((car) => car.model))].sort((a, b) => a.localeCompare(b, "fr"))
+    : modelsForBrand(brand);
   const modelOptions =
-    currentModel && brand === initialBrand && !models.includes(currentModel)
+    !electricNew && currentModel && brand === initialBrand && !models.includes(currentModel)
       ? [currentModel, ...models]
       : models;
   const select = (
@@ -116,16 +120,18 @@ export function VehicleSearchForm({
             ? showDelegation
               ? "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-3"
               : "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
-            : "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            : electricNew
+              ? "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
+              : "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4"
         }
       >
         {select(
           "marque",
           "Marque",
-          BRANDS.map((b) => ({ value: b, label: b })),
+          (electricNew ? [...new Set(electricChoices.map((car) => car.brand))] : BRANDS).map((b) => ({ value: b, label: b })),
           { onValueChange: setBrand },
         )}
-        {mode === "occasion"
+        {mode === "occasion" || electricNew
           ? select(
               "modele",
               "Modèle",
@@ -137,7 +143,7 @@ export function VehicleSearchForm({
           : null}
         {mode === "occasion"
           ? select("vendeur", "Vendeur", SELLER_TYPES)
-          : select("categorie", "Catégorie", BODY_TYPES)}
+          : select("categorie", electricNew ? "Type de carrosserie" : "Catégorie", BODY_TYPES)}
         {primaryFilter === "ville" ? (
           <div className="grid min-w-0 gap-1.5">
             <Label htmlFor={`${id}-ville`}>Ville</Label>
@@ -149,7 +155,9 @@ export function VehicleSearchForm({
             />
           </div>
         ) : (
-          input("prixMax", "Budget max (DT)", "number", "Votre budget")
+          electricNew
+            ? select("autonomieMin", "Autonomie minimale (WLTP)", WLTP_MINIMUMS.map((km) => ({ value: String(km), label: `${km} km` })), { empty: "Toutes les autonomies" })
+            : input("prixMax", "Budget max (DT)", "number", "Votre budget")
         )}
         {mode === "occasion" && showDelegation ? (
           <div className="grid min-w-0 gap-1.5">
@@ -176,7 +184,7 @@ export function VehicleSearchForm({
         </summary>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {electricNew
-            ? select("autonomieMin", "Autonomie minimale (WLTP)", WLTP_MINIMUMS.map((km) => ({ value: String(km), label: `${km} km` })), { empty: "Toutes les autonomies" })
+            ? input("prixMax", "Budget max (DT)", "number", "Votre budget")
             : select("carburant", "Carburant", FUELS, { onValueChange: setFuel })}
           {electricNew
             ? select("typeRecharge", "Type de recharge", CHARGING_TYPES, { empty: "Tous les types" })

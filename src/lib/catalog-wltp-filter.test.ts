@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { calls, state } = vi.hoisted(() => ({
   calls: [] as unknown[][],
-  state: { batches: [] as { car_id: string; specs: Record<string, string> }[][] },
+  state: { batches: [] as { car_id: string; specs: Record<string, string> }[][], choices: [] as { brand: string; model: string }[][] },
 }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -16,16 +16,36 @@ vi.mock("@/integrations/supabase/client", () => ({
       }
       chain["range"] = async (...args: unknown[]) => {
         calls.push([table, "range", ...args]);
-        return { data: table === "new_car_versions" ? state.batches.shift() ?? [] : [], error: null, count: 0 };
+        return { data: table === "new_car_versions" ? state.batches.shift() ?? [] : state.choices.shift() ?? [], error: null, count: 0 };
       };
       return chain;
     },
   },
 }));
-import { BATTERY_CAPACITIES, meetsBatteryCapacity, newCarsQueryOptions, parseNewCarSearch } from "./catalog";
+import { BATTERY_CAPACITIES, electricNewCarChoicesQueryOptions, meetsBatteryCapacity, newCarsQueryOptions, parseNewCarSearch } from "./catalog";
 
 describe("recherche du neuf par autonomie WLTP", () => {
-  beforeEach(() => { calls.length = 0; state.batches = []; });
+  beforeEach(() => { calls.length = 0; state.batches = []; state.choices = []; });
+  it("alimente les marques et modèles avec tous les modèles électriques enregistrés", async () => {
+    state.choices = [[{ brand: "Kia", model: "EV3" }], [{ brand: "Kia", model: "EV9" }]];
+    const fn = electricNewCarChoicesQueryOptions.queryFn;
+    if (typeof fn !== "function") throw new Error("Choix absents");
+    expect(await fn({} as Parameters<typeof fn>[0])).toEqual([{ brand: "Kia", model: "EV3" }, { brand: "Kia", model: "EV9" }]);
+    expect(calls).toContainEqual(["new_cars", "eq", "fuel", "electrique"]);
+    expect(calls).toContainEqual(["new_cars", "range", 1, 500]);
+    expect(calls).toContainEqual(["new_cars", "range", 2, 501]);
+  });
+  it("conserve le modèle choisi et combine marque, modèle et énergie", async () => {
+    const search = parseNewCarSearch({ marque: "Kia", modele: "EV3", carburant: "electrique" });
+    expect(search).toEqual({ marque: "Kia", modele: "EV3", carburant: "electrique" });
+    const fn = newCarsQueryOptions(search).queryFn;
+    if (typeof fn !== "function") throw new Error("Recherche absente");
+    await fn({} as Parameters<typeof fn>[0]);
+    expect(calls).toContainEqual(["new_cars", "eq", "brand", "Kia"]);
+    expect(calls).toContainEqual(["new_cars", "eq", "model", "EV3"]);
+    expect(calls).toContainEqual(["new_cars", "eq", "fuel", "electrique"]);
+    expect(parseNewCarSearch({ modele: "tous" })).toEqual({});
+  });
   it.each([
     ["jusqua-40", "40", "40.1"],
     ["40-60", "60", "40"],

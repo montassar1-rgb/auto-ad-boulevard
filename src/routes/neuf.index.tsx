@@ -8,7 +8,7 @@ import { Pager } from "@/components/pager";
 import { cn } from "@/lib/utils";
 import {
   NEW_CARS_PAGE_SIZE,
-  electricNewCarBrandsQueryOptions,
+  electricNewCarChoicesQueryOptions,
   newCarBrandChoices,
   newCarsQueryOptions,
   parseNewCarSearch,
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/neuf/")({
   loader: async ({ context, deps }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(newCarsQueryOptions(deps)),
-      context.queryClient.ensureQueryData(electricNewCarBrandsQueryOptions),
+      context.queryClient.ensureQueryData(electricNewCarChoicesQueryOptions),
     ]);
   },
   head: ({ match }) => {
@@ -76,10 +76,10 @@ function NewCarsPage() {
   );
   const navigate = Route.useNavigate();
   const { data } = useSuspenseQuery(newCarsQueryOptions(search));
-  const { data: electricBrands } = useSuspenseQuery(electricNewCarBrandsQueryOptions);
+  const { data: electricChoices } = useSuspenseQuery(electricNewCarChoicesQueryOptions);
   const page = search.page ?? 1;
   const pageCount = Math.max(1, Math.ceil(data.count / NEW_CARS_PAGE_SIZE));
-  const brands = newCarBrandChoices(BRANDS, electricBrands, search.carburant === "electrique");
+  const brands = newCarBrandChoices(BRANDS, electricChoices.map((car) => car.brand), electric);
   const allBrandsSearch = { ...search };
   delete allBrandsSearch.page;
 
@@ -162,6 +162,7 @@ function NewCarsPage() {
         key={JSON.stringify(search)}
         mode="neuf"
         electricNew={electric}
+        electricChoices={electricChoices}
         search={search}
         onSearch={(values) =>
           void navigate({
