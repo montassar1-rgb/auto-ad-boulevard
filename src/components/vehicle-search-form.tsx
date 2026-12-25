@@ -120,9 +120,7 @@ export function VehicleSearchForm({
             ? showDelegation
               ? "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-3"
               : "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
-            : electricNew
-              ? "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
-              : "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            : "grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
         }
       >
         {select(
@@ -131,19 +129,17 @@ export function VehicleSearchForm({
           (electricNew ? [...new Set(electricChoices.map((car) => car.brand))] : BRANDS).map((b) => ({ value: b, label: b })),
           { onValueChange: setBrand },
         )}
-        {mode === "occasion" || electricNew
-          ? select(
+        {select(
               "modele",
               "Modèle",
               modelOptions.map((m) => ({ value: m, label: m })),
               modelOptions.length > 0
                 ? {}
                 : { disabled: true, empty: "Choisissez d'abord la marque" },
-            )
-          : null}
+            )}
         {mode === "occasion"
           ? select("vendeur", "Vendeur", SELLER_TYPES)
-          : select("categorie", electricNew ? "Type de carrosserie" : "Catégorie", BODY_TYPES)}
+          : select("categorie", "Type de carrosserie", BODY_TYPES)}
         {primaryFilter === "ville" ? (
           <div className="grid min-w-0 gap-1.5">
             <Label htmlFor={`${id}-ville`}>Ville</Label>
