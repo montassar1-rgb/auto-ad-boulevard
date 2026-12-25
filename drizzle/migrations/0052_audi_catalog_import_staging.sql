@@ -1,0 +1,1 @@
+CREATE TABLE public.audi_catalog_import_staging (payload jsonb NOT NULL); ALTER TABLE public.audi_catalog_import_staging ENABLE ROW LEVEL SECURITY;

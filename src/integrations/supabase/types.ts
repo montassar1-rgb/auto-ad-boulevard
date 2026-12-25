@@ -91,6 +91,19 @@ export type Database = {
           },
         ]
       }
+      audi_catalog_import_staging: {
+        Row: {
+          payload: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          payload: NonNullable<Json>
+        }
+        Update: {
+          payload?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       blog_categories: {
         Row: {
           created_at: string
