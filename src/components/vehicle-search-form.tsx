@@ -29,6 +29,7 @@ export function VehicleSearchForm({
   primaryFilter = "budget",
   electricNew = false,
   electricChoices = [],
+  availableNewBrands,
   showDelegation = false,
   search = {},
   onSearch,
@@ -37,6 +38,7 @@ export function VehicleSearchForm({
   primaryFilter?: "budget" | "ville";
   electricNew?: boolean;
   electricChoices?: { brand: string; model: string }[];
+  availableNewBrands?: string[];
   showDelegation?: boolean;
   search?: { [key: string]: string | number };
   onSearch: (values: Record<string, unknown>) => void;
@@ -126,7 +128,9 @@ export function VehicleSearchForm({
         {select(
           "marque",
           "Marque",
-          (electricNew ? [...new Set(electricChoices.map((car) => car.brand))] : BRANDS).map((b) => ({ value: b, label: b })),
+          (mode === "neuf" && availableNewBrands !== undefined
+            ? availableNewBrands
+            : electricNew ? [...new Set(electricChoices.map((car) => car.brand))] : BRANDS).map((b) => ({ value: b, label: b })),
           { onValueChange: setBrand },
         )}
         {select(

@@ -22,10 +22,19 @@ vi.mock("@/integrations/supabase/client", () => ({
     },
   },
 }));
-import { BATTERY_CAPACITIES, electricNewCarChoicesQueryOptions, meetsBatteryCapacity, newCarsQueryOptions, parseNewCarSearch } from "./catalog";
+import { BATTERY_CAPACITIES, electricNewCarChoicesQueryOptions, newCarChoicesQueryOptions, meetsBatteryCapacity, newCarsQueryOptions, parseNewCarSearch } from "./catalog";
 
 describe("recherche du neuf par autonomie WLTP", () => {
   beforeEach(() => { calls.length = 0; state.batches = []; state.choices = []; });
+  it("lit toutes les marques enregistrées sans limiter au carburant électrique ni à la première page", async () => {
+    state.choices = [[{ brand: "Isuzu", model: "DMAX" }], [{ brand: "Audi", model: "A3" }]];
+    const fn = newCarChoicesQueryOptions.queryFn;
+    if (typeof fn !== "function") throw new Error("Choix absents");
+    expect(await fn({} as Parameters<typeof fn>[0])).toEqual([{ brand: "Isuzu", model: "DMAX" }, { brand: "Audi", model: "A3" }]);
+    expect(calls).not.toContainEqual(["new_cars", "eq", "fuel", "electrique"]);
+    expect(calls).toContainEqual(["new_cars", "range", 1, 500]);
+    expect(calls).toContainEqual(["new_cars", "range", 2, 501]);
+  });
   it("alimente les marques et modèles avec tous les modèles électriques enregistrés", async () => {
     state.choices = [[{ brand: "Kia", model: "EV3" }], [{ brand: "Kia", model: "EV9" }]];
     const fn = electricNewCarChoicesQueryOptions.queryFn;

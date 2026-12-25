@@ -382,12 +382,17 @@ describe("voitures neuves et blog", () => {
   });
   it("n’affiche que les marques ayant un modèle électrique dans la recherche électrique", () => {
     expect(
-      newCarBrandChoices(["Audi", "Bako", "BYD", "Autre"], ["Bako", "Bako", "BYD"], true),
+      newCarBrandChoices(["Bako", "Bako", "BYD"]),
     ).toEqual(["Bako", "BYD"]);
-    expect(newCarBrandChoices(["Audi", "Bako", "Autre"], ["Bako"], false)).toEqual([
+    expect(newCarBrandChoices(["Audi", "Bako", "Autre"])).toEqual([
       "Audi",
       "Bako",
     ]);
+  });
+
+  it("ne propose pas de marque absente du catalogue et accepte un catalogue vide", () => {
+    expect(newCarBrandChoices(["Isuzu", "Audi", "Isuzu"])).toEqual(["Isuzu", "Audi"]);
+    expect(newCarBrandChoices([])).toEqual([]);
   });
 
   it("conserve le concessionnaire avec les autres filtres", () => {

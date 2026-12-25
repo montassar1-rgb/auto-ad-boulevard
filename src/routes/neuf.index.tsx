@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils";
 import {
   NEW_CARS_PAGE_SIZE,
   electricNewCarChoicesQueryOptions,
+  newCarChoicesQueryOptions,
   newCarBrandChoices,
   newCarsQueryOptions,
   parseNewCarSearch,
 } from "@/lib/catalog";
 import { VehicleSearchForm } from "@/components/vehicle-search-form";
-import { BRANDS } from "@/lib/listings";
 import { BRAND_LOGOS } from "@/lib/brand-logos";
 import { LayoutGrid } from "lucide-react";
 
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/neuf/")({
   loader: async ({ context, deps }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(newCarsQueryOptions(deps)),
-      context.queryClient.ensureQueryData(electricNewCarChoicesQueryOptions),
+      context.queryClient.ensureQueryData(deps.carburant === "electrique" ? electricNewCarChoicesQueryOptions : newCarChoicesQueryOptions),
     ]);
   },
   head: ({ match }) => {
@@ -76,10 +76,10 @@ function NewCarsPage() {
   );
   const navigate = Route.useNavigate();
   const { data } = useSuspenseQuery(newCarsQueryOptions(search));
-  const { data: electricChoices } = useSuspenseQuery(electricNewCarChoicesQueryOptions);
+  const { data: catalogChoices } = useSuspenseQuery(electric ? electricNewCarChoicesQueryOptions : newCarChoicesQueryOptions);
   const page = search.page ?? 1;
   const pageCount = Math.max(1, Math.ceil(data.count / NEW_CARS_PAGE_SIZE));
-  const brands = newCarBrandChoices(BRANDS, electricChoices.map((car) => car.brand), electric);
+  const brands = newCarBrandChoices(catalogChoices.map((car) => car.brand));
   const allBrandsSearch = { ...search };
   delete allBrandsSearch.page;
 
@@ -98,7 +98,8 @@ function NewCarsPage() {
       key={JSON.stringify(search)}
       mode="neuf"
       electricNew={electric}
-      electricChoices={electricChoices}
+      electricChoices={electric ? catalogChoices : []}
+      availableNewBrands={brands}
       search={search}
       onSearch={(values) =>
         void navigate({

@@ -370,11 +370,9 @@ export function parseBlogSearch(s: Record<string, unknown>): BlogSearch {
 }
 
 export function newCarBrandChoices(
-  allBrands: string[],
-  electricBrands: string[],
-  electricOnly: boolean,
+  catalogBrands: string[],
 ): string[] {
-  return [...new Set(electricOnly ? electricBrands : allBrands)].filter(
+  return [...new Set(catalogBrands)].filter(
     (brand) => brand !== "Autre",
   );
 }
@@ -471,27 +469,33 @@ export function meetsChargingType(specsValue: unknown, type: string): boolean {
   return false;
 }
 
-export const electricNewCarChoicesQueryOptions = queryOptions({
-  queryKey: ["new-cars", "choices", "electrique"],
-  queryFn: async (): Promise<{ brand: string; model: string }[]> => {
-    const choices: { brand: string; model: string }[] = [];
-    let offset = 0;
-    while (true) {
-      const { data, error } = await supabase
-        .from("new_cars")
-        .select("brand,model")
-        .eq("fuel", "electrique")
-        .order("brand")
-        .order("id")
-        .range(offset, offset + 499);
-      if (error) throw new Error(error.message);
-      if (data.length === 0) break;
-      choices.push(...data);
-      offset += data.length;
-    }
-    return choices;
-  },
+function catalogChoicesQueryOptions(electricOnly: boolean) {
+  return queryOptions({
+    queryKey: ["new-cars", "choices", electricOnly ? "electrique" : "all"],
+    queryFn: async (): Promise<{ brand: string; model: string }[]> => {
+      const choices: { brand: string; model: string }[] = [];
+      let offset = 0;
+      while (true) {
+        let query = supabase
+          .from("new_cars")
+          .select("brand,model");
+        if (electricOnly) query = query.eq("fuel", "electrique");
+        const { data, error } = await query
+          .order("brand")
+          .order("id")
+          .range(offset, offset + 499);
+        if (error) throw new Error(error.message);
+        if (data.length === 0) break;
+        choices.push(...data);
+        offset += data.length;
+      }
+      return choices;
+    },
 });
+}
+
+export const newCarChoicesQueryOptions = catalogChoicesQueryOptions(false);
+export const electricNewCarChoicesQueryOptions = catalogChoicesQueryOptions(true);
 
 export const featuredNewCarsQueryOptions = queryOptions({
   queryKey: ["new-cars", "featured"],
