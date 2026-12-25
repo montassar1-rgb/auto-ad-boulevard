@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 ## Project rules
 
+- Analytics reads its public ID from advertising settings; only admins update it. Why: changes persist without deployment.
+
 - The default build stays on Lovable's Cloudflare preset; `build:node` is the opt-in Node build for `.output`: Nitro's `node-middleware` handler plus a starter written by `scripts/node-entry.mjs` that calls `http.createServer().listen()` itself and copies only the public backend URL and publishable key. Why: external Node hosting must not change Lovable deployment, and managed hosts only detect a plain `listen()`.
 - Mobile app download links use a singleton Cloud row, public reads and admin-only updates through the browser client; blank links mean coming soon. Why: the homepage and administration must share persistent links without claiming an unavailable app exists.
 

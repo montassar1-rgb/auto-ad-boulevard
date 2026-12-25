@@ -23,6 +23,10 @@ export type AdPlacementId = (typeof AD_PLACEMENTS)[number]["id"];
 export type Advertisement = Tables<"advertising_placements">;
 export type AdvertisingSettings = Tables<"advertising_settings">;
 
+export const analyticsSettingsSchema = z.object({
+  google_analytics_id: z.string().trim().regex(/^(?:G-[A-Z0-9]+)?$/, "Indiquez un identifiant Google Analytics au format G-… ou laissez le champ vide pour désactiver le suivi."),
+});
+
 export function safeAdvertisingUrl(value: string): boolean {
   try {
     const url = new URL(value);

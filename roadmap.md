@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Identifiant Google Analytics modifiable dans Publicités : enregistrement protégé, suivi et vérifications.
 - [x] Google Analytics : suivi avec consentement et vérifications à l’écran.
 - [x] Mise en avant « À la une » / « Urgent » : demande du professionnel, activation, prolongation et retrait par l’administrateur, badges et section en tête de liste.
 - [x] Retrait définitif du simulateur de crédit / leasing, de ses liens et de ses calculs.

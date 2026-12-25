@@ -144,7 +144,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <GoogleAnalytics />
         <div id="sayara-page">{children}</div>
         <CookieSettings />
         <Scripts />
@@ -172,6 +171,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <GoogleAnalytics />
       <AdvertisementPreviewProvider>
       <AdvertisingProvider>
         <div className="flex min-h-screen flex-col">

@@ -7,7 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
-import { AD_PLACEMENTS, advertisementSchema, advertisingSettingsSchema, advertisementsQueryOptions, advertisingSettingsQueryOptions, extractAdSenseCode, safeAdvertisingUrl, type Advertisement, type AdvertisingSettings } from "@/lib/advertising";
+import { AD_PLACEMENTS, advertisementSchema, advertisingSettingsSchema, analyticsSettingsSchema, advertisementsQueryOptions, advertisingSettingsQueryOptions, extractAdSenseCode, safeAdvertisingUrl, type Advertisement, type AdvertisingSettings } from "@/lib/advertising";
+import { resolveGoogleAnalyticsId } from "@/lib/google-analytics";
 import { firstError } from "@/lib/listings";
 import { AdvertisementPreviewDialog } from "@/components/advertisement-preview-dialog";
 
@@ -19,11 +20,33 @@ export function AdvertisingAdmin() {
   return <div className="grid gap-6">
     <div><h2 className="text-2xl font-bold">Publicités</h2><p className="mt-2 text-muted-foreground">Quatorze emplacements discrets, avec activation indépendante. Les nouveaux emplacements sont désactivés au départ. Choisissez AdSense ou une bannière de partenaire pour chacun. Aucun emplacement vide n’apparaît sur le site.</p></div>
     <GoogleConfiguration key={`${settings.data.publisher_id}-${settings.data.consent_published}`} settings={settings.data} />
+    <AnalyticsConfiguration key={settings.data.google_analytics_id ?? "connected"} settings={settings.data} />
     {AD_PLACEMENTS.map((placement) => {
       const ad = ads.data.find((item) => item.placement === placement.id);
       return ad ? <PlacementEditor key={JSON.stringify(ad)} ad={ad} settings={settings.data} label={placement.label} description={placement.description} /> : null;
     })}
   </div>;
+}
+function AnalyticsConfiguration({ settings }: { settings: AdvertisingSettings }) {
+  const [measurementId, setMeasurementId] = useState(() => resolveGoogleAnalyticsId(settings.google_analytics_id, import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY"] ?? ""));
+  const queryClient = useQueryClient();
+  const save = useMutation({
+    mutationFn: async () => {
+      const parsed = analyticsSettingsSchema.safeParse({ google_analytics_id: measurementId });
+      if (!parsed.success) throw new Error(firstError(parsed.error));
+      const { error } = await supabase.from("advertising_settings").update(parsed.data).eq("id", true).select("id").single();
+      if (error) throw new Error("L’identifiant Google Analytics n’a pas pu être enregistré. Vérifiez vos droits et réessayez.");
+    },
+    onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ["advertising", "settings"] }); toast.success("Réglages Google Analytics enregistrés."); },
+    onError: (error) => toast.error(error.message),
+  });
+  return <form aria-label="Configuration Google Analytics" className="grid gap-4 rounded-2xl border border-border bg-card p-5" onSubmit={(event) => { event.preventDefault(); save.mutate(); }}>
+    <h3 className="text-xl font-bold">Configuration Google Analytics</h3>
+    <p className="text-sm text-muted-foreground">Modifiez l’identifiant de mesure du site, distinct de l’identifiant AdSense. Il est disponible dans Google Analytics → Administration → Flux de données → votre flux Web.</p>
+    <div className="grid gap-1.5"><Label htmlFor="google-analytics-id">Identifiant de mesure Google Analytics</Label><Input id="google-analytics-id" value={measurementId} onChange={(event) => setMeasurementId(event.target.value)} placeholder="G-…" autoComplete="off" spellCheck={false} /></div>
+    <p className="text-xs text-muted-foreground">Laissez le champ vide et enregistrez pour désactiver Google Analytics. Après mise en ligne de cette version, les changements d’identifiant ne nécessitent plus de redéploiement. Le consentement des visiteurs reste nécessaire et l’aperçu reste exclu du suivi.</p>
+    <Button type="submit" disabled={save.isPending} className="justify-self-start">{save.isPending ? "Enregistrement…" : "Enregistrer Google Analytics"}</Button>
+  </form>;
 }
 function GoogleConfiguration({ settings }: { settings: AdvertisingSettings }) {
   const [publisher, setPublisher] = useState(settings.publisher_id);

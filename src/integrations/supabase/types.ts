@@ -48,17 +48,20 @@ export type Database = {
       advertising_settings: {
         Row: {
           consent_published: boolean
+          google_analytics_id: string | null
           id: boolean
           publisher_id: string
         }
         ComputedFields: never
         Insert: {
           consent_published?: boolean
+          google_analytics_id?: string | null
           id?: boolean
           publisher_id?: string
         }
         Update: {
           consent_published?: boolean
+          google_analytics_id?: string | null
           id?: boolean
           publisher_id?: string
         }
