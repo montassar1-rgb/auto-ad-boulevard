@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Ajouter les douze modèles électriques et leurs 18 versions depuis les liens fournis, sans photos ni bloc source public.
+- [x] Vérifier les 30 fiches, les autonomies WLTP/NEDC et le concessionnaire Genesis.
 - [x] Ajouter Toyota bZ4X, Xpeng P7+ et G9, IM5 et IM6, Volvo EC40, Hyundai Ioniq 5, Mini Countryman Electric et MG Cyberster sans photos ni bloc source public.
 - [x] Vérifier les 17 versions, les 26 fiches publiques et la catégorie Cabriolet.
 - [x] Ajouter Chery I03 (deux versions), Omoda & Jaecoo E5 et MG S5, sans photos ni bloc source public.

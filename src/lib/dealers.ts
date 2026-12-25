@@ -190,7 +190,7 @@ export const DEALERS: Dealer[] = [
     phones: ["31 398 000"],
     contactSourceUrl: "https://www.automobile.tn/fr/neuf/concessionnaires/alpha-hyundai-motor",
     sourceUrl: "https://www.auto-plus.tn/concessionnaire/Alpha-Hyundai-Motor",
-    brands: ["Hyundai"],
+    brands: ["Hyundai", "Genesis"],
   },
   {
     name: "Le Moteur S.A",

@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { DEALERS, searchDealers } from "./dealers";
 
 describe("recherche par concessionnaires", () => {
+  it("retrouve Alpha Hyundai Motor pour Genesis", () => {
+    expect(searchDealers("Genesis").map((d) => d.name)).toEqual(["Alpha Hyundai Motor"]);
+  });
   it("retrouve Automobiles Zouari pour les modèles Maxus importés", () => {
     expect(searchDealers("Maxus").map((d) => d.name)).toEqual(["Automobiles Zouari"]);
   });
