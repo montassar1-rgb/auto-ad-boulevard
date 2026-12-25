@@ -141,7 +141,7 @@ describe("voitures neuves et blog", () => {
         { key: "recharge_dc", label: "Temps de recharge rapide (DC)", electricOnly: true },
       ]);
     }
-    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable", ""]) {
+    for (const energy of ["Essence", "Diesel", ""]) {
       expect(
         specSectionsForEnergy(energy)
           .find((section) => section.title === "Consommation")
@@ -188,7 +188,7 @@ describe("voitures neuves et blog", () => {
       ["conso_electrique", "13.5 kWh/100 km"],
       ["recharge_max_ac", "7 kW"],
     ]);
-    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable"]) {
+    for (const energy of ["Essence", "Diesel"]) {
       expect(parseVersionForm({ ...form, spec_energie: energy }).specs).toEqual({
         energie: energy,
       });
@@ -275,7 +275,7 @@ describe("voitures neuves et blog", () => {
         { key: "autonomie_electrique_nedc", label: "Autonomie électrique (NEDC)", value: "350 km" },
       ]);
     }
-    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable"]) {
+    for (const energy of ["Essence", "Diesel"]) {
       const version = parseVersionForm({ ...form, spec_energie: energy });
       expect(version.specs["autonomie_electrique_nedc"]).toBeUndefined();
       expect(filledSpecSections({ energie: energy, autonomie_electrique_nedc: "350" }))
@@ -286,13 +286,53 @@ describe("voitures neuves et blog", () => {
     )).toBe(false);
   });
 
+  it("affiche la batterie, l’autonomie électrique et la recharge des hybrides avec leur consommation", () => {
+    const specs = {
+      energie: "Essence | Hybride rechargeable",
+      puissance: "292",
+      puissance_thermique: "184",
+      puissance_electrique: "109",
+      batterie: "19.5 kWh",
+      couple_electrique: "265",
+      autonomie_electrique: "101",
+      conso_mixte: "1.0",
+      conso_electrique: "22.6",
+      recharge_ac: "2.25 heures",
+    };
+    for (const energie of ["Essence | Hybride rechargeable", "Essence | Hybride", "Hybride léger"]) {
+      expect(
+        filledSpecSections({ ...specs, energie })
+          .flatMap((section) => section.rows)
+          .map((row) => [row.key, row.value]),
+      ).toEqual([
+        ["energie", energie],
+        ["batterie", "19.5 kWh"],
+        ["puissance", "292 ch"],
+        ["puissance_thermique", "184 ch"],
+        ["puissance_electrique", "109 ch"],
+        ["couple_electrique", "265 Nm"],
+        ["autonomie_electrique", "101 km"],
+        ["conso_mixte", "1.0 l/100 km"],
+        ["conso_electrique", "22.6 kWh/100 km"],
+        ["recharge_ac", "2.25 heures"],
+      ]);
+    }
+    for (const energie of ["Essence", "Diesel", "Électrique"]) {
+      expect(
+        filledSpecSections({ ...specs, energie })
+          .flatMap((section) => section.rows)
+          .some((row) => row.key === "puissance_thermique"),
+      ).toBe(false);
+    }
+  });
+
   it("réserve les champs batterie aux motorisations électriques", () => {
     for (const energy of ["Électrique", "electrique", " ÉLECTRIQUE "]) {
       const fields = specSectionsForEnergy(energy).flatMap((section) => section.fields);
       expect(fields.map((field) => field.key)).toContain("batterie");
       expect(fields.map((field) => field.key)).toContain("type_batterie");
     }
-    for (const energy of ["Essence", "Diesel", "Hybride", "Hybride rechargeable", ""]) {
+    for (const energy of ["Essence", "Diesel", ""]) {
       const fields = specSectionsForEnergy(energy).flatMap((section) => section.fields);
       expect(fields.some((field) => field.electricOnly)).toBe(false);
     }

@@ -58,7 +58,14 @@ export function categoryName(categories: BlogCategory[], slug: string): string {
   return categories.find((c) => c.slug === slug)?.name ?? slug;
 }
 
-type SpecField = { key: string; label: string; unit?: string; electricOnly?: boolean };
+type SpecField = {
+  key: string;
+  label: string;
+  unit?: string;
+  // Shown for electric cars, and for hybrids since they also carry a battery.
+  electricOnly?: boolean;
+  hybridOnly?: boolean;
+};
 
 // The lines of a version's spec sheet, in display order. Values are stored without their unit.
 export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
@@ -84,8 +91,11 @@ export const SPEC_SECTIONS: { title: string; fields: SpecField[] }[] = [
       { key: "cylindree", label: "Cylindrée", unit: "cm³" },
       { key: "cylindres", label: "Nombre de cylindres" },
       { key: "puissance", label: "Puissance", unit: "ch" },
+      { key: "puissance_thermique", label: "Puissance thermique", unit: "ch", hybridOnly: true },
+      { key: "puissance_electrique", label: "Puissance électrique", unit: "ch", hybridOnly: true },
       { key: "puissance_fiscale", label: "Puissance fiscale", unit: "CV" },
       { key: "couple", label: "Couple", unit: "Nm" },
+      { key: "couple_electrique", label: "Couple électrique", unit: "Nm", hybridOnly: true },
     ],
   },
   {
@@ -199,35 +209,40 @@ export function readEquipment(value: unknown): Record<string, string[]> {
   return parsed.success ? parsed.data : {};
 }
 
-// The filled-in lines of a spec sheet, with units; empty lines and empty sections are left out.
+const CHARGING_FIELDS: SpecField[] = [
+  { key: "borne_recharge", label: "Borne de recharge", electricOnly: true },
+  {
+    key: "conso_electrique",
+    label: "Consommation électrique (WLTP)",
+    unit: "kWh/100 km",
+    electricOnly: true,
+  },
+  {
+    key: "recharge_max_ac",
+    label: "Capacité de recharge maximale (AC)",
+    unit: "kW",
+    electricOnly: true,
+  },
+  { key: "recharge_ac", label: "Temps de recharge normale (AC)", electricOnly: true },
+  { key: "recharge_dc", label: "Temps de recharge rapide (DC)", electricOnly: true },
+];
+
+// The lines offered for a version's energy: battery and charging lines for electric cars and
+// hybrids, fuel consumption for everything but fully electric cars.
 export function specSectionsForEnergy(energy: string | undefined, fuel?: string | null) {
   const normalized = (energy?.trim() || fuel || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-  return SPEC_SECTIONS.map((section) => ({
-    ...section,
-    fields:
-      section.title === "Consommation" && ["electrique", "electric"].includes(normalized)
-        ? [
-            { key: "borne_recharge", label: "Borne de recharge", electricOnly: true },
-            {
-              key: "conso_electrique",
-              label: "Consommation électrique (WLTP)",
-              unit: "kWh/100 km",
-              electricOnly: true,
-            },
-            {
-              key: "recharge_max_ac",
-              label: "Capacité de recharge maximale (AC)",
-              unit: "kW",
-              electricOnly: true,
-            },
-            { key: "recharge_ac", label: "Temps de recharge normale (AC)", electricOnly: true },
-            { key: "recharge_dc", label: "Temps de recharge rapide (DC)", electricOnly: true },
-          ]
-        : section.fields.filter((field) => !field.electricOnly || ["electrique", "electric"].includes(normalized)),
-  }));
+  const electric = ["electrique", "electric"].includes(normalized);
+  const hybrid = normalized.includes("hybrid");
+  return SPEC_SECTIONS.map((section) => {
+    const fields = section.fields.filter(
+      (field) => (!field.electricOnly || electric || hybrid) && (!field.hybridOnly || hybrid),
+    );
+    if (section.title !== "Consommation" || (!electric && !hybrid)) return { ...section, fields };
+    return { ...section, fields: electric ? CHARGING_FIELDS : [...fields, ...CHARGING_FIELDS] };
+  });
 }
 
 export function filledSpecSections(specsValue: unknown, fuel?: string | null) {

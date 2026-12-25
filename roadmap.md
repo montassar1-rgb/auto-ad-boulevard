@@ -34,3 +34,5 @@
 - [x] Page du neuf électrique : masquer les modèles avant la recherche, les conserver après le choix d’une marque ou d’un filtre.
 - [x] Remplacer Carburant par Autonomie minimale (WLTP), vérifier le seuil numérique et l’affichage sur ordinateur et téléphone.
 - [x] Transformer les filtres électriques en listes d’autonomie WLTP et de type de recharge, puis vérifier les recherches combinées.
+- [x] Ajouter toutes les voitures hybrides d’Automobile.tn avec leurs versions, sans photos ni bloc source public.
+- [x] Afficher batterie, autonomie électrique et recharge sur les fiches hybrides, puis vérifier à l’écran.
