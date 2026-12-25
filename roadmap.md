@@ -37,4 +37,4 @@
 - [x] Ajouter toutes les voitures hybrides d’Automobile.tn avec leurs versions, sans photos ni bloc source public.
 - [x] Afficher batterie, autonomie électrique et recharge sur les fiches hybrides, puis vérifier à l’écran.
 - [x] Ajouter toutes les voitures essence et diesel d’Automobile.tn avec leurs versions, sans photos ni bloc source public.
-- [ ] Vérifier les nouvelles fiches thermiques à l’écran (vérification en cours).
+- [x] Vérifier les nouvelles fiches thermiques à l’écran.
