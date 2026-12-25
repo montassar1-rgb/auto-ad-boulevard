@@ -1,3 +1,3 @@
 # Current tasks
-- [x] Générer les 56 illustrations BMW confirmées : 16 modèles et 40 versions, dans le style Audi.
-- [x] Ajouter les illustrations aux fiches sans remplacer de photos existantes et vérifier toutes les fiches BMW.
+- [ ] Générer les 56 illustrations Mercedes : 19 modèles et 37 versions, dans le style Audi et BMW. En attente de confirmation du coût estimé.
+- [ ] Ajouter les illustrations aux fiches sans remplacer de photos existantes et vérifier les fiches Mercedes. Attend la génération confirmée.
