@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Ajouter Geely EX2 Max, les versions MG 4 Urban et Chevrolet Spark EUV, sans photos ni bloc source public.
+- [x] Vérifier les caractéristiques enregistrées et les sept fiches publiques à l’écran.
 - [x] Identifiant Google Analytics modifiable dans Publicités : enregistrement protégé, suivi et vérifications.
 - [x] Google Analytics : suivi avec consentement et vérifications à l’écran.
 - [x] Mise en avant « À la une » / « Urgent » : demande du professionnel, activation, prolongation et retrait par l’administrateur, badges et section en tête de liste.
