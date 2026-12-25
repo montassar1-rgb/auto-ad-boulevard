@@ -1,4 +1,4 @@
 # Current tasks
-- [x] Générer les illustrations des 41 modèles et 66 versions Jetour, JMC, JMEV, Land Rover, Lynk & Co, M-Hero, Mahindra, Maxus et MG.
-- [x] Ajouter les illustrations en conservant les photos et albums existants.
-- [x] Vérifier les 107 fiches, les 41 cartes et les neuf albums sur téléphone.
+- [ ] Attendre la confirmation du budget pour les 251 illustrations des 91 modèles et 160 versions des 17 marques demandées (environ 10 crédits).
+- [ ] Après confirmation, générer et ajouter les illustrations en studio clair sans remplacer les photos ou albums existants.
+- [ ] Après ajout, vérifier les fiches, cartes et albums sur téléphone.
