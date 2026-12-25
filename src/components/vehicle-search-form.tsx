@@ -153,7 +153,9 @@ export function VehicleSearchForm({
         ) : (
           electricNew
             ? select("autonomieMin", "Autonomie minimale (WLTP)", WLTP_MINIMUMS.map((km) => ({ value: String(km), label: `${km} km` })), { empty: "Toutes les autonomies" })
-            : input("prixMax", "Budget max (DT)", "number", "Votre budget")
+            : mode === "neuf"
+              ? select("carburant", "Carburant", FUELS, { onValueChange: setFuel })
+              : input("prixMax", "Budget max (DT)", "number", "Votre budget")
         )}
         {mode === "occasion" && showDelegation ? (
           <div className="grid min-w-0 gap-1.5">
@@ -179,7 +181,7 @@ export function VehicleSearchForm({
           <SlidersHorizontal className="size-4" aria-hidden="true" /> Plus de filtres
         </summary>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {electricNew
+          {electricNew || mode === "neuf"
             ? input("prixMax", "Budget max (DT)", "number", "Votre budget")
             : select("carburant", "Carburant", FUELS, { onValueChange: setFuel })}
           {electricNew
