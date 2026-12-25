@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { DEALERS, searchDealers } from "./dealers";
 
 describe("recherche par concessionnaires", () => {
+  it("retrouve Automobiles Zouari pour les modèles Maxus importés", () => {
+    expect(searchDealers("Maxus").map((d) => d.name)).toEqual(["Automobiles Zouari"]);
+  });
   it("retrouve les concessionnaires par leur nom sans distinguer accents et casse", () => {
     expect(searchDealers("BEN JEMAA").map((d) => d.name)).toEqual(["Ben Jemâa Motors S.A."]);
   });

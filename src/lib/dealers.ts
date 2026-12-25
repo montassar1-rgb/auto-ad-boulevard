@@ -12,6 +12,14 @@ export type Dealer = {
 };
 export const DEALERS: Dealer[] = [
   {
+    name: "Automobiles Zouari",
+    address: "Route de Sousse GP1 km7 2033 – Mégrine",
+    phones: ["70 130 130", "73 343 233", "70 130 060"],
+    contactSourceUrl: "https://www.automobile.tn/fr/neuf/concessionnaires/automobiles-zouari",
+    sourceUrl: "https://www.automobile.tn/fr/neuf/maxus/edeliver-3/50-kwh",
+    brands: ["Maxus"],
+  },
+  {
     name: "Auto Hall",
     address: "Route De La Marsa 2046\nTunis, Tunisie",
     phones: ["29 949 044", "93 107 107"],

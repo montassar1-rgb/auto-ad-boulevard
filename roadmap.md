@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Ajouter les deux Cenntro Logistar 210, Maxus eDeliver 3, DFSK EC75 et Omoda & Jaecoo J5, sans photos ni bloc source public.
+- [x] Vérifier les cinq versions, leurs informations et les dix fiches à l’écran.
 - [x] Ajouter Geely EX2 Max, les versions MG 4 Urban et Chevrolet Spark EUV, sans photos ni bloc source public.
 - [x] Vérifier les caractéristiques enregistrées et les sept fiches publiques à l’écran.
 - [x] Identifiant Google Analytics modifiable dans Publicités : enregistrement protégé, suivi et vérifications.
