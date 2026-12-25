@@ -1,0 +1,2 @@
+ALTER TABLE public.new_cars DROP CONSTRAINT new_cars_body_type_check;
+ALTER TABLE public.new_cars ADD CONSTRAINT new_cars_body_type_check CHECK (body_type IN ('citadine','compact','berline','suv','pickup','utilitaire','monospace','cabriolet'));

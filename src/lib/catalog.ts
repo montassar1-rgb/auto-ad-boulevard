@@ -29,6 +29,7 @@ export const BODY_TYPES: Option[] = [
   { value: "pickup", label: "Pick-up" },
   { value: "utilitaire", label: "Utilitaire" },
   { value: "monospace", label: "Monospace" },
+  { value: "cabriolet", label: "Cabriolet" },
 ];
 
 // Blog categories are managed by the administrator and stored in Lovable Cloud.

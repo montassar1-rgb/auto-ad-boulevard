@@ -358,6 +358,13 @@
       "when": 1798157654209,
       "tag": "0050_advertising_google_analytics_id",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1798168337524,
+      "tag": "0051_new_cars_cabriolet",
+      "breakpoints": true
     }
   ]
 }
