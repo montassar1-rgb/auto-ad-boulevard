@@ -1,4 +1,4 @@
 # Current tasks
-- [x] Consulter les deux modèles Isuzu et leurs trois versions sur Auto Plus Tunisie.
-- [x] Ajouter les fiches et tarifs disponibles sans photos ni modification des voitures existantes.
-- [x] Vérifier les deux modèles et les trois fiches techniques dans l’aperçu, ainsi qu’une fiche sur téléphone.
+- [x] Vérifier les deux modèles Isuzu et leurs trois versions sans photo.
+- [x] Générer cinq illustrations en studio clair et les ajouter sans remplacer les photos existantes.
+- [x] Vérifier les cinq fiches, les deux cartes, les deux vues de chaque album et un album sur téléphone dans l’aperçu.
