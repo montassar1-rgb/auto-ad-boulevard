@@ -70,6 +70,10 @@ const chipOff = "border-border bg-card text-muted-foreground hover:text-foregrou
 
 function NewCarsPage() {
   const search = Route.useSearch();
+  const electric = search.carburant === "electrique";
+  const showModels = !electric || Object.entries(search).some(
+    ([key, value]) => key !== "carburant" && key !== "page" && value !== undefined,
+  );
   const navigate = Route.useNavigate();
   const { data } = useSuspenseQuery(newCarsQueryOptions(search));
   const { data: electricBrands } = useSuspenseQuery(electricNewCarBrandsQueryOptions);
@@ -155,7 +159,9 @@ function NewCarsPage() {
         </section>
       ) : null}
       <VehicleSearchForm
+        key={JSON.stringify(search)}
         mode="neuf"
+        electricNew={electric}
         search={search}
         onSearch={(values) =>
           void navigate({
@@ -164,12 +170,13 @@ function NewCarsPage() {
           })
         }
       />
+      {showModels ? <>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-bold">
           {data.count} modèle{data.count > 1 ? "s" : ""} au catalogue
         </h2>
         {Object.keys(search).some((key) => key !== "page") ? (
-          <Link to="/neuf" className="text-sm font-semibold text-primary hover:underline">
+          <Link to="/neuf" search={electric ? { carburant: "electrique" } : {}} className="text-sm font-semibold text-primary hover:underline">
             Effacer les filtres
           </Link>
         ) : null}
@@ -195,6 +202,7 @@ function NewCarsPage() {
       {data.items.length < 4 ? <Advertisement placement="new_list" previewOnly /> : null}
       <Pager page={page} pageCount={pageCount} onPage={setPage} />
       <Advertisement placement="new_list_bottom" previewOnly={data.items.length <= 4} />
+      </> : null}
     </div>
   );
 }

@@ -284,6 +284,7 @@ export type NewCarSearch = {
   categorie?: string;
   prixMin?: number;
   prixMax?: number;
+  autonomieMin?: number;
   tri?: string;
 };
 export type BlogSearch = { rubrique?: string; page?: number };
@@ -310,6 +311,9 @@ export function parseNewCarSearch(s: Record<string, unknown>): NewCarSearch {
   const categorie = s["categorie"];
   if (typeof categorie === "string" && BODY_TYPES.some((o) => o.value === categorie))
     out.categorie = categorie;
+  const autonomieMin = Number(s["autonomieMin"]);
+  if (out.carburant === "electrique" && Number.isFinite(autonomieMin) && autonomieMin > 0)
+    out.autonomieMin = autonomieMin;
   return out;
 }
 
@@ -346,6 +350,35 @@ export function newCarsQueryOptions(search: NewCarSearch) {
       if (search.categorie) query = query.eq("body_type", search.categorie);
       if (search.prixMin) query = query.gte("price_from", search.prixMin);
       if (search.prixMax) query = query.lte("price_from", search.prixMax);
+      if (search.carburant === "electrique" && search.autonomieMin) {
+        // WLTP belongs to versions. Read all ranges, then paginate the matching models,
+        // never filter just the current model page or compare JSON strings lexically.
+        const matchingIds = new Set<string>();
+        let offset = 0;
+        while (true) {
+          let versionsQuery = supabase
+            .from("new_car_versions")
+            .select("car_id,specs,new_cars!inner(id,fuel,brand,dealer_name,body_type)")
+            .eq("new_cars.fuel", "electrique");
+          if (search.marque) versionsQuery = versionsQuery.eq("new_cars.brand", search.marque);
+          if (search.concessionnaire)
+            versionsQuery = versionsQuery.eq("new_cars.dealer_name", search.concessionnaire);
+          if (search.categorie)
+            versionsQuery = versionsQuery.eq("new_cars.body_type", search.categorie);
+          const { data: versions, error: versionsError } = await versionsQuery
+            .order("id")
+            .range(offset, offset + 499);
+          if (versionsError) throw new Error(versionsError.message);
+          if (versions.length === 0) break;
+          for (const version of versions) {
+            if (meetsMinimumWltp(version.specs, search.autonomieMin))
+              matchingIds.add(version.car_id);
+          }
+          offset += versions.length;
+        }
+        if (matchingIds.size === 0) return { items: [], count: 0 };
+        query = query.in("id", [...matchingIds]);
+      }
       const { data, error, count } = await query
         .order("price_from", { ascending: search.tri !== "prix-decroissant" })
         .order("id")
@@ -357,6 +390,12 @@ export function newCarsQueryOptions(search: NewCarSearch) {
       return { items: data, count: count ?? data.length };
     },
   });
+}
+
+export function meetsMinimumWltp(specsValue: unknown, minimum: number): boolean {
+  const value = readSpecs(specsValue)["autonomie_electrique"]?.trim().replace(",", ".");
+  if (!value || !/^\d+(?:\.\d+)?$/.test(value)) return false;
+  return Number(value) >= minimum;
 }
 
 export const electricNewCarBrandsQueryOptions = queryOptions({

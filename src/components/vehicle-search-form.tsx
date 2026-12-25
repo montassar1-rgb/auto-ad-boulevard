@@ -27,12 +27,14 @@ import { modelsForBrand } from "@/lib/vehicle-models";
 export function VehicleSearchForm({
   mode = "occasion",
   primaryFilter = "budget",
+  electricNew = false,
   showDelegation = false,
   search = {},
   onSearch,
 }: {
   mode?: "occasion" | "neuf";
   primaryFilter?: "budget" | "ville";
+  electricNew?: boolean;
   showDelegation?: boolean;
   search?: { [key: string]: string | number };
   onSearch: (values: Record<string, unknown>) => void;
@@ -107,7 +109,7 @@ export function VehicleSearchForm({
       }}
       className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-card"
     >
-      <input type="hidden" name="carburant" value={fuel} />
+      <input type="hidden" name="carburant" value={electricNew ? "electrique" : fuel} />
       <div
         className={
           mode === "occasion"
@@ -173,7 +175,9 @@ export function VehicleSearchForm({
           <SlidersHorizontal className="size-4" aria-hidden="true" /> Plus de filtres
         </summary>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {select("carburant", "Carburant", FUELS, { onValueChange: setFuel })}
+          {electricNew
+            ? input("autonomieMin", "Autonomie minimale (WLTP)", "number", "En km")
+            : select("carburant", "Carburant", FUELS, { onValueChange: setFuel })}
           {select("boite", "Boîte de vitesses", GEARBOXES)}
           {input("prixMin", "Prix min (DT)")}
           {mode === "occasion" && fuel === "electrique" ? (

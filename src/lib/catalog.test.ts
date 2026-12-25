@@ -7,6 +7,7 @@ import {
   filledEquipmentGroups,
   filledSpecSections,
   newCarBrandChoices,
+  meetsMinimumWltp,
   newCarFormSchema,
   parseNewCarSearch,
   parseVersionForm,
@@ -16,6 +17,24 @@ import {
 } from "./catalog";
 
 describe("voitures neuves et blog", () => {
+  it("conserve l’autonomie minimale uniquement dans la recherche électrique", () => {
+    expect(parseNewCarSearch({ carburant: "electrique", autonomieMin: "400" })).toEqual({
+      carburant: "electrique", autonomieMin: 400,
+    });
+    for (const autonomieMin of ["", "-1", "inconnu", "Infinity"])
+      expect(parseNewCarSearch({ carburant: "electrique", autonomieMin })).toEqual({ carburant: "electrique" });
+    expect(parseNewCarSearch({ carburant: "essence", autonomieMin: "400" })).toEqual({ carburant: "essence" });
+  });
+
+  it("filtre numériquement les autonomies WLTP, seuil inclus, sans utiliser NEDC", () => {
+    expect(meetsMinimumWltp({ autonomie_electrique: "400" }, 400)).toBe(true);
+    expect(meetsMinimumWltp({ autonomie_electrique: "805" }, 400)).toBe(true);
+    expect(meetsMinimumWltp({ autonomie_electrique: "70" }, 400)).toBe(false);
+    expect(meetsMinimumWltp({ autonomie_electrique: "399,5" }, 400)).toBe(false);
+    expect(meetsMinimumWltp({ autonomie_electrique_nedc: "600" }, 400)).toBe(false);
+    expect(meetsMinimumWltp({ autonomie_electrique: "Non renseigné" }, 400)).toBe(false);
+    expect(meetsMinimumWltp(null, 400)).toBe(false);
+  });
   it("organise les douze rubriques dans l’ordre demandé", () => {
     expect([...SPEC_SECTIONS.map((s) => s.title), ...EQUIPMENT_GROUPS.map((g) => g.label)]).toEqual(
       [

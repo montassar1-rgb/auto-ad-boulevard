@@ -22,3 +22,5 @@
 - [x] Compléter les bornes depuis charge.tn sans doublons, avec leurs caractéristiques disponibles.
 - [x] Conserver les filtres et les cartes, permettre la modification des informations dans l’administration.
 - [x] Vérifier les données importées, les filtres et l’affichage sur ordinateur et téléphone.
+- [x] Page du neuf électrique : masquer les modèles avant la recherche, les conserver après le choix d’une marque ou d’un filtre.
+- [x] Remplacer Carburant par Autonomie minimale (WLTP), vérifier le seuil numérique et l’affichage sur ordinateur et téléphone.
