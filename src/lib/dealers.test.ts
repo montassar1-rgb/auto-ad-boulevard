@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { DEALERS, searchDealers } from "./dealers";
 
 describe("recherche par concessionnaires", () => {
+  it("retrouve TransVet pour les modèles BAIC importés", () => {
+    expect(searchDealers("BAIC").map((d) => d.name)).toEqual(["TransVet"]);
+  });
   it("retrouve Alpha Hyundai Motor pour Genesis", () => {
     expect(searchDealers("Genesis").map((d) => d.name)).toEqual(["Alpha Hyundai Motor"]);
   });

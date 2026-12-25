@@ -12,6 +12,14 @@ export type Dealer = {
 };
 export const DEALERS: Dealer[] = [
   {
+    name: "TransVet",
+    address: "11, rue de Mercure, Zone industrielle Ben Arous – 2013 Tunisie",
+    phones: ["79 396 396"],
+    contactSourceUrl: "https://www.automobile.tn/fr/neuf/baic",
+    sourceUrl: "https://www.automobile.tn/fr/neuf/baic",
+    brands: ["BAIC"],
+  },
+  {
     name: "Automobiles Zouari",
     address: "Route de Sousse GP1 km7 2033 – Mégrine",
     phones: ["70 130 130", "73 343 233", "70 130 060"],

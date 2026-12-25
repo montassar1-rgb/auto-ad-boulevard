@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Ajouter les trois modèles BAIC et leurs quatre versions non électriques, sans photos ni bloc source public.
+- [x] Vérifier les sept fiches, les prix et le concessionnaire TransVet.
 - [x] Importer les Audi non électriques et leurs six versions ; conserver une seule A3, les liens et photos existants.
 - [x] Vérifier les fiches Audi, les prix et l’absence de bloc source public ; ne pas modifier les Audi électriques.
 - [x] Masquer les modèles sur la page initiale du neuf et placer les filtres avant les logos ; vérifier la recherche et l’affichage sur téléphone.
