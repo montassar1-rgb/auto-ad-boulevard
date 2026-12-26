@@ -38,6 +38,7 @@ use the editor.
 - Listings, profiles and photos are read and written from the browser Supabase client under RLS; no server functions. Why: every rule is enforced in the database, so one path stays simple.
 - A listing's seller type and name are set by a database trigger from the seller's profile, never trusted from the client. Why: a private seller must not pass as a garage.
 - Listing photos live in the private `listing-photos` bucket and listings store long-lived signed URLs. Why: the workspace blocks public buckets.
+- Photos added to `listings.images` or `service_listings.images` must be signed `listing-photos` links in the ad owner's folder (the admin's own folder too), enforced by the `enforce_owned_listing_photos` trigger; images already on a row are kept. Why: every image link is public, so a member could otherwise show another seller's photo.
 - Blog posts and new-car pages are public to read; only users with the `admin` role in `user_roles` (checked by `has_role` in RLS) can write them. Why: the site owner alone publishes this content.
 - All interface copy and AI comparison summaries are in French; preserve stored data values, existing URLs and user-authored content. Why: the owner chose a French-only interface without changing records or public links.
 - New cars reference the protected dealerships directory by name; require an explicit dealership on insert and filter by the stored association, never infer it from the brand at read time. Why: a dealership's catalog must match the administrator's assignment.

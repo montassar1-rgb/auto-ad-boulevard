@@ -428,6 +428,13 @@
       "when": 1798308343005,
       "tag": "0060_restrict_admin_profile_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1798308531382,
+      "tag": "0061_enforce_owned_listing_photos",
+      "breakpoints": true
     }
   ]
 }
