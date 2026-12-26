@@ -35,7 +35,7 @@ import {
 } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
-import { accountDetailsSchema } from "@/lib/account";
+import { accountDetailsSchema, adminAccountUpdateArgs } from "@/lib/account";
 import { deleteAccount } from "@/lib/account-deletion.functions";
 import { requestCloudAccountDeletion, usesExternalAccountDeletion } from "@/lib/account-deletion-client";
 import {
@@ -80,12 +80,12 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
         Object.fromEntries(input.form),
       );
       if (!parsed.success) throw new Error(firstError(parsed.error));
-      const { data, error } = await supabase
-        .from("profiles")
-        .update(parsed.data)
-        .eq("id", input.id)
-        .select("id");
-      if (error || data.length === 0) throw new Error("L'enregistrement a échoué. Réessayez.");
+      // Members' profiles are not readable by the administrator: the edit goes through a scoped action.
+      const { error } = await supabase.rpc(
+        "admin_update_account",
+        adminAccountUpdateArgs(input.id, parsed.data),
+      );
+      if (error) throw new Error("L'enregistrement a échoué. Réessayez.");
     },
     onSuccess: async () => {
       toast.success("Compte mis à jour.");

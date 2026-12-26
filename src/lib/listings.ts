@@ -614,3 +614,15 @@ export function sellerPhoneQueryOptions(userId: string) {
     },
   });
 }
+
+/** Same proposal in the administrator's editor, which may not read another member's profile. */
+export function adminSellerPhoneQueryOptions(userId: string) {
+  return queryOptions({
+    queryKey: ["profile", userId, "phone", "admin"],
+    queryFn: async (): Promise<string> => {
+      const { data, error } = await supabase.rpc("admin_account_phone", { _user_id: userId });
+      if (error) throw new Error(error.message);
+      return data ?? "";
+    },
+  });
+}

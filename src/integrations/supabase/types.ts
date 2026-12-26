@@ -1155,6 +1155,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_account_phone: { Args: { _user_id: string }; Returns: string }
       admin_delete_account_data: {
         Args: { _user_id: string }
         Returns: undefined
@@ -1176,6 +1177,17 @@ export type Database = {
       }
       admin_set_listing_promotion: {
         Args: { _days: number; _kind: string; _listing_id: string }
+        Returns: undefined
+      }
+      admin_update_account: {
+        Args: {
+          _account_type?: string
+          _city: string
+          _country?: string
+          _display_name: string
+          _phone: string
+          _user_id: string
+        }
         Returns: undefined
       }
       has_role: {

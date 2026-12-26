@@ -421,6 +421,13 @@
       "when": 1798298578840,
       "tag": "0059_optimize_service_category_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1798308343005,
+      "tag": "0060_restrict_admin_profile_reads",
+      "breakpoints": true
     }
   ]
 }

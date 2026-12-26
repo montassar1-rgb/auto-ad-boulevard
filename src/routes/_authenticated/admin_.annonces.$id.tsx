@@ -21,7 +21,7 @@ import {
   firstError,
   listingFormSchema,
   listingQueryOptions,
-  sellerPhoneQueryOptions,
+  adminSellerPhoneQueryOptions,
   optionLabel,
   type Listing,
 } from "@/lib/listings";
@@ -82,7 +82,7 @@ function EditForm({ listing }: { listing: Listing }) {
   const queryClient = useQueryClient();
   // A hidden number is not kept on the listing: the seller's account number is proposed instead.
   const sellerPhone = useQuery({
-    ...sellerPhoneQueryOptions(listing.user_id),
+    ...adminSellerPhoneQueryOptions(listing.user_id),
     enabled: listing.phone === "",
   });
   const [images, setImages] = useState(listing.images);

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { accountDetailsSchema, emailChangeSchema, passwordChangeSchema } from "./account";
+import {
+  accountDetailsSchema,
+  adminAccountUpdateArgs,
+  emailChangeSchema,
+  passwordChangeSchema,
+} from "./account";
 
 describe("modification du compte", () => {
   it("accepte le nom, le téléphone et la ville, sans changer le type de compte", () => {
@@ -39,5 +44,28 @@ describe("modification du compte", () => {
         .success,
     ).toBe(false);
     expect(passwordChangeSchema.safeParse({ ...ok, current: "" }).success).toBe(false);
+  });
+});
+
+describe("modification d'un compte par l'administrateur", () => {
+  const details = { display_name: "Garage Atlas", phone: "+216 20 000 000", city: "Sfax" };
+
+  it("ne transmet ni type ni pays pour un compte export, qui les conserve", () => {
+    expect(adminAccountUpdateArgs("id-1", details)).toEqual({
+      _user_id: "id-1",
+      _display_name: "Garage Atlas",
+      _phone: "+216 20 000 000",
+      _city: "Sfax",
+    });
+  });
+
+  it("transmet le type choisi, sans pays pour un compte local", () => {
+    expect(adminAccountUpdateArgs("id-1", { ...details, account_type: "garage", country: null })).toEqual({
+      _user_id: "id-1",
+      _display_name: "Garage Atlas",
+      _phone: "+216 20 000 000",
+      _city: "Sfax",
+      _account_type: "garage",
+    });
   });
 });
