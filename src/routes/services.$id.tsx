@@ -189,7 +189,7 @@ function ServicePage() {
               </span>
             </div>
           ) : null}
-          <div className={cn("grid min-w-0 gap-6", cover && "mt-6 md:grid-cols-2")}>
+          <div className={cn("grid min-w-0 gap-6", cover && "mt-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]")}>
             {cover ? (
               <div className="min-w-0">
                 <div className="h-56 overflow-hidden rounded-2xl bg-muted sm:h-72">
@@ -231,12 +231,12 @@ function ServicePage() {
                 ) : null}
               </div>
             ) : null}
-            <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-5">
-              <h2 className="text-lg font-bold">Présentation</h2>
-              <p className="mt-3 break-words whitespace-pre-line text-muted-foreground [overflow-wrap:anywhere]">
+            <div className="min-w-0 self-start rounded-xl border border-border bg-muted/40 p-4">
+              <h2 className="text-base font-bold">Présentation</h2>
+              <p className="mt-2 break-words whitespace-pre-line text-sm text-muted-foreground [overflow-wrap:anywhere]">
                 {service.description}
               </p>
-              <p className="mt-4 text-xs text-muted-foreground">
+              <p className="mt-3 text-xs text-muted-foreground">
                 Publié le {formatDate(service.created_at)}
               </p>
             </div>
