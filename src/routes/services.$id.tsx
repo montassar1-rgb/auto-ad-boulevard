@@ -96,7 +96,8 @@ function ServicePage() {
   const tel = `tel:${service.phone.replace(/[^\d+]/g, "")}`;
   const place = `${service.city}${service.delegation ? `, ${service.delegation}` : ""}`;
   const directions = directionsLink(service);
-  const [cover, ...others] = service.images;
+  const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
+  const cover = selectedPhoto && service.images.includes(selectedPhoto) ? selectedPhoto : service.images[0];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -192,7 +193,7 @@ function ServicePage() {
           </section>
 
           {cover ? (
-            <section className={card}>
+            <section className={cn(card, "min-w-0")}>
               <div className="flex items-center justify-between gap-3">
                 <h2 className="flex items-center gap-2 text-lg font-bold">
                   <Camera className="size-5 text-primary" aria-hidden="true" /> Photos
@@ -201,31 +202,43 @@ function ServicePage() {
                   {service.images.length} photo{service.images.length > 1 ? "s" : ""}
                 </span>
               </div>
-              <div className="mt-4 grid gap-3">
+              <div className="mt-4 h-56 overflow-hidden rounded-2xl bg-muted sm:h-72">
                 <img
                   src={cover}
                   alt={service.title}
                   width={1280}
                   height={960}
                   fetchPriority="high"
-                  className="h-56 w-full rounded-xl bg-muted object-contain sm:h-72"
+                  className="size-full object-cover"
                 />
-                {others.length ? (
-                  <div className="flex flex-wrap gap-2">
-                    {others.map((src, i) => (
-                      <img
-                        key={src}
-                        src={src}
-                        alt={`${service.title}, photo ${i + 2}`}
-                        width={320}
-                        height={240}
-                        loading="lazy"
-                        className="h-16 w-20 rounded-lg bg-muted object-cover"
-                      />
-                    ))}
-                  </div>
-                ) : null}
               </div>
+              {service.images.length > 1 ? (
+                <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                  {service.images.map((src, i) => (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => setSelectedPhoto(src)}
+                      aria-label={`Photo ${i + 1}`}
+                      aria-pressed={src === cover}
+                      className={cn(
+                        "size-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2",
+                        src === cover ? "border-primary" : "border-transparent opacity-70",
+                      )}
+                    >
+                      <img
+                        src={src}
+                        alt=""
+                        width={80}
+                        height={80}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              ) : null}
             </section>
           ) : null}
 
