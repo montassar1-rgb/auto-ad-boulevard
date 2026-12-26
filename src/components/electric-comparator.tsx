@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { formatPrice } from "@/lib/listings";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/use-auth";
 import {
   COMPARISON_ROWS,
   MAX_COMPARISON_VERSIONS,
@@ -22,6 +23,7 @@ export function ElectricComparator() {
   const [selectedIds, setSelectedIds] = useState<string[]>(() =>
     versions.slice(0, 2).map((version) => version.id),
   );
+  const { user, loading: authLoading } = useAuth();
   const [result, setResult] = useState<ComparisonSummaryResult | null>(null);
   const runSummary = useServerFn(summarizeElectricComparison);
   const summary = useMutation({
@@ -51,7 +53,7 @@ export function ElectricComparator() {
   }
 
   function compare() {
-    if (!hasEnoughVersions || summary.isPending) return;
+    if (!user || !hasEnoughVersions || summary.isPending) return;
     setResult(null);
     summary.mutate(selectedIds);
   }
@@ -116,18 +118,27 @@ export function ElectricComparator() {
           </fieldset>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Button
-              type="button"
-              onClick={compare}
-              disabled={!hasEnoughVersions || summary.isPending}
-            >
-              {summary.isPending ? (
-                <LoaderCircle className="animate-spin" aria-hidden="true" />
-              ) : (
-                <Sparkles aria-hidden="true" />
-              )}
-              {summary.isPending ? "Analyse en cours…" : "Résumer les différences avec l’IA"}
-            </Button>
+            {authLoading ? null : user ? (
+              <Button
+                type="button"
+                onClick={compare}
+                disabled={!hasEnoughVersions || summary.isPending}
+              >
+                {summary.isPending ? (
+                  <LoaderCircle className="animate-spin" aria-hidden="true" />
+                ) : (
+                  <Sparkles aria-hidden="true" />
+                )}
+                {summary.isPending ? "Analyse en cours…" : "Résumer les différences avec l’IA"}
+              </Button>
+            ) : (
+              <Button asChild>
+                <Link to="/auth">
+                  <Sparkles aria-hidden="true" />
+                  Se connecter pour obtenir le résumé IA
+                </Link>
+              </Button>
+            )}
             <span className="text-sm text-muted-foreground">
               {selected.length}/{MAX_COMPARISON_VERSIONS} versions sélectionnées
             </span>
@@ -199,7 +210,7 @@ export function ElectricComparator() {
             </div>
           ) : null}
           <p className="mt-4 text-xs text-muted-foreground">
-            Le résumé IA utilise uniquement les fiches Sayara. « Non renseigné » signifie que la
+            Le résumé IA est réservé aux membres connectés et utilise uniquement les fiches Sayara. « Non renseigné » signifie que la
             donnée n’a pas encore été ajoutée par l’administrateur.
           </p>
         </>
