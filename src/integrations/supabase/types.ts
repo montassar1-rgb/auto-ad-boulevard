@@ -924,6 +924,7 @@ export type Database = {
           full_address: string
           id: string
           logo_path: string
+          opening_hours: NonNullable<Json>
           phone: string
         }
         ComputedFields: never
@@ -937,6 +938,7 @@ export type Database = {
           full_address?: string
           id: string
           logo_path?: string
+          opening_hours?: NonNullable<Json>
           phone: string
         }
         Update: {
@@ -949,6 +951,7 @@ export type Database = {
           full_address?: string
           id?: string
           logo_path?: string
+          opening_hours?: NonNullable<Json>
           phone?: string
         }
         Relationships: []
@@ -1054,6 +1057,8 @@ export type Database = {
           id: string
           images: string[]
           phone: string
+          provider_hours: NonNullable<Json>
+          provider_logo_path: string
           provider_name: string
           provider_type: string
           status: string
@@ -1071,6 +1076,8 @@ export type Database = {
           id?: string
           images?: string[]
           phone: string
+          provider_hours?: NonNullable<Json>
+          provider_logo_path?: string
           provider_name?: string
           provider_type?: string
           status?: string
@@ -1087,6 +1094,8 @@ export type Database = {
           id?: string
           images?: string[]
           phone?: string
+          provider_hours?: NonNullable<Json>
+          provider_logo_path?: string
           provider_name?: string
           provider_type?: string
           status?: string
@@ -1244,6 +1253,7 @@ export type Database = {
         Args: { _listing_id: string }
         Returns: string
       }
+      valid_opening_hours: { Args: { _h: Json }; Returns: boolean }
     }
     Enums: {
       app_role: "admin"

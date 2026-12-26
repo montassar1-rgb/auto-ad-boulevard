@@ -463,6 +463,13 @@
       "when": 1798319902980,
       "tag": "0065_sync_service_provider_from_profile",
       "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1798320831355,
+      "tag": "0066_service_provider_logo_and_hours",
+      "breakpoints": true
     }
   ]
 }

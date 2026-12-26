@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ProfessionalProfileForm } from "@/components/professional-profile-form";
 import { ProfileForm } from "@/components/profile-form";
+import { ServiceProviderForm } from "@/components/service-provider-form";
 import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -74,6 +75,9 @@ function AccountPage() {
             <DetailsForm profile={profile.data} />
             {profile.data.account_type === "garage" ? (
               <ProfessionalProfileForm key={profile.data.logo_path} profile={profile.data} />
+            ) : null}
+            {profile.data.account_type === "service_pro" ? (
+              <ServiceProviderForm key={profile.data.logo_path} profile={profile.data} />
             ) : null}
           </>
         ) : (

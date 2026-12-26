@@ -152,6 +152,18 @@ export function whatsappLink(phone: string): string {
   return `https://wa.me/${digits.length === 8 ? `216${digits}` : digits}`;
 }
 
+/** Google Maps directions to the provider's address. */
+export function directionsLink(service: {
+  address: string;
+  delegation: string | null;
+  city: string;
+}): string {
+  const place = [service.address, service.delegation, service.city, "Tunisie"]
+    .filter(Boolean)
+    .join(", ");
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`;
+}
+
 export const serviceCategoryFormSchema = z.object({
   label: z
     .string()

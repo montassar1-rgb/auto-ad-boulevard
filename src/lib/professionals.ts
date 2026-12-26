@@ -4,6 +4,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { LISTING_CARD_COLUMNS } from "@/lib/listings";
+import { compressPhoto } from "@/lib/photos";
 
 export type Professional =
   Database["public"]["Functions"]["public_professionals"]["Returns"][number] & { logo_url: string };
@@ -30,6 +31,18 @@ export function validateProfessionalLogo(file: File) {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type))
     throw new Error("Choisissez un logo JPG, PNG ou WebP.");
   if (file.size > 2 * 1024 * 1024) throw new Error("Le logo doit peser au maximum 2 Mo.");
+}
+/** Sends a logo into the member's own folder and returns its storage path. */
+export async function uploadProfessionalLogo(userId: string, file: File): Promise<string> {
+  validateProfessionalLogo(file);
+  const logo = await compressPhoto(file, 512);
+  const ext = logo.type === "image/png" ? "png" : logo.type === "image/webp" ? "webp" : "jpg";
+  const path = `${userId}/${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabase.storage
+    .from("professional-logos")
+    .upload(path, logo, { contentType: logo.type });
+  if (error) throw new Error("Le logo n’a pas pu être envoyé. Réessayez.");
+  return path;
 }
 export async function logoUrl(path: string): Promise<string> {
   if (!path) return "";

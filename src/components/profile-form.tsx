@@ -18,6 +18,9 @@ import {
 import { EXPORT_REGIONS } from "@/lib/export-countries";
 import { supabase } from "@/integrations/supabase/client";
 import { firstError, signupProfileFormSchema } from "@/lib/listings";
+import { OpeningHoursEditor } from "@/components/opening-hours-editor";
+import { validateOpeningHours, type OpeningDay } from "@/lib/opening-hours";
+import { uploadProfessionalLogo, validateProfessionalLogo } from "@/lib/professionals";
 
 const TYPES = [
   {
@@ -65,13 +68,30 @@ export function ProfileForm({ userId, kind }: { userId: string; kind?: "vehicule
   ];
   const service = type === "service_particulier" || type === "service_pro";
   const individual = type === "particulier" || type === "service_particulier";
+  const servicePro = type === "service_pro";
+  const [logo, setLogo] = useState<File | null>(null);
+  const [hours, setHours] = useState<OpeningDay[]>([]);
 
   const save = useMutation({
     mutationFn: async (form: FormData) => {
       const parsed = signupProfileFormSchema.safeParse(Object.fromEntries(form));
       if (!parsed.success) throw new Error(firstError(parsed.error));
-      const { error } = await supabase.from("profiles").insert({ id: userId, ...parsed.data });
+      const pro = parsed.data.account_type === "service_pro";
+      const opening_hours = pro ? validateOpeningHours(hours) : [];
+      const { error } = await supabase
+        .from("profiles")
+        .insert({ id: userId, ...parsed.data, opening_hours });
       if (error) throw new Error("Votre profil n'a pas pu être enregistré. Réessayez.");
+      // The logo can only be sent once the professional account exists.
+      if (pro && logo) {
+        try {
+          const logo_path = await uploadProfessionalLogo(userId, logo);
+          const saved = await supabase.from("profiles").update({ logo_path }).eq("id", userId).select("id");
+          if (saved.error || !saved.data.length) throw new Error("logo");
+        } catch {
+          toast.warning("Compte créé, mais le logo n’a pas pu être envoyé. Ajoutez-le depuis « Mon compte ».");
+        }
+      }
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["profile", userId] });
@@ -186,6 +206,33 @@ export function ProfileForm({ userId, kind }: { userId: string; kind?: "vehicule
         </div>
         ) : null}
       </div>
+      {servicePro ? (
+        <>
+          <div className="grid gap-1.5">
+            <Label htmlFor="profile-logo">Logo de l’entreprise (facultatif)</Label>
+            <Input
+              id="profile-logo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(e) => {
+                const next = e.target.files?.[0] ?? null;
+                try {
+                  if (next) validateProfessionalLogo(next);
+                  setLogo(next);
+                } catch (error) {
+                  e.target.value = "";
+                  setLogo(null);
+                  toast.error(error instanceof Error ? error.message : "Logo invalide");
+                }
+              }}
+            />
+            <p className="text-xs text-muted-foreground">
+              JPG, PNG ou WebP, 2 Mo maximum. Il sera affiché sur vos annonces de services.
+            </p>
+          </div>
+          <OpeningHoursEditor value={hours} onChange={setHours} />
+        </>
+      ) : null}
       {type === "export" ? (
         <p className="text-sm text-muted-foreground">
           Vos voitures, neuves ou d’occasion, apparaîtront dans la rubrique « Voiture Export » après
