@@ -175,90 +175,88 @@ function ServicePage() {
         </div>
       </header>
 
-      <section className={cn(card, "mt-6 min-w-0")}>
-        {cover ? (
-          <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
-            <h2 className="flex items-center gap-2 text-lg font-bold">
-              <Camera className="size-5 shrink-0 text-primary" aria-hidden="true" /> Photos
-            </h2>
-            <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
-              {service.images.length} photo{service.images.length > 1 ? "s" : ""}
-            </span>
-          </div>
-        ) : null}
-        <div className={cn("grid min-w-0 gap-6", cover && "mt-6 md:grid-cols-2")}>
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <section className={cn(card, "min-w-0 lg:col-start-1")}>
+          <h2 className="flex items-center gap-2 text-lg font-bold">
+            <Wrench className="size-5 text-primary" aria-hidden="true" /> Prestation proposée
+          </h2>
+          <p className="mt-3">
+            <Link
+              to="/services"
+              search={{ categorie: service.category }}
+              className="inline-flex rounded-full border border-border px-3 py-1.5 text-sm font-medium hover:bg-accent"
+            >
+              {serviceCategoryLabel(service.category, categories)}
+            </Link>
+          </p>
+        </section>
+
+        <section className={cn(card, "min-w-0 lg:col-start-1 lg:row-start-2")}>
           {cover ? (
-            <div className="min-w-0">
-              <div className="h-56 overflow-hidden rounded-2xl bg-muted sm:h-72">
-                <img
-                  src={cover}
-                  alt={service.title}
-                  width={1280}
-                  height={960}
-                  fetchPriority="high"
-                  className="size-full object-cover"
-                />
-              </div>
-              {service.images.length > 1 ? (
-                <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-                  {service.images.map((src, i) => (
-                    <button
-                      key={src}
-                      type="button"
-                      onClick={() => setSelectedPhoto(src)}
-                      aria-label={`Photo ${i + 1}`}
-                      aria-pressed={src === cover}
-                      className={cn(
-                        "size-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2",
-                        src === cover ? "border-primary" : "border-transparent opacity-70",
-                      )}
-                    >
-                      <img
-                        src={src}
-                        alt=""
-                        width={80}
-                        height={80}
-                        loading="lazy"
-                        decoding="async"
-                        className="size-full object-cover"
-                      />
-                    </button>
-                  ))}
-                </div>
-              ) : null}
+            <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
+              <h2 className="flex items-center gap-2 text-lg font-bold">
+                <Camera className="size-5 shrink-0 text-primary" aria-hidden="true" /> Photos
+              </h2>
+              <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                {service.images.length} photo{service.images.length > 1 ? "s" : ""}
+              </span>
             </div>
           ) : null}
-          <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-5">
-            <h2 className="text-lg font-bold">Présentation</h2>
-            <p className="mt-3 break-words whitespace-pre-line text-muted-foreground [overflow-wrap:anywhere]">
-              {service.description}
-            </p>
-            <p className="mt-4 text-xs text-muted-foreground">
-              Publié le {formatDate(service.created_at)}
-            </p>
+          <div className={cn("grid min-w-0 gap-6", cover && "mt-6 md:grid-cols-2")}>
+            {cover ? (
+              <div className="min-w-0">
+                <div className="h-56 overflow-hidden rounded-2xl bg-muted sm:h-72">
+                  <img
+                    src={cover}
+                    alt={service.title}
+                    width={1280}
+                    height={960}
+                    fetchPriority="high"
+                    className="size-full object-cover"
+                  />
+                </div>
+                {service.images.length > 1 ? (
+                  <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                    {service.images.map((src, i) => (
+                      <button
+                        key={src}
+                        type="button"
+                        onClick={() => setSelectedPhoto(src)}
+                        aria-label={`Photo ${i + 1}`}
+                        aria-pressed={src === cover}
+                        className={cn(
+                          "size-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2",
+                          src === cover ? "border-primary" : "border-transparent opacity-70",
+                        )}
+                      >
+                        <img
+                          src={src}
+                          alt=""
+                          width={80}
+                          height={80}
+                          loading="lazy"
+                          decoding="async"
+                          className="size-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+            <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-5">
+              <h2 className="text-lg font-bold">Présentation</h2>
+              <p className="mt-3 break-words whitespace-pre-line text-muted-foreground [overflow-wrap:anywhere]">
+                {service.description}
+              </p>
+              <p className="mt-4 text-xs text-muted-foreground">
+                Publié le {formatDate(service.created_at)}
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="grid min-w-0 content-start gap-6">
-          <section className={card}>
-            <h2 className="flex items-center gap-2 text-lg font-bold">
-              <Wrench className="size-5 text-primary" aria-hidden="true" /> Prestation proposée
-            </h2>
-            <p className="mt-3">
-              <Link
-                to="/services"
-                search={{ categorie: service.category }}
-                className="inline-flex rounded-full border border-border px-3 py-1.5 text-sm font-medium hover:bg-accent"
-              >
-                {serviceCategoryLabel(service.category, categories)}
-              </Link>
-            </p>
-          </section>
-        </div>
-
-        <aside className="grid content-start gap-6">
+        <aside className="grid min-w-0 content-start gap-6 lg:col-start-2 lg:row-start-2">
           <section className={cn(card, "grid gap-3")}>
             {hours.length ? (
               <>
