@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   SERVICE_CATEGORIES,
   parseServiceSearch,
+  serviceCategoryFormSchema,
+  serviceCategoryLabel,
   serviceFormSchema,
   whatsappLink,
 } from "@/lib/services";
@@ -40,7 +42,13 @@ describe("services auto", () => {
   it("ignore une délégation sans ville ou d'une autre ville, et les valeurs inconnues", () => {
     expect(parseServiceSearch({ delegation: "Carthage" })).toEqual({});
     expect(parseServiceSearch({ ville: "Sfax", delegation: "Carthage" })).toEqual({ ville: "Sfax" });
-    expect(parseServiceSearch({ categorie: "voitures", ville: "Paris", page: "0" })).toEqual({});
+    expect(parseServiceSearch({ categorie: "Catégorie invalide!", ville: "Paris", page: "0" })).toEqual({});
+  });
+
+  it("accepte une nouvelle catégorie dont l'identifiant est valide", () => {
+    expect(parseServiceSearch({ categorie: "depannage-urgence" })).toEqual({
+      categorie: "depannage-urgence",
+    });
   });
 
   it("accepte une annonce de service complète et rend la délégation facultative", () => {
@@ -49,10 +57,21 @@ describe("services auto", () => {
   });
 
   it("refuse une catégorie inconnue, une délégation d'une autre ville et un téléphone invalide", () => {
-    expect(serviceFormSchema.safeParse({ ...valid, category: "autre" }).success).toBe(false);
+    expect(serviceFormSchema.safeParse({ ...valid, category: "Catégorie inconnue!" }).success).toBe(false);
     expect(serviceFormSchema.safeParse({ ...valid, city: "Sfax" }).success).toBe(false);
     expect(serviceFormSchema.safeParse({ ...valid, phone: "abc" }).success).toBe(false);
     expect(serviceFormSchema.safeParse({ ...valid, description: "Trop court" }).success).toBe(false);
+  });
+
+  it("valide l'ajout d'une catégorie et affiche son nom enregistré", () => {
+    expect(
+      serviceCategoryFormSchema.parse({ label: "Dépannage", description: "", position: "10" }),
+    ).toEqual({ label: "Dépannage", description: "", position: 10 });
+    expect(
+      serviceCategoryLabel("depannage", [
+        { value: "depannage", label: "Dépannage", description: "", position: 10 },
+      ]),
+    ).toBe("Dépannage");
   });
 
   it("construit le lien WhatsApp avec l'indicatif tunisien", () => {

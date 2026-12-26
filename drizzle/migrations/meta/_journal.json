@@ -407,6 +407,20 @@
       "when": 1798296769196,
       "tag": "0057_create_service_listings",
       "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1798298570937,
+      "tag": "0058_manage_service_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1798298578840,
+      "tag": "0059_optimize_service_category_policies",
+      "breakpoints": true
     }
   ]
 }

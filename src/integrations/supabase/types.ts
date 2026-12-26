@@ -1018,6 +1018,31 @@ export type Database = {
           },
         ]
       }
+      service_categories: {
+        Row: {
+          created_at: string
+          description: string
+          label: string
+          position: number
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          label: string
+          position?: number
+          value: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          label?: string
+          position?: number
+          value?: string
+        }
+        Relationships: []
+      }
       service_listings: {
         Row: {
           address: string
@@ -1066,6 +1091,13 @@ export type Database = {
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "service_listings_category_fkey"
+            columns: ["category"]
+            isOneToOne: false
+            referencedRelation: "service_categories"
+            referencedColumns: ["value"]
+          },
           {
             foreignKeyName: "service_listings_user_id_fkey"
             columns: ["user_id"]

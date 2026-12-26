@@ -9,7 +9,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatDate } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
 import { slugParam } from "@/lib/seo";
-import { serviceCategoryLabel, type ServiceListing } from "@/lib/services";
+import {
+  serviceCategoriesQueryOptions,
+  serviceCategoryLabel,
+  type ServiceListing,
+} from "@/lib/services";
 
 const TITLE = "Mes services — Sayara";
 const DESCRIPTION = "Gérez vos annonces de services auto : modifiez-les ou supprimez-les.";
@@ -49,6 +53,8 @@ function MyServicesPage() {
       return data;
     },
   });
+
+  const categories = useQuery(serviceCategoriesQueryOptions);
 
   const suspended = useQuery({
     queryKey: ["suspended", user.id],
@@ -138,7 +144,7 @@ function MyServicesPage() {
                     <p className="mt-1 truncate font-semibold">{s.title}</p>
                   )}
                   <p className="text-sm text-muted-foreground">
-                    {serviceCategoryLabel(s.category)} · {s.city}
+                    {serviceCategoryLabel(s.category, categories.data)} · {s.city}
                     {s.delegation ? `, ${s.delegation}` : ""} · déposée le {formatDate(s.created_at)}
                   </p>
                   {s.status === "pending" ? (

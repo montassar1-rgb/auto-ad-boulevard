@@ -4,19 +4,29 @@ import { ArrowLeft, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/listings";
 import { idFromParam, noindexHead, seoHead, slugParam } from "@/lib/seo";
-import { serviceCategoryLabel, serviceQueryOptions, whatsappLink } from "@/lib/services";
+import {
+  serviceCategoriesQueryOptions,
+  serviceCategoryLabel,
+  serviceQueryOptions,
+  whatsappLink,
+} from "@/lib/services";
 
 export const Route = createFileRoute("/services/$id")({
   staticData: { sitemap: true },
-  loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(serviceQueryOptions(idFromParam(params.id))),
+  loader: async ({ context, params }) => {
+    const [service, categories] = await Promise.all([
+      context.queryClient.ensureQueryData(serviceQueryOptions(idFromParam(params.id))),
+      context.queryClient.ensureQueryData(serviceCategoriesQueryOptions),
+    ]);
+    return { service, categories };
+  },
   head: ({ loaderData }) =>
     loaderData
       ? seoHead({
-          title: `${loaderData.title} — ${serviceCategoryLabel(loaderData.category)} à ${loaderData.city} | Sayara`,
-          description: loaderData.description,
-          path: `/services/${slugParam(loaderData.title, loaderData.id)}`,
-          noindex: loaderData.status !== "active",
+          title: `${loaderData.service.title} — ${serviceCategoryLabel(loaderData.service.category, loaderData.categories)} à ${loaderData.service.city} | Sayara`,
+          description: loaderData.service.description,
+          path: `/services/${slugParam(loaderData.service.title, loaderData.service.id)}`,
+          noindex: loaderData.service.status !== "active",
         })
       : noindexHead("Service introuvable — Sayara"),
   component: ServicePage,
@@ -43,6 +53,7 @@ function Missing({ text }: { text: string }) {
 function ServicePage() {
   const { id } = Route.useParams();
   const { data: service } = useSuspenseQuery(serviceQueryOptions(idFromParam(id)));
+  const { data: categories } = useSuspenseQuery(serviceCategoriesQueryOptions);
   const [cover, ...others] = service.images;
 
   return (
@@ -56,7 +67,7 @@ function ServicePage() {
       </Link>
       <p className="mt-4 text-sm font-semibold text-primary">
         <Link to="/services" search={{ categorie: service.category }} className="hover:underline">
-          {serviceCategoryLabel(service.category)}
+          {serviceCategoryLabel(service.category, categories)}
         </Link>
       </p>
       <h1 className="mt-1 text-3xl font-extrabold break-words sm:text-4xl">{service.title}</h1>

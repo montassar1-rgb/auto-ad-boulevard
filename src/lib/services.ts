@@ -6,60 +6,76 @@ import type { Tables } from "@/integrations/supabase/types";
 import { GOVERNORATE_NAMES, delegationsOf } from "@/lib/governorates";
 
 export type ServiceListing = Tables<"service_listings">;
+export type ServiceCategory = Pick<
+  Tables<"service_categories">,
+  "value" | "label" | "description" | "position"
+>;
 
-/** The nine service categories; the stored value never changes once ads use it. */
+/** Default labels used only while the live category list is loading. */
 export const SERVICE_CATEGORIES = [
   {
     value: "diagnostic-inspection",
     label: "Diagnostic & Inspection Automobile",
     description: "Identifiez les anomalies de votre véhicule et anticipez les pannes.",
+    position: 1,
   },
   {
     value: "pieces-de-rechange",
     label: "Pièces de rechange",
     description: "Vente de pièces de rechange pour votre voiture.",
+    position: 2,
   },
   {
     value: "import-voiture",
     label: "Import Voiture",
     description: "Faites-vous accompagner pour importer votre voiture en Tunisie.",
+    position: 3,
   },
   {
     value: "lavage-entretien",
     label: "Lavage & Entretien",
     description: "Un nettoyage professionnel adapté à vos besoins.",
+    position: 4,
   },
   {
     value: "carrosserie-peinture",
     label: "Carrosserie & Peinture",
     description: "Réparations de carrosserie et travaux de peinture.",
+    position: 5,
   },
   {
     value: "pneus-jantes",
     label: "Pneus et jantes",
     description: "Réparation et remplacement des pneus et des jantes.",
+    position: 6,
   },
   {
     value: "assurance-leasing",
     label: "Assurance et leasing",
     description: "Assurance et leasing des voitures.",
+    position: 7,
   },
   {
     value: "mecanique-electrique",
     label: "Mécanique & Électrique",
     description: "Réparation mécanique et électrique.",
+    position: 8,
   },
   {
     value: "location-voitures",
     label: "Location de voitures",
     description: "Sociétés de location de voitures.",
+    position: 9,
   },
-] as const;
+] as const satisfies readonly ServiceCategory[];
 
-const CATEGORY_VALUES: readonly string[] = SERVICE_CATEGORIES.map((c) => c.value);
+const CATEGORY_VALUE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-export function serviceCategoryLabel(value: string): string {
-  return SERVICE_CATEGORIES.find((c) => c.value === value)?.label ?? value;
+export function serviceCategoryLabel(
+  value: string,
+  categories?: readonly ServiceCategory[],
+): string {
+  return (categories ?? SERVICE_CATEGORIES).find((c) => c.value === value)?.label ?? value;
 }
 
 export const SERVICE_STATUSES = [
@@ -84,7 +100,7 @@ export function parseServiceSearch(search: Record<string, unknown>): ServiceSear
   };
   const result: ServiceSearch = {};
   const category = text("categorie");
-  if (CATEGORY_VALUES.includes(category)) result.categorie = category;
+  if (CATEGORY_VALUE.test(category)) result.categorie = category;
   const city = text("ville");
   if (GOVERNORATE_NAMES.includes(city)) {
     result.ville = city;
@@ -98,7 +114,11 @@ export function parseServiceSearch(search: Record<string, unknown>): ServiceSear
 
 export const serviceFormSchema = z
   .object({
-    category: z.string().refine((v) => CATEGORY_VALUES.includes(v), "Choisissez une catégorie"),
+    category: z
+      .string()
+      .trim()
+      .max(60, "Choisissez une catégorie")
+      .regex(CATEGORY_VALUE, "Choisissez une catégorie"),
     title: z
       .string()
       .trim()
@@ -132,7 +152,40 @@ export function whatsappLink(phone: string): string {
   return `https://wa.me/${digits.length === 8 ? `216${digits}` : digits}`;
 }
 
+export const serviceCategoryFormSchema = z.object({
+  label: z
+    .string()
+    .trim()
+    .min(2, "Le nom doit faire au moins 2 caractères")
+    .max(60, "Le nom ne peut pas dépasser 60 caractères"),
+  description: z
+    .string()
+    .trim()
+    .max(300, "La description ne peut pas dépasser 300 caractères")
+    .default(""),
+  position: z.coerce
+    .number("Ordre invalide")
+    .int("Ordre invalide")
+    .min(0, "Ordre invalide")
+    .max(999, "Ordre invalide")
+    .default(0),
+});
+
 export const SERVICE_PAGE_SIZE = 12;
+
+export const serviceCategoriesQueryOptions = queryOptions({
+  queryKey: ["service-categories"],
+  queryFn: async (): Promise<ServiceCategory[]> => {
+    const { data, error } = await supabase
+      .from("service_categories")
+      .select("value,label,description,position")
+      .order("position")
+      .order("label")
+      .limit(200);
+    if (error) throw new Error(error.message);
+    return data;
+  },
+});
 
 const SERVICE_CARD_COLUMNS =
   "id,title,category,provider_name,city,delegation,phone,images,description,created_at" as const;

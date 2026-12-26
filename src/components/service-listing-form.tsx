@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { CitySelect } from "@/components/city-select";
 import { DelegationSelect } from "@/components/delegation-select";
@@ -18,7 +18,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { firstError } from "@/lib/listings";
 import { removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
-import { SERVICE_CATEGORIES, serviceFormSchema, type ServiceListing } from "@/lib/services";
+import {
+  serviceCategoriesQueryOptions,
+  serviceFormSchema,
+  type ServiceListing,
+} from "@/lib/services";
 
 type Props = {
   /** The signed-in member: new photos are stored in this member's folder. */
@@ -33,6 +37,7 @@ type Props = {
 /** The form of a service ad, shared by the deposit page and the edit page. */
 export function ServiceListingForm({ userId, defaults, initial, onSaved }: Props) {
   const queryClient = useQueryClient();
+  const categories = useQuery(serviceCategoriesQueryOptions);
   const initialCity = initial?.city ?? defaults?.city ?? "";
   const [city, setCity] = useState(initialCity);
   const [category, setCategory] = useState(initial?.category ?? "");
@@ -43,6 +48,9 @@ export function ServiceListingForm({ userId, defaults, initial, onSaved }: Props
     mutationFn: async (form: FormData) => {
       const parsed = serviceFormSchema.safeParse(Object.fromEntries(form));
       if (!parsed.success) throw new Error(firstError(parsed.error));
+      if (!categories.data?.some((c) => c.value === parsed.data.category)) {
+        throw new Error("Cette catégorie n'existe plus. Choisissez-en une autre.");
+      }
       const uploaded = await uploadListingPhotos(userId, files);
       const values = { ...parsed.data, images: [...kept, ...uploaded] };
       const result = initial
@@ -77,6 +85,24 @@ export function ServiceListingForm({ userId, defaults, initial, onSaved }: Props
     onError: (e) => toast.error(e.message),
   });
 
+  if (categories.isPending) {
+    return <p className="mt-6 text-muted-foreground">Chargement des catégories…</p>;
+  }
+  if (categories.isError) {
+    return (
+      <p className="mt-6 text-muted-foreground">
+        Les catégories n'ont pas pu être chargées. Rechargez la page pour réessayer.
+      </p>
+    );
+  }
+  if (categories.data.length === 0) {
+    return (
+      <p className="mt-6 rounded-xl border border-dashed border-border p-6 text-muted-foreground">
+        Aucune catégorie de service n'est disponible pour le moment.
+      </p>
+    );
+  }
+
   return (
     <form
       onSubmit={(e) => {
@@ -95,7 +121,7 @@ export function ServiceListingForm({ userId, defaults, initial, onSaved }: Props
               <SelectValue placeholder="Choisir une catégorie" />
             </SelectTrigger>
             <SelectContent>
-              {SERVICE_CATEGORIES.map((c) => (
+              {categories.data.map((c) => (
                 <SelectItem key={c.value} value={c.value}>
                   {c.label}
                 </SelectItem>

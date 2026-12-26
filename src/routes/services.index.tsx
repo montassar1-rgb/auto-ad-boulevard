@@ -30,8 +30,8 @@ import {
 } from "@/components/ui/select";
 import { clip, seoHead, slugParam } from "@/lib/seo";
 import {
-  SERVICE_CATEGORIES,
   SERVICE_PAGE_SIZE,
+  serviceCategoriesQueryOptions,
   parseServiceSearch,
   serviceCategoryLabel,
   servicesQueryOptions,
@@ -57,7 +57,12 @@ export const Route = createFileRoute("/services/")({
   staticData: { sitemap: true },
   validateSearch: parseServiceSearch,
   loaderDeps: ({ search }) => search,
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(servicesQueryOptions(deps)),
+  loader: async ({ context, deps }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(servicesQueryOptions(deps)),
+      context.queryClient.ensureQueryData(serviceCategoriesQueryOptions),
+    ]);
+  },
   head: () => seoHead({ title, description, path: "/services" }),
   component: ServicesPage,
   errorComponent: () => (
@@ -72,6 +77,7 @@ function ServicesPage() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const { data } = useSuspenseQuery(servicesQueryOptions(search));
+  const { data: categories } = useSuspenseQuery(serviceCategoriesQueryOptions);
   const page = search.page ?? 1;
   const filtered = Boolean(search.categorie || search.ville || search.delegation);
   const initialCity = search.ville ?? "";
@@ -115,7 +121,7 @@ function ServicesPage() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="toutes">Toutes les catégories</SelectItem>
-              {SERVICE_CATEGORIES.map((c) => (
+              {categories.map((c) => (
                 <SelectItem key={c.value} value={c.value}>
                   {c.label}
                 </SelectItem>
@@ -160,7 +166,7 @@ function ServicesPage() {
             Toutes les catégories
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICE_CATEGORIES.map((c) => {
+            {categories.map((c) => {
               const Icon = ICONS[c.value] ?? Wrench;
               return (
                 <Link
@@ -217,7 +223,7 @@ function ServicesPage() {
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-xs font-semibold text-primary">
-                  {serviceCategoryLabel(s.category)}
+                  {serviceCategoryLabel(s.category, categories)}
                 </p>
                 <h3 className="mt-1 text-lg font-bold break-words">{s.title}</h3>
                 <p className="text-sm text-muted-foreground">{s.provider_name}</p>

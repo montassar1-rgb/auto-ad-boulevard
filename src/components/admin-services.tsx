@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { ServiceCategoriesAdmin } from "@/components/admin-service-categories";
 import { DeleteButton } from "@/components/delete-button";
 import { ListingStatusBadge } from "@/components/listing-status-badge";
 import { Pager } from "@/components/pager";
@@ -14,19 +15,42 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
 import { clip } from "@/lib/seo";
-import { SERVICE_STATUSES, serviceCategoryLabel } from "@/lib/services";
+import {
+  SERVICE_STATUSES,
+  serviceCategoriesQueryOptions,
+  serviceCategoryLabel,
+} from "@/lib/services";
 
 const PAGE_SIZE = 20;
 
-/** The administrator's view of every service ad: accept, refuse, edit or delete. */
 export function ServicesAdmin() {
+  return (
+    <Tabs defaultValue="annonces">
+      <TabsList>
+        <TabsTrigger value="annonces">Annonces de services</TabsTrigger>
+        <TabsTrigger value="categories">Catégories</TabsTrigger>
+      </TabsList>
+      <TabsContent value="annonces" className="mt-6">
+        <ServiceAdsAdmin />
+      </TabsContent>
+      <TabsContent value="categories" className="mt-6">
+        <ServiceCategoriesAdmin />
+      </TabsContent>
+    </Tabs>
+  );
+}
+
+/** The administrator's view of every service ad: accept, refuse, edit or delete. */
+function ServiceAdsAdmin() {
   const queryClient = useQueryClient();
   const [status, setStatus] = useState("pending");
   const [page, setPage] = useState(1);
+  const categories = useQuery(serviceCategoriesQueryOptions);
 
   const services = useQuery({
     queryKey: ["admin", "services", status, page],
@@ -141,7 +165,7 @@ export function ServicesAdmin() {
                   <ListingStatusBadge status={s.status} />
                   <p className="mt-1 truncate font-semibold">{s.title}</p>
                   <p className="text-sm text-muted-foreground">
-                    {serviceCategoryLabel(s.category)} · {s.provider_name} · {s.city}
+                    {serviceCategoryLabel(s.category, categories.data)} · {s.provider_name} · {s.city}
                     {s.delegation ? `, ${s.delegation}` : ""} · {s.phone} · {formatDate(s.created_at)}
                   </p>
                   <p className="mt-1 text-sm break-words text-muted-foreground">
