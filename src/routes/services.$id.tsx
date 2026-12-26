@@ -126,7 +126,7 @@ function ServicePage() {
         </p>
       ) : null}
 
-      <header className="mt-4 grid gap-6 rounded-2xl border border-border bg-accent/40 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+      <header className="mt-4 grid gap-6 rounded-2xl border border-border bg-accent/40 p-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
           <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-card sm:size-24">
             {logo.data ? (
@@ -161,22 +161,7 @@ function ServicePage() {
             </a>
           </div>
         </div>
-        <div className="grid gap-2 md:w-64">
-          <Button asChild size="lg">
-            <a href={tel}>
-              <Phone /> Appeler ({service.phone})
-            </a>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <a href={whatsappLink(service.phone)} target="_blank" rel="noopener noreferrer">
-              <MessageCircle /> WhatsApp Direct
-            </a>
-          </Button>
-        </div>
-      </header>
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <section className={cn(card, "min-w-0 lg:col-start-1")}>
+        <section className={cn(card, "min-w-0")}>
           <h2 className="flex items-center gap-2 text-lg font-bold">
             <Wrench className="size-5 text-primary" aria-hidden="true" /> Prestation proposée
           </h2>
@@ -190,8 +175,10 @@ function ServicePage() {
             </Link>
           </p>
         </section>
+      </header>
 
-        <section className={cn(card, "min-w-0 lg:col-start-1 lg:row-start-2")}>
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <section className={cn(card, "min-w-0 lg:col-start-1")}>
           {cover ? (
             <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
               <h2 className="flex items-center gap-2 text-lg font-bold">
@@ -256,7 +243,7 @@ function ServicePage() {
           </div>
         </section>
 
-        <aside className="grid min-w-0 content-start gap-6 lg:col-start-2 lg:row-start-2">
+        <aside className="grid min-w-0 content-start gap-6 lg:col-start-2">
           <section className={cn(card, "grid gap-3")}>
             {hours.length ? (
               <>
