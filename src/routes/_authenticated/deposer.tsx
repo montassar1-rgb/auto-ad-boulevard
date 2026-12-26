@@ -78,6 +78,13 @@ function PostListingPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-3xl font-extrabold sm:text-4xl">Déposer une annonce</h1>
+      <p className="mt-2 text-muted-foreground">
+        Vous proposez un service automobile (garage, lavage, pneus, location…) ?{" "}
+        <Link to="/deposer-service" className="font-medium text-primary hover:underline">
+          Déposez une annonce de service
+        </Link>
+        .
+      </p>
       {suspended.data ? (
         <div className="mt-6 rounded-xl border border-border bg-card p-6">
           <h2 className="text-lg font-bold">Compte suspendu</h2>

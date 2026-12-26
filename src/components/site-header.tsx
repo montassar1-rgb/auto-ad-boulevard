@@ -1,6 +1,6 @@
 import { Link, useMatchRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, ChevronDown, Heart, LogOut, MessageCircle, Plus, Rows3, Settings, UserRound, UserRoundCog } from "lucide-react";
+import { Bell, ChevronDown, Heart, LogOut, MessageCircle, Plus, Rows3, Settings, UserRound, UserRoundCog, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -120,6 +120,9 @@ function NavLinks() {
       <Link to="/export" search={{}} className={navLink} activeProps={{ className: "text-primary" }}>
         Voiture Export
       </Link>
+      <Link to="/services" search={{}} className={navLink} activeProps={{ className: "text-primary" }}>
+        Services auto
+      </Link>
       <Link to="/blog" className={navLink} activeProps={{ className: "text-primary" }}>
         Blog
       </Link>
@@ -181,6 +184,11 @@ export function SiteHeader() {
                 <DropdownMenuItem asChild>
                   <Link to="/mes-annonces">
                     <Rows3 /> Mes annonces
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/mes-services">
+                    <Wrench /> Mes services
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>

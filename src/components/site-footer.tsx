@@ -69,6 +69,9 @@ export function SiteFooter() {
           <Link to="/mes-annonces" className={link}>
             Gérer mes annonces
           </Link>
+          <Link to="/deposer-service" className={link}>
+            Proposer un service auto
+          </Link>
           <Link to="/auth" className={link}>
             Connexion / Inscription
           </Link>
@@ -83,6 +86,7 @@ export function SiteFooter() {
       >
         <Link to="/a-propos" className={link}>À propos</Link>
         <Link to="/contact" className={link}>Contact</Link>
+        <Link to="/services" search={{}} className={link}>Services auto</Link>
         <Link to="/estimation" search={{}} className={link}>Estimer une voiture</Link>
         <Link to="/comparateur-occasion" search={{}} className={link}>Comparateur d’occasions</Link>
         <Link to="/guide-import" search={{}} className={link}>Guide d’importation</Link>

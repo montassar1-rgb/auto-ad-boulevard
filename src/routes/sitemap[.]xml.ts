@@ -70,6 +70,30 @@ export const Route = createFileRoute("/sitemap.xml")({
           }
         }
 
+        if (isSitemapRouteIncluded(router.routesById["/services/$id"])) {
+          for (let offset = 0; ; ) {
+            const { data, error } = await supabase
+              .from("service_listings")
+              .select("id,title")
+              .eq("status", "active")
+              .order("id")
+              .range(offset, offset + PAGE_SIZE - 1);
+            if (error) throw error;
+            if (data.length === 0) break;
+            for (const row of data)
+              add(
+                "/services/$id",
+                router.buildLocation({
+                  to: "/services/$id",
+                  params: { id: slugParam(row.title as string, row.id as string) },
+                  search: () => ({}),
+                  hash: "",
+                }),
+              );
+            offset += data.length;
+          }
+        }
+
         const carSlugs = new Map<string, string>();
         if (isSitemapRouteIncluded(router.routesById["/neuf/$slug"])) {
           for (let offset = 0; ; ) {

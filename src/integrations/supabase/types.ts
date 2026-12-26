@@ -1018,6 +1018,63 @@ export type Database = {
           },
         ]
       }
+      service_listings: {
+        Row: {
+          address: string
+          category: string
+          city: string
+          created_at: string
+          delegation: string | null
+          description: string
+          id: string
+          images: string[]
+          phone: string
+          provider_name: string
+          status: string
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          category: string
+          city: string
+          created_at?: string
+          delegation?: string | null
+          description: string
+          id?: string
+          images?: string[]
+          phone: string
+          provider_name?: string
+          status?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          address?: string
+          category?: string
+          city?: string
+          created_at?: string
+          delegation?: string | null
+          description?: string
+          id?: string
+          images?: string[]
+          phone?: string
+          provider_name?: string
+          status?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_listings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       suspended_accounts: {
         Row: {
           created_at: string

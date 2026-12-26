@@ -4,3 +4,5 @@
 - [ ] Publier le service Lovable Cloud et redéployer le site Hostinger (nécessite publication et accès Hostinger du propriétaire).
 - [x] Permettre à l’administrateur de supprimer définitivement un compte (particulier, professionnel, export) avec ses annonces et photos.
 - [ ] Vérifier la suppression d’un compte réel depuis l’administration (nécessite une session administrateur).
+- [x] Rubrique « Services auto » : page publique avec filtres Catégorie, Ville et Délégation, fiche, dépôt séparé, « Mes services » et validation dans l’administration.
+- [ ] Tester un dépôt réel de service puis sa validation (nécessite une session membre et administrateur).
