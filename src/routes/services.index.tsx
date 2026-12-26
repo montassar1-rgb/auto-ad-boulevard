@@ -1,7 +1,7 @@
 import { SellerBadge } from "@/components/seller-badge";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
   CircleDot,
@@ -30,6 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { clip, seoHead, slugParam } from "@/lib/seo";
+import { logoUrl } from "@/lib/professionals";
 import {
   SERVICE_PAGE_SIZE,
   serviceCategoriesQueryOptions,
@@ -206,7 +207,7 @@ function ServicesPage() {
               key={s.id}
               className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card"
             >
-              <div className="aspect-[4/3] bg-muted">
+              <div className="relative aspect-[4/3] bg-muted">
                 {image ? (
                   <img
                     src={image}
@@ -221,8 +222,11 @@ function ServicesPage() {
                     <Icon className="size-10" aria-hidden="true" />
                   </div>
                 )}
+                {s.provider_logo_path ? (
+                  <ServiceCardLogo path={s.provider_logo_path} name={s.provider_name} />
+                ) : null}
               </div>
-              <div className="flex flex-1 flex-col p-5">
+              <div className={`flex flex-1 flex-col p-5 ${s.provider_logo_path ? "pt-14" : ""}`}>
                 <p className="text-xs font-semibold text-primary">
                   {serviceCategoryLabel(s.category, categories)}
                 </p>
@@ -275,6 +279,30 @@ function ServicesPage() {
           <Link to="/deposer-service">Déposer une annonce de service</Link>
         </Button>
       </section>
+    </div>
+  );
+}
+
+function ServiceCardLogo({ path, name }: { path: string; name: string }) {
+  const { data } = useQuery({
+    queryKey: ["professional-logo", path],
+    queryFn: () => logoUrl(path),
+    staleTime: 5 * 60 * 1000,
+  });
+  return (
+    <div className="absolute bottom-0 left-1/2 flex size-24 -translate-x-1/2 translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-card shadow-sm">
+      {data ? (
+        <img
+          src={data}
+          alt={`Logo de ${name}`}
+          width={96}
+          height={96}
+          loading="lazy"
+          className="size-full object-contain"
+        />
+      ) : (
+        <Wrench className="size-8 text-muted-foreground" aria-hidden="true" />
+      )}
     </div>
   );
 }

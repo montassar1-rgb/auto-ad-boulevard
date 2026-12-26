@@ -200,7 +200,7 @@ export const serviceCategoriesQueryOptions = queryOptions({
 });
 
 const SERVICE_CARD_COLUMNS =
-  "id,title,category,provider_name,provider_type,city,delegation,phone,images,description,created_at" as const;
+  "id,title,category,provider_name,provider_type,provider_logo_path,city,delegation,phone,images,description,created_at" as const;
 
 export function servicesQueryOptions(search: ServiceSearch) {
   const page = search.page ?? 1;
