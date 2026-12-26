@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CitySelect } from "@/components/city-select";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { SellerBadge } from "@/components/seller-badge";
 import {
@@ -35,6 +36,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { accountDetailsSchema } from "@/lib/account";
+import { deleteAccount } from "@/lib/account-deletion.functions";
 import {
   ACCOUNT_TYPES,
   SELLER_TYPES,
@@ -45,7 +47,7 @@ import {
 
 type Account = Database["public"]["Functions"]["admin_list_accounts"]["Returns"][number];
 
-/** The administrator's view of seller accounts: edit a profile, suspend or reactivate an account. */
+/** The administrator's view of seller accounts: edit a profile, suspend, reactivate or permanently delete an account. */
 export function AccountsAdmin({ adminId }: { adminId: string }) {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
@@ -107,6 +109,20 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
     onError: (e) => toast.error(e.message),
   });
 
+  const deleteAccountFn = useServerFn(deleteAccount);
+  const remove = useMutation({
+    mutationFn: async (id: string) => {
+      const result = await deleteAccountFn({ data: { userId: id } });
+      if (!result.ok) throw new Error(result.error);
+    },
+    onSuccess: async () => {
+      toast.success("Compte supprimé définitivement.");
+      // Listings, conversations, reviews and the professionals directory may all have changed.
+      await queryClient.invalidateQueries();
+    },
+    onError: (e) => toast.error(e.message || "La suppression a échoué. Réessayez."),
+  });
+
   const approve = useMutation({
     mutationFn: async (input: { id: string; approved: boolean }) => {
       const result = input.approved
@@ -131,7 +147,8 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
     <section>
       <h2 className="text-xl font-bold">Comptes utilisateurs</h2>
       <p className="text-sm text-muted-foreground">
-        Un compte suspendu ne peut plus publier et ses annonces en ligne sont masquées. Un
+        Un compte suspendu ne peut plus publier et ses annonces en ligne sont masquées ; un compte
+        supprimé est effacé définitivement avec ses annonces. Un
         professionnel ou un vendeur export dépose des annonces seulement après votre approbation ;
         un professionnel approuvé apparaît dans Showrooms.
       </p>
@@ -267,6 +284,40 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                             onClick={() => suspend.mutate({ id: a.id, suspended: true })}
                           >
                             Suspendre
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  ) : null}
+                  {a.id !== adminId ? (
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          disabled={remove.isPending}
+                          aria-label={`Supprimer le compte ${a.display_name}`}
+                        >
+                          Supprimer
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>
+                            Supprimer définitivement « {a.display_name} » ?
+                          </AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Le compte, ses {a.listings_count} annonce
+                            {a.listings_count > 1 ? "s" : ""} et leurs photos, ses messages, ses
+                            avis, ses favoris et ses recherches enregistrées seront effacés. Cette
+                            action est irréversible ; pour un retrait temporaire, utilisez
+                            « Suspendre ».
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Annuler</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => remove.mutate(a.id)}>
+                            Supprimer définitivement
                           </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>

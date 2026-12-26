@@ -386,6 +386,13 @@
       "when": 1798175381790,
       "tag": "0054_new_cars_coupe",
       "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1798277289425,
+      "tag": "0055_admin_delete_account_data",
+      "breakpoints": true
     }
   ]
 }

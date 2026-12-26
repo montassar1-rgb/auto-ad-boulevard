@@ -1066,6 +1066,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_delete_account_data: {
+        Args: { _user_id: string }
+        Returns: undefined
+      }
       admin_list_accounts: {
         Args: { _search?: string; _type?: string }
         Returns: {

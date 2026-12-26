@@ -77,3 +77,5 @@ use the editor.
 
 - Listing promotions (`featured_until`, `urgent_until`) are written only by the admin through the `admin_set_listing_promotion` RPC; `set_listing_seller` discards seller-supplied values, and professionals only insert or delete rows in `listing_promotion_requests`. Why: a seller must not promote a listing without the owner's decision.
 - Credit, import, valuation and used-car comparison tools compute in the browser from pure functions in `src/lib` and public listing reads; the comparison selection lives in local storage and the address. Why: these tools store nothing and need no account.
+
+- Account deletion is the one admin write done in a server function (`deleteAccount`): it checks `has_role` as the caller, then uses the service-role client to run `admin_delete_account_data` (service-role only), remove the member's storage folders and delete the auth user; administrators and the caller themselves are refused. Why: removing a sign-in account needs the privileged API, which must never reach the browser.
