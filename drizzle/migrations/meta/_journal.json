@@ -442,6 +442,13 @@
       "when": 1798308626537,
       "tag": "0062_require_approval_for_professional_logos",
       "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1798308734186,
+      "tag": "0063_require_approval_for_professional_comment_badge",
+      "breakpoints": true
     }
   ]
 }
