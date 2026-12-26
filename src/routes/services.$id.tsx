@@ -208,10 +208,10 @@ function ServicePage() {
                   width={1280}
                   height={960}
                   fetchPriority="high"
-                  className="aspect-[4/3] w-full rounded-xl bg-muted object-cover"
+                  className="h-56 w-full rounded-xl bg-muted object-contain sm:h-72"
                 />
                 {others.length ? (
-                  <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+                  <div className="flex flex-wrap gap-2">
                     {others.map((src, i) => (
                       <img
                         key={src}
@@ -220,7 +220,7 @@ function ServicePage() {
                         width={320}
                         height={240}
                         loading="lazy"
-                        className="aspect-[4/3] w-full rounded-lg bg-muted object-cover"
+                        className="h-16 w-20 rounded-lg bg-muted object-cover"
                       />
                     ))}
                   </div>
