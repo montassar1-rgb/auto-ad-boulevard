@@ -1055,6 +1055,7 @@ export type Database = {
           images: string[]
           phone: string
           provider_name: string
+          provider_type: string
           status: string
           title: string
           user_id: string
@@ -1071,6 +1072,7 @@ export type Database = {
           images?: string[]
           phone: string
           provider_name?: string
+          provider_type?: string
           status?: string
           title: string
           user_id: string
@@ -1086,6 +1088,7 @@ export type Database = {
           images?: string[]
           phone?: string
           provider_name?: string
+          provider_type?: string
           status?: string
           title?: string
           user_id?: string

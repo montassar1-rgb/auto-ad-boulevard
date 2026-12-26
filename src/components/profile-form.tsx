@@ -40,9 +40,31 @@ const TYPES = [
   },
 ];
 
-export function ProfileForm({ userId }: { userId: string }) {
+const SERVICE_TYPES = [
+  {
+    value: "service_particulier",
+    label: "Particulier",
+    text: "Je propose mes services automobiles à titre individuel.",
+    icon: User,
+  },
+  {
+    value: "service_pro",
+    label: "Professionnel",
+    text: "Je représente une entreprise de services automobiles (garage, lavage, pneus, location…).",
+    icon: Wrench,
+  },
+];
+
+/** `kind` limits the choices to car-seller accounts or to service accounts; without it, both families are offered. */
+export function ProfileForm({ userId, kind }: { userId: string; kind?: "vehicules" | "services" }) {
   const queryClient = useQueryClient();
-  const [type, setType] = useState("particulier");
+  const [type, setType] = useState(kind === "services" ? "service_particulier" : "particulier");
+  const groups = [
+    ...(kind === "services" ? [] : [{ legend: kind ? "Vous êtes…" : "Compte vendeur de voitures", types: TYPES }]),
+    ...(kind === "vehicules" ? [] : [{ legend: kind ? "Vous êtes…" : "Compte Services auto", types: SERVICE_TYPES }]),
+  ];
+  const service = type === "service_particulier" || type === "service_pro";
+  const individual = type === "particulier" || type === "service_particulier";
 
   const save = useMutation({
     mutationFn: async (form: FormData) => {
@@ -54,6 +76,7 @@ export function ProfileForm({ userId }: { userId: string }) {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["profile", userId] });
       await queryClient.invalidateQueries({ queryKey: ["professionals"] });
+      await queryClient.invalidateQueries({ queryKey: ["admin", "accounts"] });
     },
     onError: (e) => toast.error(e.message),
   });
@@ -66,10 +89,11 @@ export function ProfileForm({ userId }: { userId: string }) {
       }}
       className="grid gap-5 rounded-2xl border border-border bg-card p-6 shadow-card"
     >
-      <fieldset>
-        <legend className="mb-2 text-sm font-medium">Vous êtes…</legend>
+      {groups.map((group) => (
+      <fieldset key={group.legend}>
+        <legend className="mb-2 text-sm font-medium">{group.legend}</legend>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {TYPES.map((t) => (
+          {group.types.map((t) => (
             <label
               key={t.value}
               className="flex cursor-pointer gap-3 rounded-xl border-2 border-border p-4 transition-colors has-checked:border-primary has-checked:bg-accent"
@@ -91,14 +115,23 @@ export function ProfileForm({ userId }: { userId: string }) {
           ))}
         </div>
       </fieldset>
-      <p className="text-sm text-muted-foreground">
+      ))}
+{service ? (
+        <p className="text-sm text-muted-foreground">
+          Un compte Services auto sert uniquement à proposer des services : il est indépendant des
+          comptes vendeurs de voitures. Vos annonces de services sont publiées après validation par
+          l’administrateur.
+        </p>
+      ) : (
+        <p className="text-sm text-muted-foreground">
         Les choix « Professionnel » et « Professionnel export » envoient une demande : votre compte
         reste en attente de validation par l’administrateur avant de déposer une annonce (et
         d’apparaître dans Showrooms pour un professionnel).
       </p>
+      )}
       <div className="grid gap-1.5">
         <Label htmlFor="display_name">
-          {type === "particulier" ? "Votre nom (affiché sur vos annonces)" : "Nom de l’entreprise"}
+          {individual ? "Votre nom (affiché sur vos annonces)" : "Nom de l’entreprise"}
         </Label>
         <Input
           id="display_name"
@@ -106,7 +139,7 @@ export function ProfileForm({ userId }: { userId: string }) {
           required
           maxLength={80}
           placeholder={
-            type === "export" ? "Euro Cars Export" : type === "garage" ? "Professionnel du Centre" : "Sami B."
+            type === "export" ? "Euro Cars Export" : type === "service_pro" ? "Auto Services du Centre" : type === "garage" ? "Professionnel du Centre" : "Sami B."
           }
         />
       </div>

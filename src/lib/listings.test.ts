@@ -7,6 +7,7 @@ import {
   parseListingSearch,
   profileFormSchema,
   signupProfileFormSchema,
+  isServiceAccount,
   sellerNeedsProfessionalApproval,
   rankSimilarListings,
   sellerCanToggleSold,
@@ -127,6 +128,11 @@ describe("annonces", () => {
       true,
     );
     expect(profileFormSchema.safeParse({ ...base, account_type: "admin" }).success).toBe(false);
+    // Service accounts are their own family, chosen at sign-up as individual or professional.
+    expect(profileFormSchema.safeParse({ ...base, account_type: "service_particulier" }).success).toBe(true);
+    expect(profileFormSchema.safeParse({ ...base, account_type: "service_pro" }).success).toBe(true);
+    expect(isServiceAccount("service_pro")).toBe(true);
+    expect(isServiceAccount("garage")).toBe(false);
   });
 
   it("ignore les filtres inconnus dans l'adresse", () => {

@@ -143,7 +143,9 @@ function DetailsForm({ profile }: { profile: Profile }) {
       </div>
       <div className="grid gap-1.5">
         <Label htmlFor="display_name">
-          {profile.account_type === "particulier" ? "Nom et prénom" : "Nom de l’entreprise"}
+          {profile.account_type === "particulier" || profile.account_type === "service_particulier"
+            ? "Nom et prénom"
+            : "Nom de l’entreprise"}
         </Label>
         <Input
           id="display_name"

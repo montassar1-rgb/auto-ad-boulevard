@@ -1,10 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { isAdminQueryOptions } from "@/lib/catalog";
 import { ProfileForm } from "@/components/profile-form";
 import { ServiceListingForm } from "@/components/service-listing-form";
 import { supabase } from "@/integrations/supabase/client";
-import type { Profile } from "@/lib/listings";
+import { Button } from "@/components/ui/button";
+import { isServiceAccount, type Profile } from "@/lib/listings";
 
 const TITLE = "Déposer une annonce de service auto — Sayara";
 const DESCRIPTION =
@@ -53,6 +55,8 @@ function PostServicePage() {
     },
   });
 
+  const admin = useQuery(isAdminQueryOptions(user.id));
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-3xl font-extrabold sm:text-4xl">Déposer une annonce de service</h1>
@@ -71,12 +75,24 @@ function PostServicePage() {
             d'annonce et vos annonces en ligne sont masquées.
           </p>
         </div>
-      ) : profile.isPending || suspended.isPending ? (
+      ) : profile.isPending || suspended.isPending || admin.isPending ? (
         <p className="mt-6 text-muted-foreground">Chargement…</p>
       ) : profile.isError ? (
         <p className="mt-6 text-muted-foreground">
           Votre profil n'a pas pu être chargé. Rechargez la page pour réessayer.
         </p>
+      ) : profile.data && !isServiceAccount(profile.data.account_type) && !admin.data ? (
+        <div className="mt-6 rounded-xl border border-border bg-card p-6">
+          <h2 className="text-lg font-bold">Compte Services auto requis</h2>
+          <p className="mt-2 text-muted-foreground">
+            Votre compte est un compte vendeur de voitures. Les annonces de services sont réservées
+            aux comptes Services auto, indépendants : créez-en un avec une autre adresse e-mail, en
+            choisissant « Particulier » ou « Professionnel ».
+          </p>
+          <Button asChild variant="outline" className="mt-4">
+            <Link to="/services" search={{}}>Voir les services auto</Link>
+          </Button>
+        </div>
       ) : profile.data ? (
         <ServiceListingForm
           userId={user.id}
@@ -91,10 +107,10 @@ function PostServicePage() {
       ) : (
         <>
           <p className="mt-4 mb-6 text-muted-foreground">
-            Avant votre première annonce, dites-nous qui vous êtes. Votre nom apparaîtra sur vos
-            annonces.
+            Créez votre compte Services auto : choisissez « Particulier » ou « Professionnel ». Votre
+            nom apparaîtra sur vos annonces.
           </p>
-          <ProfileForm userId={user.id} />
+          <ProfileForm userId={user.id} kind="services" />
         </>
       )}
     </div>

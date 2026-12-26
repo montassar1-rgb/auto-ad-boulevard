@@ -90,6 +90,18 @@ export const ACCOUNT_TYPES: Option[] = [
   { value: "export", label: "Professionnel export" },
 ];
 
+// Service accounts are independent of car-seller accounts: they only publish service ads.
+export const SERVICE_ACCOUNT_TYPES: Option[] = [
+  { value: "service_particulier", label: "Services auto — Particulier" },
+  { value: "service_pro", label: "Services auto — Professionnel" },
+];
+
+export const ALL_ACCOUNT_TYPES: Option[] = [...ACCOUNT_TYPES, ...SERVICE_ACCOUNT_TYPES];
+
+export function isServiceAccount(type: string | null | undefined): boolean {
+  return SERVICE_ACCOUNT_TYPES.some((o) => o.value === type);
+}
+
 export const CONDITIONS: Option[] = [
   { value: "occasion", label: "Occasion" },
   { value: "neuf", label: "Neuf" },
@@ -570,7 +582,7 @@ export const listingFormSchema = z
 export const profileFieldsSchema = z.object({
   account_type: z
     .string()
-    .refine((t) => ACCOUNT_TYPES.some((o) => o.value === t), "Choisissez le type de compte"),
+    .refine((t) => ALL_ACCOUNT_TYPES.some((o) => o.value === t), "Choisissez le type de compte"),
   display_name: z.string().trim().min(2, "Indiquez un nom").max(80, "Nom trop long"),
   phone,
   city,

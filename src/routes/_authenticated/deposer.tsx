@@ -8,7 +8,7 @@ import { ProfileForm } from "@/components/profile-form";
 import { SellerBadge } from "@/components/seller-badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { firstError, listingFormSchema, sellerNeedsProfessionalApproval, type Profile } from "@/lib/listings";
+import { firstError, listingFormSchema, sellerNeedsProfessionalApproval, type Profile, isServiceAccount } from "@/lib/listings";
 import { removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
 export const Route = createFileRoute("/_authenticated/deposer")({
@@ -99,6 +99,17 @@ function PostListingPage() {
         <p className="mt-6 text-muted-foreground">
           Votre profil n'a pas pu être chargé. Rechargez la page pour réessayer.
         </p>
+      ) : isServiceAccount(profile.data?.account_type) ? (
+        <div className="mt-6 rounded-xl border border-border bg-card p-6">
+          <h2 className="text-lg font-bold">Compte Services auto</h2>
+          <p className="mt-2 text-muted-foreground">
+            Votre compte sert à proposer des services automobiles. Pour vendre une voiture, créez
+            un compte vendeur avec une autre adresse e-mail.
+          </p>
+          <Button asChild className="mt-4">
+            <Link to="/deposer-service">Déposer une annonce de service</Link>
+          </Button>
+        </div>
       ) : needsApproval && approved.isPending ? (
         <p className="mt-6 text-muted-foreground">Vérification de votre approbation…</p>
       ) : needsApproval && approved.isError ? (
@@ -124,7 +135,7 @@ function PostListingPage() {
             Avant votre première annonce, dites-nous qui vous êtes. Ces informations apparaîtront
             sur vos annonces.
           </p>
-          <ProfileForm userId={user.id} />
+          <ProfileForm userId={user.id} kind="vehicules" />
         </>
       )}
     </div>

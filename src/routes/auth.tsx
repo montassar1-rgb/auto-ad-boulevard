@@ -106,9 +106,9 @@ function AuthPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <h1 className="text-3xl font-extrabold">Votre compte vendeur</h1>
+      <h1 className="text-3xl font-extrabold">Votre compte Sayara</h1>
       <p className="mt-2 text-muted-foreground">
-        Particulier ou professionnel : connectez-vous pour déposer et gérer vos annonces.
+        Particulier ou professionnel, vendeur de voitures ou prestataire de services auto : connectez-vous pour déposer et gérer vos annonces.
       </p>
 
       <div className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-card">
@@ -176,8 +176,9 @@ function AuthPage() {
                 Créer mon compte
               </Button>
               <p className="text-xs text-muted-foreground">
-                Vous pourrez choisir « Professionnel » juste après l’inscription. Votre compte
-                restera en attente de validation par l’administrateur.
+                Juste après l’inscription, vous choisirez un compte vendeur de voitures ou un compte
+                Services auto, particulier ou professionnel. Un compte professionnel vendeur reste
+                en attente de validation par l’administrateur.
               </p>
             </form>
           </TabsContent>

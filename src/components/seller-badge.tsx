@@ -3,8 +3,10 @@ import { cn } from "@/lib/utils";
 
 export function SellerBadge({ type, className }: { type: string; className?: string }) {
   const exportSeller = type === "export";
-  const garage = type === "garage" || exportSeller;
+  const service = type === "service_particulier" || type === "service_pro";
+  const garage = type === "garage" || type === "service_pro" || type === "professionnel" || exportSeller;
   const Icon = exportSeller ? Globe : garage ? Wrench : User;
+  const label = exportSeller ? "Export" : garage ? "Professionnel" : "Particulier";
   return (
     <span
       className={cn(
@@ -16,7 +18,7 @@ export function SellerBadge({ type, className }: { type: string; className?: str
       )}
     >
       <Icon className="size-3" aria-hidden="true" />
-      {exportSeller ? "Export" : garage ? "Professionnel" : "Particulier"}
+      {service ? `Services auto · ${label}` : label}
     </span>
   );
 }

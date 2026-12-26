@@ -449,6 +449,20 @@
       "when": 1798308734186,
       "tag": "0063_require_approval_for_professional_comment_badge",
       "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1798319640812,
+      "tag": "0064_independent_service_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1798319902980,
+      "tag": "0065_sync_service_provider_from_profile",
+      "breakpoints": true
     }
   ]
 }

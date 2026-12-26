@@ -41,6 +41,7 @@ import { requestCloudAccountDeletion, usesExternalAccountDeletion } from "@/lib/
 import {
   ACCOUNT_TYPES,
   SELLER_TYPES,
+  SERVICE_ACCOUNT_TYPES,
   firstError,
   formatDate,
   profileFormSchema,
@@ -49,18 +50,27 @@ import {
 type Account = Database["public"]["Functions"]["admin_list_accounts"]["Returns"][number];
 
 /** The administrator's view of seller accounts: edit a profile, suspend, reactivate or permanently delete an account. */
-export function AccountsAdmin({ adminId }: { adminId: string }) {
+export function AccountsAdmin({
+  adminId,
+  scope,
+}: {
+  adminId: string;
+  /** Car-seller accounts and service accounts are managed in separate places. */
+  scope: "vehicules" | "services";
+}) {
+  const services = scope === "services";
+  const typeChoices = services ? SERVICE_ACCOUNT_TYPES : ACCOUNT_TYPES;
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [type, setType] = useState("all");
   const [editing, setEditing] = useState<Account | null>(null);
 
   const accounts = useQuery({
-    queryKey: ["admin", "accounts", search, type],
+    queryKey: ["admin", "accounts", scope, search, type],
     queryFn: async () => {
       const { data, error } = await supabase.rpc("admin_list_accounts", {
         _search: search,
-        _type: type === "all" ? "" : type,
+        _type: type === "all" ? scope : type,
       });
       if (error) throw new Error(error.message);
       return data;
@@ -153,13 +163,21 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
 
   return (
     <section>
-      <h2 className="text-xl font-bold">Comptes utilisateurs</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className="text-xl font-bold">{services ? "Comptes Services auto" : "Comptes utilisateurs"}</h2>
+      {services ? (
+        <p className="text-sm text-muted-foreground">
+          Comptes particuliers et professionnels qui proposent des services, indépendants des
+          comptes vendeurs de voitures. Un compte suspendu ne peut plus publier et ses annonces en
+          ligne sont masquées ; un compte supprimé est effacé définitivement avec ses annonces.
+        </p>
+      ) : (
+        <p className="text-sm text-muted-foreground">
         Un compte suspendu ne peut plus publier et ses annonces en ligne sont masquées ; un compte
         supprimé est effacé définitivement avec ses annonces. Un
         professionnel ou un vendeur export dépose des annonces seulement après votre approbation ;
         un professionnel approuvé apparaît dans Showrooms.
       </p>
+      )}
       <form
         className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem_auto] sm:items-end"
         onSubmit={(e) => {
@@ -180,7 +198,7 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Tous les comptes</SelectItem>
-              {ACCOUNT_TYPES.map((o) => (
+              {typeChoices.map((o) => (
                 <SelectItem key={o.value} value={o.value}>
                   {o.label}
                 </SelectItem>
@@ -371,7 +389,7 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {SELLER_TYPES.map((o) => (
+                      {(services ? SERVICE_ACCOUNT_TYPES : SELLER_TYPES).map((o) => (
                         <SelectItem key={o.value} value={o.value}>
                           {o.label}
                         </SelectItem>

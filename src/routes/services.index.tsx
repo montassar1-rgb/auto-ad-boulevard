@@ -1,3 +1,4 @@
+import { SellerBadge } from "@/components/seller-badge";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -226,7 +227,10 @@ function ServicesPage() {
                   {serviceCategoryLabel(s.category, categories)}
                 </p>
                 <h3 className="mt-1 text-lg font-bold break-words">{s.title}</h3>
-                <p className="text-sm text-muted-foreground">{s.provider_name}</p>
+                <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                  <span className="break-words">{s.provider_name}</span>
+                  <SellerBadge type={s.provider_type} />
+                </p>
                 <p className="mt-2 flex gap-2 text-sm text-muted-foreground">
                   <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   <span className="break-words">

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { AccountsAdmin } from "@/components/admin-accounts";
 import { ServiceCategoriesAdmin } from "@/components/admin-service-categories";
 import { DeleteButton } from "@/components/delete-button";
 import { ListingStatusBadge } from "@/components/listing-status-badge";
@@ -28,18 +29,22 @@ import {
 
 const PAGE_SIZE = 20;
 
-export function ServicesAdmin() {
+export function ServicesAdmin({ adminId }: { adminId: string }) {
   return (
     <Tabs defaultValue="annonces">
       <TabsList>
         <TabsTrigger value="annonces">Annonces de services</TabsTrigger>
         <TabsTrigger value="categories">Catégories</TabsTrigger>
+        <TabsTrigger value="comptes">Comptes</TabsTrigger>
       </TabsList>
       <TabsContent value="annonces" className="mt-6">
         <ServiceAdsAdmin />
       </TabsContent>
       <TabsContent value="categories" className="mt-6">
         <ServiceCategoriesAdmin />
+      </TabsContent>
+      <TabsContent value="comptes" className="mt-6">
+        <AccountsAdmin adminId={adminId} scope="services" />
       </TabsContent>
     </Tabs>
   );

@@ -1,3 +1,4 @@
+import { SellerBadge } from "@/components/seller-badge";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -71,7 +72,8 @@ function ServicePage() {
         </Link>
       </p>
       <h1 className="mt-1 text-3xl font-extrabold break-words sm:text-4xl">{service.title}</h1>
-      <p className="mt-2 text-muted-foreground">
+      <p className="mt-2 flex flex-wrap items-center gap-2 text-muted-foreground">
+        <SellerBadge type={service.provider_type} />
         {service.provider_name} · publié le {formatDate(service.created_at)}
       </p>
       {service.status !== "active" ? (

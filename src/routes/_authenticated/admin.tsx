@@ -157,13 +157,13 @@ function AdminPage() {
             <ChargingStationsAdmin />
           </TabsContent>
           <TabsContent value="services" className="mt-6">
-            <ServicesAdmin />
+            <ServicesAdmin adminId={user.id} />
           </TabsContent>
           <TabsContent value="annonces" className="mt-6">
             <ListingsAdmin />
           </TabsContent>
           <TabsContent value="comptes" className="mt-6">
-            <AccountsAdmin adminId={user.id} />
+            <AccountsAdmin adminId={user.id} scope="vehicules" />
           </TabsContent>
           <TabsContent value="articles" className="mt-6">
             <BlogAdmin userId={user.id} />
