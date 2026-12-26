@@ -45,6 +45,7 @@ import { Route as NeufSlugRouteImport } from './routes/neuf.$slug'
 import { Route as ProfessionnelsIndexRouteImport } from './routes/professionnels.index'
 import { Route as ProfessionnelsIdRouteImport } from './routes/professionnels.$id'
 import { Route as AuthenticatedMesAnnoncesIdRouteImport } from './routes/_authenticated/mes-annonces_.$id'
+import { Route as ApiPublicAdminDeleteAccountRouteImport } from './routes/api/public/admin-delete-account'
 import { Route as NeufSlugVersionRouteImport } from './routes/neuf.$slug_.$version'
 import { Route as AuthenticatedAdminAnnoncesIdRouteImport } from './routes/_authenticated/admin_.annonces.$id'
 import { Route as AuthenticatedAdminVersionsCarIdRouteImport } from './routes/_authenticated/admin_.versions.$carId'
@@ -231,6 +232,12 @@ const AuthenticatedMesAnnoncesIdRoute =
     path: '/mes-annonces/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicAdminDeleteAccountRoute =
+  ApiPublicAdminDeleteAccountRouteImport.update({
+    id: '/api/public/admin-delete-account',
+    path: '/api/public/admin-delete-account',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const NeufSlugVersionRoute = NeufSlugVersionRouteImport.update({
   id: '/neuf/$slug_/$version',
   path: '/neuf/$slug/$version',
@@ -285,6 +292,7 @@ export interface FileRoutesByFullPath {
   '/neuf/': typeof NeufIndexRoute
   '/professionnels/': typeof ProfessionnelsIndexRoute
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
+  '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
   '/neuf/$slug/$version': typeof NeufSlugVersionRoute
   '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/admin/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
@@ -325,6 +333,7 @@ export interface FileRoutesByTo {
   '/neuf': typeof NeufIndexRoute
   '/professionnels': typeof ProfessionnelsIndexRoute
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
+  '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
   '/neuf/$slug/$version': typeof NeufSlugVersionRoute
   '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/admin/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
@@ -367,6 +376,7 @@ export interface FileRoutesById {
   '/neuf/': typeof NeufIndexRoute
   '/professionnels/': typeof ProfessionnelsIndexRoute
   '/_authenticated/mes-annonces_/$id': typeof AuthenticatedMesAnnoncesIdRoute
+  '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
   '/neuf/$slug_/$version': typeof NeufSlugVersionRoute
   '/_authenticated/admin_/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/_authenticated/admin_/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
@@ -409,6 +419,7 @@ export interface FileRouteTypes {
     | '/neuf/'
     | '/professionnels/'
     | '/mes-annonces/$id'
+    | '/api/public/admin-delete-account'
     | '/neuf/$slug/$version'
     | '/admin/annonces/$id'
     | '/admin/versions/$carId'
@@ -449,6 +460,7 @@ export interface FileRouteTypes {
     | '/neuf'
     | '/professionnels'
     | '/mes-annonces/$id'
+    | '/api/public/admin-delete-account'
     | '/neuf/$slug/$version'
     | '/admin/annonces/$id'
     | '/admin/versions/$carId'
@@ -490,6 +502,7 @@ export interface FileRouteTypes {
     | '/neuf/'
     | '/professionnels/'
     | '/_authenticated/mes-annonces_/$id'
+    | '/api/public/admin-delete-account'
     | '/neuf/$slug_/$version'
     | '/_authenticated/admin_/annonces/$id'
     | '/_authenticated/admin_/versions/$carId'
@@ -524,6 +537,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   NeufIndexRoute: typeof NeufIndexRoute
   ProfessionnelsIndexRoute: typeof ProfessionnelsIndexRoute
+  ApiPublicAdminDeleteAccountRoute: typeof ApiPublicAdminDeleteAccountRoute
   NeufSlugVersionRoute: typeof NeufSlugVersionRoute
 }
 
@@ -781,6 +795,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMesAnnoncesIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/admin-delete-account': {
+      id: '/api/public/admin-delete-account'
+      path: '/api/public/admin-delete-account'
+      fullPath: '/api/public/admin-delete-account'
+      preLoaderRoute: typeof ApiPublicAdminDeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/neuf/$slug_/$version': {
       id: '/neuf/$slug_/$version'
       path: '/neuf/$slug/$version'
@@ -863,6 +884,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   NeufIndexRoute: NeufIndexRoute,
   ProfessionnelsIndexRoute: ProfessionnelsIndexRoute,
+  ApiPublicAdminDeleteAccountRoute: ApiPublicAdminDeleteAccountRoute,
   NeufSlugVersionRoute: NeufSlugVersionRoute,
 }
 export const routeTree = rootRouteImport

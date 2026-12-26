@@ -37,6 +37,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { accountDetailsSchema } from "@/lib/account";
 import { deleteAccount } from "@/lib/account-deletion.functions";
+import { requestCloudAccountDeletion, usesExternalAccountDeletion } from "@/lib/account-deletion-client";
 import {
   ACCOUNT_TYPES,
   SELLER_TYPES,
@@ -112,7 +113,14 @@ export function AccountsAdmin({ adminId }: { adminId: string }) {
   const deleteAccountFn = useServerFn(deleteAccount);
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const result = await deleteAccountFn({ data: { userId: id } });
+      const result = await (async () => {
+        if (!usesExternalAccountDeletion(window.location.origin)) {
+          return deleteAccountFn({ data: { userId: id } });
+        }
+        const { data, error } = await supabase.auth.getSession();
+        if (error || !data.session) throw new Error("Veuillez vous reconnecter.");
+        return requestCloudAccountDeletion(id, data.session.access_token);
+      })();
       if (!result.ok) throw new Error(result.error);
     },
     onSuccess: async () => {
