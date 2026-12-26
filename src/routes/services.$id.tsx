@@ -175,34 +175,21 @@ function ServicePage() {
         </div>
       </header>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="grid min-w-0 content-start gap-6">
-          <section className={card}>
+      <section className={cn(card, "mt-6 min-w-0")}>
+        {cover ? (
+          <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
             <h2 className="flex items-center gap-2 text-lg font-bold">
-              <Wrench className="size-5 text-primary" aria-hidden="true" /> Prestation proposée
+              <Camera className="size-5 shrink-0 text-primary" aria-hidden="true" /> Photos
             </h2>
-            <p className="mt-3">
-              <Link
-                to="/services"
-                search={{ categorie: service.category }}
-                className="inline-flex rounded-full border border-border px-3 py-1.5 text-sm font-medium hover:bg-accent"
-              >
-                {serviceCategoryLabel(service.category, categories)}
-              </Link>
-            </p>
-          </section>
-
+            <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
+              {service.images.length} photo{service.images.length > 1 ? "s" : ""}
+            </span>
+          </div>
+        ) : null}
+        <div className={cn("grid min-w-0 gap-6", cover && "mt-6 md:grid-cols-2")}>
           {cover ? (
-            <section className={cn(card, "min-w-0")}>
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="flex items-center gap-2 text-lg font-bold">
-                  <Camera className="size-5 text-primary" aria-hidden="true" /> Photos
-                </h2>
-                <span className="rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
-                  {service.images.length} photo{service.images.length > 1 ? "s" : ""}
-                </span>
-              </div>
-              <div className="mt-4 h-56 overflow-hidden rounded-2xl bg-muted sm:h-72">
+            <div className="min-w-0">
+              <div className="h-56 overflow-hidden rounded-2xl bg-muted sm:h-72">
                 <img
                   src={cover}
                   alt={service.title}
@@ -239,16 +226,34 @@ function ServicePage() {
                   ))}
                 </div>
               ) : null}
-            </section>
+            </div>
           ) : null}
-
-          <section className={card}>
+          <div className="min-w-0 rounded-xl border border-border bg-muted/40 p-5">
             <h2 className="text-lg font-bold">Présentation</h2>
-            <p className="mt-3 break-words whitespace-pre-line text-muted-foreground">
+            <p className="mt-3 break-words whitespace-pre-line text-muted-foreground [overflow-wrap:anywhere]">
               {service.description}
             </p>
             <p className="mt-4 text-xs text-muted-foreground">
               Publié le {formatDate(service.created_at)}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="grid min-w-0 content-start gap-6">
+          <section className={card}>
+            <h2 className="flex items-center gap-2 text-lg font-bold">
+              <Wrench className="size-5 text-primary" aria-hidden="true" /> Prestation proposée
+            </h2>
+            <p className="mt-3">
+              <Link
+                to="/services"
+                search={{ categorie: service.category }}
+                className="inline-flex rounded-full border border-border px-3 py-1.5 text-sm font-medium hover:bg-accent"
+              >
+                {serviceCategoryLabel(service.category, categories)}
+              </Link>
             </p>
           </section>
         </div>
