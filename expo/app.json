@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Sayara",
+    "slug": "pdf6324a8a1dd4d7aac4206fcd7cd6812",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "pdf6324a8a1dd4d7aac4206fcd7cd6812",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.sayara.r9jxqs"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.sayara.r9jxqs"
+    }
+  }
+}
