@@ -57,7 +57,7 @@ const SearchAlertEmail = ({ searchName, title, price, city, url }: Props) => (
 
 export const template = {
   component: SearchAlertEmail,
-  subject: (data: Record<string, any>) =>
+  subject: (data: Record<string, unknown>) =>
     data["searchName"]
       ? `Nouvelle annonce pour votre recherche « ${data["searchName"]} »`
       : "Nouvelle annonce pour votre recherche Sayara",
