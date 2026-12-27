@@ -60,6 +60,20 @@ export const NewCarDetail = NewCarCard.extend({
   versions: z.array(z.object({ id: z.uuid(), name: z.string(), price: z.number() })),
 });
 
+/** One version's spec sheet as the site shows it: only filled lines, values with their unit. */
+export const NewCarVersionSheet = z.object({
+  id: z.uuid(),
+  carId: z.uuid(),
+  brand: z.string(),
+  model: z.string(),
+  name: z.string(),
+  price: z.number(),
+  dealerName: z.string().nullable(),
+  images: z.array(z.string()),
+  sections: z.array(z.object({ title: z.string(), rows: z.array(z.object({ label: z.string(), value: z.string() })) })),
+  equipment: z.array(z.object({ label: z.string(), items: z.array(z.string()) })),
+});
+
 export const ServiceCard = z.object({
   id: z.uuid(),
   title: z.string(),

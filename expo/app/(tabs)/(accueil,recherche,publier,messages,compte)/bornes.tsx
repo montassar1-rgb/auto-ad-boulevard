@@ -1,11 +1,12 @@
 import { SymbolView } from "expo-symbols";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Linking, Text, View } from "react-native";
 
 import { CatalogList } from "@/components/catalog-list";
+import { FilterPill } from "@/components/filter-pill";
 import { PlaceFilters } from "@/components/place-filters";
 import { Button } from "@/components/ui/Button";
-import { listChargingStations, type ListChargingStationsOutput } from "@/lib/api.gen";
+import { listChargingOperators, listChargingStations, type ListChargingStationsOutput } from "@/lib/api.gen";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, space, useThemeColors } from "@/lib/theme";
 import { useSearchChoices } from "@/lib/use-choices";
@@ -52,10 +53,25 @@ export default function ChargingStationsScreen() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<string | null>(null);
   const [delegation, setDelegation] = useState<string | null>(null);
+  const [operator, setOperator] = useState<string | null>(null);
+  const [operators, setOperators] = useState<string[]>([]);
   const choices = useSearchChoices();
+  useEffect(() => {
+    let live = true;
+    listChargingOperators()
+      .then((page) => {
+        if (live) setOperators(page.operators);
+      })
+      .catch(() => {
+        // The stations still list; the filter stays empty until the screen is opened again.
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
   const q = useDebounced(query.trim());
-  const list = usePaged<Station>(`${q}|${region ?? ""}|${delegation ?? ""}`, async (offset) => {
-    const page = await listChargingStations({ offset, ...(q ? { q } : {}), ...(region ? { region } : {}), ...(delegation ? { delegation } : {}) });
+  const list = usePaged<Station>(`${q}|${region ?? ""}|${delegation ?? ""}|${operator ?? ""}`, async (offset) => {
+    const page = await listChargingStations({ offset, ...(q ? { q } : {}), ...(region ? { region } : {}), ...(delegation ? { delegation } : {}), ...(operator ? { operator } : {}) });
     return { items: page.stations, nextOffset: page.nextOffset };
   });
 
@@ -77,6 +93,14 @@ export default function ChargingStationsScreen() {
               setDelegation(nextDelegation);
             }}
           />
+          <FilterPill
+            label="Opérateur"
+            icon="bolt.fill"
+            allLabel="Tous les opérateurs"
+            options={operators.map((name) => ({ value: name, label: name }))}
+            value={operator}
+            onChange={setOperator}
+          />
         </View>
       }
       items={list.items}
@@ -91,7 +115,7 @@ export default function ChargingStationsScreen() {
       renderItem={(item) => <StationCard item={item} />}
       skeleton={<View className="rounded-card bg-muted" style={{ height: 168 }} />}
       failed="Les bornes n’ont pas pu être chargées."
-      empty={q || region || delegation ? "Aucune borne ne correspond à cette recherche." : "Aucune borne enregistrée pour le moment."}
+      empty={q || region || delegation || operator ? "Aucune borne ne correspond à cette recherche." : "Aucune borne enregistrée pour le moment."}
     />
   );
 }

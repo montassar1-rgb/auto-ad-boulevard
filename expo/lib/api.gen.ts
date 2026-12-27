@@ -105,6 +105,35 @@ export function getNewCar(input: GetNewCarInput): Promise<GetNewCarOutput> {
   return api.get<GetNewCarOutput>(`/api/public/new-cars/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface GetNewCarVersionInput {
+  id: string;
+}
+export interface GetNewCarVersionOutput {
+  id: string;
+  carId: string;
+  brand: string;
+  model: string;
+  name: string;
+  price: number;
+  dealerName: string | null;
+  images: string[];
+  sections: {
+    title: string;
+    rows: {
+      label: string;
+      value: string;
+    }[];
+  }[];
+  equipment: {
+    label: string;
+    items: string[];
+  }[];
+}
+export function getNewCarVersion(input: GetNewCarVersionInput): Promise<GetNewCarVersionOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetNewCarVersionOutput>(`/api/public/new-car-versions/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface GetSearchChoicesInput {
   catalog?: "occasion" | "neuf" | "electrique";
 }
@@ -149,11 +178,19 @@ export function getService(input: GetServiceInput): Promise<GetServiceOutput> {
   return api.get<GetServiceOutput>(`/api/public/services/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface ListChargingOperatorsOutput {
+  operators: string[];
+}
+export function listChargingOperators(): Promise<ListChargingOperatorsOutput> {
+  return api.get<ListChargingOperatorsOutput>(`/api/public/charging-operators`);
+}
+
 export interface ListChargingStationsInput {
   q?: string;
   offset?: number;
   region?: string;
   delegation?: string;
+  operator?: string;
 }
 export interface ListChargingStationsOutput {
   stations: {
