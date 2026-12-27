@@ -207,7 +207,7 @@ function ServicesPage() {
               key={s.id}
               className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-card"
             >
-              <div className="relative aspect-[4/3] bg-muted">
+              <div className="relative aspect-[3/2] bg-muted">
                 {image ? (
                   <img
                     src={image}
@@ -226,7 +226,7 @@ function ServicesPage() {
                   <ServiceCardLogo path={s.provider_logo_path} name={s.provider_name} />
                 ) : null}
               </div>
-              <div className={`flex flex-1 flex-col gap-1.5 p-4 ${s.provider_logo_path ? "pt-16" : ""}`}>
+              <div className={`flex flex-1 flex-col gap-1 p-3 ${s.provider_logo_path ? "pt-16" : ""}`}>
                 <p className="text-xs font-semibold text-primary">
                   {serviceCategoryLabel(s.category, categories)}
                 </p>
