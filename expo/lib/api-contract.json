@@ -1360,7 +1360,7 @@
     "src/routes/api/public/conversations.$id.ts": "sha256:33b30ad49c1aba414e897841c4b50996f6ef94d7ad9a1987f98204ba76cdbbbf",
     "src/routes/api/public/conversations.ts": "sha256:44af29d19540538dec4f55fdcff688f6cef5c8ee3ea9903f9736de0f92c5a87f",
     "src/routes/api/public/listings.$id.ts": "sha256:d2b5354b99d1c4763196407349f4b13518a32be2c781a533874642f7ba681de5",
-    "src/routes/api/public/listings.ts": "sha256:26db96503e61111a37eac8deb93ee1f7b3b8e9116227a03cc6bebf00bdf0ba68",
+    "src/routes/api/public/listings.ts": "sha256:dd27b43da3c91f358943edaf0ae29c473bae080901cb1ec50590758260c11e41",
     "src/routes/api/public/me.ts": "sha256:30d18c57dfdafbedab9743fb20efe4b932b9360f7dfa34a3bb543be0f47b6b1f",
     "src/routes/api/public/new-cars.$id.ts": "sha256:d740f872894951b158ecada6d4d9253ef5dc6b09983ea0287f69ca68d135409c",
     "src/routes/api/public/new-cars.ts": "sha256:33dc253532a0f4c4563feb1276b0df16f449497a47c9b0d8f244d132ed8db105",
