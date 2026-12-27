@@ -198,14 +198,14 @@ function ServicesPage() {
         {data.count} service{data.count > 1 ? "s" : ""}
         {filtered ? " pour votre recherche" : " en ligne"}
       </p>
-      <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {data.items.map((s) => {
           const Icon = ICONS[s.category] ?? Wrench;
           const image = s.images[0];
           return (
             <article
               key={s.id}
-              className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card"
+              className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-card"
             >
               <div className="relative aspect-[4/3] bg-muted">
                 {image ? (
@@ -226,23 +226,23 @@ function ServicesPage() {
                   <ServiceCardLogo path={s.provider_logo_path} name={s.provider_name} />
                 ) : null}
               </div>
-              <div className={`flex flex-1 flex-col p-5 ${s.provider_logo_path ? "pt-14" : ""}`}>
+              <div className={`flex flex-1 flex-col gap-1.5 p-4 ${s.provider_logo_path ? "pt-10" : ""}`}>
                 <p className="text-xs font-semibold text-primary">
                   {serviceCategoryLabel(s.category, categories)}
                 </p>
-                <h3 className="mt-1 text-lg font-bold break-words">{s.title}</h3>
+                <h3 className="line-clamp-2 text-base leading-snug font-semibold break-words">{s.title}</h3>
                 <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                   <span className="break-words">{s.provider_name}</span>
                   <SellerBadge type={s.provider_type} />
                 </p>
-                <p className="mt-2 flex gap-2 text-sm text-muted-foreground">
+                <p className="flex gap-2 text-sm text-muted-foreground">
                   <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   <span className="break-words">
                     {s.city}
                     {s.delegation ? `, ${s.delegation}` : ""}
                   </span>
                 </p>
-                <p className="mt-3 text-sm break-words text-muted-foreground">
+                <p className="line-clamp-2 text-sm break-words text-muted-foreground">
                   {clip(s.description, 110)}
                 </p>
                 <Button asChild variant="outline" className="mt-auto self-start" size="sm">
@@ -290,13 +290,13 @@ function ServiceCardLogo({ path, name }: { path: string; name: string }) {
     staleTime: 5 * 60 * 1000,
   });
   return (
-    <div className="absolute bottom-0 left-1/2 flex size-24 -translate-x-1/2 translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-card shadow-sm">
+    <div className="absolute bottom-0 left-1/2 flex size-16 -translate-x-1/2 translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-card shadow-sm">
       {data ? (
         <img
           src={data}
           alt={`Logo de ${name}`}
-          width={96}
-          height={96}
+          width={64}
+          height={64}
           loading="lazy"
           className="size-full object-contain"
         />
