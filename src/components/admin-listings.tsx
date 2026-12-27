@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { DeleteButton } from "@/components/delete-button";
@@ -23,6 +24,9 @@ import {
   optionLabel,
 } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
+import { usesExternalAccountDeletion } from "@/lib/account-deletion-client";
+import { notifySearchAlerts } from "@/lib/search-alert-emails.functions";
+import { alertEmailNotice, requestCloudSearchAlerts } from "@/lib/search-alert-emails-client";
 
 const PAGE_SIZE = 20;
 
@@ -59,6 +63,25 @@ export function ListingsAdmin() {
     await queryClient.invalidateQueries({ queryKey: ["my-listings"] });
   }
 
+  const notifyFn = useServerFn(notifySearchAlerts);
+  // The listing is already online: a failed e-mail run never undoes or hides the validation.
+  async function emailAlerts(id: string) {
+    try {
+      const result = await (async () => {
+        if (!usesExternalAccountDeletion(window.location.origin)) {
+          return notifyFn({ data: { listingId: id } });
+        }
+        const { data } = await supabase.auth.getSession();
+        if (!data.session) return null;
+        return requestCloudSearchAlerts(id, data.session.access_token);
+      })();
+      const notice = result?.ok ? alertEmailNotice(result.sent) : null;
+      if (notice) toast.success(notice);
+    } catch (error) {
+      console.error("search alert e-mails", error);
+    }
+  }
+
   const decide = useMutation({
     mutationFn: async (input: { id: string; status: string }) => {
       const { data, error } = await supabase
@@ -69,10 +92,11 @@ export function ListingsAdmin() {
       if (error || data.length === 0) throw new Error("La modification a échoué. Réessayez.");
       return input.status;
     },
-    onSuccess: async (next) => {
+    onSuccess: async (next, input) => {
       toast.success(
         next === "active" ? "Annonce validée : elle est en ligne." : "Annonce refusée.",
       );
+      if (next === "active") void emailAlerts(input.id);
       await refresh();
     },
     onError: (e) => toast.error(e.message),

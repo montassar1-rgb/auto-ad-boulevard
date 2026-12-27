@@ -3,11 +3,11 @@ import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 import { deleteAccountAsAdmin } from "./account-deletion.server";
 
-const allowedOrigins = new Set(["https://sayara.tn", "https://www.sayara.tn"]);
+export const allowedOrigins = new Set(["https://sayara.tn", "https://www.sayara.tn"]);
 const inputSchema = z.object({ userId: z.string().uuid() }).strict();
 type Caller = Parameters<typeof deleteAccountAsAdmin>[0]["caller"];
 
-async function authenticate(token: string) {
+export async function authenticate(token: string) {
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
   if (!url || !key) throw new Error("Cloud configuration unavailable");

@@ -70,7 +70,7 @@ use the editor.
 
 - Blog categories live in `blog_categories` (public reads, admin writes), referenced by `blog_posts.category`; category and post slugs never change after creation. Why: stable public addresses for search engines.
 
-- Saved-search alerts are private rows created by a database trigger when a non-export listing becomes active; email delivery needs a verified sender domain. Why: matches must be server-enforced and the UI must not promise emails before sending exists.
+- Saved-search alerts are rows written by a database trigger when a non-export listing becomes active; the admin's validation then calls `sendSearchAlertEmails` (server function, or Cloud `/api/public/admin-search-alert-emails` from sayara.tn), which checks `has_role`. Why: matches stay server-enforced; Hostinger holds no sending credentials.
 
 - Contact messages, listing reports and favourites use browser Cloud queries under RLS: visitors may only insert contact messages, members report another seller's active listing once, favourites are owner-only; admin reads and clears reports and messages. Why: same single path as listings, with every rule enforced in the database.
 

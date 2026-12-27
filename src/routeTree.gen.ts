@@ -51,6 +51,7 @@ import { Route as ServicesIdRouteImport } from './routes/services.$id'
 import { Route as AuthenticatedMesAnnoncesIdRouteImport } from './routes/_authenticated/mes-annonces_.$id'
 import { Route as AuthenticatedMesServicesIdRouteImport } from './routes/_authenticated/mes-services_.$id'
 import { Route as ApiPublicAdminDeleteAccountRouteImport } from './routes/api/public/admin-delete-account'
+import { Route as ApiPublicAdminSearchAlertEmailsRouteImport } from './routes/api/public/admin-search-alert-emails'
 import { Route as ApiPublicChargingOperatorsRouteImport } from './routes/api/public/charging-operators'
 import { Route as ApiPublicChargingStationsRouteImport } from './routes/api/public/charging-stations'
 import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
@@ -69,6 +70,7 @@ import { Route as ApiPublicListingsIdRouteImport } from './routes/api/public/lis
 import { Route as ApiPublicNewCarVersionsIdRouteImport } from './routes/api/public/new-car-versions.$id'
 import { Route as ApiPublicNewCarsIdRouteImport } from './routes/api/public/new-cars.$id'
 import { Route as ApiPublicServicesIdRouteImport } from './routes/api/public/services.$id'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -286,6 +288,12 @@ const ApiPublicAdminDeleteAccountRoute =
     path: '/api/public/admin-delete-account',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicAdminSearchAlertEmailsRoute =
+  ApiPublicAdminSearchAlertEmailsRouteImport.update({
+    id: '/api/public/admin-search-alert-emails',
+    path: '/api/public/admin-search-alert-emails',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicChargingOperatorsRoute =
   ApiPublicChargingOperatorsRouteImport.update({
     id: '/api/public/charging-operators',
@@ -382,6 +390,12 @@ const ApiPublicServicesIdRoute = ApiPublicServicesIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicServicesRoute,
 } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -425,6 +439,7 @@ export interface FileRoutesByFullPath {
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/mes-services/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
+  '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
   '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
@@ -443,6 +458,7 @@ export interface FileRoutesByFullPath {
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -486,6 +502,7 @@ export interface FileRoutesByTo {
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/mes-services/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
+  '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
   '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
@@ -504,6 +521,7 @@ export interface FileRoutesByTo {
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -549,6 +567,7 @@ export interface FileRoutesById {
   '/_authenticated/mes-annonces_/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/_authenticated/mes-services_/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
+  '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
   '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
@@ -567,6 +586,7 @@ export interface FileRoutesById {
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -612,6 +632,7 @@ export interface FileRouteTypes {
     | '/mes-annonces/$id'
     | '/mes-services/$id'
     | '/api/public/admin-delete-account'
+    | '/api/public/admin-search-alert-emails'
     | '/api/public/charging-operators'
     | '/api/public/charging-stations'
     | '/api/public/conversations'
@@ -630,6 +651,7 @@ export interface FileRouteTypes {
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
     | '/api/public/services/$id'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -673,6 +695,7 @@ export interface FileRouteTypes {
     | '/mes-annonces/$id'
     | '/mes-services/$id'
     | '/api/public/admin-delete-account'
+    | '/api/public/admin-search-alert-emails'
     | '/api/public/charging-operators'
     | '/api/public/charging-stations'
     | '/api/public/conversations'
@@ -691,6 +714,7 @@ export interface FileRouteTypes {
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
     | '/api/public/services/$id'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
@@ -735,6 +759,7 @@ export interface FileRouteTypes {
     | '/_authenticated/mes-annonces_/$id'
     | '/_authenticated/mes-services_/$id'
     | '/api/public/admin-delete-account'
+    | '/api/public/admin-search-alert-emails'
     | '/api/public/charging-operators'
     | '/api/public/charging-stations'
     | '/api/public/conversations'
@@ -753,6 +778,7 @@ export interface FileRouteTypes {
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
     | '/api/public/services/$id'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -787,6 +813,7 @@ export interface RootRouteChildren {
   ProfessionnelsIndexRoute: typeof ProfessionnelsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiPublicAdminDeleteAccountRoute: typeof ApiPublicAdminDeleteAccountRoute
+  ApiPublicAdminSearchAlertEmailsRoute: typeof ApiPublicAdminSearchAlertEmailsRoute
   ApiPublicChargingOperatorsRoute: typeof ApiPublicChargingOperatorsRoute
   ApiPublicChargingStationsRoute: typeof ApiPublicChargingStationsRoute
   ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
@@ -799,6 +826,7 @@ export interface RootRouteChildren {
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   NeufSlugVersionRoute: typeof NeufSlugVersionRoute
   ApiPublicNewCarVersionsIdRoute: typeof ApiPublicNewCarVersionsIdRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1097,6 +1125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAdminDeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/admin-search-alert-emails': {
+      id: '/api/public/admin-search-alert-emails'
+      path: '/api/public/admin-search-alert-emails'
+      fullPath: '/api/public/admin-search-alert-emails'
+      preLoaderRoute: typeof ApiPublicAdminSearchAlertEmailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/charging-operators': {
       id: '/api/public/charging-operators'
       path: '/api/public/charging-operators'
@@ -1223,6 +1258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicServicesIdRouteImport
       parentRoute: typeof ApiPublicServicesRoute
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1340,6 +1382,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfessionnelsIndexRoute: ProfessionnelsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiPublicAdminDeleteAccountRoute: ApiPublicAdminDeleteAccountRoute,
+  ApiPublicAdminSearchAlertEmailsRoute: ApiPublicAdminSearchAlertEmailsRoute,
   ApiPublicChargingOperatorsRoute: ApiPublicChargingOperatorsRoute,
   ApiPublicChargingStationsRoute: ApiPublicChargingStationsRoute,
   ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
@@ -1352,6 +1395,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   NeufSlugVersionRoute: NeufSlugVersionRoute,
   ApiPublicNewCarVersionsIdRoute: ApiPublicNewCarVersionsIdRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

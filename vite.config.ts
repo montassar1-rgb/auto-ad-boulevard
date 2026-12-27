@@ -16,9 +16,19 @@ const useNodeBuild = nodePreset === "node-server" || nodePreset === "node-middle
 const nodeNitro = { preset: nodePreset ?? "node-server", serveStatic: true };
 
 import { apiContractPlugin } from "./scripts/api-contract";
+import path from "node:path";
+
+// React Email's HTML parser needs the hoisted entities 4.5.0; the root is matched exactly so
+// deeper imports of newer copies keep resolving on their own.
+const entitiesDir = path.resolve(import.meta.dirname, "node_modules/entities");
+const entitiesAlias = [
+  { find: "entities/lib/decode.js", replacement: path.join(entitiesDir, "lib/decode.js") },
+  { find: "entities/lib/encode.js", replacement: path.join(entitiesDir, "lib/encode.js") },
+  { find: /^entities$/, replacement: entitiesDir },
+];
 
 export default defineConfig({
-  vite: { plugins: [apiContractPlugin()] },
+  vite: { plugins: [apiContractPlugin()], resolve: { alias: entitiesAlias } },
   // The separate Node build opts in explicitly; Lovable keeps its Cloudflare preset.
   ...(useNodeBuild ? { nitro: nodeNitro } : {}),
   tanstackStart: {
