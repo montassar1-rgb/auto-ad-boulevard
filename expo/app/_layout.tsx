@@ -99,6 +99,8 @@ export default function RootLayout() {
                       <Stack.Screen name="annonce/[id]" options={detailOptions} />
                       <Stack.Screen name="voiture/[id]" options={detailOptions} />
                       <Stack.Screen name="service/[id]" options={detailOptions} />
+                      <Stack.Screen name="conversation/[id]" options={detailOptions} />
+                      <Stack.Screen name="connexion" options={{ ...detailOptions, title: "Connexion" }} />
                     </Stack>
                   </LovableApiGate>
                 </ExpandHost>

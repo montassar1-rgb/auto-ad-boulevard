@@ -88,3 +88,4 @@ use the editor.
 
 - The phone app lives in `expo/` and reads data only through operations declared with `apiHandlers` under `src/routes/api/public/` (generated client `expo/lib/api.gen.ts`); public reads rerun the site's RLS as the caller. Why: installed builds depend on these schemas, so they change additively.
 - Ads in the phone app load through `expo/lib/ads.ts` (guarded native module, `ads.web.ts` stub) and unit IDs live there with the app IDs in `expo/app.json`. Why: a plain import crashes builds and the preview without the ads module.
+- The phone app signs in with the site's Supabase Auth accounts (`expo/lib/supabase-auth.ts`, server verifier `src/lib/supabase-auth-api.server.ts`); messaging operations require sign-in and run under the caller's RLS, and a conversation is opened only through the `start_listing_conversation` RPC. Why: the app and the site share one account and the same messaging rules.

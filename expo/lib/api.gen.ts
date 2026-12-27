@@ -6,6 +6,31 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+export interface GetConversationInput {
+  id: string;
+}
+export interface GetConversationOutput {
+  conversation: {
+    id: string;
+    listingId: string | null;
+    listingTitle: string;
+    otherName: string;
+    selling: boolean;
+    updatedAt: string;
+  };
+  messages: {
+    id: string;
+    body: string;
+    mine: boolean;
+    createdAt: string;
+  }[];
+  hasOlder: boolean;
+}
+export function getConversation(input: GetConversationInput): Promise<GetConversationOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetConversationOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface GetListingInput {
   id: string;
 }
@@ -34,11 +59,22 @@ export interface GetListingOutput {
   fiscalHp: number | null;
   originCountry: string | null;
   phone: string;
+  sellerId: string;
   createdAt: string;
 }
 export function getListing(input: GetListingInput): Promise<GetListingOutput> {
   const { id, ...rest } = input;
   return api.get<GetListingOutput>(`/api/public/listings/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetMeOutput {
+  profileComplete: boolean;
+  displayName: string;
+  accountType: string;
+  city: string;
+}
+export function getMe(): Promise<GetMeOutput> {
+  return api.get<GetMeOutput>(`/api/public/me`);
 }
 
 export interface GetNewCarInput {
@@ -94,6 +130,24 @@ export interface GetServiceOutput {
 export function getService(input: GetServiceInput): Promise<GetServiceOutput> {
   const { id, ...rest } = input;
   return api.get<GetServiceOutput>(`/api/public/services/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface ListConversationsInput {
+  offset?: number;
+}
+export interface ListConversationsOutput {
+  conversations: {
+    id: string;
+    listingId: string | null;
+    listingTitle: string;
+    otherName: string;
+    selling: boolean;
+    updatedAt: string;
+  }[];
+  nextOffset: number | null;
+}
+export function listConversations(input: ListConversationsInput = {}): Promise<ListConversationsOutput> {
+  return api.get<ListConversationsOutput>(`/api/public/conversations` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface ListListingsInput {
@@ -168,4 +222,29 @@ export interface ListServicesOutput {
 }
 export function listServices(input: ListServicesInput = {}): Promise<ListServicesOutput> {
   return api.get<ListServicesOutput>(`/api/public/services` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface SendMessageInput {
+  id: string;
+  body: string;
+}
+export interface SendMessageOutput {
+  id: string;
+  body: string;
+  mine: boolean;
+  createdAt: string;
+}
+export function sendMessage(input: SendMessageInput): Promise<SendMessageOutput> {
+  const { id, ...rest } = input;
+  return api.post<SendMessageOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface StartConversationInput {
+  listingId: string;
+}
+export interface StartConversationOutput {
+  id: string;
+}
+export function startConversation(input: StartConversationInput): Promise<StartConversationOutput> {
+  return api.post<StartConversationOutput>(`/api/public/conversations`, input);
 }

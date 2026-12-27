@@ -3,6 +3,118 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "getConversation",
+      "method": "GET",
+      "path": "/api/public/conversations/$id",
+      "file": "src/routes/api/public/conversations.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "conversation": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "listingId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "listingTitle": {
+                "type": "string"
+              },
+              "otherName": {
+                "type": "string"
+              },
+              "selling": {
+                "type": "boolean"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            },
+            "required": [
+              "id",
+              "listingId",
+              "listingTitle",
+              "otherName",
+              "selling",
+              "updatedAt"
+            ],
+            "additionalProperties": false
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "body",
+                "mine",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "hasOlder": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "conversation",
+          "messages",
+          "hasOlder"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getListing",
       "method": "GET",
       "path": "/api/public/listings/$id",
@@ -121,6 +233,11 @@
           "phone": {
             "type": "string"
           },
+          "sellerId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -152,7 +269,41 @@
           "fiscalHp",
           "originCountry",
           "phone",
+          "sellerId",
           "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getMe",
+      "method": "GET",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "profileComplete": {
+            "type": "boolean"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "accountType": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "profileComplete",
+          "displayName",
+          "accountType",
+          "city"
         ],
         "additionalProperties": false
       }
@@ -391,6 +542,89 @@
           "phone",
           "images",
           "hours"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listConversations",
+      "method": "GET",
+      "path": "/api/public/conversations",
+      "file": "src/routes/api/public/conversations.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "listingId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "listingTitle": {
+                  "type": "string"
+                },
+                "otherName": {
+                  "type": "string"
+                },
+                "selling": {
+                  "type": "boolean"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "listingId",
+                "listingTitle",
+                "otherName",
+                "selling",
+                "updatedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextOffset": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "conversations",
+          "nextOffset"
         ],
         "additionalProperties": false
       }
@@ -712,6 +946,98 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "sendMessage",
+      "method": "POST",
+      "path": "/api/public/conversations/$id",
+      "file": "src/routes/api/public/conversations.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "body": {
+            "type": "string"
+          },
+          "mine": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "mine",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "startConversation",
+      "method": "POST",
+      "path": "/api/public/conversations",
+      "file": "src/routes/api/public/conversations.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "listingId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
@@ -719,13 +1045,18 @@
     "src/lib/account-deletion-api.server.ts": "sha256:e8f3ff9e5ecb2ffa3b407a452f857727663446d6037f0451265c03ba21e82507",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/mobile.ts": "sha256:4ffcb96d736d4ac31848a5cb759da306500fbeb2c7bdebaf59d3060c25e0c4b7",
+    "src/lib/api-schemas/mobile-messages.ts": "sha256:14a0c2ba0d650d1caffb33952de1a0833d4eb1b774424e1bb313a972841bbddc",
+    "src/lib/api-schemas/mobile.ts": "sha256:b7de23e6a028787490b22d6193a8253998f533f4c40cd64d47a42f40a8e9a714",
     "src/lib/mobile-api.server.ts": "sha256:6774f1dae103df02e85b72d03f5d511d35b2139aa4c1d1839adc69c24aefe4cd",
     "src/lib/mobile-services.server.ts": "sha256:885c68c5c70231508fb96c9f5f75c6463bbe86faef775b2d1391c72345152a7d",
     "src/lib/opening-hours.ts": "sha256:def7bb7c7835b959b7d06778f5deda632bd9f860d2e75719448de985a94ad216",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/routes/api/public/admin-delete-account.ts": "sha256:e4876aee71ad2f71232325fc59c94bddfa59cb7b57bc95f4fdd1de952c89bc2b",
-    "src/routes/api/public/listings.$id.ts": "sha256:6a6a3f2e0a69f208863f07177cfefc6c6e3e08bbfe2a046c302d65cde8fdcc44",
+    "src/routes/api/public/conversations.$id.ts": "sha256:33b30ad49c1aba414e897841c4b50996f6ef94d7ad9a1987f98204ba76cdbbbf",
+    "src/routes/api/public/conversations.ts": "sha256:44af29d19540538dec4f55fdcff688f6cef5c8ee3ea9903f9736de0f92c5a87f",
+    "src/routes/api/public/listings.$id.ts": "sha256:d2b5354b99d1c4763196407349f4b13518a32be2c781a533874642f7ba681de5",
     "src/routes/api/public/listings.ts": "sha256:5b27041dcc5bbe298ca9aea3101793300d0cfa150511543a5b31ab61c22238d3",
+    "src/routes/api/public/me.ts": "sha256:30d18c57dfdafbedab9743fb20efe4b932b9360f7dfa34a3bb543be0f47b6b1f",
     "src/routes/api/public/new-cars.$id.ts": "sha256:d740f872894951b158ecada6d4d9253ef5dc6b09983ea0287f69ca68d135409c",
     "src/routes/api/public/new-cars.ts": "sha256:fa560561a323821dcf444740c85ae628cfbcf61ec6fde7055be4c3f48efcc64e",
     "src/routes/api/public/services.$id.ts": "sha256:d1308eb263eb51a4cd17ab7531e6bee74e50dea73a25353d88651d309db38636",

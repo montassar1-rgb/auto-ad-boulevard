@@ -18,7 +18,7 @@ export const Route = createFileRoute("/api/public/listings/$id")({
           const { data, error } = await supabase
             .from("listings")
             .select(
-              "id,images,seller_type,title,price,currency,year,mileage,fuel,city,seller_name,featured_until,urgent_until,brand,model,condition,gearbox,color,body_type,delegation,fiscal_hp,origin_country,phone,created_at",
+              "id,user_id,images,seller_type,title,price,currency,year,mileage,fuel,city,seller_name,featured_until,urgent_until,brand,model,condition,gearbox,color,body_type,delegation,fiscal_hp,origin_country,phone,created_at",
             )
             .eq("id", input.id)
             .eq("status", "active")
@@ -50,6 +50,7 @@ export const Route = createFileRoute("/api/public/listings/$id")({
             fiscalHp: data.fiscal_hp,
             originCountry: data.origin_country,
             phone: data.phone,
+            sellerId: data.user_id,
             createdAt: new Date(data.created_at).toISOString(),
           };
         },

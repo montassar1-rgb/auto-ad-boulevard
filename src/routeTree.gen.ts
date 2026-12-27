@@ -51,13 +51,16 @@ import { Route as ServicesIdRouteImport } from './routes/services.$id'
 import { Route as AuthenticatedMesAnnoncesIdRouteImport } from './routes/_authenticated/mes-annonces_.$id'
 import { Route as AuthenticatedMesServicesIdRouteImport } from './routes/_authenticated/mes-services_.$id'
 import { Route as ApiPublicAdminDeleteAccountRouteImport } from './routes/api/public/admin-delete-account'
+import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
 import { Route as ApiPublicListingsRouteImport } from './routes/api/public/listings'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicNewCarsRouteImport } from './routes/api/public/new-cars'
 import { Route as ApiPublicServicesRouteImport } from './routes/api/public/services'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as NeufSlugVersionRouteImport } from './routes/neuf.$slug_.$version'
 import { Route as AuthenticatedAdminAnnoncesIdRouteImport } from './routes/_authenticated/admin_.annonces.$id'
 import { Route as AuthenticatedAdminVersionsCarIdRouteImport } from './routes/_authenticated/admin_.versions.$carId'
+import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/public/conversations.$id'
 import { Route as ApiPublicListingsIdRouteImport } from './routes/api/public/listings.$id'
 import { Route as ApiPublicNewCarsIdRouteImport } from './routes/api/public/new-cars.$id'
 import { Route as ApiPublicServicesIdRouteImport } from './routes/api/public/services.$id'
@@ -278,9 +281,19 @@ const ApiPublicAdminDeleteAccountRoute =
     path: '/api/public/admin-delete-account',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
+  id: '/api/public/conversations',
+  path: '/api/public/conversations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicListingsRoute = ApiPublicListingsRouteImport.update({
   id: '/api/public/listings',
   path: '/api/public/listings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicNewCarsRoute = ApiPublicNewCarsRouteImport.update({
@@ -314,6 +327,12 @@ const AuthenticatedAdminVersionsCarIdRoute =
     id: '/admin_/versions/$carId',
     path: '/admin/versions/$carId',
     getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiPublicConversationsIdRoute =
+  ApiPublicConversationsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicConversationsRoute,
   } as any)
 const ApiPublicListingsIdRoute = ApiPublicListingsIdRouteImport.update({
   id: '/$id',
@@ -373,13 +392,16 @@ export interface FileRoutesByFullPath {
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/mes-services/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/neuf/$slug/$version': typeof NeufSlugVersionRoute
   '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/admin/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
@@ -426,13 +448,16 @@ export interface FileRoutesByTo {
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/mes-services/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/neuf/$slug/$version': typeof NeufSlugVersionRoute
   '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/admin/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
@@ -481,13 +506,16 @@ export interface FileRoutesById {
   '/_authenticated/mes-annonces_/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/_authenticated/mes-services_/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/neuf/$slug_/$version': typeof NeufSlugVersionRoute
   '/_authenticated/admin_/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/_authenticated/admin_/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
+  '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
@@ -536,13 +564,16 @@ export interface FileRouteTypes {
     | '/mes-annonces/$id'
     | '/mes-services/$id'
     | '/api/public/admin-delete-account'
+    | '/api/public/conversations'
     | '/api/public/listings'
+    | '/api/public/me'
     | '/api/public/new-cars'
     | '/api/public/services'
     | '/api/public/version'
     | '/neuf/$slug/$version'
     | '/admin/annonces/$id'
     | '/admin/versions/$carId'
+    | '/api/public/conversations/$id'
     | '/api/public/listings/$id'
     | '/api/public/new-cars/$id'
     | '/api/public/services/$id'
@@ -589,13 +620,16 @@ export interface FileRouteTypes {
     | '/mes-annonces/$id'
     | '/mes-services/$id'
     | '/api/public/admin-delete-account'
+    | '/api/public/conversations'
     | '/api/public/listings'
+    | '/api/public/me'
     | '/api/public/new-cars'
     | '/api/public/services'
     | '/api/public/version'
     | '/neuf/$slug/$version'
     | '/admin/annonces/$id'
     | '/admin/versions/$carId'
+    | '/api/public/conversations/$id'
     | '/api/public/listings/$id'
     | '/api/public/new-cars/$id'
     | '/api/public/services/$id'
@@ -643,13 +677,16 @@ export interface FileRouteTypes {
     | '/_authenticated/mes-annonces_/$id'
     | '/_authenticated/mes-services_/$id'
     | '/api/public/admin-delete-account'
+    | '/api/public/conversations'
     | '/api/public/listings'
+    | '/api/public/me'
     | '/api/public/new-cars'
     | '/api/public/services'
     | '/api/public/version'
     | '/neuf/$slug_/$version'
     | '/_authenticated/admin_/annonces/$id'
     | '/_authenticated/admin_/versions/$carId'
+    | '/api/public/conversations/$id'
     | '/api/public/listings/$id'
     | '/api/public/new-cars/$id'
     | '/api/public/services/$id'
@@ -687,7 +724,9 @@ export interface RootRouteChildren {
   ProfessionnelsIndexRoute: typeof ProfessionnelsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiPublicAdminDeleteAccountRoute: typeof ApiPublicAdminDeleteAccountRoute
+  ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
   ApiPublicListingsRoute: typeof ApiPublicListingsRouteWithChildren
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicNewCarsRoute: typeof ApiPublicNewCarsRouteWithChildren
   ApiPublicServicesRoute: typeof ApiPublicServicesRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
@@ -990,11 +1029,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAdminDeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/conversations': {
+      id: '/api/public/conversations'
+      path: '/api/public/conversations'
+      fullPath: '/api/public/conversations'
+      preLoaderRoute: typeof ApiPublicConversationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/listings': {
       id: '/api/public/listings'
       path: '/api/public/listings'
       fullPath: '/api/public/listings'
       preLoaderRoute: typeof ApiPublicListingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/new-cars': {
@@ -1038,6 +1091,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/versions/$carId'
       preLoaderRoute: typeof AuthenticatedAdminVersionsCarIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/conversations/$id': {
+      id: '/api/public/conversations/$id'
+      path: '/$id'
+      fullPath: '/api/public/conversations/$id'
+      preLoaderRoute: typeof ApiPublicConversationsIdRouteImport
+      parentRoute: typeof ApiPublicConversationsRoute
     }
     '/api/public/listings/$id': {
       id: '/api/public/listings/$id'
@@ -1097,6 +1157,20 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface ApiPublicConversationsRouteChildren {
+  ApiPublicConversationsIdRoute: typeof ApiPublicConversationsIdRoute
+}
+
+const ApiPublicConversationsRouteChildren: ApiPublicConversationsRouteChildren =
+  {
+    ApiPublicConversationsIdRoute: ApiPublicConversationsIdRoute,
+  }
+
+const ApiPublicConversationsRouteWithChildren =
+  ApiPublicConversationsRoute._addFileChildren(
+    ApiPublicConversationsRouteChildren,
+  )
 
 interface ApiPublicListingsRouteChildren {
   ApiPublicListingsIdRoute: typeof ApiPublicListingsIdRoute
@@ -1163,7 +1237,9 @@ const rootRouteChildren: RootRouteChildren = {
   ProfessionnelsIndexRoute: ProfessionnelsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiPublicAdminDeleteAccountRoute: ApiPublicAdminDeleteAccountRoute,
+  ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
   ApiPublicListingsRoute: ApiPublicListingsRouteWithChildren,
+  ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicNewCarsRoute: ApiPublicNewCarsRouteWithChildren,
   ApiPublicServicesRoute: ApiPublicServicesRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,

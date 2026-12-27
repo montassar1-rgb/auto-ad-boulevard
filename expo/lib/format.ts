@@ -39,3 +39,16 @@ export function formatPhone(phone: string): string {
 export function dialLink(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
+
+/** A date as people say it: « Aujourd’hui », otherwise the day and month. */
+export function formatDay(iso: string, now: Date = new Date()): string {
+  const date = new Date(iso);
+  if (date.toDateString() === now.toDateString()) return "Aujourd’hui";
+  const sameYear = date.getFullYear() === now.getFullYear();
+  return date.toLocaleDateString("fr-FR", { day: "numeric", month: "short", ...(sameYear ? {} : { year: "numeric" }) });
+}
+
+export function formatTime(iso: string): string {
+  const date = new Date(iso);
+  return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+}

@@ -75,13 +75,18 @@ type DetailProps = {
   children: ReactNode;
   /** The number the bottom button calls; empty hides the button. */
   phone?: string;
+  /** A second way to reach the seller, beside the call button. */
+  action?: { label: string; onPress: () => void; disabled?: boolean };
+  /** One line above the buttons, for an action that could not be done. */
+  note?: string;
 };
 
 /** A detail screen: photos to the edges, the item's facts in one column, and the call button within thumb reach. */
-export function DetailScreen({ status, failed, missing, onRetry, gallery, children, phone }: DetailProps) {
+export function DetailScreen({ status, failed, missing, onRetry, gallery, children, phone, action, note }: DetailProps) {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
-  const bar = phone ? 44 + space.item * 2 + insets.bottom : insets.bottom;
+  const hasBar = Boolean(phone || action);
+  const bar = hasBar ? 44 + space.item * 2 + insets.bottom + (note ? 44 : 0) : insets.bottom;
 
   if (status !== "ready") {
     return (
@@ -118,14 +123,32 @@ export function DetailScreen({ status, failed, missing, onRetry, gallery, childr
           <AdBanner />
         </View>
       </ScrollView>
-      {phone ? (
+      {hasBar ? (
         <View
           style={{ position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: space.inset, paddingTop: space.item, paddingBottom: insets.bottom + space.item, backgroundColor: colors.background }}
         >
-          <View style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center" }}>
-            <Button accessibilityLabel={`Appeler le ${formatPhone(phone)}`} onPress={() => void Linking.openURL(dialLink(phone))}>
-              {`Appeler · ${formatPhone(phone)}`}
-            </Button>
+          <View style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center", gap: space.stack }}>
+            {note ? (
+              <Text className="text-[15px] text-foreground" accessibilityLiveRegion="polite">
+                {note}
+              </Text>
+            ) : null}
+            <View style={{ flexDirection: "row", gap: space.item }}>
+              {action ? (
+                <View style={{ flex: 1 }}>
+                  <Button variant={phone ? "tinted" : "default"} disabled={action.disabled} onPress={action.onPress}>
+                    {action.label}
+                  </Button>
+                </View>
+              ) : null}
+              {phone ? (
+                <View style={{ flex: 1 }}>
+                  <Button accessibilityLabel={`Appeler le ${formatPhone(phone)}`} onPress={() => void Linking.openURL(dialLink(phone))}>
+                    {action ? "Appeler" : `Appeler · ${formatPhone(phone)}`}
+                  </Button>
+                </View>
+              ) : null}
+            </View>
           </View>
         </View>
       ) : null}
