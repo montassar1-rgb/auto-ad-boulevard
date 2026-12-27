@@ -14,6 +14,10 @@ import { space, useThemeColors } from "@/lib/theme";
 type Props<T> = {
   title: string;
   searchLabel: string;
+  /** Shown between the title and the search field, such as the sections of a search. */
+  beforeSearch?: ReactNode;
+  /** False on a screen pushed over the tabs, which has the system bar above it and no tab bar below. */
+  tabbed?: boolean;
   query: string;
   onQuery: (text: string) => void;
   /** Filters shown under the search field. */
@@ -41,6 +45,7 @@ export function CatalogList<T>(props: Props<T>) {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
   const columns = props.columns ?? 1;
+  const tabbed = props.tabbed ?? true;
   const shown = props.status === "ready" ? props.items : [];
 
   const body =
@@ -84,8 +89,8 @@ export function CatalogList<T>(props: Props<T>) {
           maxWidth: columns > 1 ? undefined : READABLE_WIDTH,
           alignSelf: "center",
           paddingHorizontal: space.inset,
-          paddingTop: (Platform.OS === "ios" ? 0 : insets.top) + space.inset,
-          paddingBottom: clearance + space.group,
+          paddingTop: (tabbed && Platform.OS !== "ios" ? insets.top : 0) + space.inset,
+          paddingBottom: (tabbed ? clearance : insets.bottom) + space.group,
           gap: space.item,
         }}
         ListHeaderComponent={
@@ -93,6 +98,7 @@ export function CatalogList<T>(props: Props<T>) {
             <Display size={34} accessibilityRole="header">
               {props.title}
             </Display>
+            {props.beforeSearch}
             <Input
               value={props.query}
               onChangeText={props.onQuery}

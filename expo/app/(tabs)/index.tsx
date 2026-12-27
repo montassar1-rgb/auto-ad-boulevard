@@ -1,70 +1,193 @@
+import { Image } from "expo-image";
 import { router } from "expo-router";
-import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { SymbolView } from "expo-symbols";
+import type { SFSymbol } from "expo-symbols";
+import { useCallback, useEffect, useState } from "react";
+import { Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { CatalogList } from "@/components/catalog-list";
-import { Price } from "@/components/display";
+import { type NewCar, type Service, ServiceCard } from "@/components/cards";
+import { Display } from "@/components/display";
+import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { Photo } from "@/components/photo";
-import { listListings, type ListListingsOutput } from "@/lib/api.gen";
-import { formatKm } from "@/lib/format";
-import { radius, space } from "@/lib/theme";
-import { useDebounced, usePaged } from "@/lib/use-paged";
+import { Button } from "@/components/ui/Button";
+import { listNewCars, listServices, type ListServicesOutput } from "@/lib/api.gen";
+import { readable } from "@/lib/layout";
+import { isBackendAvailable } from "@/lib/lovable-api";
+import { symbolProps } from "@/lib/symbols";
+import { hairline, space, useAppColorScheme, useThemeColors } from "@/lib/theme";
 
-type Listing = ListListingsOutput["listings"][number];
+type Category = ListServicesOutput["categories"][number];
+type Home = { status: "loading" } | { status: "error" } | { status: "ready"; car: NewCar | null; categories: Category[]; services: Service[] };
 
-function ListingRow({ item }: { item: Listing }) {
+const SECTIONS: { section: string; label: string; icon: SFSymbol }[] = [
+  { section: "occasion", label: "Occasions", icon: "car.fill" },
+  { section: "neuf", label: "Neuf", icon: "sparkles" },
+  { section: "electrique", label: "Électrique", icon: "leaf.fill" },
+  { section: "export", label: "Export", icon: "globe" },
+];
+
+const logoLight = require("../../assets/logo-light.png");
+const logoDark = require("../../assets/logo-dark.png");
+
+function openSearch(section?: string) {
+  router.navigate({ pathname: "/recherche", params: section ? { section } : {} });
+}
+
+function SectionTitle({ title, onAll }: { title: string; onAll: () => void }) {
+  const colors = useThemeColors();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${item.title}, ${item.year}, ${item.city}`}
-      className="rounded-card bg-card active:bg-secondary"
-      style={{ flexDirection: "row", gap: space.item, padding: space.stack }}
-      onPress={() => router.push({ pathname: "/annonce/[id]", params: { id: item.id } })}
-    >
-      <Photo uri={item.image} style={{ width: 124, height: 96, borderRadius: radius.card - space.stack }} />
-      <View style={{ flex: 1, justifyContent: "center", gap: 4, paddingRight: space.inline }}>
-        {item.urgent || item.featured ? (
-          <Text className="text-[13px] font-semibold text-primary">{item.urgent ? "Urgent" : "À la une"}</Text>
-        ) : null}
-        <Text className="text-[17px] font-semibold text-foreground" numberOfLines={2}>
-          {item.title}
-        </Text>
-        <Price amount={item.price} currency={item.currency} />
-        <Text className="text-[13px] text-muted-foreground" numberOfLines={1}>
-          {[String(item.year), formatKm(item.mileage), item.city].filter(Boolean).join(" · ")}
-        </Text>
-      </View>
-    </Pressable>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: space.item }}>
+      <Display size={22} accessibilityRole="header" style={{ flex: 1 }}>
+        {title}
+      </Display>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Voir tout : ${title}`}
+        onPress={onAll}
+        className="active:opacity-60"
+        style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 2 }}
+      >
+        <Text className="text-[15px] text-muted-foreground">Voir tout</Text>
+        <SymbolView {...symbolProps("chevron.right")} size={18} tintColor={colors.mutedForeground} />
+      </Pressable>
+    </View>
   );
 }
 
-export default function ListingsScreen() {
-  const [query, setQuery] = useState("");
-  const q = useDebounced(query.trim());
-  const list = usePaged<Listing>(q, async (offset) => {
-    const page = await listListings(q ? { q, offset } : { offset });
-    return { items: page.listings, nextOffset: page.nextOffset };
-  });
+export default function HomeScreen() {
+  const colors = useThemeColors();
+  const dark = useAppColorScheme() === "dark";
+  const insets = useSafeAreaInsets();
+  const clearance = useTabBarClearance();
+  const [home, setHome] = useState<Home>({ status: "loading" });
+  const edge = { borderWidth: hairline, borderColor: colors.border } as const;
+
+  const load = useCallback(() => {
+    setHome({ status: "loading" });
+    Promise.all([listNewCars(), listServices()])
+      .then(([cars, services]) =>
+        setHome({
+          status: "ready",
+          car: cars.cars.find((car) => car.image) ?? null,
+          categories: services.categories.slice(0, 4),
+          services: services.services.slice(0, 2),
+        }),
+      )
+      .catch(() => setHome({ status: "error" }));
+  }, []);
+
+  useEffect(load, [load]);
 
   return (
-    <CatalogList
-      title="Annonces"
-      searchLabel="Rechercher une voiture d’occasion"
-      query={query}
-      onQuery={setQuery}
-      items={list.items}
-      status={list.status}
-      loadingMore={list.loadingMore}
-      refreshing={list.refreshing}
-      ended={list.nextOffset === null}
-      onRetry={list.retry}
-      onRefresh={list.refresh}
-      onEnd={list.loadMore}
-      keyOf={(item) => item.id}
-      renderItem={(item) => <ListingRow item={item} />}
-      skeleton={<View className="rounded-card bg-muted" style={{ height: 112 }} />}
-      failed="Les annonces n’ont pas pu être chargées."
-      empty={q ? `Aucune annonce pour « ${q} ».` : "Aucune annonce en ligne pour le moment."}
-    />
+    <ScrollView
+      className="flex-1 bg-background"
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={{
+        ...readable,
+        paddingHorizontal: space.inset,
+        paddingTop: (Platform.OS === "ios" ? 0 : insets.top) + space.inset,
+        paddingBottom: clearance + space.group,
+        gap: space.item,
+      }}
+    >
+      <Image
+        source={dark ? logoDark : logoLight}
+        style={{ width: 188, height: 34 }}
+        contentFit="contain"
+        contentPosition="left"
+        accessibilityLabel="Sayara"
+      />
+      <Display size={28} accessibilityRole="header" style={{ paddingTop: space.stack }}>
+        Votre prochaine voiture est ici
+      </Display>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Rechercher une voiture"
+        onPress={() => openSearch()}
+        className="rounded-control bg-card active:bg-secondary"
+        style={[edge, { minHeight: 52, flexDirection: "row", alignItems: "center", gap: space.item, paddingHorizontal: space.inset }]}
+      >
+        <SymbolView {...symbolProps("magnifyingglass")} size={22} tintColor={colors.mutedForeground} />
+        <Text className="flex-1 text-[17px] text-muted-foreground">Rechercher une voiture</Text>
+      </Pressable>
+
+      <View style={{ flexDirection: "row", gap: space.stack }}>
+        {SECTIONS.map((s) => (
+          <Pressable
+            key={s.section}
+            accessibilityRole="button"
+            accessibilityLabel={s.label}
+            onPress={() => openSearch(s.section)}
+            className="rounded-control bg-card active:bg-secondary"
+            style={[edge, { flex: 1, minHeight: 76, alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: space.item }]}
+          >
+            <SymbolView {...symbolProps(s.icon)} size={26} tintColor={colors.price} />
+            <Text className="text-[13px] font-medium text-foreground">{s.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+
+      <View style={{ paddingTop: space.stack }}>
+        <SectionTitle title="Voitures neuves" onAll={() => openSearch("neuf")} />
+      </View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Découvrir le catalogue des voitures neuves"
+        onPress={() => openSearch("neuf")}
+        className="overflow-hidden rounded-card bg-card active:opacity-80"
+        style={edge}
+      >
+        <Photo uri={home.status === "ready" && home.car ? home.car.image : null} style={{ width: "100%", aspectRatio: 2 }} />
+        <View style={{ flexDirection: "row", alignItems: "center", gap: space.item, padding: space.inset }}>
+          <Text className="flex-1 text-[17px] font-semibold text-foreground">Découvrir le catalogue</Text>
+          <View className="bg-primary" style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" }}>
+            <SymbolView {...symbolProps("chevron.right")} size={24} tintColor={colors.primaryForeground} />
+          </View>
+        </View>
+      </Pressable>
+
+      <View style={{ paddingTop: space.stack }}>
+        <SectionTitle title="Services auto" onAll={() => router.push("/services")} />
+      </View>
+      {home.status === "loading" ? (
+        <View style={{ flexDirection: "row", gap: space.stack }} accessibilityLabel="Chargement">
+          <View className="rounded-control bg-muted" style={{ flex: 1, height: 64 }} />
+          <View className="rounded-control bg-muted" style={{ flex: 1, height: 64 }} />
+        </View>
+      ) : home.status === "error" ? (
+        <View className="items-start gap-item">
+          <Text className="text-[17px] text-foreground">
+            {isBackendAvailable() ? "Les services n’ont pas pu être chargés." : "Les données Sayara ne sont pas disponibles dans cet aperçu."}
+          </Text>
+          <Button variant="tinted" onPress={load}>
+            Réessayer
+          </Button>
+        </View>
+      ) : (
+        <>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.stack }}>
+            {home.categories.map((category) => (
+              <Pressable
+                key={category.value}
+                accessibilityRole="button"
+                accessibilityLabel={category.label}
+                onPress={() => router.push({ pathname: "/services", params: { category: category.value } })}
+                className="rounded-control bg-card active:bg-secondary"
+                style={[edge, { flexBasis: "47%", flexGrow: 1, minHeight: 64, flexDirection: "row", alignItems: "center", gap: space.stack, padding: space.item }]}
+              >
+                <SymbolView {...symbolProps("wrench.fill")} size={24} tintColor={colors.primary} />
+                <Text className="flex-1 text-[15px] font-semibold text-foreground">{category.label}</Text>
+                <SymbolView {...symbolProps("chevron.right")} size={18} tintColor={colors.mutedForeground} />
+              </Pressable>
+            ))}
+          </View>
+          {home.services.map((service) => (
+            <ServiceCard key={service.id} item={service} />
+          ))}
+        </>
+      )}
+    </ScrollView>
   );
 }

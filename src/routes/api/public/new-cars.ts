@@ -12,12 +12,13 @@ export const Route = createFileRoute("/api/public/new-cars")({
       apiGet({
         name: "listNewCars",
         public: true,
-        input: PageInput,
+        input: PageInput.extend({ fuel: z.string().trim().max(20).optional() }),
         output: z.object({ cars: z.array(NewCarCard), nextOffset: z.number().nullable() }),
         handler: async ({ input, supabase }) => {
           const offset = input.offset ?? 0;
           const term = searchTerm(input.q);
           let query = supabase.from("new_cars").select("id,brand,model,price_from,fuel,body_type,image_url");
+          if (input.fuel) query = query.eq("fuel", input.fuel);
           if (term) query = query.or(`brand.ilike.%${term}%,model.ilike.%${term}%`);
           const { data, error } = await query
             .order("brand")

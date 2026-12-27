@@ -12,7 +12,11 @@ export const Route = createFileRoute("/api/public/listings")({
       apiGet({
         name: "listListings",
         public: true,
-        input: PageInput.extend({ section: z.enum(["occasion", "export"]).optional() }),
+        input: PageInput.extend({
+          section: z.enum(["occasion", "export"]).optional(),
+          city: z.string().trim().max(60).optional(),
+          maxPrice: z.number().int().min(0).optional(),
+        }),
         output: z.object({ listings: z.array(ListingCard), nextOffset: z.number().nullable() }),
         handler: async ({ input, supabase }) => {
           const offset = input.offset ?? 0;
@@ -26,6 +30,8 @@ export const Route = createFileRoute("/api/public/listings")({
           query =
             input.section === "export" ? query.eq("seller_type", "export") : query.neq("seller_type", "export");
           if (term) query = query.ilike("title", `%${term}%`);
+          if (input.city) query = query.eq("city", input.city);
+          if (input.maxPrice !== undefined) query = query.lte("price", input.maxPrice);
           const { data, error } = await query
             .order("created_at", { ascending: false })
             .order("id")

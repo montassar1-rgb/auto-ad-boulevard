@@ -1,14 +1,14 @@
 import { Tabs } from "expo-router/js-tabs";
 import { SymbolView } from "expo-symbols";
 
-import { FloatingTabBar } from "@/components/floating-tab-bar";
+import { SayaraTabBar } from "@/components/sayara-tab-bar";
 import { accent, tabs } from "@/lib/tabs";
 
 export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{ headerShown: false, tabBarActiveTintColor: accent }}
-      tabBar={(props) => <FloatingTabBar {...props} />}
+      tabBar={(props) => <SayaraTabBar {...props} />}
     >
       {tabs.map((tab) => (
         <Tabs.Screen

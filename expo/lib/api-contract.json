@@ -654,6 +654,15 @@
               "occasion",
               "export"
             ]
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "maxPrice": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
           }
         }
       },
@@ -761,6 +770,10 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 5000
+          },
+          "fuel": {
+            "type": "string",
+            "maxLength": 20
           }
         }
       },
@@ -848,6 +861,10 @@
           "category": {
             "type": "string",
             "maxLength": 80
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 60
           }
         }
       },
@@ -1055,12 +1072,12 @@
     "src/routes/api/public/conversations.$id.ts": "sha256:33b30ad49c1aba414e897841c4b50996f6ef94d7ad9a1987f98204ba76cdbbbf",
     "src/routes/api/public/conversations.ts": "sha256:44af29d19540538dec4f55fdcff688f6cef5c8ee3ea9903f9736de0f92c5a87f",
     "src/routes/api/public/listings.$id.ts": "sha256:d2b5354b99d1c4763196407349f4b13518a32be2c781a533874642f7ba681de5",
-    "src/routes/api/public/listings.ts": "sha256:5b27041dcc5bbe298ca9aea3101793300d0cfa150511543a5b31ab61c22238d3",
+    "src/routes/api/public/listings.ts": "sha256:64e2b30ea753fddef81e32152e133a5c73372a0abff84f037bf9d9eb4352e9f4",
     "src/routes/api/public/me.ts": "sha256:30d18c57dfdafbedab9743fb20efe4b932b9360f7dfa34a3bb543be0f47b6b1f",
     "src/routes/api/public/new-cars.$id.ts": "sha256:d740f872894951b158ecada6d4d9253ef5dc6b09983ea0287f69ca68d135409c",
-    "src/routes/api/public/new-cars.ts": "sha256:fa560561a323821dcf444740c85ae628cfbcf61ec6fde7055be4c3f48efcc64e",
+    "src/routes/api/public/new-cars.ts": "sha256:87343cdb6eb4f9af3f8efda2a8dbf348bfe0bb4afadd1ac975593aaf53aa0e6d",
     "src/routes/api/public/services.$id.ts": "sha256:d1308eb263eb51a4cd17ab7531e6bee74e50dea73a25353d88651d309db38636",
-    "src/routes/api/public/services.ts": "sha256:d5e8c276ce1d96c645a3d1afc618c1decb6caafbca8d58b64a1e56aa96e702a6",
+    "src/routes/api/public/services.ts": "sha256:cd8f4cbf4d6bd5356f7e15d0f64481385d1153448d529b774e8fd10e04f86f83",
     "src/routes/api/public/version.ts": "sha256:703194780c2457ac82ae61033d342d3a458b38c182f8fa077e520840df8c6b1e"
   }
 }

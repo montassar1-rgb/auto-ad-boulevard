@@ -154,6 +154,8 @@ export interface ListListingsInput {
   q?: string;
   offset?: number;
   section?: "occasion" | "export";
+  city?: string;
+  maxPrice?: number;
 }
 export interface ListListingsOutput {
   listings: {
@@ -180,6 +182,7 @@ export function listListings(input: ListListingsInput = {}): Promise<ListListing
 export interface ListNewCarsInput {
   q?: string;
   offset?: number;
+  fuel?: string;
 }
 export interface ListNewCarsOutput {
   cars: {
@@ -201,6 +204,7 @@ export interface ListServicesInput {
   q?: string;
   offset?: number;
   category?: string;
+  city?: string;
 }
 export interface ListServicesOutput {
   services: {
