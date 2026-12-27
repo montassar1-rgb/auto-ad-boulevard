@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { ListingDetail, nextOffset, PAGE_SIZE, searchTerm } from "./mobile";
+import { groupModels, ListingDetail, nextOffset, PAGE_SIZE, searchTerm } from "./mobile";
 
 describe("phone app list helpers", () => {
   it("accepts legacy seller identifiers without changing them", () => {
@@ -18,5 +18,19 @@ describe("phone app list helpers", () => {
   it("stops paging after a short page", () => {
     expect(nextOffset(0, PAGE_SIZE)).toBe(PAGE_SIZE);
     expect(nextOffset(40, 3)).toBeNull();
+  });
+
+  it("lists each model once inside its own brand", () => {
+    expect(
+      groupModels([
+        { brand: "Kia", model: "Rio" },
+        { brand: "Audi", model: "Q3" },
+        { brand: "Kia", model: "Picanto" },
+        { brand: "Kia", model: "Rio" },
+      ]),
+    ).toEqual([
+      { name: "Audi", models: ["Q3"] },
+      { name: "Kia", models: ["Picanto", "Rio"] },
+    ]);
   });
 });

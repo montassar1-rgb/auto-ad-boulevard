@@ -5,24 +5,25 @@ import { View } from "react-native";
 import { CardSkeleton, type Service, ServiceCard } from "@/components/cards";
 import { CatalogList } from "@/components/catalog-list";
 import { FilterPill } from "@/components/filter-pill";
+import { PlaceFilters } from "@/components/place-filters";
 import { listServices, type ListServicesOutput } from "@/lib/api.gen";
-import { GOVERNORATES } from "@/lib/tabs";
 import { space } from "@/lib/theme";
+import { useSearchChoices } from "@/lib/use-choices";
 import { useDebounced, usePaged } from "@/lib/use-paged";
 
 type Category = ListServicesOutput["categories"][number];
-
-const CITIES = GOVERNORATES.map((name) => ({ value: name, label: name }));
 
 export default function ServicesScreen() {
   const params = useLocalSearchParams<{ category?: string }>();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string | null>(params.category || null);
   const [city, setCity] = useState<string | null>(null);
+  const [delegation, setDelegation] = useState<string | null>(null);
+  const choices = useSearchChoices();
   const [categories, setCategories] = useState<Category[]>([]);
   const q = useDebounced(query.trim());
-  const list = usePaged<Service>(`${q}|${category ?? ""}|${city ?? ""}`, async (offset) => {
-    const page = await listServices({ offset, ...(q ? { q } : {}), ...(category ? { category } : {}), ...(city ? { city } : {}) });
+  const list = usePaged<Service>(`${q}|${category ?? ""}|${city ?? ""}|${delegation ?? ""}`, async (offset) => {
+    const page = await listServices({ offset, ...(q ? { q } : {}), ...(category ? { category } : {}), ...(city ? { city } : {}), ...(delegation ? { delegation } : {}) });
     setCategories(page.categories);
     return { items: page.services, nextOffset: page.nextOffset };
   });
@@ -37,7 +38,15 @@ export default function ServicesScreen() {
       filters={
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.stack }}>
           <FilterPill label="Catégorie" icon="wrench" allLabel="Toutes les catégories" options={categories} value={category} onChange={setCategory} />
-          <FilterPill label="Ville" icon="mappin" allLabel="Toutes les villes" options={CITIES} value={city} onChange={setCity} />
+          <PlaceFilters
+            choices={choices}
+            city={city}
+            delegation={delegation}
+            onChange={(nextCity, nextDelegation) => {
+              setCity(nextCity);
+              setDelegation(nextDelegation);
+            }}
+          />
         </View>
       }
       items={list.items}
@@ -52,7 +61,7 @@ export default function ServicesScreen() {
       renderItem={(item) => <ServiceCard item={item} />}
       skeleton={<CardSkeleton />}
       failed="Les services n’ont pas pu être chargés."
-      empty={q || category || city ? "Aucun service ne correspond à cette recherche." : "Aucun service en ligne pour le moment."}
+      empty={q || category || city || delegation ? "Aucun service ne correspond à cette recherche." : "Aucun service en ligne pour le moment."}
     />
   );
 }

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/api/public/services")({
       apiGet({
         name: "listServices",
         public: true,
-        input: PageInput.extend({ category: z.string().max(80).optional(), city: z.string().trim().max(60).optional() }),
+        input: PageInput.extend({ category: z.string().max(80).optional(), city: z.string().trim().max(60).optional(), delegation: z.string().trim().max(100).optional() }),
         output: z.object({
           services: z.array(ServiceCard),
           categories: z.array(z.object({ value: z.string(), label: z.string() })),
@@ -29,6 +29,7 @@ export const Route = createFileRoute("/api/public/services")({
             .eq("status", "active");
           if (input.category) query = query.eq("category", input.category);
           if (input.city) query = query.eq("city", input.city);
+          if (input.delegation) query = query.eq("delegation", input.delegation);
           if (term) query = query.ilike("title", `%${term}%`);
           const { data, error } = await query
             .order("created_at", { ascending: false })

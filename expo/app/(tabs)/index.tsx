@@ -27,6 +27,11 @@ const SECTIONS: { section: string; label: string; icon: SFSymbol }[] = [
   { section: "export", label: "Export", icon: "globe" },
 ];
 
+const LINKS: { path: "/bornes" | "/showrooms"; label: string; icon: SFSymbol }[] = [
+  { path: "/bornes", label: "Listes des Bornes", icon: "bolt.fill" },
+  { path: "/showrooms", label: "Showrooms", icon: "storefront" },
+];
+
 const logoLight = require("../../assets/logo-light.png");
 const logoDark = require("../../assets/logo-dark.png");
 
@@ -129,20 +134,22 @@ export default function HomeScreen() {
         ))}
       </View>
 
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Listes des Bornes"
-        onPress={() => router.push("/bornes")}
-        className="rounded-control bg-card active:bg-secondary"
-        style={[edge, { minHeight: 64, flexDirection: "row", alignItems: "center", gap: space.item, paddingHorizontal: space.inset, paddingVertical: space.item }]}
-      >
-        <SymbolView {...symbolProps("bolt.fill")} size={26} tintColor={colors.price} />
-        <View style={{ flex: 1 }}>
-          <Text className="text-[15px] font-semibold text-foreground">Listes des Bornes</Text>
-          <Text className="text-[13px] text-muted-foreground">Bornes de recharge électrique en Tunisie</Text>
-        </View>
-        <SymbolView {...symbolProps("chevron.right")} size={18} tintColor={colors.mutedForeground} />
-      </Pressable>
+      <View style={{ flexDirection: "row", gap: space.stack }}>
+        {LINKS.map((link) => (
+          <Pressable
+            key={link.path}
+            accessibilityRole="button"
+            accessibilityLabel={link.label}
+            onPress={() => router.push(link.path)}
+            className="rounded-control bg-card active:bg-secondary"
+            style={[edge, { flex: 1, minHeight: 64, flexDirection: "row", alignItems: "center", gap: space.stack, padding: space.item }]}
+          >
+            <SymbolView {...symbolProps(link.icon)} size={24} tintColor={colors.price} />
+            <Text className="flex-1 text-[15px] font-semibold text-foreground">{link.label}</Text>
+            <SymbolView {...symbolProps("chevron.right")} size={18} tintColor={colors.mutedForeground} />
+          </Pressable>
+        ))}
+      </View>
 
       <View style={{ paddingTop: space.stack }}>
         <SectionTitle title="Voitures neuves" onAll={() => openSearch("neuf")} />

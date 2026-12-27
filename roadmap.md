@@ -16,3 +16,4 @@
 - [ ] Application : remplacer les identifiants AdMob de test par ceux du propriétaire (attend la création de son compte AdMob).
 - [x] Application : design aligné sur les maquettes (cinq onglets, accueil, recherche avec rubriques et filtres Ville et Budget, Services auto, écran Publier qui ouvre le formulaire du site).
 - [x] Application : « Listes des Bornes » dans le menu principal de l’accueil, avec recherche et filtre Ville (vérifié dans l’aperçu).
+- [x] Application : filtres Marque, Modèle, Ville et Délégation en listes déroulantes, et « Showrooms » (vendeurs professionnels approuvés) dans le menu principal (vérifié dans l’aperçu).

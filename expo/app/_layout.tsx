@@ -101,6 +101,8 @@ export default function RootLayout() {
                       <Stack.Screen name="service/[id]" options={detailOptions} />
                       <Stack.Screen name="services" options={detailOptions} />
                       <Stack.Screen name="bornes" options={detailOptions} />
+                      <Stack.Screen name="showrooms" options={detailOptions} />
+                      <Stack.Screen name="showroom/[id]" options={detailOptions} />
                       <Stack.Screen name="conversation/[id]" options={detailOptions} />
                       <Stack.Screen name="connexion" options={{ ...detailOptions, title: "Connexion" }} />
                     </Stack>

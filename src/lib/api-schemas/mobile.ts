@@ -93,6 +93,37 @@ export const ChargingStation = z.object({
   mapsUrl: z.string(),
 });
 
+/** A professional seller approved on Sayara, with its public business contact details. */
+export const Showroom = z.object({
+  id: z.guid(),
+  name: z.string(),
+  city: z.string(),
+  address: z.string(),
+  phone: z.string(),
+  logo: z.string().nullable(),
+  listingsCount: z.number(),
+});
+
+/** The choices of the search lists: models inside their brand, delegations inside their governorate. */
+export const SearchChoices = z.object({
+  brands: z.array(z.object({ name: z.string(), models: z.array(z.string()) })),
+  regions: z.array(z.object({ name: z.string(), delegations: z.array(z.string()) })),
+});
+
+/** Groups catalogue rows into brands with their models, both sorted and without duplicates. */
+export function groupModels(rows: { brand: string; model: string }[]): { name: string; models: string[] }[] {
+  const byBrand = new Map<string, Set<string>>();
+  for (const row of rows) {
+    if (!row.brand) continue;
+    const models = byBrand.get(row.brand) ?? new Set<string>();
+    if (row.model) models.add(row.model);
+    byBrand.set(row.brand, models);
+  }
+  return [...byBrand]
+    .sort(([a], [b]) => a.localeCompare(b, "fr"))
+    .map(([name, models]) => ({ name, models: [...models].sort((a, b) => a.localeCompare(b, "fr", { numeric: true })) }));
+}
+
 export const PAGE_SIZE = 20;
 
 /** Keeps letters, digits, spaces and hyphens, so the text is safe inside a filter expression. */

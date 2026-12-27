@@ -16,6 +16,11 @@ export const Route = createFileRoute("/api/public/listings")({
           section: z.enum(["occasion", "export"]).optional(),
           city: z.string().trim().max(60).optional(),
           maxPrice: z.number().int().min(0).optional(),
+          brand: z.string().trim().max(60).optional(),
+          model: z.string().trim().max(80).optional(),
+          delegation: z.string().trim().max(100).optional(),
+          /** Only the ads of one seller, such as a showroom. */
+          sellerId: z.guid().optional(),
         }),
         output: z.object({ listings: z.array(ListingCard), nextOffset: z.number().nullable() }),
         handler: async ({ input, supabase }) => {
@@ -27,10 +32,15 @@ export const Route = createFileRoute("/api/public/listings")({
               "id,images,seller_type,title,price,currency,year,mileage,fuel,city,seller_name,featured_until,urgent_until",
             )
             .eq("status", "active");
-          query =
-            input.section === "export" ? query.eq("seller_type", "export") : query.neq("seller_type", "export");
+          // A seller's own page shows all its ads; the sections keep export cars apart.
+          if (input.section === "export") query = query.eq("seller_type", "export");
+          else if (input.section === "occasion" || !input.sellerId) query = query.neq("seller_type", "export");
           if (term) query = query.ilike("title", `%${term}%`);
           if (input.city) query = query.eq("city", input.city);
+          if (input.brand) query = query.eq("brand", input.brand);
+          if (input.model) query = query.eq("model", input.model);
+          if (input.delegation) query = query.eq("delegation", input.delegation);
+          if (input.sellerId) query = query.eq("user_id", input.sellerId);
           if (input.maxPrice !== undefined) query = query.lte("price", input.maxPrice);
           const { data, error } = await query
             .order("created_at", { ascending: false })

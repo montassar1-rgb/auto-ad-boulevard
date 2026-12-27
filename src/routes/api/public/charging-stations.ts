@@ -12,7 +12,7 @@ export const Route = createFileRoute("/api/public/charging-stations")({
       apiGet({
         name: "listChargingStations",
         public: true,
-        input: PageInput.extend({ region: z.string().trim().max(60).optional() }),
+        input: PageInput.extend({ region: z.string().trim().max(60).optional(), delegation: z.string().trim().max(100).optional() }),
         output: z.object({ stations: z.array(ChargingStation), nextOffset: z.number().nullable() }),
         handler: async ({ input, supabase }) => {
           const offset = input.offset ?? 0;
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/api/public/charging-stations")({
             .from("charging_stations")
             .select("id,name,region,delegation,address,charging_details,operator_name,maps_url");
           if (input.region) query = query.eq("region", input.region);
+          if (input.delegation) query = query.eq("delegation", input.delegation);
           for (const word of chargingSearchWords(input.q ?? "")) query = query.like("search_text", `%${word}%`);
           const { data, error } = await query
             .order("name")

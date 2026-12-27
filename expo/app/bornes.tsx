@@ -3,17 +3,15 @@ import { useState } from "react";
 import { Linking, Text, View } from "react-native";
 
 import { CatalogList } from "@/components/catalog-list";
-import { FilterPill } from "@/components/filter-pill";
+import { PlaceFilters } from "@/components/place-filters";
 import { Button } from "@/components/ui/Button";
 import { listChargingStations, type ListChargingStationsOutput } from "@/lib/api.gen";
 import { symbolProps } from "@/lib/symbols";
-import { GOVERNORATES } from "@/lib/tabs";
 import { hairline, space, useThemeColors } from "@/lib/theme";
+import { useSearchChoices } from "@/lib/use-choices";
 import { useDebounced, usePaged } from "@/lib/use-paged";
 
 type Station = ListChargingStationsOutput["stations"][number];
-
-const REGIONS = GOVERNORATES.map((name) => ({ value: name, label: name }));
 
 function StationCard({ item }: { item: Station }) {
   const colors = useThemeColors();
@@ -53,9 +51,11 @@ function StationCard({ item }: { item: Station }) {
 export default function ChargingStationsScreen() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<string | null>(null);
+  const [delegation, setDelegation] = useState<string | null>(null);
+  const choices = useSearchChoices();
   const q = useDebounced(query.trim());
-  const list = usePaged<Station>(`${q}|${region ?? ""}`, async (offset) => {
-    const page = await listChargingStations({ offset, ...(q ? { q } : {}), ...(region ? { region } : {}) });
+  const list = usePaged<Station>(`${q}|${region ?? ""}|${delegation ?? ""}`, async (offset) => {
+    const page = await listChargingStations({ offset, ...(q ? { q } : {}), ...(region ? { region } : {}), ...(delegation ? { delegation } : {}) });
     return { items: page.stations, nextOffset: page.nextOffset };
   });
 
@@ -68,7 +68,15 @@ export default function ChargingStationsScreen() {
       onQuery={setQuery}
       filters={
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.stack }}>
-          <FilterPill label="Ville" icon="mappin" allLabel="Toutes les villes" options={REGIONS} value={region} onChange={setRegion} />
+          <PlaceFilters
+            choices={choices}
+            city={region}
+            delegation={delegation}
+            onChange={(nextRegion, nextDelegation) => {
+              setRegion(nextRegion);
+              setDelegation(nextDelegation);
+            }}
+          />
         </View>
       }
       items={list.items}
@@ -83,7 +91,7 @@ export default function ChargingStationsScreen() {
       renderItem={(item) => <StationCard item={item} />}
       skeleton={<View className="rounded-card bg-muted" style={{ height: 168 }} />}
       failed="Les bornes n’ont pas pu être chargées."
-      empty={q || region ? "Aucune borne ne correspond à cette recherche." : "Aucune borne enregistrée pour le moment."}
+      empty={q || region || delegation ? "Aucune borne ne correspond à cette recherche." : "Aucune borne enregistrée pour le moment."}
     />
   );
 }

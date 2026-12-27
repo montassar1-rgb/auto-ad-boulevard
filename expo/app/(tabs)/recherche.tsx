@@ -1,14 +1,15 @@
 import { useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
 import { CardSkeleton, ListingCard, type Listing, type NewCar, NewCarCard } from "@/components/cards";
 import { CatalogList } from "@/components/catalog-list";
 import { Chip, FilterPill } from "@/components/filter-pill";
+import { PlaceFilters } from "@/components/place-filters";
 import { listListings, listNewCars } from "@/lib/api.gen";
 import { group } from "@/lib/format";
-import { GOVERNORATES } from "@/lib/tabs";
 import { space } from "@/lib/theme";
+import { brandOptions, modelOptions, useSearchChoices } from "@/lib/use-choices";
 import { useDebounced, usePaged } from "@/lib/use-paged";
 
 const SECTIONS = [
@@ -19,7 +20,6 @@ const SECTIONS = [
 ] as const;
 type Section = (typeof SECTIONS)[number]["value"];
 
-const CITIES = GOVERNORATES.map((name) => ({ value: name, label: name }));
 const BUDGETS = [20000, 30000, 50000, 80000, 120000].map((max) => ({ value: String(max), label: `Jusqu’à ${group(max)} DT` }));
 
 type Item = { kind: "listing"; data: Listing } | { kind: "car"; data: NewCar };
@@ -32,33 +32,49 @@ export default function SearchScreen() {
   const params = useLocalSearchParams<{ section?: string }>();
   const [section, setSection] = useState<Section>(isSection(params.section) ? params.section : "occasion");
   const [query, setQuery] = useState("");
+  const [brand, setBrand] = useState<string | null>(null);
+  const [model, setModel] = useState<string | null>(null);
   const [city, setCity] = useState<string | null>(null);
+  const [delegation, setDelegation] = useState<string | null>(null);
   const [budget, setBudget] = useState<string | null>(null);
   const q = useDebounced(query.trim());
 
+  const used = section === "occasion" || section === "export";
+  const choices = useSearchChoices(used ? "occasion" : section);
+
+  // Each section has its own brands and models, so a choice made in one does not carry over.
+  const pick = (next: Section) => {
+    if (next === section) return;
+    setSection(next);
+    setBrand(null);
+    setModel(null);
+  };
+  const pickRef = useRef(pick);
+  pickRef.current = pick;
+
   // A tile on the home screen opens this tab on its section.
   useEffect(() => {
-    if (isSection(params.section)) setSection(params.section);
+    if (isSection(params.section)) pickRef.current(params.section);
   }, [params.section]);
 
-  const used = section === "occasion" || section === "export";
-  const list = usePaged<Item>(`${section}|${q}|${used ? city : ""}|${section === "occasion" ? budget : ""}`, async (offset) => {
-    const text = q ? { q } : {};
+  const key = [section, q, brand, model, used ? city : "", used ? delegation : "", section === "occasion" ? budget : ""].join("|");
+  const list = usePaged<Item>(key, async (offset) => {
+    const common = { offset, ...(q ? { q } : {}), ...(brand ? { brand } : {}), ...(model ? { model } : {}) };
     if (section === "occasion" || section === "export") {
       const page = await listListings({
-        offset,
+        ...common,
         section,
-        ...text,
         ...(city ? { city } : {}),
+        ...(delegation ? { delegation } : {}),
         ...(section === "occasion" && budget ? { maxPrice: Number(budget) } : {}),
       });
       return { items: page.listings.map((data) => ({ kind: "listing" as const, data })), nextOffset: page.nextOffset };
     }
-    const page = await listNewCars({ offset, ...text, ...(section === "electrique" ? { fuel: "electrique" } : {}) });
+    const page = await listNewCars({ ...common, ...(section === "electrique" ? { fuel: "electrique" } : {}) });
     return { items: page.cars.map((data) => ({ kind: "car" as const, data })), nextOffset: page.nextOffset };
   });
 
-  const filtered = Boolean(q || (used && city) || (section === "occasion" && budget));
+  const filtered = Boolean(q || brand || model || (used && (city || delegation)) || (section === "occasion" && budget));
 
   return (
     <CatalogList
@@ -75,19 +91,47 @@ export default function SearchScreen() {
           contentContainerStyle={{ gap: space.stack, paddingHorizontal: space.inset }}
         >
           {SECTIONS.map((s) => (
-            <Chip key={s.value} label={s.label} selected={section === s.value} onPress={() => setSection(s.value)} />
+            <Chip key={s.value} label={s.label} selected={section === s.value} onPress={() => pick(s.value)} />
           ))}
         </ScrollView>
       }
       filters={
-        used ? (
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.stack }}>
-            <FilterPill label="Ville" icon="mappin" allLabel="Toutes les villes" options={CITIES} value={city} onChange={setCity} />
-            {section === "occasion" ? (
-              <FilterPill label="Budget" icon="banknote" allLabel="Tous les budgets" options={BUDGETS} value={budget} onChange={setBudget} />
-            ) : null}
-          </View>
-        ) : undefined
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.stack }}>
+          <FilterPill
+            label="Marque"
+            icon="car"
+            allLabel="Toutes les marques"
+            options={brandOptions(choices)}
+            value={brand}
+            onChange={(next) => {
+              setBrand(next);
+              setModel(null);
+            }}
+          />
+          <FilterPill
+            label="Modèle"
+            allLabel="Tous les modèles"
+            hint="Choisissez d’abord une marque"
+            disabled={!brand}
+            options={modelOptions(choices, brand)}
+            value={model}
+            onChange={setModel}
+          />
+          {used ? (
+            <PlaceFilters
+              choices={choices}
+              city={city}
+              delegation={delegation}
+              onChange={(nextCity, nextDelegation) => {
+                setCity(nextCity);
+                setDelegation(nextDelegation);
+              }}
+            />
+          ) : null}
+          {section === "occasion" ? (
+            <FilterPill label="Budget" icon="banknote" allLabel="Tous les budgets" options={BUDGETS} value={budget} onChange={setBudget} />
+          ) : null}
+        </View>
       }
       items={list.items}
       status={list.status}

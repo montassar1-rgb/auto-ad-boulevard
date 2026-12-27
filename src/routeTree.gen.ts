@@ -56,7 +56,9 @@ import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/
 import { Route as ApiPublicListingsRouteImport } from './routes/api/public/listings'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicNewCarsRouteImport } from './routes/api/public/new-cars'
+import { Route as ApiPublicSearchChoicesRouteImport } from './routes/api/public/search-choices'
 import { Route as ApiPublicServicesRouteImport } from './routes/api/public/services'
+import { Route as ApiPublicShowroomsRouteImport } from './routes/api/public/showrooms'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as NeufSlugVersionRouteImport } from './routes/neuf.$slug_.$version'
 import { Route as AuthenticatedAdminAnnoncesIdRouteImport } from './routes/_authenticated/admin_.annonces.$id'
@@ -308,9 +310,19 @@ const ApiPublicNewCarsRoute = ApiPublicNewCarsRouteImport.update({
   path: '/api/public/new-cars',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSearchChoicesRoute = ApiPublicSearchChoicesRouteImport.update({
+  id: '/api/public/search-choices',
+  path: '/api/public/search-choices',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicServicesRoute = ApiPublicServicesRouteImport.update({
   id: '/api/public/services',
   path: '/api/public/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicShowroomsRoute = ApiPublicShowroomsRouteImport.update({
+  id: '/api/public/showrooms',
+  path: '/api/public/showrooms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
@@ -404,7 +416,9 @@ export interface FileRoutesByFullPath {
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
+  '/api/public/search-choices': typeof ApiPublicSearchChoicesRoute
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
+  '/api/public/showrooms': typeof ApiPublicShowroomsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/neuf/$slug/$version': typeof NeufSlugVersionRoute
   '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
@@ -461,7 +475,9 @@ export interface FileRoutesByTo {
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
+  '/api/public/search-choices': typeof ApiPublicSearchChoicesRoute
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
+  '/api/public/showrooms': typeof ApiPublicShowroomsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/neuf/$slug/$version': typeof NeufSlugVersionRoute
   '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
@@ -520,7 +536,9 @@ export interface FileRoutesById {
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
+  '/api/public/search-choices': typeof ApiPublicSearchChoicesRoute
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
+  '/api/public/showrooms': typeof ApiPublicShowroomsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/neuf/$slug_/$version': typeof NeufSlugVersionRoute
   '/_authenticated/admin_/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
@@ -579,7 +597,9 @@ export interface FileRouteTypes {
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
+    | '/api/public/search-choices'
     | '/api/public/services'
+    | '/api/public/showrooms'
     | '/api/public/version'
     | '/neuf/$slug/$version'
     | '/admin/annonces/$id'
@@ -636,7 +656,9 @@ export interface FileRouteTypes {
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
+    | '/api/public/search-choices'
     | '/api/public/services'
+    | '/api/public/showrooms'
     | '/api/public/version'
     | '/neuf/$slug/$version'
     | '/admin/annonces/$id'
@@ -694,7 +716,9 @@ export interface FileRouteTypes {
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
+    | '/api/public/search-choices'
     | '/api/public/services'
+    | '/api/public/showrooms'
     | '/api/public/version'
     | '/neuf/$slug_/$version'
     | '/_authenticated/admin_/annonces/$id'
@@ -742,7 +766,9 @@ export interface RootRouteChildren {
   ApiPublicListingsRoute: typeof ApiPublicListingsRouteWithChildren
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicNewCarsRoute: typeof ApiPublicNewCarsRouteWithChildren
+  ApiPublicSearchChoicesRoute: typeof ApiPublicSearchChoicesRoute
   ApiPublicServicesRoute: typeof ApiPublicServicesRouteWithChildren
+  ApiPublicShowroomsRoute: typeof ApiPublicShowroomsRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   NeufSlugVersionRoute: typeof NeufSlugVersionRoute
 }
@@ -1078,11 +1104,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicNewCarsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/search-choices': {
+      id: '/api/public/search-choices'
+      path: '/api/public/search-choices'
+      fullPath: '/api/public/search-choices'
+      preLoaderRoute: typeof ApiPublicSearchChoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/services': {
       id: '/api/public/services'
       path: '/api/public/services'
       fullPath: '/api/public/services'
       preLoaderRoute: typeof ApiPublicServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/showrooms': {
+      id: '/api/public/showrooms'
+      path: '/api/public/showrooms'
+      fullPath: '/api/public/showrooms'
+      preLoaderRoute: typeof ApiPublicShowroomsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/version': {
@@ -1263,7 +1303,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicListingsRoute: ApiPublicListingsRouteWithChildren,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicNewCarsRoute: ApiPublicNewCarsRouteWithChildren,
+  ApiPublicSearchChoicesRoute: ApiPublicSearchChoicesRoute,
   ApiPublicServicesRoute: ApiPublicServicesRouteWithChildren,
+  ApiPublicShowroomsRoute: ApiPublicShowroomsRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   NeufSlugVersionRoute: NeufSlugVersionRoute,
 }

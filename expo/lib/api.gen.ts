@@ -105,6 +105,23 @@ export function getNewCar(input: GetNewCarInput): Promise<GetNewCarOutput> {
   return api.get<GetNewCarOutput>(`/api/public/new-cars/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface GetSearchChoicesInput {
+  catalog?: "occasion" | "neuf" | "electrique";
+}
+export interface GetSearchChoicesOutput {
+  brands: {
+    name: string;
+    models: string[];
+  }[];
+  regions: {
+    name: string;
+    delegations: string[];
+  }[];
+}
+export function getSearchChoices(input: GetSearchChoicesInput = {}): Promise<GetSearchChoicesOutput> {
+  return api.get<GetSearchChoicesOutput>(`/api/public/search-choices` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface GetServiceInput {
   id: string;
 }
@@ -136,6 +153,7 @@ export interface ListChargingStationsInput {
   q?: string;
   offset?: number;
   region?: string;
+  delegation?: string;
 }
 export interface ListChargingStationsOutput {
   stations: {
@@ -178,6 +196,10 @@ export interface ListListingsInput {
   section?: "occasion" | "export";
   city?: string;
   maxPrice?: number;
+  brand?: string;
+  model?: string;
+  delegation?: string;
+  sellerId?: string;
 }
 export interface ListListingsOutput {
   listings: {
@@ -205,6 +227,8 @@ export interface ListNewCarsInput {
   q?: string;
   offset?: number;
   fuel?: string;
+  brand?: string;
+  model?: string;
 }
 export interface ListNewCarsOutput {
   cars: {
@@ -227,6 +251,7 @@ export interface ListServicesInput {
   offset?: number;
   category?: string;
   city?: string;
+  delegation?: string;
 }
 export interface ListServicesOutput {
   services: {
@@ -248,6 +273,27 @@ export interface ListServicesOutput {
 }
 export function listServices(input: ListServicesInput = {}): Promise<ListServicesOutput> {
   return api.get<ListServicesOutput>(`/api/public/services` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListShowroomsInput {
+  q?: string;
+  offset?: number;
+  city?: string;
+}
+export interface ListShowroomsOutput {
+  showrooms: {
+    id: string;
+    name: string;
+    city: string;
+    address: string;
+    phone: string;
+    logo: string | null;
+    listingsCount: number;
+  }[];
+  nextOffset: number | null;
+}
+export function listShowrooms(input: ListShowroomsInput = {}): Promise<ListShowroomsOutput> {
+  return api.get<ListShowroomsOutput>(`/api/public/showrooms` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface SendMessageInput {

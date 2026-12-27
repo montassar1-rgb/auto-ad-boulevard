@@ -19,10 +19,14 @@ type Props = {
   options: Option[];
   value: string | null;
   onChange: (value: string | null) => void;
+  /** True while the list depends on another choice, such as a model before its brand. */
+  disabled?: boolean;
+  /** Read by screen readers while disabled, such as « Choisissez d’abord une marque ». */
+  hint?: string;
 };
 
 /** A rounded filter with a chevron; it opens its choices in a sheet from the bottom. */
-export function FilterPill({ label, icon, allLabel, options, value, onChange }: Props) {
+export function FilterPill({ label, icon, allLabel, options, value, onChange, disabled = false, hint }: Props) {
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
@@ -36,6 +40,9 @@ export function FilterPill({ label, icon, allLabel, options, value, onChange }: 
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={picked ? `${label} : ${picked.label}` : label}
+        accessibilityState={{ disabled }}
+        accessibilityHint={disabled ? hint : undefined}
+        disabled={disabled}
         onPress={() => setOpen(true)}
         className="bg-card active:bg-secondary"
         style={{
@@ -47,6 +54,7 @@ export function FilterPill({ label, icon, allLabel, options, value, onChange }: 
           borderRadius: 22,
           borderWidth: hairline,
           borderColor: picked ? colors.primary : colors.border,
+          opacity: disabled ? 0.45 : 1,
         }}
       >
         {icon ? <SymbolView {...symbolProps(icon)} size={18} tintColor={tint} /> : null}
