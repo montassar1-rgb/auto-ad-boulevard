@@ -51,7 +51,7 @@ export function MobileAppLinksAdmin() {
     >
       <h2 className="text-xl font-bold">Liens des applications</h2>
       <p className="text-sm text-muted-foreground">
-        Ces liens alimentent la section de téléchargement sur l’accueil. Laissez un champ vide pour
+        Ces liens alimentent la section de téléchargement sur l’accueil et les boutons du pied de page. Laissez un champ vide pour
         afficher « Bientôt disponible » sur cette plateforme. Cela ne crée pas l’application.
       </p>
       <div className="grid gap-1.5">

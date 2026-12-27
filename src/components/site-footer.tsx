@@ -1,14 +1,17 @@
 import { GooglePrivacySettings } from "@/components/advertising-provider";
 import { CookieSettingsButton } from "@/components/cookie-settings";
+import { AppStoreLogo } from "@/components/app-store-logo";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { blogCategoriesQueryOptions } from "@/lib/catalog";
+import { mobileAppLinksQueryOptions } from "@/lib/mobile-app-links";
 import logoDark from "@/assets/brand/sayara-logo-on-dark.png.asset.json";
 
 const link =
   "text-sm text-brand-ink-foreground/65 transition-colors hover:text-brand-ink-foreground";
 export function SiteFooter() {
   const { data: categories = [] } = useQuery(blogCategoriesQueryOptions);
+  const { data: appLinks } = useQuery(mobileAppLinksQueryOptions);
   return (
     <footer className="mt-16 bg-brand-ink text-brand-ink-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -26,6 +29,42 @@ export function SiteFooter() {
             Votre prochain véhicule, au même endroit. Voitures neuves, annonces d’occasion et
             conseils auto, entre particuliers et professionnels.
           </p>
+          <div className="mt-5">
+            <h2 className="text-sm font-semibold">Télécharger l’application</h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {[
+                { name: "Android", store: "Google Play" as const, url: appLinks?.android_url },
+                { name: "iOS", store: "App Store" as const, url: appLinks?.ios_url },
+              ].map((platform) => {
+                const badge = (
+                  <>
+                    <AppStoreLogo store={platform.store} />
+                    <span className="min-w-0 text-left">
+                      <span className="block text-[10px] text-brand-ink-foreground/65">
+                        {platform.url ? `Télécharger pour ${platform.name}` : `${platform.name} · Bientôt disponible`}
+                      </span>
+                      <span className="block text-sm font-semibold">{platform.store}</span>
+                    </span>
+                  </>
+                );
+                const badgeClass = "flex min-h-14 items-center gap-2 rounded-lg border border-brand-ink-foreground/30 px-3 py-2";
+                return platform.url ? (
+                  <a
+                    key={platform.name}
+                    href={platform.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Télécharger pour ${platform.name} sur ${platform.store}`}
+                    className={`${badgeClass} transition-colors hover:bg-brand-ink-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current`}
+                  >
+                    {badge}
+                  </a>
+                ) : (
+                  <div key={platform.name} className={badgeClass}>{badge}</div>
+                );
+              })}
+            </div>
+          </div>
         </div>
         <nav aria-label="Acheter une voiture" className="flex flex-col gap-3">
           <h2 className="font-bold">Acheter une voiture</h2>
