@@ -29,7 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { clip, seoHead, slugParam } from "@/lib/seo";
+import { seoHead, slugParam } from "@/lib/seo";
 import { logoUrl } from "@/lib/professionals";
 import {
   SERVICE_PAGE_SIZE,
@@ -226,7 +226,7 @@ function ServicesPage() {
                   <ServiceCardLogo path={s.provider_logo_path} name={s.provider_name} />
                 ) : null}
               </div>
-              <div className={`flex flex-1 flex-col gap-1.5 p-4 ${s.provider_logo_path ? "pt-10" : ""}`}>
+              <div className={`flex flex-1 flex-col gap-1.5 p-4 ${s.provider_logo_path ? "pt-14" : ""}`}>
                 <p className="text-xs font-semibold text-primary">
                   {serviceCategoryLabel(s.category, categories)}
                 </p>
@@ -241,9 +241,6 @@ function ServicesPage() {
                     {s.city}
                     {s.delegation ? `, ${s.delegation}` : ""}
                   </span>
-                </p>
-                <p className="line-clamp-2 text-sm break-words text-muted-foreground">
-                  {clip(s.description, 110)}
                 </p>
                 <Button asChild variant="outline" className="mt-auto self-start" size="sm">
                   <Link to="/services/$id" params={{ id: slugParam(s.title, s.id) }}>
@@ -290,13 +287,13 @@ function ServiceCardLogo({ path, name }: { path: string; name: string }) {
     staleTime: 5 * 60 * 1000,
   });
   return (
-    <div className="absolute bottom-0 left-1/2 flex size-16 -translate-x-1/2 translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-card shadow-sm">
+    <div className="absolute bottom-0 left-1/2 flex size-24 -translate-x-1/2 translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-card shadow-sm">
       {data ? (
         <img
           src={data}
           alt={`Logo de ${name}`}
-          width={64}
-          height={64}
+          width={96}
+          height={96}
           loading="lazy"
           className="size-full object-contain"
         />
