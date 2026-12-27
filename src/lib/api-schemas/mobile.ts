@@ -36,7 +36,7 @@ export const ListingDetail = ListingCard.extend({
   /** Empty when the seller hides the number. */
   phone: z.string(),
   /** The seller's account, so the app hides « Envoyer un message » on the caller's own listing. */
-  sellerId: z.uuid(),
+  sellerId: z.guid(),
   createdAt: z.iso.datetime({ offset: true }),
 });
 
