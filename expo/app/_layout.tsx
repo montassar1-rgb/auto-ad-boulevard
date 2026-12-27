@@ -1,6 +1,7 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { BricolageGrotesque_700Bold, useFonts } from "@expo-google-fonts/bricolage-grotesque";
 import Constants from "expo-constants";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -14,6 +15,7 @@ import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-pre
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
 import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
@@ -54,7 +56,12 @@ export const unstable_settings = {
   },
 };
 
+// Detail screens keep the system bar for its back button; the title is the item's own, in the content.
+const detailOptions = { headerShown: true, title: "", headerShadowVisible: false, headerBackTitle: "Retour" } as const;
+
 export default function RootLayout() {
+  // Titles and prices use the site's display face; until it is loaded they show in the system face.
+  useFonts({ BricolageGrotesque_700Bold });
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
 
@@ -86,12 +93,14 @@ export default function RootLayout() {
                 <OSBridge />
                 <StatusBar style="auto" />
                 <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
+                  <LovableApiGate>
+                    <Stack screenOptions={{ headerShown: false, ...platformStackOptions }}>
+                      <Stack.Screen name="(tabs)" />
+                      <Stack.Screen name="annonce/[id]" options={detailOptions} />
+                      <Stack.Screen name="voiture/[id]" options={detailOptions} />
+                      <Stack.Screen name="service/[id]" options={detailOptions} />
+                    </Stack>
+                  </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

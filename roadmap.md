@@ -9,3 +9,6 @@
 - [x] Gérer les catégories de services dans l’administration : ajout, suppression et protection des catégories utilisées.
 - [ ] Vérifier un ajout et une suppression réels de catégorie avec une session administrateur.
 - [ ] Tester un dépôt réel de service puis sa validation (nécessite une session membre et administrateur).
+- [x] Application Android/iOS Sayara : onglets Annonces, Voitures neuves et Services auto, fiches, bouton d’appel et emplacement AdMob (bannières de test Google).
+- [ ] Application : activer le chargement des données, la connexion aux comptes du site, les messages et le dépôt d’annonces (la liaison des comptes de l’application devient disponible au prochain message).
+- [ ] Application : remplacer les identifiants AdMob de test par ceux du propriétaire (attend la création de son compte AdMob).

@@ -15,7 +15,10 @@ const useNodeBuild = nodePreset === "node-server" || nodePreset === "node-middle
 // node-middleware build answers 404 for /assets, robots.txt and the favicon.
 const nodeNitro = { preset: nodePreset ?? "node-server", serveStatic: true };
 
+import { apiContractPlugin } from "./scripts/api-contract";
+
 export default defineConfig({
+  vite: { plugins: [apiContractPlugin()] },
   // The separate Node build opts in explicitly; Lovable keeps its Cloudflare preset.
   ...(useNodeBuild ? { nitro: nodeNitro } : {}),
   tanstackStart: {

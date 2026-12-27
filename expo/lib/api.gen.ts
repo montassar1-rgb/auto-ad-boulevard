@@ -1,0 +1,171 @@
+// lovable-skill: expo-backend-api@14. Generated from src/routes/api/public/ by `bun run gen:api`; do not edit.
+import { api, setTokenProvider } from "./lovable-api";
+import { getAccessToken } from "./api-auth";
+
+export { ApiError } from "./lovable-api";
+
+setTokenProvider(getAccessToken);
+
+export interface GetListingInput {
+  id: string;
+}
+export interface GetListingOutput {
+  id: string;
+  title: string;
+  price: number;
+  currency: string;
+  year: number;
+  mileage: number;
+  fuel: string;
+  city: string;
+  sellerType: string;
+  sellerName: string;
+  image: string | null;
+  urgent: boolean;
+  featured: boolean;
+  images: string[];
+  brand: string;
+  model: string;
+  condition: string;
+  gearbox: string;
+  color: string | null;
+  bodyType: string | null;
+  delegation: string | null;
+  fiscalHp: number | null;
+  originCountry: string | null;
+  phone: string;
+  createdAt: string;
+}
+export function getListing(input: GetListingInput): Promise<GetListingOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetListingOutput>(`/api/public/listings/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetNewCarInput {
+  id: string;
+}
+export interface GetNewCarOutput {
+  id: string;
+  brand: string;
+  model: string;
+  priceFrom: number;
+  fuel: string;
+  bodyType: string;
+  image: string | null;
+  description: string;
+  engine: string;
+  gearbox: string;
+  powerHp: number | null;
+  dealerName: string | null;
+  images: string[];
+  versions: {
+    id: string;
+    name: string;
+    price: number;
+  }[];
+}
+export function getNewCar(input: GetNewCarInput): Promise<GetNewCarOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetNewCarOutput>(`/api/public/new-cars/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetServiceInput {
+  id: string;
+}
+export interface GetServiceOutput {
+  id: string;
+  title: string;
+  categoryLabel: string;
+  providerName: string;
+  professional: boolean;
+  logo: string | null;
+  city: string;
+  delegation: string | null;
+  image: string | null;
+  description: string;
+  address: string;
+  phone: string;
+  images: string[];
+  hours: {
+    label: string;
+    time: string;
+  }[];
+}
+export function getService(input: GetServiceInput): Promise<GetServiceOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetServiceOutput>(`/api/public/services/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface ListListingsInput {
+  q?: string;
+  offset?: number;
+  section?: "occasion" | "export";
+}
+export interface ListListingsOutput {
+  listings: {
+    id: string;
+    title: string;
+    price: number;
+    currency: string;
+    year: number;
+    mileage: number;
+    fuel: string;
+    city: string;
+    sellerType: string;
+    sellerName: string;
+    image: string | null;
+    urgent: boolean;
+    featured: boolean;
+  }[];
+  nextOffset: number | null;
+}
+export function listListings(input: ListListingsInput = {}): Promise<ListListingsOutput> {
+  return api.get<ListListingsOutput>(`/api/public/listings` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListNewCarsInput {
+  q?: string;
+  offset?: number;
+}
+export interface ListNewCarsOutput {
+  cars: {
+    id: string;
+    brand: string;
+    model: string;
+    priceFrom: number;
+    fuel: string;
+    bodyType: string;
+    image: string | null;
+  }[];
+  nextOffset: number | null;
+}
+export function listNewCars(input: ListNewCarsInput = {}): Promise<ListNewCarsOutput> {
+  return api.get<ListNewCarsOutput>(`/api/public/new-cars` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListServicesInput {
+  q?: string;
+  offset?: number;
+  category?: string;
+}
+export interface ListServicesOutput {
+  services: {
+    id: string;
+    title: string;
+    categoryLabel: string;
+    providerName: string;
+    professional: boolean;
+    logo: string | null;
+    city: string;
+    delegation: string | null;
+    image: string | null;
+  }[];
+  categories: {
+    value: string;
+    label: string;
+  }[];
+  nextOffset: number | null;
+}
+export function listServices(input: ListServicesInput = {}): Promise<ListServicesOutput> {
+  return api.get<ListServicesOutput>(`/api/public/services` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
