@@ -219,8 +219,10 @@ function Index() {
       <div className="mx-auto grid max-w-6xl gap-4 px-4 pt-12 md:grid-cols-2">
       <section className="grid min-w-0 content-start gap-4 rounded-2xl border border-primary/15 bg-accent p-5 sm:p-6" aria-label="Télécharger notre application">
           <div className="min-w-0">
-            <Smartphone className="mb-3 size-7 text-primary" aria-hidden="true" />
-            <h2 className="text-xl font-bold sm:text-2xl">Télécharger notre application</h2>
+            <div className="flex min-w-0 items-center gap-3">
+              <Smartphone className="size-7 shrink-0 text-primary" aria-hidden="true" />
+              <h2 className="min-w-0 text-xl font-bold sm:text-2xl">Télécharger notre application</h2>
+            </div>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
               Sayara sur votre téléphone, pour Android et iOS.
             </p>
@@ -275,8 +277,10 @@ function Index() {
           </div>
       </section>
       <section className="min-w-0 rounded-2xl border border-primary/15 bg-accent p-5 sm:p-6" aria-label="Suivez-nous sur les réseaux sociaux">
-        <Users className="mb-3 size-7 text-primary" aria-hidden="true" />
-        <h2 className="text-xl font-bold sm:text-2xl">Suivez-nous</h2>
+        <div className="flex min-w-0 items-center gap-3">
+          <Users className="size-7 shrink-0 text-primary" aria-hidden="true" />
+          <h2 className="min-w-0 text-xl font-bold sm:text-2xl">Suivez-nous</h2>
+        </div>
         <p className="mt-2 text-sm text-muted-foreground">Retrouvez Sayara sur Facebook, Instagram et TikTok.</p>
         <div className="mt-4 grid gap-2">
           {[
