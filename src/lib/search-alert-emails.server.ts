@@ -6,15 +6,20 @@ import { SITE_URL, slugParam } from "@/lib/seo";
 type Client = SupabaseClient<Database>;
 
 export type AlertEmailResult =
-  | { ok: true; sent: number; waiting: boolean }
-  | { ok: false; error: string };
+  { ok: true; sent: number; waiting: boolean } | { ok: false; error: string };
 
 /** Alerts older than this were raised by an earlier validation and are never e-mailed again. */
 const FRESH_MS = 60 * 60 * 1000;
 const MAX_RECIPIENTS = 300;
 
 type AlertRow = { userId: string; searchName: string };
-export type AlertEmail = { searchName: string; title: string; price: string; city: string; url: string };
+export type AlertEmail = {
+  searchName: string;
+  title: string;
+  price: string;
+  city: string;
+  url: string;
+};
 type Send = (to: string, data: AlertEmail, key: string) => Promise<unknown>;
 
 /** One e-mail per member, even when several of their saved searches match the same listing. */

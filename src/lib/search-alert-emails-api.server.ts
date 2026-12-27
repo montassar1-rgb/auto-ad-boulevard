@@ -36,7 +36,10 @@ export async function handleSearchAlertRequest(
     const parsed = inputSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return refuse(400, "Demande invalide.");
     const result = await sendSearchAlertEmails({
-      ...identity, listingId: parsed.data.listingId, getAdmin: deps.getAdmin, send: deps.send,
+      ...identity,
+      listingId: parsed.data.listingId,
+      getAdmin: deps.getAdmin,
+      send: deps.send,
     });
     return Response.json(result, { status: result.ok ? 200 : 403, headers });
   } catch {

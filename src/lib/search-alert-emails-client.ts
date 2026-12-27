@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 // Immutable Cloud deployment address: the Hostinger host holds no sending credentials.
-const endpoint = "https://project--df6324a8-a1dd-4d7a-ac42-06fcd7cd6812.lovable.app/api/public/admin-search-alert-emails";
+const endpoint =
+  "https://project--df6324a8-a1dd-4d7a-ac42-06fcd7cd6812.lovable.app/api/public/admin-search-alert-emails";
 const resultSchema = z.discriminatedUnion("ok", [
   z.object({ ok: z.literal(true), sent: z.number(), waiting: z.boolean() }),
   z.object({ ok: z.literal(false), error: z.string() }),
