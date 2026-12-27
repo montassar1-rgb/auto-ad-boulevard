@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AdBanner } from "@/components/ad-banner";
 import { Display } from "@/components/display";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
+import { useTabSpace } from "@/lib/tab-space";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { READABLE_WIDTH } from "@/lib/layout";
@@ -44,6 +45,7 @@ export function CatalogList<T>(props: Props<T>) {
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
+  const tabSpace = useTabSpace();
   const columns = props.columns ?? 1;
   const tabbed = props.tabbed ?? true;
   const shown = props.status === "ready" ? props.items : [];
@@ -90,7 +92,7 @@ export function CatalogList<T>(props: Props<T>) {
           alignSelf: "center",
           paddingHorizontal: space.inset,
           paddingTop: (tabbed && Platform.OS !== "ios" ? insets.top : 0) + space.inset,
-          paddingBottom: (tabbed ? clearance : insets.bottom) + space.group,
+          paddingBottom: (tabbed ? clearance : tabSpace) + space.group,
           gap: space.item,
         }}
         ListHeaderComponent={

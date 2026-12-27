@@ -1,6 +1,6 @@
 import { Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Text, View } from "react-native";
+import { FlatList, Keyboard, KeyboardAvoidingView, Platform, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "@/components/ui/Button";
@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/Input";
 import { ApiError, getConversation, sendMessage, type GetConversationOutput } from "@/lib/api.gen";
 import { formatDay, formatTime } from "@/lib/format";
 import { READABLE_WIDTH } from "@/lib/layout";
+import { useTabSpace } from "@/lib/tab-space";
 import { space, useThemeColors } from "@/lib/theme";
 
 type Message = GetConversationOutput["messages"][number] & { pending?: boolean };
@@ -35,7 +36,18 @@ function Bubble({ item }: { item: Message }) {
 export default function ConversationScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
+  const tabSpace = useTabSpace();
   const colors = useThemeColors();
+  // The keyboard covers the bottom menu, so the message field then rests directly on the keyboard.
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    const shown = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow", () => setTyping(true));
+    const hidden = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide", () => setTyping(false));
+    return () => {
+      shown.remove();
+      hidden.remove();
+    };
+  }, []);
   const [state, setState] = useState<State>({ status: "loading" });
   const [pending, setPending] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
@@ -164,7 +176,7 @@ export default function ConversationScreen() {
           </View>
         )}
         {data ? (
-          <View style={{ paddingHorizontal: space.inset, paddingTop: space.stack, paddingBottom: insets.bottom + space.stack, backgroundColor: colors.background }}>
+          <View style={{ paddingHorizontal: space.inset, paddingTop: space.stack, paddingBottom: (typing ? 0 : tabSpace) + space.stack, backgroundColor: colors.background }}>
             <View style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center", gap: space.stack }}>
               {failed ? (
                 <Text className="text-[15px] text-destructive" accessibilityLiveRegion="polite">

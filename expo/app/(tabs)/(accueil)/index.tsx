@@ -6,19 +6,19 @@ import { useCallback, useEffect, useState } from "react";
 import { Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { type NewCar, type Service, ServiceCard } from "@/components/cards";
+import { type Listing, type NewCar, type Service, ServiceCard } from "@/components/cards";
 import { Display } from "@/components/display";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { Photo } from "@/components/photo";
 import { Button } from "@/components/ui/Button";
-import { listNewCars, listServices, type ListServicesOutput } from "@/lib/api.gen";
+import { listListings, listNewCars, listServices, type ListServicesOutput } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { isBackendAvailable } from "@/lib/lovable-api";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, space, useAppColorScheme, useThemeColors } from "@/lib/theme";
 
 type Category = ListServicesOutput["categories"][number];
-type Home = { status: "loading" } | { status: "error" } | { status: "ready"; car: NewCar | null; categories: Category[]; services: Service[] };
+type Home = { status: "loading" } | { status: "error" } | { status: "ready"; car: NewCar | null; used: Listing | null; categories: Category[]; services: Service[] };
 
 const SECTIONS: { section: string; label: string; icon: SFSymbol }[] = [
   { section: "occasion", label: "Occasions", icon: "car.fill" },
@@ -32,8 +32,8 @@ const LINKS: { path: "/bornes" | "/showrooms"; label: string; icon: SFSymbol }[]
   { path: "/showrooms", label: "Showrooms", icon: "storefront" },
 ];
 
-const logoLight = require("../../assets/logo-light.png");
-const logoDark = require("../../assets/logo-dark.png");
+const logoLight = require("../../../assets/logo-light.png");
+const logoDark = require("../../../assets/logo-dark.png");
 
 function openSearch(section?: string) {
   router.navigate({ pathname: "/recherche", params: section ? { section } : {} });
@@ -60,6 +60,28 @@ function SectionTitle({ title, onAll }: { title: string; onAll: () => void }) {
   );
 }
 
+/** A photo card that opens one rubric of the search. */
+function Showcase({ label, title, image, onPress }: { label: string; title: string; image: string | null; onPress: () => void }) {
+  const colors = useThemeColors();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      className="overflow-hidden rounded-card bg-card active:opacity-80"
+      style={{ borderWidth: hairline, borderColor: colors.border }}
+    >
+      <Photo uri={image} style={{ width: "100%", aspectRatio: 2 }} />
+      <View style={{ flexDirection: "row", alignItems: "center", gap: space.item, padding: space.inset }}>
+        <Text className="flex-1 text-[17px] font-semibold text-foreground">{title}</Text>
+        <View className="bg-primary" style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" }}>
+          <SymbolView {...symbolProps("chevron.right")} size={24} tintColor={colors.primaryForeground} />
+        </View>
+      </View>
+    </Pressable>
+  );
+}
+
 export default function HomeScreen() {
   const colors = useThemeColors();
   const dark = useAppColorScheme() === "dark";
@@ -70,11 +92,12 @@ export default function HomeScreen() {
 
   const load = useCallback(() => {
     setHome({ status: "loading" });
-    Promise.all([listNewCars(), listServices()])
-      .then(([cars, services]) =>
+    Promise.all([listNewCars(), listServices(), listListings({ section: "occasion" })])
+      .then(([cars, services, used]) =>
         setHome({
           status: "ready",
           car: cars.cars.find((car) => car.image) ?? null,
+          used: used.listings.find((listing) => listing.image) ?? null,
           categories: services.categories.slice(0, 4),
           services: services.services.slice(0, 2),
         }),
@@ -154,21 +177,22 @@ export default function HomeScreen() {
       <View style={{ paddingTop: space.stack }}>
         <SectionTitle title="Voitures neuves" onAll={() => openSearch("neuf")} />
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Découvrir le catalogue des voitures neuves"
+      <Showcase
+        label="Découvrir le catalogue des voitures neuves"
+        title="Découvrir le catalogue"
+        image={home.status === "ready" && home.car ? home.car.image : null}
         onPress={() => openSearch("neuf")}
-        className="overflow-hidden rounded-card bg-card active:opacity-80"
-        style={edge}
-      >
-        <Photo uri={home.status === "ready" && home.car ? home.car.image : null} style={{ width: "100%", aspectRatio: 2 }} />
-        <View style={{ flexDirection: "row", alignItems: "center", gap: space.item, padding: space.inset }}>
-          <Text className="flex-1 text-[17px] font-semibold text-foreground">Découvrir le catalogue</Text>
-          <View className="bg-primary" style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" }}>
-            <SymbolView {...symbolProps("chevron.right")} size={24} tintColor={colors.primaryForeground} />
-          </View>
-        </View>
-      </Pressable>
+      />
+
+      <View style={{ paddingTop: space.stack }}>
+        <SectionTitle title="Voitures d’occasion" onAll={() => openSearch("occasion")} />
+      </View>
+      <Showcase
+        label="Découvrir les annonces de voitures d’occasion"
+        title="Découvrir les annonces"
+        image={home.status === "ready" && home.used ? home.used.image : null}
+        onPress={() => openSearch("occasion")}
+      />
 
       <View style={{ paddingTop: space.stack }}>
         <SectionTitle title="Services auto" onAll={() => router.push("/services")} />

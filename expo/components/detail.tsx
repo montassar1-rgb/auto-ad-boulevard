@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { FlatList, Linking, ScrollView, Text, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTabSpace } from "@/lib/tab-space";
 
 import { AdBanner } from "@/components/ad-banner";
 import { Photo } from "@/components/photo";
@@ -83,10 +83,10 @@ type DetailProps = {
 
 /** A detail screen: photos to the edges, the item's facts in one column, and the call button within thumb reach. */
 export function DetailScreen({ status, failed, missing, onRetry, gallery, children, phone, action, note }: DetailProps) {
-  const insets = useSafeAreaInsets();
+  const tabSpace = useTabSpace();
   const colors = useThemeColors();
   const hasBar = Boolean(phone || action);
-  const bar = hasBar ? 44 + space.item * 2 + insets.bottom + (note ? 44 : 0) : insets.bottom;
+  const bar = hasBar ? 44 + space.item * 2 + tabSpace + (note ? 44 : 0) : tabSpace;
 
   if (status !== "ready") {
     return (
@@ -125,7 +125,7 @@ export function DetailScreen({ status, failed, missing, onRetry, gallery, childr
       </ScrollView>
       {hasBar ? (
         <View
-          style={{ position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: space.inset, paddingTop: space.item, paddingBottom: insets.bottom + space.item, backgroundColor: colors.background }}
+          style={{ position: "absolute", left: 0, right: 0, bottom: tabSpace, paddingHorizontal: space.inset, paddingTop: space.item, paddingBottom: space.item, backgroundColor: colors.background }}
         >
           <View style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center", gap: space.stack }}>
             {note ? (

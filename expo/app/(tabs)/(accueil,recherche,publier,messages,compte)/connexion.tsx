@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTabSpace } from "@/lib/tab-space";
 
 import { Display } from "@/components/display";
 import { Button } from "@/components/ui/Button";
@@ -18,7 +18,7 @@ function reason(error: unknown): string {
 }
 
 export default function SignInScreen() {
-  const insets = useSafeAreaInsets();
+  const tabSpace = useTabSpace();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -44,7 +44,7 @@ export default function SignInScreen() {
         className="flex-1 bg-background"
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ ...readable, padding: space.inset, paddingBottom: insets.bottom + space.group, gap: space.item }}
+        contentContainerStyle={{ ...readable, padding: space.inset, paddingBottom: tabSpace + space.group, gap: space.item }}
       >
         <Display size={28} accessibilityRole="header">
           Votre compte Sayara

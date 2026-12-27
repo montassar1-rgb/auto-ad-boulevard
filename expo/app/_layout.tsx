@@ -56,9 +56,6 @@ export const unstable_settings = {
   },
 };
 
-// Detail screens keep the system bar for its back button; the title is the item's own, in the content.
-const detailOptions = { headerShown: true, title: "", headerShadowVisible: false, headerBackTitle: "Retour" } as const;
-
 export default function RootLayout() {
   // Titles and prices use the site's display face; until it is loaded they show in the system face.
   useFonts({ BricolageGrotesque_700Bold });
@@ -96,15 +93,6 @@ export default function RootLayout() {
                   <LovableApiGate>
                     <Stack screenOptions={{ headerShown: false, ...platformStackOptions }}>
                       <Stack.Screen name="(tabs)" />
-                      <Stack.Screen name="annonce/[id]" options={detailOptions} />
-                      <Stack.Screen name="voiture/[id]" options={detailOptions} />
-                      <Stack.Screen name="service/[id]" options={detailOptions} />
-                      <Stack.Screen name="services" options={detailOptions} />
-                      <Stack.Screen name="bornes" options={detailOptions} />
-                      <Stack.Screen name="showrooms" options={detailOptions} />
-                      <Stack.Screen name="showroom/[id]" options={detailOptions} />
-                      <Stack.Screen name="conversation/[id]" options={detailOptions} />
-                      <Stack.Screen name="connexion" options={{ ...detailOptions, title: "Connexion" }} />
                     </Stack>
                   </LovableApiGate>
                 </ExpandHost>
