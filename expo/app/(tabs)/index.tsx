@@ -129,6 +129,21 @@ export default function HomeScreen() {
         ))}
       </View>
 
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Listes des Bornes"
+        onPress={() => router.push("/bornes")}
+        className="rounded-control bg-card active:bg-secondary"
+        style={[edge, { minHeight: 64, flexDirection: "row", alignItems: "center", gap: space.item, paddingHorizontal: space.inset, paddingVertical: space.item }]}
+      >
+        <SymbolView {...symbolProps("bolt.fill")} size={26} tintColor={colors.price} />
+        <View style={{ flex: 1 }}>
+          <Text className="text-[15px] font-semibold text-foreground">Listes des Bornes</Text>
+          <Text className="text-[13px] text-muted-foreground">Bornes de recharge électrique en Tunisie</Text>
+        </View>
+        <SymbolView {...symbolProps("chevron.right")} size={18} tintColor={colors.mutedForeground} />
+      </Pressable>
+
       <View style={{ paddingTop: space.stack }}>
         <SectionTitle title="Voitures neuves" onAll={() => openSearch("neuf")} />
       </View>

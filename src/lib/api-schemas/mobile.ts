@@ -80,6 +80,19 @@ export const ServiceDetail = ServiceCard.extend({
   hours: z.array(z.object({ label: z.string(), time: z.string() })),
 });
 
+/** A charging place. Tariffs and sources stay off the public list, as on the site. */
+export const ChargingStation = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  region: z.string(),
+  delegation: z.string(),
+  address: z.string(),
+  /** Power and plugs, one per line; empty when unknown. */
+  details: z.string(),
+  operator: z.string(),
+  mapsUrl: z.string(),
+});
+
 export const PAGE_SIZE = 20;
 
 /** Keeps letters, digits, spaces and hyphens, so the text is safe inside a filter expression. */

@@ -2,7 +2,10 @@ import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { chargingSearchWords } from "@/lib/charging-search";
 import { delegationsOf, GOVERNORATE_NAMES } from "@/lib/governorates";
+
+export { chargingSearchWords };
 
 
 export type ChargingStation = Database["public"]["Tables"]["charging_stations"]["Row"];
@@ -22,10 +25,6 @@ export const chargingStationSchema = z.object({
   message: "Cette délégation n’appartient pas au gouvernorat choisi.",
   path: ["delegation"],
 });
-export function chargingSearchWords(query: string) {
-  return query.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr")
-    .replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean).slice(0, 10);
-}
 export function chargingOperatorsQueryOptions() {
   return queryOptions({
     queryKey: ["charging-stations", "operators"],

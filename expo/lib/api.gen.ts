@@ -132,6 +132,28 @@ export function getService(input: GetServiceInput): Promise<GetServiceOutput> {
   return api.get<GetServiceOutput>(`/api/public/services/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface ListChargingStationsInput {
+  q?: string;
+  offset?: number;
+  region?: string;
+}
+export interface ListChargingStationsOutput {
+  stations: {
+    id: string;
+    name: string;
+    region: string;
+    delegation: string;
+    address: string;
+    details: string;
+    operator: string;
+    mapsUrl: string;
+  }[];
+  nextOffset: number | null;
+}
+export function listChargingStations(input: ListChargingStationsInput = {}): Promise<ListChargingStationsOutput> {
+  return api.get<ListChargingStationsOutput>(`/api/public/charging-stations` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface ListConversationsInput {
   offset?: number;
 }

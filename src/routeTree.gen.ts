@@ -51,6 +51,7 @@ import { Route as ServicesIdRouteImport } from './routes/services.$id'
 import { Route as AuthenticatedMesAnnoncesIdRouteImport } from './routes/_authenticated/mes-annonces_.$id'
 import { Route as AuthenticatedMesServicesIdRouteImport } from './routes/_authenticated/mes-services_.$id'
 import { Route as ApiPublicAdminDeleteAccountRouteImport } from './routes/api/public/admin-delete-account'
+import { Route as ApiPublicChargingStationsRouteImport } from './routes/api/public/charging-stations'
 import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
 import { Route as ApiPublicListingsRouteImport } from './routes/api/public/listings'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
@@ -281,6 +282,12 @@ const ApiPublicAdminDeleteAccountRoute =
     path: '/api/public/admin-delete-account',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicChargingStationsRoute =
+  ApiPublicChargingStationsRouteImport.update({
+    id: '/api/public/charging-stations',
+    path: '/api/public/charging-stations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
   id: '/api/public/conversations',
   path: '/api/public/conversations',
@@ -392,6 +399,7 @@ export interface FileRoutesByFullPath {
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/mes-services/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
+  '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -448,6 +456,7 @@ export interface FileRoutesByTo {
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/mes-services/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
+  '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -506,6 +515,7 @@ export interface FileRoutesById {
   '/_authenticated/mes-annonces_/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/_authenticated/mes-services_/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
+  '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -564,6 +574,7 @@ export interface FileRouteTypes {
     | '/mes-annonces/$id'
     | '/mes-services/$id'
     | '/api/public/admin-delete-account'
+    | '/api/public/charging-stations'
     | '/api/public/conversations'
     | '/api/public/listings'
     | '/api/public/me'
@@ -620,6 +631,7 @@ export interface FileRouteTypes {
     | '/mes-annonces/$id'
     | '/mes-services/$id'
     | '/api/public/admin-delete-account'
+    | '/api/public/charging-stations'
     | '/api/public/conversations'
     | '/api/public/listings'
     | '/api/public/me'
@@ -677,6 +689,7 @@ export interface FileRouteTypes {
     | '/_authenticated/mes-annonces_/$id'
     | '/_authenticated/mes-services_/$id'
     | '/api/public/admin-delete-account'
+    | '/api/public/charging-stations'
     | '/api/public/conversations'
     | '/api/public/listings'
     | '/api/public/me'
@@ -724,6 +737,7 @@ export interface RootRouteChildren {
   ProfessionnelsIndexRoute: typeof ProfessionnelsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiPublicAdminDeleteAccountRoute: typeof ApiPublicAdminDeleteAccountRoute
+  ApiPublicChargingStationsRoute: typeof ApiPublicChargingStationsRoute
   ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
   ApiPublicListingsRoute: typeof ApiPublicListingsRouteWithChildren
   ApiPublicMeRoute: typeof ApiPublicMeRoute
@@ -1029,6 +1043,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAdminDeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/charging-stations': {
+      id: '/api/public/charging-stations'
+      path: '/api/public/charging-stations'
+      fullPath: '/api/public/charging-stations'
+      preLoaderRoute: typeof ApiPublicChargingStationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/conversations': {
       id: '/api/public/conversations'
       path: '/api/public/conversations'
@@ -1237,6 +1258,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfessionnelsIndexRoute: ProfessionnelsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiPublicAdminDeleteAccountRoute: ApiPublicAdminDeleteAccountRoute,
+  ApiPublicChargingStationsRoute: ApiPublicChargingStationsRoute,
   ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
   ApiPublicListingsRoute: ApiPublicListingsRouteWithChildren,
   ApiPublicMeRoute: ApiPublicMeRoute,
