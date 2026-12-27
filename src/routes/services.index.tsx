@@ -226,7 +226,7 @@ function ServicesPage() {
                   <ServiceCardLogo path={s.provider_logo_path} name={s.provider_name} />
                 ) : null}
               </div>
-              <div className={`flex flex-1 flex-col gap-1.5 p-4 ${s.provider_logo_path ? "pt-14" : ""}`}>
+              <div className={`flex flex-1 flex-col gap-1.5 p-4 ${s.provider_logo_path ? "pt-16" : ""}`}>
                 <p className="text-xs font-semibold text-primary">
                   {serviceCategoryLabel(s.category, categories)}
                 </p>
@@ -287,13 +287,13 @@ function ServiceCardLogo({ path, name }: { path: string; name: string }) {
     staleTime: 5 * 60 * 1000,
   });
   return (
-    <div className="absolute bottom-0 left-1/2 flex size-24 -translate-x-1/2 translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-card shadow-sm">
+    <div className="absolute bottom-0 left-1/2 flex size-28 -translate-x-1/2 translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-card shadow-sm">
       {data ? (
         <img
           src={data}
           alt={`Logo de ${name}`}
-          width={96}
-          height={96}
+          width={112}
+          height={112}
           loading="lazy"
           className="size-full object-contain"
         />
