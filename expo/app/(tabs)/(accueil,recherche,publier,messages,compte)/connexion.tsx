@@ -1,31 +1,80 @@
-import { router } from "expo-router";
+import { router, Stack } from "expo-router";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
-import { useTabSpace } from "@/lib/tab-space";
 
 import { Display } from "@/components/display";
+import { GoogleButton } from "@/components/google-button";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { createAccount, signInWithGoogle } from "@/lib/account-access";
 import { readable } from "@/lib/layout";
+import { signUpProblem } from "@/lib/sign-up-rules";
 import { signIn } from "@/lib/supabase-auth";
+import { useTabSpace } from "@/lib/tab-space";
 import { space } from "@/lib/theme";
 
-function reason(error: unknown): string {
-  const code = typeof error === "object" && error !== null && "code" in error ? String(error.code) : "";
+type Mode = "connexion" | "inscription";
+
+// Apple asks for Sign in with Apple next to any other provider on iOS, so Google stays off there.
+const GOOGLE_AVAILABLE = Platform.OS !== "ios";
+
+function codeOf(error: unknown): string {
+  return typeof error === "object" && error !== null && "code" in error ? String(error.code) : "";
+}
+
+function signInReason(error: unknown): string {
+  const code = codeOf(error);
   if (code === "email_not_confirmed") return "Confirmez d’abord votre adresse e-mail grâce au lien reçu.";
   if (code === "invalid_credentials") return "E-mail ou mot de passe incorrect.";
   return "La connexion a échoué. Vérifiez votre connexion internet et réessayez.";
 }
 
+function signUpReason(error: unknown): string {
+  const code = codeOf(error);
+  if (code === "weak_password") return "Ce mot de passe est trop simple ou déjà compromis. Choisissez-en un autre.";
+  if (code === "over_email_send_rate_limit") return "Trop de demandes pour le moment. Réessayez dans quelques minutes.";
+  return "L’inscription a échoué. Vérifiez votre e-mail et réessayez.";
+}
+
+function leave() {
+  if (router.canGoBack()) router.back();
+  else router.replace("/compte");
+}
+
 export default function SignInScreen() {
   const tabSpace = useTabSpace();
+  const [mode, setMode] = useState<Mode>("connexion");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState("");
+  const [confirmEmail, setConfirmEmail] = useState("");
+  const signingUp = mode === "inscription";
+
+  function switchMode(next: Mode) {
+    setMode(next);
+    setFailed("");
+    setPassword("");
+    setConfirmation("");
+  }
 
   function submit() {
     if (busy) return;
+    if (signingUp) {
+      const problem = signUpProblem(email, password, confirmation);
+      if (problem) {
+        setFailed(problem);
+        return;
+      }
+      setBusy(true);
+      setFailed("");
+      createAccount(email, password)
+        .then(({ signedIn }) => (signedIn ? leave() : setConfirmEmail(email.trim())))
+        .catch((error: unknown) => setFailed(signUpReason(error)))
+        .finally(() => setBusy(false));
+      return;
+    }
     if (!email.trim() || !password) {
       setFailed("Saisissez votre e-mail et votre mot de passe.");
       return;
@@ -33,26 +82,73 @@ export default function SignInScreen() {
     setBusy(true);
     setFailed("");
     signIn(email.trim(), password)
-      .then(() => (router.canGoBack() ? router.back() : router.replace("/compte")))
-      .catch((error: unknown) => setFailed(reason(error)))
+      .then(leave)
+      .catch((error: unknown) => setFailed(signInReason(error)))
       .finally(() => setBusy(false));
+  }
+
+  function google() {
+    if (busy) return;
+    setBusy(true);
+    setFailed("");
+    signInWithGoogle()
+      .then((outcome) => {
+        if (outcome === "signed-in") leave();
+      })
+      .catch(() => setFailed("La connexion avec Google a échoué. Réessayez."))
+      .finally(() => setBusy(false));
+  }
+
+  const content = { ...readable, padding: space.inset, paddingBottom: tabSpace + space.group, gap: space.item };
+
+  if (confirmEmail) {
+    return (
+      <ScrollView className="flex-1 bg-background" contentInsetAdjustmentBehavior="automatic" contentContainerStyle={content}>
+        <Stack.Screen options={{ title: "Inscription" }} />
+        <Display size={28} accessibilityRole="header">
+          Vérifiez votre boîte mail
+        </Display>
+        <Text className="text-[17px] text-muted-foreground">
+          Un lien de confirmation a été envoyé à {confirmEmail}. Ouvrez-le pour activer votre compte, puis revenez vous connecter ici.
+        </Text>
+        <View style={{ paddingTop: space.stack }}>
+          <Button
+            onPress={() => {
+              setConfirmEmail("");
+              switchMode("connexion");
+            }}
+          >
+            Se connecter
+          </Button>
+        </View>
+      </ScrollView>
+    );
   }
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <Stack.Screen options={{ title: signingUp ? "Inscription" : "Connexion" }} />
       <ScrollView
         className="flex-1 bg-background"
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ ...readable, padding: space.inset, paddingBottom: tabSpace + space.group, gap: space.item }}
+        contentContainerStyle={content}
       >
         <Display size={28} accessibilityRole="header">
-          Votre compte Sayara
+          {signingUp ? "Créer un compte Sayara" : "Votre compte Sayara"}
         </Display>
         <Text className="text-[17px] text-muted-foreground">
-          Utilisez l’e-mail et le mot de passe de votre compte sayara.tn.
+          {signingUp
+            ? "Le même compte sert dans l’application et sur sayara.tn. Vous choisirez ensuite votre type de compte sur le site."
+            : "Utilisez l’e-mail et le mot de passe de votre compte sayara.tn."}
         </Text>
-        <View style={{ gap: space.stack, paddingTop: space.stack }}>
+        {GOOGLE_AVAILABLE ? (
+          <View style={{ gap: space.stack, paddingTop: space.stack }}>
+            <GoogleButton label="Continuer avec Google" disabled={busy} onPress={google} />
+            <Text className="text-center text-[13px] text-muted-foreground">ou par e-mail</Text>
+          </View>
+        ) : null}
+        <View style={{ gap: space.stack, paddingTop: GOOGLE_AVAILABLE ? 0 : space.stack }}>
           <Input
             value={email}
             onChangeText={setEmail}
@@ -68,14 +164,27 @@ export default function SignInScreen() {
           <Input
             value={password}
             onChangeText={setPassword}
-            placeholder="Mot de passe"
+            placeholder={signingUp ? "Mot de passe (8 caractères minimum)" : "Mot de passe"}
             accessibilityLabel="Mot de passe"
             secureTextEntry
-            textContentType="password"
-            autoComplete="current-password"
-            returnKeyType="go"
-            onSubmitEditing={submit}
+            textContentType={signingUp ? "newPassword" : "password"}
+            autoComplete={signingUp ? "new-password" : "current-password"}
+            returnKeyType={signingUp ? "next" : "go"}
+            onSubmitEditing={signingUp ? undefined : submit}
           />
+          {signingUp ? (
+            <Input
+              value={confirmation}
+              onChangeText={setConfirmation}
+              placeholder="Confirmer le mot de passe"
+              accessibilityLabel="Confirmer le mot de passe"
+              secureTextEntry
+              textContentType="newPassword"
+              autoComplete="new-password"
+              returnKeyType="go"
+              onSubmitEditing={submit}
+            />
+          ) : null}
         </View>
         {failed ? (
           <Text className="text-[15px] text-destructive" accessibilityLiveRegion="polite">
@@ -83,7 +192,10 @@ export default function SignInScreen() {
           </Text>
         ) : null}
         <Button disabled={busy} onPress={submit}>
-          {busy ? "Connexion…" : "Se connecter"}
+          {signingUp ? (busy ? "Création…" : "Créer mon compte") : busy ? "Connexion…" : "Se connecter"}
+        </Button>
+        <Button variant="ghost" disabled={busy} onPress={() => switchMode(signingUp ? "connexion" : "inscription")}>
+          {signingUp ? "J’ai déjà un compte" : "Créer un compte"}
         </Button>
       </ScrollView>
     </KeyboardAvoidingView>
