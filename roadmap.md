@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Ajouter les réseaux sociaux à côté des applications sur l’accueil et leurs champs dans Applications ; liens et affichage vérifiés sur quatre largeurs, enregistrement administrateur testé avec des données simulées.
 - [x] Permettre la suppression depuis sayara.tn en utilisant le service sécurisé Lovable Cloud.
 - [x] Vérifier les refus d’accès et l’envoi de la demande depuis le site externe (16 tests et interface simulée ; service réel vérifié sans connexion dans l’aperçu).
 - [ ] Publier le service Lovable Cloud et redéployer le site Hostinger (nécessite publication et accès Hostinger du propriétaire).

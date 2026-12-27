@@ -662,19 +662,28 @@ export type Database = {
       mobile_app_links: {
         Row: {
           android_url: string
+          facebook_url: string
           id: boolean
+          instagram_url: string
           ios_url: string
+          tiktok_url: string
         }
         ComputedFields: never
         Insert: {
           android_url?: string
+          facebook_url?: string
           id?: boolean
+          instagram_url?: string
           ios_url?: string
+          tiktok_url?: string
         }
         Update: {
           android_url?: string
+          facebook_url?: string
           id?: boolean
+          instagram_url?: string
           ios_url?: string
+          tiktok_url?: string
         }
         Relationships: []
       }

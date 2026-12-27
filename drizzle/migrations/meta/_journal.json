@@ -470,6 +470,13 @@
       "when": 1798320831355,
       "tag": "0066_service_provider_logo_and_hours",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1798333070018,
+      "tag": "0067_add_social_links_to_applications",
+      "breakpoints": true
     }
   ]
 }

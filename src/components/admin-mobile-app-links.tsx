@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { mobileAppLinksQueryOptions, mobileAppLinksSchema } from "@/lib/mobile-app-links";
+import { mobileAppLinksQueryOptions, applicationsLinksSchema } from "@/lib/mobile-app-links";
 import { firstError } from "@/lib/listings";
 
 export function MobileAppLinksAdmin() {
@@ -12,7 +12,7 @@ export function MobileAppLinksAdmin() {
   const queryClient = useQueryClient();
   const save = useMutation({
     mutationFn: async (form: FormData) => {
-      const parsed = mobileAppLinksSchema.safeParse(Object.fromEntries(form));
+      const parsed = applicationsLinksSchema.safeParse(Object.fromEntries(form));
       if (!parsed.success) throw new Error(firstError(parsed.error));
       const { error } = await supabase
         .from("mobile_app_links")
@@ -27,7 +27,7 @@ export function MobileAppLinksAdmin() {
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: mobileAppLinksQueryOptions.queryKey });
-      toast.success("Liens des applications enregistrés.");
+      toast.success("Liens des applications et réseaux sociaux enregistrés.");
     },
     onError: (error) => toast.error(error.message),
   });
@@ -78,6 +78,22 @@ export function MobileAppLinksAdmin() {
           disabled={save.isPending}
         />
       </div>
+      <h2 className="text-xl font-bold">Réseaux sociaux</h2>
+      <p className="text-sm text-muted-foreground">
+        Vos pages apparaissent sur l’accueil, à côté du téléchargement de l’application.
+        Laissez un champ vide si vous ne souhaitez pas ajouter ce lien.
+      </p>
+      {[
+        { field: "facebook_url" as const, name: "Facebook", placeholder: "https://www.facebook.com/votre-page" },
+        { field: "instagram_url" as const, name: "Instagram", placeholder: "https://www.instagram.com/votre-compte/" },
+        { field: "tiktok_url" as const, name: "TikTok", placeholder: "https://www.tiktok.com/@votre-compte" },
+      ].map((network) => (
+        <div key={network.field} className="grid gap-1.5">
+          <Label htmlFor={network.field}>Lien {network.name}</Label>
+          <Input id={network.field} name={network.field} type="url" maxLength={2000}
+            defaultValue={links.data[network.field]} placeholder={network.placeholder} disabled={save.isPending} />
+        </div>
+      ))}
       <Button type="submit" className="justify-self-start" disabled={save.isPending}>
         {save.isPending ? "Enregistrement…" : "Enregistrer les liens"}
       </Button>

@@ -2,7 +2,7 @@ import { seoHead, websiteJsonLd } from "@/lib/seo";
 import { Advertisement } from "@/components/advertisement";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Smartphone, User, Wrench } from "lucide-react";
+import { ArrowRight, Facebook, Instagram, Music2, Smartphone, User, Users, Wrench } from "lucide-react";
 import { AppStoreLogo } from "@/components/app-store-logo";
 import heroAsset from "@/assets/cars/hero.jpg.asset.json";
 import { ListingCard } from "@/components/listing-card";
@@ -216,8 +216,8 @@ function Index() {
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-6xl px-4 pt-16" aria-label="Télécharger notre application">
-        <div className="grid items-center gap-6 rounded-3xl border border-primary/15 bg-accent p-6 sm:p-10 lg:grid-cols-[1fr_auto]">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 pt-16 lg:grid-cols-2">
+      <section className="grid min-w-0 content-start gap-6 rounded-3xl border border-primary/15 bg-accent p-6 sm:p-8" aria-label="Télécharger notre application">
           <div className="min-w-0">
             <Smartphone className="mb-4 size-9 text-primary" aria-hidden="true" />
             <h2 className="text-2xl font-bold sm:text-3xl">Télécharger notre application</h2>
@@ -230,7 +230,7 @@ function Index() {
               </p>
             ) : null}
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="grid gap-3 sm:grid-cols-2">
             {[
               { name: "Android", store: "Google Play" as const, url: appLinks.android_url },
               { name: "iOS", store: "App Store" as const, url: appLinks.ios_url },
@@ -249,7 +249,7 @@ function Index() {
                     aria-label={`Télécharger pour ${platform.name} sur ${platform.store}`}
                   >
                     <AppStoreLogo store={platform.store} />
-                    <span className="text-left">
+                    <span className="min-w-0 text-left">
                       <span className="block text-xs font-normal">
                         Télécharger pour {platform.name}
                       </span>
@@ -273,8 +273,25 @@ function Index() {
               ),
             )}
           </div>
+      </section>
+      <section className="min-w-0 rounded-3xl border border-primary/15 bg-accent p-6 sm:p-8" aria-label="Suivez-nous sur les réseaux sociaux">
+        <Users className="mb-4 size-9 text-primary" aria-hidden="true" />
+        <h2 className="text-2xl font-bold sm:text-3xl">Suivez-nous</h2>
+        <p className="mt-3 text-muted-foreground">Retrouvez Sayara sur Facebook, Instagram et TikTok.</p>
+        <div className="mt-6 grid gap-3">
+          {[
+            { name: "Facebook", icon: Facebook, url: appLinks.facebook_url },
+            { name: "Instagram", icon: Instagram, url: appLinks.instagram_url },
+            { name: "TikTok", icon: Music2, url: appLinks.tiktok_url },
+          ].map((network) => {
+            const Icon = network.icon;
+            const content = <><Icon className="size-6 shrink-0 text-primary" aria-hidden="true" /><span className="min-w-0"><span className="block font-semibold">{network.name}</span><span className="block text-sm text-muted-foreground">{network.url ? "Rejoindre notre page" : "Lien à venir"}</span></span></>;
+            const style = "flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card px-4 py-3";
+            return network.url ? <a key={network.name} href={network.url} target="_blank" rel="noopener noreferrer" aria-label={`Suivre Sayara sur ${network.name}`} className={`${style} transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>{content}</a> : <div key={network.name} className={style}>{content}</div>;
+          })}
         </div>
       </section>
+      </div>
 
       <section className="mx-auto max-w-6xl px-4 pt-16">
         <div className="flex flex-col items-start gap-5 rounded-3xl bg-brand-ink p-8 text-brand-ink-foreground sm:flex-row sm:items-center sm:justify-between sm:p-10">
