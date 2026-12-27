@@ -232,17 +232,17 @@ function Index() {
               </p>
             ) : null}
           </div>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-3">
             {[
-              { name: "Android", store: "Google Play" as const, url: appLinks.android_url },
               { name: "iOS", store: "App Store" as const, url: appLinks.ios_url },
+              { name: "Android", store: "Google Play" as const, url: appLinks.android_url },
             ].map((platform) =>
               platform.url ? (
                 <Button
                   key={platform.name}
                   asChild
                   size="lg"
-                  className="h-auto min-h-12 min-w-0 justify-start gap-2 px-3 py-2 whitespace-normal [&_svg]:size-6"
+                  className="h-auto min-h-16 min-w-0 justify-start gap-3 px-4 py-3 whitespace-normal [&_svg]:size-8"
                 >
                   <a
                     href={platform.url}
@@ -252,24 +252,24 @@ function Index() {
                   >
                     <AppStoreLogo store={platform.store} />
                     <span className="min-w-0 text-left">
-                      <span className="block text-[10px] font-normal">
+                      <span className="block text-xs font-normal">
                         Télécharger pour {platform.name}
                       </span>
-                      <span className="block text-sm font-bold">{platform.store}</span>
+                      <span className="block text-base font-bold">{platform.store}</span>
                     </span>
                   </a>
                 </Button>
               ) : (
                 <div
                   key={platform.name}
-                  className="flex min-h-12 min-w-0 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 [&>svg]:size-6"
+                  className="flex min-h-16 min-w-0 items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 [&>svg]:size-8"
                 >
                   <AppStoreLogo store={platform.store} />
                   <div className="min-w-0">
-                    <p className="text-xs leading-tight font-semibold">
+                    <p className="text-base leading-tight font-semibold">
                       {platform.name} · {platform.store}
                     </p>
-                    <p className="mt-0.5 text-[10px] leading-tight text-muted-foreground">Bientôt disponible</p>
+                    <p className="mt-1 text-xs leading-tight text-muted-foreground">Bientôt disponible</p>
                   </div>
                 </div>
               ),
