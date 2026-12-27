@@ -31,7 +31,7 @@ export function SiteFooter() {
           </p>
           <div className="mt-5">
             <h2 className="text-sm font-semibold">Télécharger l’application</h2>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3 grid max-w-xs grid-cols-2 gap-2">
               {[
                 { name: "Android", store: "Google Play" as const, url: appLinks?.android_url },
                 { name: "iOS", store: "App Store" as const, url: appLinks?.ios_url },
@@ -40,14 +40,14 @@ export function SiteFooter() {
                   <>
                     <AppStoreLogo store={platform.store} />
                     <span className="min-w-0 text-left">
-                      <span className="block text-[10px] text-brand-ink-foreground/65">
+                      <span className="block text-[9px] leading-tight text-brand-ink-foreground/65">
                         {platform.url ? `Télécharger pour ${platform.name}` : `${platform.name} · Bientôt disponible`}
                       </span>
-                      <span className="block text-sm font-semibold">{platform.store}</span>
+                      <span className="mt-0.5 block text-xs font-semibold">{platform.store}</span>
                     </span>
                   </>
                 );
-                const badgeClass = "flex min-h-14 items-center gap-2 rounded-lg border border-brand-ink-foreground/30 px-3 py-2";
+                const badgeClass = "flex min-h-12 min-w-0 items-center gap-1.5 rounded-lg border border-brand-ink-foreground/30 px-2 py-1.5 [&>svg]:size-6";
                 return platform.url ? (
                   <a
                     key={platform.name}
