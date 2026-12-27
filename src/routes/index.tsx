@@ -216,21 +216,21 @@ function Index() {
         </section>
       ) : null}
 
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 pt-16 lg:grid-cols-2">
-      <section className="grid min-w-0 content-start gap-6 rounded-3xl border border-primary/15 bg-accent p-6 sm:p-8" aria-label="Télécharger notre application">
+      <div className="mx-auto grid max-w-6xl gap-4 px-4 pt-12 md:grid-cols-2">
+      <section className="grid min-w-0 content-start gap-4 rounded-2xl border border-primary/15 bg-accent p-5 sm:p-6" aria-label="Télécharger notre application">
           <div className="min-w-0">
-            <Smartphone className="mb-4 size-9 text-primary" aria-hidden="true" />
-            <h2 className="text-2xl font-bold sm:text-3xl">Télécharger notre application</h2>
-            <p className="mt-3 max-w-xl text-muted-foreground">
+            <Smartphone className="mb-3 size-7 text-primary" aria-hidden="true" />
+            <h2 className="text-xl font-bold sm:text-2xl">Télécharger notre application</h2>
+            <p className="mt-2 max-w-xl text-sm text-muted-foreground">
               Sayara sur votre téléphone, pour Android et iOS.
             </p>
             {!appLinks.android_url && !appLinks.ios_url ? (
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-1.5 text-xs text-muted-foreground">
                 Les liens de téléchargement seront disponibles prochainement.
               </p>
             ) : null}
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             {[
               { name: "Android", store: "Google Play" as const, url: appLinks.android_url },
               { name: "iOS", store: "App Store" as const, url: appLinks.ios_url },
@@ -240,7 +240,7 @@ function Index() {
                   key={platform.name}
                   asChild
                   size="lg"
-                  className="h-auto justify-start gap-3 px-5 py-3"
+                  className="h-auto min-h-12 min-w-0 justify-start gap-2 px-3 py-2 whitespace-normal [&_svg]:size-6"
                 >
                   <a
                     href={platform.url}
@@ -250,43 +250,43 @@ function Index() {
                   >
                     <AppStoreLogo store={platform.store} />
                     <span className="min-w-0 text-left">
-                      <span className="block text-xs font-normal">
+                      <span className="block text-[10px] font-normal">
                         Télécharger pour {platform.name}
                       </span>
-                      <span className="block text-base font-bold">{platform.store}</span>
+                      <span className="block text-sm font-bold">{platform.store}</span>
                     </span>
                   </a>
                 </Button>
               ) : (
                 <div
                   key={platform.name}
-                  className="flex items-center gap-3 rounded-xl border border-border bg-card px-5 py-3"
+                  className="flex min-h-12 min-w-0 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 [&>svg]:size-6"
                 >
                   <AppStoreLogo store={platform.store} />
                   <div className="min-w-0">
-                    <p className="font-semibold">
+                    <p className="text-xs leading-tight font-semibold">
                       {platform.name} · {platform.store}
                     </p>
-                    <p className="mt-1 text-sm text-muted-foreground">Bientôt disponible</p>
+                    <p className="mt-0.5 text-[10px] leading-tight text-muted-foreground">Bientôt disponible</p>
                   </div>
                 </div>
               ),
             )}
           </div>
       </section>
-      <section className="min-w-0 rounded-3xl border border-primary/15 bg-accent p-6 sm:p-8" aria-label="Suivez-nous sur les réseaux sociaux">
-        <Users className="mb-4 size-9 text-primary" aria-hidden="true" />
-        <h2 className="text-2xl font-bold sm:text-3xl">Suivez-nous</h2>
-        <p className="mt-3 text-muted-foreground">Retrouvez Sayara sur Facebook, Instagram et TikTok.</p>
-        <div className="mt-6 grid gap-3">
+      <section className="min-w-0 rounded-2xl border border-primary/15 bg-accent p-5 sm:p-6" aria-label="Suivez-nous sur les réseaux sociaux">
+        <Users className="mb-3 size-7 text-primary" aria-hidden="true" />
+        <h2 className="text-xl font-bold sm:text-2xl">Suivez-nous</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Retrouvez Sayara sur Facebook, Instagram et TikTok.</p>
+        <div className="mt-4 grid gap-2">
           {[
             { name: "Facebook", icon: Facebook, url: appLinks.facebook_url },
             { name: "Instagram", icon: Instagram, url: appLinks.instagram_url },
             { name: "TikTok", icon: Music2, url: appLinks.tiktok_url },
           ].map((network) => {
             const Icon = network.icon;
-            const content = <><Icon className="size-6 shrink-0 text-primary" aria-hidden="true" /><span className="min-w-0"><span className="block font-semibold">{network.name}</span><span className="block text-sm text-muted-foreground">{network.url ? "Rejoindre notre page" : "Lien à venir"}</span></span></>;
-            const style = "flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card px-4 py-3";
+            const content = <><Icon className="size-5 shrink-0 text-primary" aria-hidden="true" /><span className="min-w-0"><span className="block text-sm font-semibold">{network.name}</span><span className="block text-xs text-muted-foreground">{network.url ? "Rejoindre notre page" : "Lien à venir"}</span></span></>;
+            const style = "flex min-h-12 min-w-0 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2";
             return network.url ? <a key={network.name} href={network.url} target="_blank" rel="noopener noreferrer" aria-label={`Suivre Sayara sur ${network.name}`} className={`${style} transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>{content}</a> : <div key={network.name} className={style}>{content}</div>;
           })}
         </div>
