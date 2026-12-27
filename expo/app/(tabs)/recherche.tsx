@@ -41,6 +41,8 @@ export default function SearchScreen() {
 
   const used = section === "occasion" || section === "export";
   const choices = useSearchChoices(used ? "occasion" : section);
+  // Export cars are abroad, so Tunisian places and budgets in dinars only filter local used cars.
+  const local = section === "occasion";
 
   // Each section has its own brands and models, so a choice made in one does not carry over.
   const pick = (next: Section) => {
@@ -57,16 +59,16 @@ export default function SearchScreen() {
     if (isSection(params.section)) pickRef.current(params.section);
   }, [params.section]);
 
-  const key = [section, q, brand, model, used ? city : "", used ? delegation : "", section === "occasion" ? budget : ""].join("|");
+  const key = [section, q, brand, model, local ? city : "", local ? delegation : "", local ? budget : ""].join("|");
   const list = usePaged<Item>(key, async (offset) => {
     const common = { offset, ...(q ? { q } : {}), ...(brand ? { brand } : {}), ...(model ? { model } : {}) };
     if (section === "occasion" || section === "export") {
       const page = await listListings({
         ...common,
         section,
-        ...(city ? { city } : {}),
-        ...(delegation ? { delegation } : {}),
-        ...(section === "occasion" && budget ? { maxPrice: Number(budget) } : {}),
+        ...(local && city ? { city } : {}),
+        ...(local && delegation ? { delegation } : {}),
+        ...(local && budget ? { maxPrice: Number(budget) } : {}),
       });
       return { items: page.listings.map((data) => ({ kind: "listing" as const, data })), nextOffset: page.nextOffset };
     }
@@ -74,7 +76,7 @@ export default function SearchScreen() {
     return { items: page.cars.map((data) => ({ kind: "car" as const, data })), nextOffset: page.nextOffset };
   });
 
-  const filtered = Boolean(q || brand || model || (used && (city || delegation)) || (section === "occasion" && budget));
+  const filtered = Boolean(q || brand || model || (local && (city || delegation || budget)));
 
   return (
     <CatalogList
@@ -117,7 +119,7 @@ export default function SearchScreen() {
             value={model}
             onChange={setModel}
           />
-          {used ? (
+          {local ? (
             <PlaceFilters
               choices={choices}
               city={city}
@@ -128,7 +130,7 @@ export default function SearchScreen() {
               }}
             />
           ) : null}
-          {section === "occasion" ? (
+          {local ? (
             <FilterPill label="Budget" icon="banknote" allLabel="Tous les budgets" options={BUDGETS} value={budget} onChange={setBudget} />
           ) : null}
         </View>
