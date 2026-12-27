@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Facts } from "@/components/detail";
 import { Display } from "@/components/display";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
-import { SignInPrompt } from "@/components/sign-in-prompt";
+import { SignInForm } from "@/components/sign-in-form";
 import { Button } from "@/components/ui/Button";
 import { getMe, type GetMeOutput } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
@@ -41,12 +41,7 @@ export default function AccountScreen() {
   useFocusEffect(load);
 
   if (!loading && !session) {
-    return (
-      <SignInPrompt
-        title="Compte"
-        reason="Connectez-vous avec votre compte Sayara pour écrire aux vendeurs et retrouver vos messages."
-      />
-    );
+    return <SignInForm embedded />;
   }
 
   return (
