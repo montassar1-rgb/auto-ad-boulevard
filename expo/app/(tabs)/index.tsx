@@ -128,7 +128,7 @@ export default function HomeScreen() {
             className="rounded-control bg-card active:bg-secondary"
             style={[edge, { flex: 1, minHeight: 76, alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: space.item }]}
           >
-            <SymbolView {...symbolProps(s.icon)} size={26} tintColor={colors.price} />
+            <SymbolView {...symbolProps(s.icon)} size={26} tintColor={colors.primary} />
             <Text className="text-[13px] font-medium text-foreground">{s.label}</Text>
           </Pressable>
         ))}
@@ -144,7 +144,7 @@ export default function HomeScreen() {
             className="rounded-control bg-card active:bg-secondary"
             style={[edge, { flex: 1, minHeight: 64, flexDirection: "row", alignItems: "center", gap: space.stack, padding: space.item }]}
           >
-            <SymbolView {...symbolProps(link.icon)} size={24} tintColor={colors.price} />
+            <SymbolView {...symbolProps(link.icon)} size={24} tintColor={colors.primary} />
             <Text className="flex-1 text-[15px] font-semibold text-foreground">{link.label}</Text>
             <SymbolView {...symbolProps("chevron.right")} size={18} tintColor={colors.mutedForeground} />
           </Pressable>
