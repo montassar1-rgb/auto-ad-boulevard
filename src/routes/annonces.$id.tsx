@@ -6,6 +6,8 @@ import {
   ArrowLeft,
   Calendar,
   Car,
+  ChevronLeft,
+  ChevronRight,
   Fuel,
   Gauge,
   Globe,
@@ -114,6 +116,8 @@ function ListingPage() {
   const [current, setCurrent] = useState(0);
   const [showPhone, setShowPhone] = useState(false);
   const image = listing.images[current] ?? listing.images[0];
+  const photoCount = listing.images.length;
+  const shown = current < photoCount ? current : 0;
   const garage = listing.seller_type === "garage";
   const exportSeller = listing.seller_type === "export";
   const whatsapp = listing.phone_visible && listing.phone ? whatsappNumber(listing.phone) : null;
@@ -183,7 +187,27 @@ function ListingPage() {
       <div className="mt-4 grid gap-5 sm:gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="contents lg:block lg:min-w-0">
           <div className="order-1 min-w-0">
-          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+            {listing.images.length > 1 ? (
+              <>
+                <button
+                  type="button"
+                  aria-label="Photo précédente"
+                  onClick={() => setCurrent((shown + photoCount - 1) % photoCount)}
+                  className="absolute left-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/75 focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <ChevronLeft className="size-6" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Photo suivante"
+                  onClick={() => setCurrent((shown + 1) % photoCount)}
+                  className="absolute right-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/75 focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <ChevronRight className="size-6" aria-hidden="true" />
+                </button>
+              </>
+            ) : null}
             {image ? (
               <img
                 src={image}
