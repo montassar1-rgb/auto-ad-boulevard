@@ -17,3 +17,6 @@
 - [x] Application : design aligné sur les maquettes (cinq onglets, accueil, recherche avec rubriques et filtres Ville et Budget, Services auto, écran Publier qui ouvre le formulaire du site).
 - [x] Application : « Listes des Bornes » dans le menu principal de l’accueil, avec recherche et filtre Ville (vérifié dans l’aperçu).
 - [x] Application : filtres Marque, Modèle, Ville et Délégation en listes déroulantes, et « Showrooms » (vendeurs professionnels approuvés) dans le menu principal (vérifié dans l’aperçu).
+- [x] Application : page « Politique de confidentialité » (depuis Compte et l’écran de connexion) et section dédiée aux applications sur la page Confidentialité du site.
+- [ ] Publier le site pour mettre en ligne la section « Applications Android et iOS », puis saisir l’adresse de la politique dans la Play Console (action du propriétaire).
+- [ ] Lier le compte App Store Connect au projet (attend la validation de la carte par le propriétaire).

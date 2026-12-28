@@ -212,6 +212,9 @@ export function SignInForm({ embedded = false }: { embedded?: boolean }) {
         <Button variant="ghost" disabled={busy} onPress={() => switchMode(signingUp ? "connexion" : "inscription")}>
           {signingUp ? "J’ai déjà un compte" : "Créer un compte"}
         </Button>
+        <Button variant="ghost" disabled={busy} onPress={() => router.push("/confidentialite")}>
+          Politique de confidentialité
+        </Button>
       </ScrollView>
     </KeyboardAvoidingView>
   );

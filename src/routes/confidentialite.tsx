@@ -103,6 +103,18 @@ function Privacy() {
         <li>Les résumés des comparateurs sont rédigés par un service d’intelligence artificielle à partir des fiches techniques du site ; aucune donnée de votre compte ne lui est transmise.</li>
         <li>Les boutons de partage WhatsApp et Facebook ouvrent ces services uniquement lorsque vous cliquez dessus.</li>
       </ul>
+      <h2 id="applications">Applications Android et iOS</h2>
+      <p>
+        Les applications Sayara pour Android et iOS utilisent le même compte que le site et
+        affichent les mêmes annonces. Ce qui suit s’ajoute au reste de cette page.
+      </p>
+      <ul>
+        <li><strong>Compte et messages</strong> : l’application traite votre adresse e-mail, votre mot de passe (conservé sous forme chiffrée) et les messages que vous échangez, visibles uniquement par les deux participants. Les filtres de recherche ne sont pas enregistrés.</li>
+        <li><strong>Connexion</strong> : votre session est conservée dans le stockage sécurisé de votre téléphone et effacée à la déconnexion. Avec « Continuer avec Google », Google nous transmet votre adresse e-mail et votre nom.</li>
+        <li><strong>Publicité</strong> : l’application affiche des bannières Google AdMob. Nous demandons des annonces non personnalisées ; pour les afficher et les mesurer, Google reçoit des informations techniques sur votre appareil, comme son modèle, son système et son adresse IP.</li>
+        <li><strong>Accès au téléphone</strong> : l’application ne demande ni votre position, ni vos contacts, ni votre appareil photo, ni vos photos. Les boutons « Appeler » et « Itinéraire » ouvrent le téléphone ou l’application de cartes uniquement lorsque vous appuyez dessus.</li>
+        <li><strong>Suppression du compte</strong> : écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ; la suppression efface aussi vos annonces et vos messages.</li>
+      </ul>
       <h2>Vos droits</h2>
       <p>
         Vous pouvez modifier vos informations dans « Mon compte », modifier ou retirer vos annonces

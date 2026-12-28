@@ -1,4 +1,4 @@
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { Platform, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -85,7 +85,7 @@ export default function AccountScreen() {
       ) : (
         <View className="rounded-card bg-muted" style={{ height: 176 }} accessibilityLabel="Chargement" />
       )}
-      <View style={{ paddingTop: space.group }}>
+      <View style={{ paddingTop: space.group, gap: space.stack }}>
         <Button
           variant="tinted"
           onPress={() => {
@@ -94,6 +94,9 @@ export default function AccountScreen() {
           }}
         >
           Se déconnecter
+        </Button>
+        <Button variant="ghost" onPress={() => router.push("/confidentialite")}>
+          Politique de confidentialité
         </Button>
       </View>
     </ScrollView>
