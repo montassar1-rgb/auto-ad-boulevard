@@ -121,9 +121,8 @@ export default function HomeScreen() {
     >
       <Image
         source={dark ? logoDark : logoLight}
-        style={{ width: 188, height: 34 }}
+        style={{ width: 188, height: 34, alignSelf: "center" }}
         contentFit="contain"
-        contentPosition="left"
         accessibilityLabel="Sayara"
       />
       <Display size={28} accessibilityRole="header" style={{ paddingTop: space.stack }}>
