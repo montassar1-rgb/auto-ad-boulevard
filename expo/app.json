@@ -7,11 +7,7 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "pdf6324a8a1dd4d7aac4206fcd7cd6812",
-    "platforms": [
-      "ios",
-      "android",
-      "web"
-    ],
+    "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -39,7 +35,10 @@
       ]
     ],
     "android": {
-      "package": "app.sayara.r9jxqs"
+      "package": "app.sayara.r9jxqs",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png"
+      }
     }
   }
 }
