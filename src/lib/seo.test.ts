@@ -28,6 +28,7 @@ describe("balises de page", () => {
       );
     expect(og()).toMatchObject({ content: expect.stringMatching(/^https:\/\/sayara\.tn\/.+sayara-partage\.jpg$/) });
     expect(og("https://exemple.tn/clio.jpg")).toMatchObject({ content: "https://exemple.tn/clio.jpg" });
+    expect(og("/__l5e/couverture.webp")).toMatchObject({ content: "https://sayara.tn/__l5e/couverture.webp" });
   });
   it("ne laisse pas un texte de vendeur fermer la balise de données", () => {
     const head = seoHead({ title: "T", description: "D", path: "/", jsonLd: [{ name: "</script><script>x" }] });

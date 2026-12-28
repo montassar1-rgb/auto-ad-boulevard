@@ -62,7 +62,12 @@ export function seoHead(input: {
 }) {
   const url = absoluteUrl(input.path);
   const description = clip(input.description);
-  const own = input.image?.startsWith("https://") ? input.image : undefined;
+  // A picture stored as a site path ("/…", such as a blog cover) is served by the site itself.
+  const own = input.image?.startsWith("https://")
+    ? input.image
+    : input.image?.startsWith("/")
+      ? absoluteUrl(input.image)
+      : undefined;
   const image = own ?? SHARE_IMAGE.url;
   return {
     meta: [
