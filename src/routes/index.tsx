@@ -4,7 +4,10 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Facebook, Instagram, Music2, Smartphone, User, Users, Wrench } from "lucide-react";
 import { AppStoreLogo } from "@/components/app-store-logo";
-import heroAsset from "@/assets/cars/hero.jpg.asset.json";
+import heroAsset from "@/assets/cars/hero.webp.asset.json";
+
+// The presentation block is hidden on phones: they get this empty pixel instead of the photo.
+const EMPTY_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 import { ListingCard } from "@/components/listing-card";
 import { FeaturedListings } from "@/components/featured-listings";
 import { HomeNewCars } from "@/components/home-new-cars";
@@ -82,14 +85,17 @@ function Index() {
         </div>
 
         <div className="relative">
+          <picture>
+            <source media="(min-width: 768px)" srcSet={heroAsset.url} />
           <img
-            src={heroAsset.url}
+            src={EMPTY_PIXEL}
             alt="Citadine bleue garée dans une ruelle ensoleillée du bord de mer"
             width={1200}
             height={900}
             fetchPriority="high"
             className="aspect-[4/3] w-full rounded-3xl object-cover shadow-card"
           />
+          </picture>
           <div className="absolute -bottom-5 left-5 rounded-2xl bg-highlight px-5 py-3 text-highlight-foreground shadow-card">
             <p className="font-display text-2xl leading-none font-extrabold">Gratuit</p>
             <p className="text-sm font-medium">pour déposer une annonce</p>

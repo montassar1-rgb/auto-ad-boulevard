@@ -8,7 +8,14 @@ import { Label } from "@/components/ui/label";
 import { needsAnswer, onConsentChange, readChoice, saveChoices } from "@/lib/consent";
 
 const OPEN_SETTINGS = "sayara-cookie-settings";
-const CONSENT_DESCRIPTION = "Nous comptons les visites sans vous identifier. Avec votre accord, nous mesurons aussi les clics et utilisons des cookies de statistiques. Cela nous aide à améliorer le site.";
+// One line per sentence: a single long paragraph would become the page's largest text block,
+// and browsers would then time the page's main content from this late-arriving window.
+const CONSENT_SENTENCES = [
+  "Nous comptons les visites sans vous identifier.",
+  "Avec votre accord, nous mesurons aussi les clics et utilisons des cookies de statistiques.",
+  "Cela nous aide à améliorer le site.",
+];
+const consentDescription = CONSENT_SENTENCES.map((sentence) => <span key={sentence} className="block">{sentence}</span>);
 export function CookieSettingsButton() {
   return <button type="button" className="text-left text-sm underline" onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS))}>Paramètres des cookies</button>;
 }
@@ -50,7 +57,7 @@ export function CookieSettings() {
   const save = (granted: boolean) => { saveChoices({ analytics: granted ? "granted" : "denied" }); setOpen(false); setSettings(false); };
   const content = <>
     {policy ? <h2 className="font-bold">Vos choix de confidentialité</h2> : <DialogTitle>Vos choix de confidentialité</DialogTitle>}
-    {policy ? <p className="text-sm text-muted-foreground">{CONSENT_DESCRIPTION}</p> : <DialogDescription>{CONSENT_DESCRIPTION}</DialogDescription>}
+    {policy ? <p className="text-sm text-muted-foreground">{consentDescription}</p> : <DialogDescription>{consentDescription}</DialogDescription>}
     <Link to="/confidentialite" className="text-sm underline">Politique de confidentialité</Link>
     {settings && <div className="space-y-4 rounded-lg border p-4 text-sm">
       <div><strong>Nécessaires</strong><p className="text-muted-foreground">Toujours actifs pour le fonctionnement du site.</p></div>
