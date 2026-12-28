@@ -17,6 +17,9 @@ import {
   type ComparisonSummaryResult,
 } from "@/lib/thermal-comparison";
 import { summarizeThermalComparison } from "@/lib/thermal-comparison.functions";
+import { usesExternalAccountDeletion } from "@/lib/account-deletion-client";
+import { requestCloudComparisonSummary } from "@/lib/comparison-summary-client";
+import { supabase } from "@/integrations/supabase/client";
 
 export function ThermalComparator() {
   const { data: versions } = useSuspenseQuery(thermalComparisonQueryOptions);
@@ -27,7 +30,15 @@ export function ThermalComparator() {
   const [result, setResult] = useState<ComparisonSummaryResult | null>(null);
   const runSummary = useServerFn(summarizeThermalComparison);
   const summary = useMutation({
-    mutationFn: (versionIds: string[]) => runSummary({ data: { versionIds } }),
+    // sayara.tn is hosted outside Cloud and holds no AI credentials: it asks the Cloud service instead.
+    mutationFn: async (versionIds: string[]): Promise<ComparisonSummaryResult> => {
+      if (!usesExternalAccountDeletion(window.location.origin)) {
+        return runSummary({ data: { versionIds } });
+      }
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) return { summary: null, error: "Veuillez vous reconnecter." };
+      return requestCloudComparisonSummary("thermal", versionIds, data.session.access_token);
+    },
     onSuccess: setResult,
     onError: () =>
       setResult({

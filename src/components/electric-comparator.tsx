@@ -17,6 +17,9 @@ import {
   type ComparisonSummaryResult,
 } from "@/lib/electric-comparison";
 import { summarizeElectricComparison } from "@/lib/electric-comparison.functions";
+import { usesExternalAccountDeletion } from "@/lib/account-deletion-client";
+import { requestCloudComparisonSummary } from "@/lib/comparison-summary-client";
+import { supabase } from "@/integrations/supabase/client";
 
 export function ElectricComparator() {
   const { data: versions } = useSuspenseQuery(electricComparisonQueryOptions);
@@ -27,7 +30,15 @@ export function ElectricComparator() {
   const [result, setResult] = useState<ComparisonSummaryResult | null>(null);
   const runSummary = useServerFn(summarizeElectricComparison);
   const summary = useMutation({
-    mutationFn: (versionIds: string[]) => runSummary({ data: { versionIds } }),
+    // sayara.tn is hosted outside Cloud and holds no AI credentials: it asks the Cloud service instead.
+    mutationFn: async (versionIds: string[]): Promise<ComparisonSummaryResult> => {
+      if (!usesExternalAccountDeletion(window.location.origin)) {
+        return runSummary({ data: { versionIds } });
+      }
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) return { summary: null, error: "Veuillez vous reconnecter." };
+      return requestCloudComparisonSummary("electric", versionIds, data.session.access_token);
+    },
     onSuccess: setResult,
     onError: () =>
       setResult({

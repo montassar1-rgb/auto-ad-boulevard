@@ -47,7 +47,7 @@ use the editor.
 - The professionals directory uses a narrowly scoped public RPC over profiles; private profiles stay owner/admin-only and suspended professionals and those without an admin-written row in `approved_professionals` are excluded, and only an approved, non-suspended `garage` account may upload to `professional-logos`. Why: public business contact details must not expose private seller accounts.
 
 - New-car versions are entered manually in the admin; no automobile.tn URL import or related server function. Why: the site owner removed external imports.
-- New-car comparison summaries use `streamResponse` in a sign-in-protected (`requireSupabaseAuth`) server function with two or three public version IDs, reread through the publishable client; missing specs stay "Non renseigné". Why: AI may summarize catalog facts but must never invent vehicle data or receive arbitrary visitor prompts, and anonymous callers must not spend paid AI credits.
+- New-car comparison summaries use `streamResponse` in a sign-in-protected (`requireSupabaseAuth`) server function with two or three public version IDs, reread through the publishable client; missing specs stay "Non renseigné". Why: AI must never invent vehicle data or receive visitor prompts, and anonymous callers must not spend AI credits; sayara.tn calls Cloud `/api/public/comparison-summary` (no AI key on Hostinger).
 - Export sellers are a third account type (`export`) on `profiles` with a `country`; their listings live in `listings` and the `set_listing_seller` trigger copies the origin country from the profile and forces condition `occasion` and currency `TND` for every other seller. Export sellers, like professionals, need an admin-written `approved_professionals` row before listing (trigger `require_approved_listing_professional`). Local used-car queries exclude `seller_type = export`. Why: export cars have their own section and their origin, condition and currency must not be spoofed.
 
 - Internal messaging uses browser Cloud queries under participant-only RLS; conversation creation derives the seller from an active listing in a narrowly scoped RPC, and messages are immutable. Why: visitors must not spoof recipients or read another conversation.
@@ -70,7 +70,7 @@ use the editor.
 
 - Blog categories live in `blog_categories` (public reads, admin writes), referenced by `blog_posts.category`; category and post slugs never change after creation. Why: stable public addresses for search engines.
 
-- Saved-search alerts are rows written by a database trigger when a non-export listing becomes active; the admin's validation then calls `sendSearchAlertEmails` (server function, or Cloud `/api/public/admin-search-alert-emails` from sayara.tn), which checks `has_role`. Why: matches stay server-enforced; Hostinger holds no sending credentials.
+- Saved-search alerts are rows written by a database trigger when a non-export listing becomes active; the admin's validation then calls `sendSearchAlertEmails` (server function, or Cloud `/api/public/admin-search-alert-emails` from sayara.tn), which checks `has_role`. Why: matches stay server-enforced.
 
 - Contact messages, listing reports and favourites use browser Cloud queries under RLS: visitors may only insert contact messages, members report another seller's active listing once, favourites are owner-only; admin reads and clears reports and messages. Why: same single path as listings, with every rule enforced in the database.
 

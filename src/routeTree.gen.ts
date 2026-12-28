@@ -54,6 +54,7 @@ import { Route as ApiPublicAdminDeleteAccountRouteImport } from './routes/api/pu
 import { Route as ApiPublicAdminSearchAlertEmailsRouteImport } from './routes/api/public/admin-search-alert-emails'
 import { Route as ApiPublicChargingOperatorsRouteImport } from './routes/api/public/charging-operators'
 import { Route as ApiPublicChargingStationsRouteImport } from './routes/api/public/charging-stations'
+import { Route as ApiPublicComparisonSummaryRouteImport } from './routes/api/public/comparison-summary'
 import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
 import { Route as ApiPublicListingsRouteImport } from './routes/api/public/listings'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
@@ -308,6 +309,12 @@ const ApiPublicChargingStationsRoute =
     path: '/api/public/charging-stations',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicComparisonSummaryRoute =
+  ApiPublicComparisonSummaryRouteImport.update({
+    id: '/api/public/comparison-summary',
+    path: '/api/public/comparison-summary',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
   id: '/api/public/conversations',
   path: '/api/public/conversations',
@@ -454,6 +461,7 @@ export interface FileRoutesByFullPath {
   '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
   '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
+  '/api/public/comparison-summary': typeof ApiPublicComparisonSummaryRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -519,6 +527,7 @@ export interface FileRoutesByTo {
   '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
   '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
+  '/api/public/comparison-summary': typeof ApiPublicComparisonSummaryRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -586,6 +595,7 @@ export interface FileRoutesById {
   '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
   '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
+  '/api/public/comparison-summary': typeof ApiPublicComparisonSummaryRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -653,6 +663,7 @@ export interface FileRouteTypes {
     | '/api/public/admin-search-alert-emails'
     | '/api/public/charging-operators'
     | '/api/public/charging-stations'
+    | '/api/public/comparison-summary'
     | '/api/public/conversations'
     | '/api/public/listings'
     | '/api/public/me'
@@ -718,6 +729,7 @@ export interface FileRouteTypes {
     | '/api/public/admin-search-alert-emails'
     | '/api/public/charging-operators'
     | '/api/public/charging-stations'
+    | '/api/public/comparison-summary'
     | '/api/public/conversations'
     | '/api/public/listings'
     | '/api/public/me'
@@ -784,6 +796,7 @@ export interface FileRouteTypes {
     | '/api/public/admin-search-alert-emails'
     | '/api/public/charging-operators'
     | '/api/public/charging-stations'
+    | '/api/public/comparison-summary'
     | '/api/public/conversations'
     | '/api/public/listings'
     | '/api/public/me'
@@ -840,6 +853,7 @@ export interface RootRouteChildren {
   ApiPublicAdminSearchAlertEmailsRoute: typeof ApiPublicAdminSearchAlertEmailsRoute
   ApiPublicChargingOperatorsRoute: typeof ApiPublicChargingOperatorsRoute
   ApiPublicChargingStationsRoute: typeof ApiPublicChargingStationsRoute
+  ApiPublicComparisonSummaryRoute: typeof ApiPublicComparisonSummaryRoute
   ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
   ApiPublicListingsRoute: typeof ApiPublicListingsRouteWithChildren
   ApiPublicMeRoute: typeof ApiPublicMeRoute
@@ -1172,6 +1186,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicChargingStationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/comparison-summary': {
+      id: '/api/public/comparison-summary'
+      path: '/api/public/comparison-summary'
+      fullPath: '/api/public/comparison-summary'
+      preLoaderRoute: typeof ApiPublicComparisonSummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/conversations': {
       id: '/api/public/conversations'
       path: '/api/public/conversations'
@@ -1425,6 +1446,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAdminSearchAlertEmailsRoute: ApiPublicAdminSearchAlertEmailsRoute,
   ApiPublicChargingOperatorsRoute: ApiPublicChargingOperatorsRoute,
   ApiPublicChargingStationsRoute: ApiPublicChargingStationsRoute,
+  ApiPublicComparisonSummaryRoute: ApiPublicComparisonSummaryRoute,
   ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
   ApiPublicListingsRoute: ApiPublicListingsRouteWithChildren,
   ApiPublicMeRoute: ApiPublicMeRoute,
