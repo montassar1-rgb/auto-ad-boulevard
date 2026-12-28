@@ -21,6 +21,14 @@ describe("balises de page", () => {
     expect(head.links).toEqual([{ rel: "canonical", href: "https://sayara.tn/neuf?marque=Audi" }]);
     expect(head.meta).toContainEqual({ property: "og:url", content: "https://sayara.tn/neuf?marque=Audi" });
   });
+  it("donne l'image de partage Sayara aux pages sans photo et garde la photo des autres", () => {
+    const og = (image?: string) =>
+      seoHead({ title: "T", description: "D", path: "/", image }).meta.find(
+        (m) => "property" in m && m.property === "og:image",
+      );
+    expect(og()).toMatchObject({ content: expect.stringMatching(/^https:\/\/sayara\.tn\/.+sayara-partage\.jpg$/) });
+    expect(og("https://exemple.tn/clio.jpg")).toMatchObject({ content: "https://exemple.tn/clio.jpg" });
+  });
   it("ne laisse pas un texte de vendeur fermer la balise de données", () => {
     const head = seoHead({ title: "T", description: "D", path: "/", jsonLd: [{ name: "</script><script>x" }] });
     expect(head.scripts[0]?.children).not.toContain("</script>");
