@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CitySelect } from "@/components/city-select";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Globe, User, Wrench } from "lucide-react";
+import { User, Wrench } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,12 +34,6 @@ const TYPES = [
     label: "Professionnel",
     text: "Je demande un compte professionnel, soumis à la validation de l’administrateur.",
     icon: Wrench,
-  },
-  {
-    value: "export",
-    label: "Professionnel export",
-    text: "Je suis un professionnel en Europe, en Chine, en Corée du Sud ou dans un pays du Golfe et j’envoie des voitures en Tunisie. Compte soumis à la validation de l’administrateur.",
-    icon: Globe,
   },
 ];
 
@@ -144,7 +138,7 @@ export function ProfileForm({ userId, kind }: { userId: string; kind?: "vehicule
         </p>
       ) : (
         <p className="text-sm text-muted-foreground">
-        Les choix « Professionnel » et « Professionnel export » envoient une demande : votre compte
+        Le choix « Professionnel » envoie une demande : votre compte
         reste en attente de validation par l’administrateur avant de déposer une annonce (et
         d’apparaître dans Showrooms pour un professionnel).
       </p>

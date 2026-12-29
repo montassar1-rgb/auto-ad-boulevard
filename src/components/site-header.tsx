@@ -117,9 +117,6 @@ function NavLinks() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <Link to="/export" search={{}} className={navLink} activeProps={{ className: "text-primary" }}>
-        Voiture Export
-      </Link>
       <Link to="/services" search={{}} className={navLink} activeProps={{ className: "text-primary" }}>
         Services auto
       </Link>

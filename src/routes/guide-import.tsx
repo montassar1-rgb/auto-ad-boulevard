@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { InfoPage } from "@/components/info-page";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -96,16 +96,12 @@ function ImportGuide() {
   return (
     <InfoPage
       title="Importer une voiture en Tunisie"
-      intro="Les grandes étapes d’une importation et un estimateur indicatif des droits et taxes, pour préparer votre achat dans la rubrique Voiture Export."
+      intro="Les grandes étapes d’une importation et un estimateur indicatif des droits et taxes, pour préparer votre achat à l’étranger."
     >
       <h2>Les étapes</h2>
       <ul>
         <li>
-          <strong>Choisir la voiture et le vendeur.</strong> Parcourez les{" "}
-          <Link to="/export" search={{}}>
-            voitures export
-          </Link>{" "}
-          et demandez au vendeur une facture détaillée, le certificat d’immatriculation et les
+          <strong>Choisir la voiture et le vendeur.</strong> Demandez au vendeur une facture détaillée, le certificat d’immatriculation et les
           conditions d’envoi.
         </li>
         <li>

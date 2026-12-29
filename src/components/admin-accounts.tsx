@@ -174,7 +174,7 @@ export function AccountsAdmin({
         <p className="text-sm text-muted-foreground">
         Un compte suspendu ne peut plus publier et ses annonces en ligne sont masquées ; un compte
         supprimé est effacé définitivement avec ses annonces. Un
-        professionnel ou un vendeur export dépose des annonces seulement après votre approbation ;
+        professionnel dépose des annonces seulement après votre approbation ;
         un professionnel approuvé apparaît dans Showrooms.
       </p>
       )}

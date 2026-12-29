@@ -22,15 +22,14 @@ function Terms() {
     >
       <h2>Le service</h2>
       <p>
-        Sayara est une plateforme d’annonces automobiles : voitures d’occasion, voitures proposées
-        à l’export vers la Tunisie, catalogue de voitures neuves, comparateurs et articles. Sayara
+        Sayara est une plateforme d’annonces automobiles : voitures d’occasion, catalogue de voitures neuves, comparateurs et articles. Sayara
         met en relation vendeurs et acheteurs ; la vente se conclut directement entre eux, sans
         intervention de Sayara dans la transaction ni dans le paiement.
       </p>
       <h2>Comptes</h2>
       <ul>
         <li>La consultation du site est libre. Un compte est nécessaire pour déposer une annonce, écrire à un vendeur, commenter, enregistrer des favoris ou des alertes.</li>
-        <li>Vous choisissez à l’inscription un compte particulier, professionnel ou export. Les comptes professionnels et export doivent être approuvés par l’administrateur avant de pouvoir déposer une annonce.</li>
+        <li>Vous choisissez à l’inscription un compte particulier ou professionnel. Les comptes professionnels doivent être approuvés par l’administrateur avant de pouvoir déposer une annonce.</li>
         <li>Vous êtes responsable de l’exactitude des informations de votre compte et de la confidentialité de votre mot de passe.</li>
       </ul>
       <h2>Annonces</h2>
@@ -57,7 +56,6 @@ function Terms() {
       <ul>
         <li>Voyez le véhicule et ses papiers avant tout paiement.</li>
         <li>N’envoyez pas d’argent à l’avance à un vendeur que vous n’avez pas rencontré.</li>
-        <li>Pour une voiture à l’export, vérifiez avec le vendeur le prix final, les frais d’envoi et les formalités d’importation.</li>
       </ul>
       <h2>Informations du catalogue</h2>
       <p>

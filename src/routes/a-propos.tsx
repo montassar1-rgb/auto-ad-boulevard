@@ -9,7 +9,7 @@ export const Route = createFileRoute("/a-propos")({
     seoHead({
       title: "À propos de Sayara, le rendez-vous automobile en Tunisie",
       description:
-        "Sayara réunit les annonces de voitures d’occasion, les voitures neuves, les voitures électriques et l’export vers la Tunisie.",
+        "Sayara réunit les annonces de voitures d’occasion, les voitures neuves et les voitures électriques en Tunisie.",
       path: "/a-propos",
     }),
   component: About,
@@ -26,7 +26,6 @@ function About() {
         <li><Link to="/annonces">Voitures d’occasion</Link> proposées par des particuliers et des professionnels, validées avant leur mise en ligne.</li>
         <li><Link to="/neuf">Voitures neuves</Link> avec prix, fiches techniques par version, photos et concessionnaires.</li>
         <li><Link to="/neuf" search={{ carburant: "electrique" }}>Voitures électriques</Link>, comparateur et liste des bornes de recharge.</li>
-        <li><Link to="/export">Voiture Export</Link> : des professionnels à l’étranger proposent des véhicules à envoyer en Tunisie.</li>
         <li><Link to="/professionnels" search={{}}>Showrooms</Link> : l’annuaire des vendeurs professionnels approuvés.</li>
         <li><Link to="/blog">Le magazine auto</Link> : actualités, essais et conseils.</li>
       </ul>

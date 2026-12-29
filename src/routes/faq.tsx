@@ -34,10 +34,6 @@ const QUESTIONS = [
     a: "Choisissez « Professionnel » à l’inscription et complétez votre fiche. Après approbation par l’administrateur, vous pouvez déposer vos annonces et apparaître dans les Showrooms.",
   },
   {
-    q: "Qu’est-ce que la rubrique Voiture Export ?",
-    a: "Des vendeurs professionnels installés à l’étranger y proposent des voitures neuves ou d’occasion à envoyer en Tunisie. Le prix final, l’envoi et les formalités se règlent directement avec le vendeur.",
-  },
-  {
     q: "Comment enregistrer une annonce ou une recherche ?",
     a: "Cliquez sur le cœur d’une annonce pour la retrouver dans « Mes favoris ». Depuis la page des annonces, enregistrez votre recherche pour retrouver les nouvelles annonces correspondantes dans « Mes alertes ».",
   },
@@ -57,7 +53,7 @@ export const Route = createFileRoute("/faq")({
     seoHead({
       title: "Questions fréquentes : vendre et acheter une voiture | Sayara",
       description:
-        "Déposer une annonce, contacter un vendeur, comptes professionnels, voiture export, favoris et signalements : les réponses aux questions fréquentes sur Sayara.",
+        "Déposer une annonce, contacter un vendeur, comptes professionnels, favoris et signalements : les réponses aux questions fréquentes sur Sayara.",
       path: "/faq",
       jsonLd: [
         {

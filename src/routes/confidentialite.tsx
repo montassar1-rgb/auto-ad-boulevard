@@ -23,7 +23,7 @@ function Privacy() {
     >
       <h2>Données que vous nous confiez</h2>
       <ul>
-        <li><strong>Compte</strong> : adresse e-mail, mot de passe (conservé sous forme chiffrée), nom, téléphone, ville ; pour les professionnels et vendeurs export : nom commercial, adresse, logo et pays.</li>
+        <li><strong>Compte</strong> : adresse e-mail, mot de passe (conservé sous forme chiffrée), nom, téléphone, ville ; pour les professionnels : nom commercial, adresse et logo.</li>
         <li><strong>Annonces</strong> : description du véhicule, prix, photos, ville et, si vous l’avez choisi, votre numéro de téléphone. Si vous masquez votre numéro, il n’est pas conservé sur l’annonce.</li>
         <li><strong>Messages</strong> échangés avec un vendeur ou un acheteur, visibles uniquement par les deux participants.</li>
         <li><strong>Commentaires</strong> sur les voitures neuves, publiés avec votre nom.</li>

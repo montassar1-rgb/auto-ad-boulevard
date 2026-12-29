@@ -121,10 +121,9 @@ export function ListingsAdmin() {
     <section>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold">Annonces d’occasion et Export</h2>
+          <h2 className="text-xl font-bold">Annonces d’occasion</h2>
           <p className="text-sm text-muted-foreground">
-            Acceptez les annonces en attente pour les publier dans leur rubrique : occasion ou
-            Export. Les exemples fictifs de la page Export ne sont pas des annonces à valider.
+            Acceptez les annonces en attente pour les publier dans les voitures d’occasion.
           </p>
         </div>
         <div className="grid gap-1.5">

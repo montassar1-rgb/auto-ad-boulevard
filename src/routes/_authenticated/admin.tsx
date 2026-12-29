@@ -75,13 +75,13 @@ export const Route = createFileRoute("/_authenticated/admin")({
       {
         name: "description",
         content:
-          "Gérez les articles, les voitures neuves, les annonces d’occasion et Export les comptes et les bornes de recharge.",
+          "Gérez les articles, les voitures neuves, les annonces d’occasion, les comptes et les bornes de recharge.",
       },
       { property: "og:title", content: TITLE },
       {
         property: "og:description",
         content:
-          "Gérez les articles, les voitures neuves, les annonces d’occasion et Export les comptes et les bornes de recharge.",
+          "Gérez les articles, les voitures neuves, les annonces d’occasion, les comptes et les bornes de recharge.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -128,7 +128,7 @@ function AdminPage() {
             <TabsTrigger value="articles">Blog : articles et rubriques</TabsTrigger>
             <TabsTrigger value="neuf">Voitures neuves thermiques</TabsTrigger>
             <TabsTrigger value="electrique">Voitures neuves électriques</TabsTrigger>
-            <TabsTrigger value="annonces">Annonces occasion / Export</TabsTrigger>
+            <TabsTrigger value="annonces">Annonces occasion</TabsTrigger>
             <TabsTrigger value="services">Services auto</TabsTrigger>
             <TabsTrigger value="mises-en-avant">Mises en avant</TabsTrigger>
             <TabsTrigger value="comptes">Comptes</TabsTrigger>

@@ -16,7 +16,6 @@ const SECTIONS = [
   { value: "occasion", label: "Occasions" },
   { value: "neuf", label: "Neuf" },
   { value: "electrique", label: "Électrique" },
-  { value: "export", label: "Export" },
 ] as const;
 type Section = (typeof SECTIONS)[number]["value"];
 
@@ -39,9 +38,9 @@ export default function SearchScreen() {
   const [budget, setBudget] = useState<string | null>(null);
   const q = useDebounced(query.trim());
 
-  const used = section === "occasion" || section === "export";
+  const used = section === "occasion";
   const choices = useSearchChoices(used ? "occasion" : section);
-  // Export cars are abroad, so Tunisian places and budgets in dinars only filter local used cars.
+  // Tunisian places and budgets in dinars only filter local used cars.
   const local = section === "occasion";
 
   // Each section has its own brands and models, so a choice made in one does not carry over.
@@ -62,7 +61,7 @@ export default function SearchScreen() {
   const key = [section, q, brand, model, local ? city : "", local ? delegation : "", local ? budget : ""].join("|");
   const list = usePaged<Item>(key, async (offset) => {
     const common = { offset, ...(q ? { q } : {}), ...(brand ? { brand } : {}), ...(model ? { model } : {}) };
-    if (section === "occasion" || section === "export") {
+    if (section === "occasion") {
       const page = await listListings({
         ...common,
         section,

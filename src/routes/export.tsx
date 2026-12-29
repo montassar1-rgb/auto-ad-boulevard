@@ -1,7 +1,7 @@
 import { seoHead } from "@/lib/seo";
 import { Fragment } from "react";
 import { Advertisement } from "@/components/advertisement";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Globe, Search } from "lucide-react";
 import { ListingCard } from "@/components/listing-card";
@@ -28,7 +28,11 @@ const DESCRIPTION =
   "Voitures neuves et d’occasion proposées par des vendeurs professionnels en Europe, en Chine, en Corée du Sud et dans les pays du Golfe, à envoyer en Tunisie.";
 
 export const Route = createFileRoute("/export")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: false },
+  // The Voiture Export section is hidden: its address sends visitors to the used-car ads.
+  beforeLoad: () => {
+    throw redirect({ to: "/annonces", search: {}, statusCode: 301 });
+  },
   validateSearch: parseExportSearch,
   loaderDeps: ({ search }) => search,
   loader: ({ context, deps }) =>

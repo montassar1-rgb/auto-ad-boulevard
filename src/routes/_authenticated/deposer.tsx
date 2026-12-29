@@ -19,13 +19,13 @@ export const Route = createFileRoute("/_authenticated/deposer")({
       {
         name: "description",
         content:
-          "Publiez gratuitement votre annonce de voiture, en tant que particulier, professionnel ou professionnel export.",
+          "Publiez gratuitement votre annonce de voiture, en tant que particulier ou professionnel.",
       },
       { property: "og:title", content: "Déposer une annonce — Sayara" },
       {
         property: "og:description",
         content:
-          "Publiez gratuitement votre annonce de voiture, en tant que particulier, professionnel ou professionnel export.",
+          "Publiez gratuitement votre annonce de voiture, en tant que particulier ou professionnel.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

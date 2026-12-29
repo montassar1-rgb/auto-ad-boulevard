@@ -24,7 +24,6 @@ const SECTIONS: { section: string; label: string; icon: SFSymbol }[] = [
   { section: "occasion", label: "Occasions", icon: "car.fill" },
   { section: "neuf", label: "Neuf", icon: "sparkles" },
   { section: "electrique", label: "Électrique", icon: "leaf.fill" },
-  { section: "export", label: "Export", icon: "globe" },
 ];
 
 const LINKS: { path: "/bornes" | "/showrooms"; label: string; icon: SFSymbol }[] = [

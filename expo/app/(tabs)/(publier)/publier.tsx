@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/tabs";
 import { hairline, space, useThemeColors } from "@/lib/theme";
 
 const KINDS = [
-  { value: "voiture", title: "Une voiture", detail: "Occasion ou export", icon: "car.fill", path: "/deposer" },
+  { value: "voiture", title: "Une voiture", detail: "Voiture d’occasion", icon: "car.fill", path: "/deposer" },
   { value: "service", title: "Un service auto", detail: "Entretien, réparation et plus", icon: "wrench.fill", path: "/deposer-service" },
 ] as const satisfies readonly { value: string; title: string; detail: string; icon: SFSymbol; path: string }[];
 
