@@ -336,7 +336,8 @@ function PostsAdmin({ userId }: { userId: string }) {
               />
               <p className="text-sm text-muted-foreground">
                 Laissez une ligne vide entre deux paragraphes. Pour un intertitre, commencez le
-                paragraphe par « ## ».
+                paragraphe par « ## ». Pour un lien vers une page du site, écrivez
+                [texte du lien](/adresse), par exemple [voitures neuves](/neuf).
               </p>
             </div>
 

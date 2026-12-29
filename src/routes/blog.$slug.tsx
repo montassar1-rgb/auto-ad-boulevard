@@ -6,7 +6,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { blogCategoriesQueryOptions, blogPostQueryOptions, categoryName } from "@/lib/catalog";
+import {
+  blogCategoriesQueryOptions,
+  blogPostQueryOptions,
+  categoryName,
+  relatedPostsQueryOptions,
+} from "@/lib/catalog";
+import { inlineParts, plainText } from "@/lib/blog-content";
+import { PostCard } from "@/components/post-card";
 import { formatDate, optionLabel } from "@/lib/listings";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -16,6 +23,7 @@ export const Route = createFileRoute("/blog/$slug")({
       context.queryClient.ensureQueryData(blogPostQueryOptions(params.slug)),
       context.queryClient.ensureQueryData(blogCategoriesQueryOptions),
     ]);
+    await context.queryClient.ensureQueryData(relatedPostsQueryOptions(post.category, post.slug));
     return { post, section: categoryName(categories, post.category) };
   },
   head: ({ loaderData }) => {
@@ -39,6 +47,7 @@ export const Route = createFileRoute("/blog/$slug")({
           publishedAt: post.published_at,
           modifiedAt: post.updated_at,
           section,
+          wordCount: plainText(post.content).split(/\s+/).filter(Boolean).length,
         }),
         breadcrumbJsonLd([
           { name: "Accueil", path: "/" },
@@ -78,6 +87,7 @@ function PostPage() {
     .map((b) => b.trim())
     .filter(Boolean);
 
+  const { data: related } = useSuspenseQuery(relatedPostsQueryOptions(post.category, post.slug));
   const adPosition = blogAdvertisementPosition(post.content);
 
   return (
@@ -124,13 +134,51 @@ function PostPage() {
             </h2>
           ) : (
             <p key={i} className="whitespace-pre-line text-foreground/85">
-              {block}
+              {inlineParts(block).map((part, n) =>
+                part.href ? (
+                  // The address comes from the article text, so it cannot be a typed route link.
+                  <a
+                    key={n}
+                    href={part.href}
+                    className="font-medium text-primary underline underline-offset-2 hover:no-underline"
+                  >
+                    {part.text}
+                  </a>
+                ) : (
+                  part.text
+                ),
+              )}
             </p>
           )}
           {i === adPosition ? <Advertisement placement="blog_middle" /> : null}
         </Fragment>)}
       </div>
       <Advertisement placement="blog" />
+      {related.length > 0 ? (
+        <aside aria-labelledby="related-posts" className="mt-10 border-t border-border pt-8">
+          <h2 id="related-posts" className="text-2xl font-bold">
+            À lire aussi
+          </h2>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            {related.map((item) => (
+              <PostCard
+                key={item.id}
+                post={item}
+                categoryName={categoryName(categories, item.category)}
+              />
+            ))}
+          </div>
+          <p className="mt-6">
+            <Link
+              to="/blog"
+              search={{ rubrique: post.category }}
+              className="text-sm font-semibold text-primary hover:underline"
+            >
+              Tous les articles de la rubrique {categoryName(categories, post.category)}
+            </Link>
+          </p>
+        </aside>
+      ) : null}
     </article>
   );
 }

@@ -1,3 +1,4 @@
+import logo from "@/assets/brand/sayara-logo-on-light.png.asset.json";
 import shareImage from "@/assets/brand/sayara-partage.jpg.asset.json";
 
 // The public address of the site. Canonical links, og:url, the sitemap and structured data all start with it;
@@ -119,6 +120,10 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]): JsonL
 }
 
 const organization = { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` };
+const publisher = {
+  ...organization,
+  logo: { "@type": "ImageObject", url: absoluteUrl(logo.url) },
+};
 
 export function websiteJsonLd(): JsonLd[] {
   return [
@@ -211,7 +216,14 @@ export function articleJsonLd(input: {
   publishedAt: string;
   modifiedAt?: string | null;
   section?: string;
+  wordCount?: number;
 }): JsonLd {
+  // A cover stored as a site path ("/…") is declared with the site address, as in the share tags.
+  const image = input.image.startsWith("https://")
+    ? input.image
+    : input.image.startsWith("/")
+      ? absoluteUrl(input.image)
+      : undefined;
   return {
     "@type": "BlogPosting",
     headline: input.title,
@@ -219,10 +231,12 @@ export function articleJsonLd(input: {
     url: absoluteUrl(input.path),
     mainEntityOfPage: absoluteUrl(input.path),
     datePublished: input.publishedAt,
-    ...(input.modifiedAt ? { dateModified: input.modifiedAt } : {}),
+    dateModified: input.modifiedAt ?? input.publishedAt,
+    inLanguage: "fr",
     ...(input.section ? { articleSection: input.section } : {}),
-    ...(input.image.startsWith("https://") ? { image: [input.image] } : {}),
+    ...(input.wordCount ? { wordCount: input.wordCount } : {}),
+    ...(image ? { image: [image] } : {}),
     author: organization,
-    publisher: organization,
+    publisher,
   };
 }

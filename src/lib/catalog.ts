@@ -585,6 +585,25 @@ export const latestPostsQueryOptions = queryOptions({
   },
 });
 
+// Other articles of the same section, newest first, shown under an article.
+export function relatedPostsQueryOptions(category: string, slug: string) {
+  return queryOptions({
+    queryKey: ["blog", "related", category, slug],
+    queryFn: async (): Promise<BlogPostSummary[]> => {
+      const { data, error } = await supabase
+        .from("blog_posts")
+        .select(POST_COLUMNS)
+        .eq("category", category)
+        .neq("slug", slug)
+        .order("published_at", { ascending: false })
+        .order("id")
+        .limit(3);
+      if (error) throw new Error(error.message);
+      return data;
+    },
+  });
+}
+
 export const blogCategoriesQueryOptions = queryOptions({
   queryKey: ["blog", "categories"],
   queryFn: async (): Promise<BlogCategory[]> => {
