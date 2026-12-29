@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { blogCategoriesQueryOptions } from "@/lib/catalog";
 import { mobileAppLinksQueryOptions } from "@/lib/mobile-app-links";
+import { CONTACT_EMAIL } from "@/lib/site-info";
 import logoDark from "@/assets/brand/sayara-logo-on-dark.png.asset.json";
 
 const link =
@@ -29,6 +30,9 @@ export function SiteFooter() {
             Votre prochain véhicule, au même endroit. Voitures neuves, annonces d’occasion et
             conseils auto, entre particuliers et professionnels.
           </p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={`${link} mt-3 inline-block underline`}>
+            {CONTACT_EMAIL}
+          </a>
           <div className="mt-5">
             <h2 className="text-sm font-semibold">Télécharger l’application</h2>
             <div className="mt-3 grid max-w-xs grid-cols-2 gap-2">

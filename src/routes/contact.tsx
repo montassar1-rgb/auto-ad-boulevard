@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -9,6 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import { usesExternalAccountDeletion } from "@/lib/account-deletion-client";
+import { requestCloudContactEmail } from "@/lib/contact-message-email-client";
+import { sendContactMessageEmail } from "@/lib/contact-message-email.functions";
 import { seoHead } from "@/lib/seo";
 import { CONTACT_EMAIL, PUBLISHER } from "@/lib/site-info";
 
@@ -37,10 +41,19 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const notify = useServerFn(sendContactMessageEmail);
   const send = useMutation({
     mutationFn: async (values: z.infer<typeof schema>) => {
-      const { error } = await supabase.from("contact_messages").insert(values);
+      const id = crypto.randomUUID();
+      const { error } = await supabase.from("contact_messages").insert({ ...values, id });
       if (error) throw new Error("Votre message n’a pas pu être envoyé. Réessayez ou écrivez-nous par e-mail.");
+      // The message is saved; the e-mail to the contact address is a best-effort copy.
+      try {
+        if (usesExternalAccountDeletion(window.location.origin)) await requestCloudContactEmail(id);
+        else await notify({ data: { id } });
+      } catch {
+        // The administration still lists the message.
+      }
     },
     onSuccess: () => setSent(true),
     onError: (error) => toast.error(error.message),

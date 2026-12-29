@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { template as contactMessageTemplate } from './contact-message'
 import { template as searchAlertTemplate } from './search-alert'
 
 export interface TemplateEntry {
@@ -19,5 +20,6 @@ export interface TemplateEntry {
  *   // then add to TEMPLATES: 'welcome': welcomeTemplate
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
+  'contact-message': contactMessageTemplate,
   'search-alert': searchAlertTemplate,
 }

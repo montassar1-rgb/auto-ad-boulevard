@@ -55,6 +55,7 @@ import { Route as ApiPublicAdminSearchAlertEmailsRouteImport } from './routes/ap
 import { Route as ApiPublicChargingOperatorsRouteImport } from './routes/api/public/charging-operators'
 import { Route as ApiPublicChargingStationsRouteImport } from './routes/api/public/charging-stations'
 import { Route as ApiPublicComparisonSummaryRouteImport } from './routes/api/public/comparison-summary'
+import { Route as ApiPublicContactMessageEmailRouteImport } from './routes/api/public/contact-message-email'
 import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
 import { Route as ApiPublicListingsRouteImport } from './routes/api/public/listings'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
@@ -315,6 +316,12 @@ const ApiPublicComparisonSummaryRoute =
     path: '/api/public/comparison-summary',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicContactMessageEmailRoute =
+  ApiPublicContactMessageEmailRouteImport.update({
+    id: '/api/public/contact-message-email',
+    path: '/api/public/contact-message-email',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
   id: '/api/public/conversations',
   path: '/api/public/conversations',
@@ -462,6 +469,7 @@ export interface FileRoutesByFullPath {
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
   '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
   '/api/public/comparison-summary': typeof ApiPublicComparisonSummaryRoute
+  '/api/public/contact-message-email': typeof ApiPublicContactMessageEmailRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -528,6 +536,7 @@ export interface FileRoutesByTo {
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
   '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
   '/api/public/comparison-summary': typeof ApiPublicComparisonSummaryRoute
+  '/api/public/contact-message-email': typeof ApiPublicContactMessageEmailRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -596,6 +605,7 @@ export interface FileRoutesById {
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
   '/api/public/charging-stations': typeof ApiPublicChargingStationsRoute
   '/api/public/comparison-summary': typeof ApiPublicComparisonSummaryRoute
+  '/api/public/contact-message-email': typeof ApiPublicContactMessageEmailRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -664,6 +674,7 @@ export interface FileRouteTypes {
     | '/api/public/charging-operators'
     | '/api/public/charging-stations'
     | '/api/public/comparison-summary'
+    | '/api/public/contact-message-email'
     | '/api/public/conversations'
     | '/api/public/listings'
     | '/api/public/me'
@@ -730,6 +741,7 @@ export interface FileRouteTypes {
     | '/api/public/charging-operators'
     | '/api/public/charging-stations'
     | '/api/public/comparison-summary'
+    | '/api/public/contact-message-email'
     | '/api/public/conversations'
     | '/api/public/listings'
     | '/api/public/me'
@@ -797,6 +809,7 @@ export interface FileRouteTypes {
     | '/api/public/charging-operators'
     | '/api/public/charging-stations'
     | '/api/public/comparison-summary'
+    | '/api/public/contact-message-email'
     | '/api/public/conversations'
     | '/api/public/listings'
     | '/api/public/me'
@@ -854,6 +867,7 @@ export interface RootRouteChildren {
   ApiPublicChargingOperatorsRoute: typeof ApiPublicChargingOperatorsRoute
   ApiPublicChargingStationsRoute: typeof ApiPublicChargingStationsRoute
   ApiPublicComparisonSummaryRoute: typeof ApiPublicComparisonSummaryRoute
+  ApiPublicContactMessageEmailRoute: typeof ApiPublicContactMessageEmailRoute
   ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
   ApiPublicListingsRoute: typeof ApiPublicListingsRouteWithChildren
   ApiPublicMeRoute: typeof ApiPublicMeRoute
@@ -1193,6 +1207,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicComparisonSummaryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/contact-message-email': {
+      id: '/api/public/contact-message-email'
+      path: '/api/public/contact-message-email'
+      fullPath: '/api/public/contact-message-email'
+      preLoaderRoute: typeof ApiPublicContactMessageEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/conversations': {
       id: '/api/public/conversations'
       path: '/api/public/conversations'
@@ -1447,6 +1468,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicChargingOperatorsRoute: ApiPublicChargingOperatorsRoute,
   ApiPublicChargingStationsRoute: ApiPublicChargingStationsRoute,
   ApiPublicComparisonSummaryRoute: ApiPublicComparisonSummaryRoute,
+  ApiPublicContactMessageEmailRoute: ApiPublicContactMessageEmailRoute,
   ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
   ApiPublicListingsRoute: ApiPublicListingsRouteWithChildren,
   ApiPublicMeRoute: ApiPublicMeRoute,
