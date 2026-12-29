@@ -37,7 +37,11 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(blogCategoriesQueryOptions),
       context.queryClient.ensureQueryData(mobileAppLinksQueryOptions),
     ]),
-  head: () => seoHead({ title: TITLE, description: DESCRIPTION, path: "/", jsonLd: websiteJsonLd() }),
+  head: () => {
+    const head = seoHead({ title: TITLE, description: DESCRIPTION, path: "/", jsonLd: websiteJsonLd() });
+    // Vérification de propriété Bing Webmaster Tools.
+    return { ...head, meta: [...head.meta, { name: "msvalidate.01", content: "799996A0151E7D0028A09D153B544C69" }] };
+  },
   component: Index,
   errorComponent: () => (
     <p className="mx-auto max-w-6xl px-4 py-16 text-muted-foreground">
