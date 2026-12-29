@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "run_id": "01a2c26e-b27c-7135-80d8-96669ea2ca2f",
+  "refreshed_at": "2026-12-29T15:35:50.005177997Z",
+  "nudged_at": "2026-12-29T15:23:50.143Z",
+  "title": "Prochaines étapes : trouver et vendre sa voiture",
+  "period": "du 22 au 29 décembre 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 99
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "similar-ads-same-currency",
+      "lane": "polish",
+      "title": "Proposer des annonces similaires au bon prix sur les voitures export",
+      "status": "open",
+      "problem": "Les acheteurs export voient des annonces similaires hors budget",
+      "cause": "Sous une annonce « Voiture Export », les annonces similaires comparent un prix en euros comme s’il était en dinars, donc l’acheteur voit des voitures sans rapport avec son budget.",
+      "kind": "change",
+      "source": "dreaming",
+      "target": {
+        "metric": "Annonces dont un acheteur affiche le numéro du vendeur",
+        "window_days": 28
+      },
+      "cta": "Corriger annonces proches",
+      "change": "Comparer les prix dans la même devise sous chaque annonce, pour montrer des voitures proches.",
+      "message": "Sur une annonce « Voiture Export », les annonces similaires traitent un prix en euros comme s’il était en dinars. Compare les montants dans la même devise tout en continuant à proposer les voitures proches par la marque ou la carrosserie. Étape similar-ads-same-currency de .lovable/north-star/next-steps.json.",
+      "journey_step": "Fiche d'une annonce",
+      "context": "Code fragile relevé par les revues de Lovable. id : ANHJ35WEAXP4RG3N ; fichiers : src/lib/export.ts, src/lib/listings.ts ; correctif : Share one currency-aware price-window rule between candidate selection and ranking, including price tie-breaking without excluding cross-currency brand or body matches. Chiffres : 5 visites sur 99 ont ouvert une fiche d'annonce du 22 au 29 décembre 2026, trop peu pour mesurer l'effet par les visites."
+    },
+    {
+      "id": "post-ads-in-facebook-car-groups",
+      "lane": "reach",
+      "title": "Publier les annonces Sayara dans des groupes Facebook auto tunisiens",
+      "status": "open",
+      "why": "85 des 99 visites de la semaine arrivent sans site d’origine, et aucune ne vient d’un réseau social.",
+      "problem": "Peu d’acheteurs arrivent jusqu’aux annonces d’occasion",
+      "cause": "La plupart des visites arrivent en direct, sans lien partagé là où les acheteurs de voitures cherchent déjà.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Annonces dont un acheteur affiche le numéro du vendeur",
+        "window_days": 28
+      },
+      "cta": "Préparer les publications",
+      "change": "Partager chaque semaine les dernières annonces dans des groupes Facebook auto, avec leur lien.",
+      "message": "Aide-moi à faire venir des acheteurs : choisis les groupes Facebook de vente de voitures en Tunisie où publier, et prépare des publications pour les dernières annonces Sayara. 85 des 99 visites de la semaine arrivent en direct. Étape post-ads-in-facebook-car-groups de .lovable/north-star/next-steps.json.",
+      "journey_step": "Accueil",
+      "context": "aucune depuis un moteur de recherche ou un réseau social. Un groupe de 17 visites d'une seule page d'accueil le 23 décembre vers 17 h semble automatisé. Le site public vise sayara.tn, que le propriétaire garde hébergé ailleurs : les visites de cette adresse ne sont pas lues ici. Pas encore de plan marketing. Compétence : marketing (puis social-post pour rédiger)."
+    },
+    {
+      "id": "submit-sitemap-to-google",
+      "lane": "reach",
+      "title": "Faire découvrir les annonces sur Google avec Search Console",
+      "status": "open",
+      "why": "Aucune des 99 visites de la semaine n’arrive depuis une recherche Google.",
+      "problem": "Les acheteurs ne trouvent pas Sayara en cherchant sur Google",
+      "cause": "La cause probable est que Google ne connaît pas encore les pages des annonces : aucune visite ne vient d’une recherche.",
+      "kind": "change",
+      "source": "connector-picks",
+      "connector": "google_search_console",
+      "target": {
+        "metric": "Annonces dont un acheteur affiche le numéro du vendeur",
+        "window_days": 56
+      },
+      "cta": "Connecter Search Console",
+      "change": "Connecter Google Search Console et lui envoyer le plan du site, pour que Google trouve les annonces.",
+      "message": "Connectez Google Search Console et soumettez le sitemap de Sayara pour aider Google à découvrir les annonces. Aucune des 99 visites de la semaine ne vient d’une recherche Google. Étape submit-sitemap-to-google de .lovable/north-star/next-steps.json.",
+      "journey_step": "Accueil",
+      "context": "Le plan du site de l'app et ses adresses canoniques utilisent sayara.tn, que le propriétaire garde hébergé ailleurs ; vérifier la propriété de ce domaine dans Search Console. aucune recherche."
+    },
+    {
+      "id": "count-phone-number-reveals",
+      "lane": "measurement",
+      "title": "Voir combien d’acheteurs affichent le numéro d’un vendeur chaque semaine",
+      "status": "open",
+      "why": "Un clic sur « Afficher le numéro » n’est compté nulle part : seul un appel lancé depuis le numéro l’est.",
+      "problem": "Vous ne savez pas combien d’acheteurs affichent le numéro des vendeurs",
+      "cause": "Un acheteur qui lit le numéro après « Afficher le numéro » n’est pas compté, et les vendeurs voient moins de « Clics téléphone » qu’en réalité.",
+      "kind": "instrumentation",
+      "source": "code",
+      "target": {
+        "metric": "Annonces dont un acheteur affiche le numéro du vendeur",
+        "window_days": 14
+      },
+      "cta": "Compter les numéros affichés",
+      "change": "Compter chaque « Afficher le numéro », une fois par visite et annonce, daté, dans les stats vendeur.",
+      "message": "Je veux savoir chaque semaine combien d’annonces ont un acheteur qui affiche le numéro du vendeur. Aujourd’hui le clic sur « Afficher le numéro » n’est pas compté, seul l’appel l’est. Compte-le une fois par acheteur et par annonce, avec sa date, et ajoute-le aux statistiques vendeur. Étape count-phone-number-reveals de .lovable/north-star/next-steps.json.",
+      "journey_step": "Fiche d'une annonce",
+      "context": "Dans src/routes/annonces.$id.tsx, le bouton « Afficher le numéro » ne fait qu'afficher le numéro ; seul le lien d'appel qui suit enregistre un clic téléphone, et sur ordinateur (presque toutes les mesures de la semaine : 118 lectures de stabilité contre 2 sur téléphone) on lit le numéro sans l'appeler. Les compteurs actuels sont des totaux par annonce, sans date ni acheteur : l'indicateur « une fois par acheteur et par annonce, chaque semaine » ne peut pas être lu. Ils sont partagés avec le site hébergé ailleurs, donc ils couvrent aussi ses visiteurs. Ajouter aussi un événement de visite pour le compter dans les statistiques de visites. Compétence : user-app-events-instrumentation."
+    }
+  ]
+}
