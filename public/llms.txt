@@ -1,0 +1,46 @@
+# Sayara.tn
+
+> Sayara.tn est un site tunisien d'annonces automobiles et de prix des voitures neuves. On y trouve les voitures d'occasion vendues par des particuliers et des professionnels en Tunisie, le catalogue des voitures neuves avec prix en dinars tunisiens (DT) et fiches techniques, les voitures électriques, la liste des bornes de recharge, les voitures à l'export, les services auto et des guides pratiques.
+
+Le site est en français et concerne uniquement le marché tunisien. Les prix sont en dinars tunisiens (DT, TND) sauf pour les annonces export, affichées dans la monnaie du vendeur. Les annonces sont validées par l'administrateur avant publication. La consultation est gratuite et sans compte ; un compte est nécessaire pour publier une annonce ou écrire à un vendeur.
+
+## Voitures neuves
+
+- [Prix des voitures neuves en Tunisie](https://sayara.tn/neuf): catalogue par marque et par modèle, prix de départ, versions et fiches techniques, filtres par carburant, carrosserie et budget
+- [Concessionnaires](https://sayara.tn/concessionnaires): concessionnaires officiels des marques en Tunisie et leurs coordonnées
+- [Comparateur de voitures neuves thermiques et hybrides](https://sayara.tn/comparateur-thermique): deux ou trois versions côte à côte
+
+## Voitures électriques
+
+- [Voitures électriques neuves en Tunisie](https://sayara.tn/neuf?carburant=electrique): prix, autonomie WLTP, capacité de batterie et type de recharge
+- [Bornes de recharge en Tunisie](https://sayara.tn/bornes-de-recharge): liste des bornes par ville, délégation et opérateur, avec puissance et connecteurs
+- [Comparateur de voitures électriques](https://sayara.tn/comparateur-electrique): deux ou trois versions côte à côte
+
+## Voitures d'occasion
+
+- [Annonces de voitures d'occasion](https://sayara.tn/annonces): recherche par marque, modèle, ville, délégation, prix, année et kilométrage
+- [Voitures à l'export](https://sayara.tn/export): voitures proposées par des professionnels d'Europe, de Chine, du Golfe et de Corée du Sud
+- [Vendeurs professionnels](https://sayara.tn/professionnels): showrooms et garages vérifiés
+- [Estimation du prix d'une voiture d'occasion](https://sayara.tn/estimation): fourchette de prix d'après les annonces du site
+- [Comparateur de voitures d'occasion](https://sayara.tn/comparateur-occasion)
+
+## Services et guides
+
+- [Services auto](https://sayara.tn/services): annonces de prestataires automobiles, particuliers et professionnels, par catégorie, ville et délégation
+- [Guide d'importation d'une voiture en Tunisie](https://sayara.tn/guide-import): guide et estimation des frais
+- [Questions fréquentes](https://sayara.tn/faq)
+
+## Blog
+
+- [Blog auto Sayara](https://sayara.tn/blog): tous les articles
+- [Actualités](https://sayara.tn/blog?rubrique=actualites): marché automobile tunisien, prix, marques
+- [Conseils](https://sayara.tn/blog?rubrique=conseils): achat, vente, entretien, démarches
+- [Essais](https://sayara.tn/blog?rubrique=essais): comparatifs et points à vérifier
+- [Nouveautés](https://sayara.tn/blog?rubrique=nouveautes): nouveaux modèles disponibles en Tunisie
+- [Voiture Electrique](https://sayara.tn/blog?rubrique=voiture-electrique): prix, autonomie, recharge
+
+## À propos
+
+- [À propos de Sayara](https://sayara.tn/a-propos)
+- [Contact](https://sayara.tn/contact)
+- [Plan du site](https://sayara.tn/sitemap.xml): toutes les pages publiques, dont chaque annonce, modèle, version et article
