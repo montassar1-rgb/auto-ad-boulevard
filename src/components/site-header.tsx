@@ -43,7 +43,7 @@ function NavLinks() {
             type="button"
             className={`${navLink} flex items-center gap-1 rounded-sm py-2 focus-visible:outline-2 focus-visible:outline-ring ${isUsedCars ? "text-primary" : ""}`}
           >
-            Voitures d'occasion <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+            Occasions <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-72">
