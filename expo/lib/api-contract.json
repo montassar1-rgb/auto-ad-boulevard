@@ -1684,6 +1684,94 @@
       }
     },
     {
+      "name": "listPartFavorites",
+      "method": "GET",
+      "path": "/api/public/part-favorites",
+      "file": "src/routes/api/public/part-favorites.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "categoryLabel": {
+                  "type": "string"
+                },
+                "conditionLabel": {
+                  "type": "string"
+                },
+                "vehicle": {
+                  "type": "string"
+                },
+                "reference": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "sellerName": {
+                  "type": "string"
+                },
+                "professional": {
+                  "type": "boolean"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "delegation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "image": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "categoryLabel",
+                "conditionLabel",
+                "vehicle",
+                "reference",
+                "price",
+                "sellerName",
+                "professional",
+                "city",
+                "delegation",
+                "image"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "parts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listParts",
       "method": "GET",
       "path": "/api/public/parts",
@@ -2375,6 +2463,44 @@
       }
     },
     {
+      "name": "setPartFavorite",
+      "method": "PUT",
+      "path": "/api/public/part-favorites/$id",
+      "file": "src/routes/api/public/part-favorites.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "favorite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "favorite"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "favorite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "favorite"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "startConversation",
       "method": "POST",
       "path": "/api/public/conversations",
@@ -2492,6 +2618,8 @@
     "src/routes/api/public/new-car-versions.$id.ts": "sha256:58914ef1bfa26994851748b9fe302f8e81c151d263e8a9056c7a73bc63f8bac3",
     "src/routes/api/public/new-cars.$id.ts": "sha256:d740f872894951b158ecada6d4d9253ef5dc6b09983ea0287f69ca68d135409c",
     "src/routes/api/public/new-cars.ts": "sha256:33dc253532a0f4c4563feb1276b0df16f449497a47c9b0d8f244d132ed8db105",
+    "src/routes/api/public/part-favorites.$id.ts": "sha256:badfac05e5a8f2091b6926f76b03aed64f98b9db224191a094658a3ec4ececd7",
+    "src/routes/api/public/part-favorites.ts": "sha256:40d7e14e8a4cb288c3caa4669d4bd1524d6ab6b21e63db73649502da7ff2844f",
     "src/routes/api/public/parts.$id.ts": "sha256:9521638bab81c679fe780ff69d8893dd5ad6fea1f013446fd962086616453686",
     "src/routes/api/public/parts.ts": "sha256:c00ec1cef2d54c18a7ea35236003462d2ffe0466adfd63081794da0a3cba14ee",
     "src/routes/api/public/publish-ad.ts": "sha256:ce178c7842c808cd5f53d491401e32492bbd341796a5b72f0ea4b928ea0a2903",

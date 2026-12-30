@@ -955,6 +955,33 @@ export type Database = {
           },
         ]
       }
+      part_favorites: {
+        Row: {
+          created_at: string
+          part_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          part_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          part_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "part_favorites_part_id_fkey"
+            columns: ["part_id"]
+            isOneToOne: false
+            referencedRelation: "part_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       part_listings: {
         Row: {
           brand: string

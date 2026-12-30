@@ -1,12 +1,13 @@
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 
 import { CardSkeleton, ListingCard, type Listing, type NewCar, NewCarCard } from "@/components/cards";
 import { CatalogList } from "@/components/catalog-list";
 import { Chip, FilterPill } from "@/components/filter-pill";
 import { PlaceFilters } from "@/components/place-filters";
 import { listListings, listNewCars } from "@/lib/api.gen";
+import { useFavorites } from "@/lib/favorites";
 import { group } from "@/lib/format";
 import { space } from "@/lib/theme";
 import { brandOptions, modelOptions, useSearchChoices } from "@/lib/use-choices";
@@ -37,6 +38,7 @@ export default function SearchScreen() {
   const [delegation, setDelegation] = useState<string | null>(null);
   const [budget, setBudget] = useState<string | null>(null);
   const q = useDebounced(query.trim());
+  const hearts = useFavorites("listing");
 
   const used = section === "occasion";
   const choices = useSearchChoices(used ? "occasion" : section);
@@ -133,6 +135,7 @@ export default function SearchScreen() {
           {local ? (
             <FilterPill label="Budget" icon="banknote" allLabel="Tous les budgets" options={BUDGETS} value={budget} onChange={setBudget} />
           ) : null}
+          {hearts.note ? <Text className="w-full text-[13px] text-destructive">{hearts.note}</Text> : null}
         </View>
       }
       items={list.items}
@@ -144,7 +147,17 @@ export default function SearchScreen() {
       onRefresh={list.refresh}
       onEnd={list.loadMore}
       keyOf={(item) => `${item.kind}-${item.data.id}`}
-      renderItem={(item) => (item.kind === "listing" ? <ListingCard item={item.data} /> : <NewCarCard item={item.data} />)}
+      renderItem={(item) =>
+        item.kind === "listing" ? (
+          <ListingCard
+            item={item.data}
+            // Favourites keep used cars only.
+            heart={local ? { on: hearts.saved.has(item.data.id), onToggle: () => hearts.toggle(item.data.id) } : undefined}
+          />
+        ) : (
+          <NewCarCard item={item.data} />
+        )
+      }
       skeleton={<CardSkeleton />}
       failed="Les voitures n’ont pas pu être chargées."
       empty={filtered ? "Aucune voiture ne correspond à cette recherche." : "Aucune voiture en ligne ici pour le moment."}

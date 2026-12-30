@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { View } from "react-native";
+import { Text, View } from "react-native";
 
 import { CardSkeleton, type Part, PartCard } from "@/components/cards";
 import { CatalogList } from "@/components/catalog-list";
 import { FilterPill } from "@/components/filter-pill";
 import { PlaceFilters } from "@/components/place-filters";
 import { listParts, type ListPartsOutput } from "@/lib/api.gen";
+import { useFavorites } from "@/lib/favorites";
 import { vinFrom } from "@/lib/format";
 import { space } from "@/lib/theme";
 import { brandOptions, modelOptions, useSearchChoices } from "@/lib/use-choices";
@@ -29,6 +30,7 @@ export default function PartsScreen() {
   const [delegation, setDelegation] = useState<string | null>(null);
   const [families, setFamilies] = useState<Family[]>([]);
   const choices = useSearchChoices();
+  const hearts = useFavorites("part");
   const text = useDebounced(query.trim());
   // A full VIN lists the parts of vehicles of the same type; any other text searches titles and references.
   const vin = vinFrom(text);
@@ -113,6 +115,7 @@ export default function PartsScreen() {
               setDelegation(nextDelegation);
             }}
           />
+          {hearts.note ? <Text className="w-full text-[13px] text-destructive">{hearts.note}</Text> : null}
         </View>
       }
       items={list.items}
@@ -124,7 +127,7 @@ export default function PartsScreen() {
       onRefresh={list.refresh}
       onEnd={list.loadMore}
       keyOf={(item) => item.id}
-      renderItem={(item) => <PartCard item={item} />}
+      renderItem={(item) => <PartCard item={item} heart={{ on: hearts.saved.has(item.id), onToggle: () => hearts.toggle(item.id) }} />}
       skeleton={<CardSkeleton />}
       failed="Les pièces n’ont pas pu être chargées."
       empty={filtered ? "Aucune pièce ne correspond à cette recherche." : "Aucune pièce en ligne pour le moment."}

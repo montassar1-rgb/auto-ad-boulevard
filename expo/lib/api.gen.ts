@@ -400,6 +400,26 @@ export function listNewCars(input: ListNewCarsInput = {}): Promise<ListNewCarsOu
   return api.get<ListNewCarsOutput>(`/api/public/new-cars` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface ListPartFavoritesOutput {
+  parts: {
+    id: string;
+    title: string;
+    categoryLabel: string;
+    conditionLabel: string;
+    vehicle: string;
+    reference: string;
+    price: number | null;
+    sellerName: string;
+    professional: boolean;
+    city: string;
+    delegation: string | null;
+    image: string | null;
+  }[];
+}
+export function listPartFavorites(): Promise<ListPartFavoritesOutput> {
+  return api.get<ListPartFavoritesOutput>(`/api/public/part-favorites`);
+}
+
 export interface ListPartsInput {
   q?: string;
   offset?: number;
@@ -570,6 +590,18 @@ export interface SetFavoriteOutput {
 export function setFavorite(input: SetFavoriteInput): Promise<SetFavoriteOutput> {
   const { id, ...rest } = input;
   return api.put<SetFavoriteOutput>(`/api/public/favorites/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface SetPartFavoriteInput {
+  id: string;
+  favorite: boolean;
+}
+export interface SetPartFavoriteOutput {
+  favorite: boolean;
+}
+export function setPartFavorite(input: SetPartFavoriteInput): Promise<SetPartFavoriteOutput> {
+  const { id, ...rest } = input;
+  return api.put<SetPartFavoriteOutput>(`/api/public/part-favorites/${encodeURIComponent(String(id))}`, rest);
 }
 
 export interface StartConversationInput {

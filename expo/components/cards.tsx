@@ -3,6 +3,7 @@ import { SymbolView } from "expo-symbols";
 import { Pressable, Text, View } from "react-native";
 
 import { Price } from "@/components/display";
+import { FavoriteHeart, type Heart, HEART_OVER_PHOTO } from "@/components/favorite-heart";
 import { Photo } from "@/components/photo";
 import type { ListListingsOutput, ListNewCarsOutput, ListPartsOutput, ListServicesOutput } from "@/lib/api.gen";
 import { formatKm, fuelLabel } from "@/lib/format";
@@ -27,37 +28,40 @@ export function CardSkeleton() {
 }
 
 /** A used or export car: the photo full width, then the name with the price beside it. */
-export function ListingCard({ item }: { item: Listing }) {
+export function ListingCard({ item, heart }: { item: Listing; heart?: Heart }) {
   const edge = useCardEdge();
   const flag = item.urgent ? "Urgent" : item.featured ? "À la une" : null;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${item.title}, ${item.year}, ${item.city}`}
-      className={CARD}
-      style={edge}
-      onPress={() => router.push({ pathname: "/annonce/[id]", params: { id: item.id } })}
-    >
-      <View>
-        <Photo uri={item.image} style={{ width: "100%", aspectRatio: 16 / 10 }} />
-        {flag ? (
-          <View className="bg-primary" style={{ position: "absolute", top: space.item, left: space.item, borderRadius: 14, paddingHorizontal: space.item, paddingVertical: 4 }}>
-            <Text className="text-[13px] font-semibold text-primary-foreground">{flag}</Text>
-          </View>
-        ) : null}
-      </View>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: space.item, padding: space.inset }}>
-        <View style={{ flex: 1, gap: 4 }}>
-          <Text className="text-[17px] font-semibold text-foreground" numberOfLines={2}>
-            {item.title}
-          </Text>
-          <Text className="text-[13px] text-muted-foreground" numberOfLines={1}>
-            {[item.city, String(item.year), formatKm(item.mileage)].filter(Boolean).join(" · ")}
-          </Text>
+    <View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${item.title}, ${item.year}, ${item.city}`}
+        className={CARD}
+        style={edge}
+        onPress={() => router.push({ pathname: "/annonce/[id]", params: { id: item.id } })}
+      >
+        <View>
+          <Photo uri={item.image} style={{ width: "100%", aspectRatio: 16 / 10 }} />
+          {flag ? (
+            <View className="bg-primary" style={{ position: "absolute", top: space.item, left: space.item, borderRadius: 14, paddingHorizontal: space.item, paddingVertical: 4 }}>
+              <Text className="text-[13px] font-semibold text-primary-foreground">{flag}</Text>
+            </View>
+          ) : null}
         </View>
-        <Price amount={item.price} currency={item.currency} />
-      </View>
-    </Pressable>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: space.item, padding: space.inset }}>
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text className="text-[17px] font-semibold text-foreground" numberOfLines={2}>
+              {item.title}
+            </Text>
+            <Text className="text-[13px] text-muted-foreground" numberOfLines={1}>
+              {[item.city, String(item.year), formatKm(item.mileage)].filter(Boolean).join(" · ")}
+            </Text>
+          </View>
+          <Price amount={item.price} currency={item.currency} />
+        </View>
+      </Pressable>
+      {heart ? <FavoriteHeart {...heart} title={item.title} style={HEART_OVER_PHOTO} /> : null}
+    </View>
   );
 }
 
@@ -136,36 +140,39 @@ export function ServiceCard({ item }: { item: Service }) {
 }
 
 /** A spare-part ad: the photo with its condition, then the part, the vehicle it fits and the price. */
-export function PartCard({ item }: { item: Part }) {
+export function PartCard({ item, heart }: { item: Part; heart?: Heart }) {
   const edge = useCardEdge();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={[item.title, item.conditionLabel, item.vehicle, item.city].filter(Boolean).join(", ")}
-      className={CARD}
-      style={edge}
-      onPress={() => router.push({ pathname: "/piece/[id]", params: { id: item.id } })}
-    >
-      <View>
-        <Photo uri={item.image} style={{ width: "100%", aspectRatio: 16 / 10 }} />
-        <View className="bg-card" style={{ position: "absolute", top: space.item, left: space.item, borderRadius: 14, paddingHorizontal: space.item, paddingVertical: 4 }}>
-          <Text className="text-[13px] font-semibold text-foreground">{item.conditionLabel}</Text>
+    <View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={[item.title, item.conditionLabel, item.vehicle, item.city].filter(Boolean).join(", ")}
+        className={CARD}
+        style={edge}
+        onPress={() => router.push({ pathname: "/piece/[id]", params: { id: item.id } })}
+      >
+        <View>
+          <Photo uri={item.image} style={{ width: "100%", aspectRatio: 16 / 10 }} />
+          <View className="bg-card" style={{ position: "absolute", top: space.item, left: space.item, borderRadius: 14, paddingHorizontal: space.item, paddingVertical: 4 }}>
+            <Text className="text-[13px] font-semibold text-foreground">{item.conditionLabel}</Text>
+          </View>
         </View>
-      </View>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: space.item, padding: space.inset }}>
-        <View style={{ flex: 1, gap: 4 }}>
-          <Text className="text-[17px] font-semibold text-foreground" numberOfLines={2}>
-            {item.title}
-          </Text>
-          <Text className="text-[15px] text-foreground" numberOfLines={1}>
-            {[item.categoryLabel, item.vehicle].filter(Boolean).join(" · ")}
-          </Text>
-          <Text className="text-[13px] text-muted-foreground" numberOfLines={1}>
-            {[item.city, item.delegation].filter(Boolean).join(", ")}
-          </Text>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: space.item, padding: space.inset }}>
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text className="text-[17px] font-semibold text-foreground" numberOfLines={2}>
+              {item.title}
+            </Text>
+            <Text className="text-[15px] text-foreground" numberOfLines={1}>
+              {[item.categoryLabel, item.vehicle].filter(Boolean).join(" · ")}
+            </Text>
+            <Text className="text-[13px] text-muted-foreground" numberOfLines={1}>
+              {[item.city, item.delegation].filter(Boolean).join(", ")}
+            </Text>
+          </View>
+          {item.price === null ? <Text className="text-[13px] font-semibold text-price">Prix sur demande</Text> : <Price amount={item.price} />}
         </View>
-        {item.price === null ? <Text className="text-[13px] font-semibold text-price">Prix sur demande</Text> : <Price amount={item.price} />}
-      </View>
-    </Pressable>
+      </Pressable>
+      {heart ? <FavoriteHeart {...heart} title={item.title} style={HEART_OVER_PHOTO} /> : null}
+    </View>
   );
 }

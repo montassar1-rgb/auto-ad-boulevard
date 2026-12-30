@@ -68,6 +68,7 @@ import { Route as ApiPublicListingReportsRouteImport } from './routes/api/public
 import { Route as ApiPublicListingsRouteImport } from './routes/api/public/listings'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicNewCarsRouteImport } from './routes/api/public/new-cars'
+import { Route as ApiPublicPartFavoritesRouteImport } from './routes/api/public/part-favorites'
 import { Route as ApiPublicPartsRouteImport } from './routes/api/public/parts'
 import { Route as ApiPublicPublishAdRouteImport } from './routes/api/public/publish-ad'
 import { Route as ApiPublicPublishFormRouteImport } from './routes/api/public/publish-form'
@@ -84,6 +85,7 @@ import { Route as ApiPublicFavoritesIdRouteImport } from './routes/api/public/fa
 import { Route as ApiPublicListingsIdRouteImport } from './routes/api/public/listings.$id'
 import { Route as ApiPublicNewCarVersionsIdRouteImport } from './routes/api/public/new-car-versions.$id'
 import { Route as ApiPublicNewCarsIdRouteImport } from './routes/api/public/new-cars.$id'
+import { Route as ApiPublicPartFavoritesIdRouteImport } from './routes/api/public/part-favorites.$id'
 import { Route as ApiPublicPartsIdRouteImport } from './routes/api/public/parts.$id'
 import { Route as ApiPublicServicesIdRouteImport } from './routes/api/public/services.$id'
 import { Route as ApiPublicSimilarListingsIdRouteImport } from './routes/api/public/similar-listings.$id'
@@ -399,6 +401,11 @@ const ApiPublicNewCarsRoute = ApiPublicNewCarsRouteImport.update({
   path: '/api/public/new-cars',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPartFavoritesRoute = ApiPublicPartFavoritesRouteImport.update({
+  id: '/api/public/part-favorites',
+  path: '/api/public/part-favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPartsRoute = ApiPublicPartsRouteImport.update({
   id: '/api/public/parts',
   path: '/api/public/parts',
@@ -483,6 +490,12 @@ const ApiPublicNewCarsIdRoute = ApiPublicNewCarsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicNewCarsRoute,
 } as any)
+const ApiPublicPartFavoritesIdRoute =
+  ApiPublicPartFavoritesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiPublicPartFavoritesRoute,
+  } as any)
 const ApiPublicPartsIdRoute = ApiPublicPartsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -575,6 +588,7 @@ export interface FileRoutesByFullPath {
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
+  '/api/public/part-favorites': typeof ApiPublicPartFavoritesRouteWithChildren
   '/api/public/parts': typeof ApiPublicPartsRouteWithChildren
   '/api/public/publish-ad': typeof ApiPublicPublishAdRoute
   '/api/public/publish-form': typeof ApiPublicPublishFormRoute
@@ -591,6 +605,7 @@ export interface FileRoutesByFullPath {
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
+  '/api/public/part-favorites/$id': typeof ApiPublicPartFavoritesIdRoute
   '/api/public/parts/$id': typeof ApiPublicPartsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
   '/api/public/similar-listings/$id': typeof ApiPublicSimilarListingsIdRoute
@@ -657,6 +672,7 @@ export interface FileRoutesByTo {
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
+  '/api/public/part-favorites': typeof ApiPublicPartFavoritesRouteWithChildren
   '/api/public/parts': typeof ApiPublicPartsRouteWithChildren
   '/api/public/publish-ad': typeof ApiPublicPublishAdRoute
   '/api/public/publish-form': typeof ApiPublicPublishFormRoute
@@ -673,6 +689,7 @@ export interface FileRoutesByTo {
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
+  '/api/public/part-favorites/$id': typeof ApiPublicPartFavoritesIdRoute
   '/api/public/parts/$id': typeof ApiPublicPartsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
   '/api/public/similar-listings/$id': typeof ApiPublicSimilarListingsIdRoute
@@ -741,6 +758,7 @@ export interface FileRoutesById {
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
+  '/api/public/part-favorites': typeof ApiPublicPartFavoritesRouteWithChildren
   '/api/public/parts': typeof ApiPublicPartsRouteWithChildren
   '/api/public/publish-ad': typeof ApiPublicPublishAdRoute
   '/api/public/publish-form': typeof ApiPublicPublishFormRoute
@@ -757,6 +775,7 @@ export interface FileRoutesById {
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
+  '/api/public/part-favorites/$id': typeof ApiPublicPartFavoritesIdRoute
   '/api/public/parts/$id': typeof ApiPublicPartsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
   '/api/public/similar-listings/$id': typeof ApiPublicSimilarListingsIdRoute
@@ -825,6 +844,7 @@ export interface FileRouteTypes {
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
+    | '/api/public/part-favorites'
     | '/api/public/parts'
     | '/api/public/publish-ad'
     | '/api/public/publish-form'
@@ -841,6 +861,7 @@ export interface FileRouteTypes {
     | '/api/public/listings/$id'
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
+    | '/api/public/part-favorites/$id'
     | '/api/public/parts/$id'
     | '/api/public/services/$id'
     | '/api/public/similar-listings/$id'
@@ -907,6 +928,7 @@ export interface FileRouteTypes {
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
+    | '/api/public/part-favorites'
     | '/api/public/parts'
     | '/api/public/publish-ad'
     | '/api/public/publish-form'
@@ -923,6 +945,7 @@ export interface FileRouteTypes {
     | '/api/public/listings/$id'
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
+    | '/api/public/part-favorites/$id'
     | '/api/public/parts/$id'
     | '/api/public/services/$id'
     | '/api/public/similar-listings/$id'
@@ -990,6 +1013,7 @@ export interface FileRouteTypes {
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
+    | '/api/public/part-favorites'
     | '/api/public/parts'
     | '/api/public/publish-ad'
     | '/api/public/publish-form'
@@ -1006,6 +1030,7 @@ export interface FileRouteTypes {
     | '/api/public/listings/$id'
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
+    | '/api/public/part-favorites/$id'
     | '/api/public/parts/$id'
     | '/api/public/services/$id'
     | '/api/public/similar-listings/$id'
@@ -1060,6 +1085,7 @@ export interface RootRouteChildren {
   ApiPublicListingsRoute: typeof ApiPublicListingsRouteWithChildren
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicNewCarsRoute: typeof ApiPublicNewCarsRouteWithChildren
+  ApiPublicPartFavoritesRoute: typeof ApiPublicPartFavoritesRouteWithChildren
   ApiPublicPartsRoute: typeof ApiPublicPartsRouteWithChildren
   ApiPublicPublishAdRoute: typeof ApiPublicPublishAdRoute
   ApiPublicPublishFormRoute: typeof ApiPublicPublishFormRoute
@@ -1491,6 +1517,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicNewCarsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/part-favorites': {
+      id: '/api/public/part-favorites'
+      path: '/api/public/part-favorites'
+      fullPath: '/api/public/part-favorites'
+      preLoaderRoute: typeof ApiPublicPartFavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/parts': {
       id: '/api/public/parts'
       path: '/api/public/parts'
@@ -1602,6 +1635,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/new-cars/$id'
       preLoaderRoute: typeof ApiPublicNewCarsIdRouteImport
       parentRoute: typeof ApiPublicNewCarsRoute
+    }
+    '/api/public/part-favorites/$id': {
+      id: '/api/public/part-favorites/$id'
+      path: '/$id'
+      fullPath: '/api/public/part-favorites/$id'
+      preLoaderRoute: typeof ApiPublicPartFavoritesIdRouteImport
+      parentRoute: typeof ApiPublicPartFavoritesRoute
     }
     '/api/public/parts/$id': {
       id: '/api/public/parts/$id'
@@ -1736,6 +1776,20 @@ const ApiPublicNewCarsRouteChildren: ApiPublicNewCarsRouteChildren = {
 const ApiPublicNewCarsRouteWithChildren =
   ApiPublicNewCarsRoute._addFileChildren(ApiPublicNewCarsRouteChildren)
 
+interface ApiPublicPartFavoritesRouteChildren {
+  ApiPublicPartFavoritesIdRoute: typeof ApiPublicPartFavoritesIdRoute
+}
+
+const ApiPublicPartFavoritesRouteChildren: ApiPublicPartFavoritesRouteChildren =
+  {
+    ApiPublicPartFavoritesIdRoute: ApiPublicPartFavoritesIdRoute,
+  }
+
+const ApiPublicPartFavoritesRouteWithChildren =
+  ApiPublicPartFavoritesRoute._addFileChildren(
+    ApiPublicPartFavoritesRouteChildren,
+  )
+
 interface ApiPublicPartsRouteChildren {
   ApiPublicPartsIdRoute: typeof ApiPublicPartsIdRoute
 }
@@ -1805,6 +1859,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicListingsRoute: ApiPublicListingsRouteWithChildren,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicNewCarsRoute: ApiPublicNewCarsRouteWithChildren,
+  ApiPublicPartFavoritesRoute: ApiPublicPartFavoritesRouteWithChildren,
   ApiPublicPartsRoute: ApiPublicPartsRouteWithChildren,
   ApiPublicPublishAdRoute: ApiPublicPublishAdRoute,
   ApiPublicPublishFormRoute: ApiPublicPublishFormRoute,

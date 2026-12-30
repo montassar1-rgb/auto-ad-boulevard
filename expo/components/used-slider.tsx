@@ -1,72 +1,23 @@
-import { router, useFocusEffect } from "expo-router";
-import { SymbolView } from "expo-symbols";
-import { useCallback, useState } from "react";
+import { router } from "expo-router";
 import { FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
 
 import type { Listing, NewCar } from "@/components/cards";
 import { Price } from "@/components/display";
 import { Photo } from "@/components/photo";
-import { listFavorites, setFavorite } from "@/lib/api.gen";
+import { FavoriteHeart, HEART_OVER_PHOTO } from "@/components/favorite-heart";
+import { useFavorites } from "@/lib/favorites";
 import { formatKm, fuelLabel } from "@/lib/format";
 import { READABLE_WIDTH } from "@/lib/layout";
-import { useSession } from "@/lib/supabase-auth";
-import { symbolProps } from "@/lib/symbols";
-import { space, useThemeColors } from "@/lib/theme";
-
-const HEART = 44;
+import { space } from "@/lib/theme";
 
 /** Used cars in a row that slides sideways: two compact ads on screen and the edge of the third, each with its heart. */
 export function UsedSlider({ items, loading }: { items: Listing[]; loading: boolean }) {
-  const colors = useThemeColors();
   const { width: screen } = useWindowDimensions();
-  const { session } = useSession();
-  const userId = session?.user.id;
-  const [saved, setSaved] = useState<ReadonlySet<string>>(new Set());
-  const [note, setNote] = useState("");
+  const { saved, toggle, note } = useFavorites("listing");
 
   // Two ads and a sliver of the next one, so the row reads as one that slides.
   const row = Math.min(screen, READABLE_WIDTH) - space.inset;
   const width = Math.floor((row - space.item * 2) / 2.2);
-
-  // Hearts belong to the account and change on other pages: read them each time the home comes back.
-  useFocusEffect(
-    useCallback(() => {
-      if (!userId) {
-        setSaved(new Set());
-        return;
-      }
-      let current = true;
-      listFavorites()
-        .then((answer) => {
-          if (current) setSaved(new Set(answer.listings.map((listing) => listing.id)));
-        })
-        .catch(() => {});
-      return () => {
-        current = false;
-      };
-    }, [userId]),
-  );
-
-  function toggle(id: string) {
-    if (!session) {
-      router.push("/connexion");
-      return;
-    }
-    const next = !saved.has(id);
-    const apply = (on: boolean) =>
-      setSaved((before) => {
-        const after = new Set(before);
-        if (on) after.add(id);
-        else after.delete(id);
-        return after;
-      });
-    apply(next);
-    setNote("");
-    setFavorite({ id, favorite: next }).catch(() => {
-      apply(!next);
-      setNote("Vos favoris n’ont pas pu être mis à jour.");
-    });
-  }
 
   if (loading) {
     return (
@@ -115,17 +66,7 @@ export function UsedSlider({ items, loading }: { items: Listing[]; loading: bool
                   {item.city}
                 </Text>
               </Pressable>
-              {/* Beside the card, not inside it: a button within a button does not work in every preview. */}
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={on ? `Retirer des favoris : ${item.title}` : `Ajouter aux favoris : ${item.title}`}
-                accessibilityState={{ selected: on }}
-                onPress={() => toggle(item.id)}
-                className="bg-card active:opacity-70"
-                style={{ position: "absolute", top: 6, right: 6, width: HEART, height: HEART, borderRadius: HEART / 2, alignItems: "center", justifyContent: "center" }}
-              >
-                <SymbolView {...symbolProps(on ? "heart.fill" : "heart")} size={24} tintColor={on ? colors.primary : colors.foreground} />
-              </Pressable>
+              <FavoriteHeart on={on} onToggle={() => toggle(item.id)} title={item.title} style={HEART_OVER_PHOTO} />
             </View>
           );
         }}
