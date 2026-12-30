@@ -9,14 +9,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { Listing, NewCar } from "@/components/cards";
 import { Display } from "@/components/display";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
-import { Photo } from "@/components/photo";
-import { UsedSlider } from "@/components/used-slider";
+import { NewCarSlider, UsedSlider } from "@/components/used-slider";
 import { listListings, listNewCars } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, space, useAppColorScheme, useThemeColors } from "@/lib/theme";
 
-type Home = { status: "loading" } | { status: "error" } | { status: "ready"; car: NewCar | null; used: Listing[] };
+type Home = { status: "loading" } | { status: "error" } | { status: "ready"; cars: NewCar[]; used: Listing[] };
 
 const SECTIONS: { section: string | null; label: string; icon: SFSymbol }[] = [
   { section: "occasion", label: "Occasions", icon: "car.fill" },
@@ -60,28 +59,6 @@ function SectionTitle({ title, onAll }: { title: string; onAll: () => void }) {
   );
 }
 
-/** A photo card that opens one rubric of the search. */
-function Showcase({ label, title, image, onPress }: { label: string; title: string; image: string | null; onPress: () => void }) {
-  const colors = useThemeColors();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      className="overflow-hidden rounded-card bg-card active:opacity-80"
-      style={{ borderWidth: hairline, borderColor: colors.border }}
-    >
-      <Photo uri={image} style={{ width: "100%", aspectRatio: 2 }} />
-      <View style={{ flexDirection: "row", alignItems: "center", gap: space.item, padding: space.inset }}>
-        <Text className="flex-1 text-[17px] font-semibold text-foreground">{title}</Text>
-        <View className="bg-primary" style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" }}>
-          <SymbolView {...symbolProps("chevron.right")} size={24} tintColor={colors.primaryForeground} />
-        </View>
-      </View>
-    </Pressable>
-  );
-}
-
 export default function HomeScreen() {
   const colors = useThemeColors();
   const dark = useAppColorScheme() === "dark";
@@ -96,7 +73,7 @@ export default function HomeScreen() {
       .then(([cars, used]) =>
         setHome({
           status: "ready",
-          car: cars.cars.find((car) => car.image) ?? null,
+          cars: cars.cars.filter((car) => car.image).slice(0, 12),
           used: used.listings.slice(0, 12),
         }),
       )
@@ -174,12 +151,7 @@ export default function HomeScreen() {
       <View style={{ paddingTop: space.stack }}>
         <SectionTitle title="Voitures neuves" onAll={() => openSearch("neuf")} />
       </View>
-      <Showcase
-        label="Découvrir le catalogue des voitures neuves"
-        title="Découvrir le catalogue"
-        image={home.status === "ready" && home.car ? home.car.image : null}
-        onPress={() => openSearch("neuf")}
-      />
+      <NewCarSlider items={home.status === "ready" ? home.cars : []} loading={home.status === "loading"} />
 
       <View style={{ paddingTop: space.stack }}>
         <SectionTitle title="Voitures d’occasion" onAll={() => openSearch("occasion")} />
