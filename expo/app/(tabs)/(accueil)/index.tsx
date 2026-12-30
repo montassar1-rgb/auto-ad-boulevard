@@ -6,19 +6,16 @@ import { useCallback, useEffect, useState } from "react";
 import { Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { type Listing, type NewCar, type Service, ServiceCard } from "@/components/cards";
+import type { Listing, NewCar } from "@/components/cards";
 import { Display } from "@/components/display";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { Photo } from "@/components/photo";
-import { Button } from "@/components/ui/Button";
-import { listListings, listNewCars, listServices, type ListServicesOutput } from "@/lib/api.gen";
+import { listListings, listNewCars } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
-import { isBackendAvailable } from "@/lib/lovable-api";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, space, useAppColorScheme, useThemeColors } from "@/lib/theme";
 
-type Category = ListServicesOutput["categories"][number];
-type Home = { status: "loading" } | { status: "error" } | { status: "ready"; car: NewCar | null; used: Listing | null; categories: Category[]; services: Service[] };
+type Home = { status: "loading" } | { status: "error" } | { status: "ready"; car: NewCar | null; used: Listing | null };
 
 const SECTIONS: { section: string | null; label: string; icon: SFSymbol }[] = [
   { section: "occasion", label: "Occasions", icon: "car.fill" },
@@ -94,14 +91,12 @@ export default function HomeScreen() {
 
   const load = useCallback(() => {
     setHome({ status: "loading" });
-    Promise.all([listNewCars(), listServices(), listListings({ section: "occasion" })])
-      .then(([cars, services, used]) =>
+    Promise.all([listNewCars(), listListings({ section: "occasion" })])
+      .then(([cars, used]) =>
         setHome({
           status: "ready",
           car: cars.cars.find((car) => car.image) ?? null,
           used: used.listings.find((listing) => listing.image) ?? null,
-          categories: services.categories.slice(0, 4),
-          services: services.services.slice(0, 2),
         }),
       )
       .catch(() => setHome({ status: "error" }));
@@ -194,47 +189,6 @@ export default function HomeScreen() {
         image={home.status === "ready" && home.used ? home.used.image : null}
         onPress={() => openSearch("occasion")}
       />
-
-      <View style={{ paddingTop: space.stack }}>
-        <SectionTitle title="Services auto" onAll={() => router.push("/services")} />
-      </View>
-      {home.status === "loading" ? (
-        <View style={{ flexDirection: "row", gap: space.stack }} accessibilityLabel="Chargement">
-          <View className="rounded-control bg-muted" style={{ flex: 1, height: 64 }} />
-          <View className="rounded-control bg-muted" style={{ flex: 1, height: 64 }} />
-        </View>
-      ) : home.status === "error" ? (
-        <View className="items-start gap-item">
-          <Text className="text-[17px] text-foreground">
-            {isBackendAvailable() ? "Les services n’ont pas pu être chargés." : "Les données Sayara ne sont pas disponibles dans cet aperçu."}
-          </Text>
-          <Button variant="tinted" onPress={load}>
-            Réessayer
-          </Button>
-        </View>
-      ) : (
-        <>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.stack }}>
-            {home.categories.map((category) => (
-              <Pressable
-                key={category.value}
-                accessibilityRole="button"
-                accessibilityLabel={category.label}
-                onPress={() => router.push({ pathname: "/services", params: { category: category.value } })}
-                className="rounded-control bg-card active:bg-secondary"
-                style={[edge, { flexBasis: "47%", flexGrow: 1, minHeight: 64, flexDirection: "row", alignItems: "center", gap: space.stack, padding: space.item }]}
-              >
-                <SymbolView {...symbolProps("wrench.fill")} size={24} tintColor={colors.primary} />
-                <Text className="flex-1 text-[15px] font-semibold text-foreground">{category.label}</Text>
-                <SymbolView {...symbolProps("chevron.right")} size={18} tintColor={colors.mutedForeground} />
-              </Pressable>
-            ))}
-          </View>
-          {home.services.map((service) => (
-            <ServiceCard key={service.id} item={service} />
-          ))}
-        </>
-      )}
     </ScrollView>
   );
 }
