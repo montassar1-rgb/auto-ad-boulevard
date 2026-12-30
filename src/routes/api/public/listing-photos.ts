@@ -11,8 +11,8 @@ export const Route = createFileRoute("/api/public/listing-photos")({
     handlers: apiHandlers(
       apiPost({
         name: "uploadListingPhoto",
-        /** `data` is the photo in base64 (JPEG, PNG or WebP, 5 Mo at most), already reduced by the phone. */
-        input: z.object({ data: z.string().min(1).max(7_200_000) }),
+        /** `data` is the photo in base64 (JPEG, PNG or WebP, under the 1 Mo of a request), already reduced by the phone. */
+        input: z.object({ data: z.string().min(1).max(1_000_000) }),
         output: z.object({ url: z.string() }),
         handler: async ({ input, supabase, userId }) => {
           const bytes = decodePhoto(input.data);

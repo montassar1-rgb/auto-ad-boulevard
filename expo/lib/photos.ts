@@ -16,6 +16,15 @@ export const photosAvailable = Picker !== null && Manipulator !== null;
 export type PickedPhoto = { uri: string; data: string };
 
 const MAX_SIDE = 1600;
+// One photo travels in one request of 1 Mo at most: a photo still heavier after a pass is reduced again.
+const MAX_DATA = 900_000;
+const PASSES = [
+  { side: 1600, compress: 0.75 },
+  { side: 1600, compress: 0.5 },
+  { side: 1280, compress: 0.5 },
+  { side: 1024, compress: 0.4 },
+  { side: 800, compress: 0.3 },
+];
 
 /** Opens the phone's photo library and returns the chosen photos, reduced as the site reduces them before sending. */
 export async function pickPhotos(limit: number): Promise<PickedPhoto[]> {
@@ -24,10 +33,17 @@ export async function pickPhotos(limit: number): Promise<PickedPhoto[]> {
   if (result.canceled) return [];
   const photos: PickedPhoto[] = [];
   for (const asset of result.assets.slice(0, limit)) {
-    const big = Math.max(asset.width, asset.height) > MAX_SIDE;
-    const resize = big ? [{ resize: asset.width >= asset.height ? { width: MAX_SIDE } : { height: MAX_SIDE } }] : [];
-    const out = await Manipulator.manipulateAsync(asset.uri, resize, { compress: 0.75, format: Manipulator.SaveFormat.JPEG, base64: true });
-    if (out.base64) photos.push({ uri: out.uri, data: out.base64.replace(/^data:[^,]*,/, "") });
+    const landscape = asset.width >= asset.height;
+    for (const pass of PASSES) {
+      const side = Math.min(pass.side, MAX_SIDE);
+      const resize = Math.max(asset.width, asset.height) > side ? [{ resize: landscape ? { width: side } : { height: side } }] : [];
+      const out = await Manipulator.manipulateAsync(asset.uri, resize, { compress: pass.compress, format: Manipulator.SaveFormat.JPEG, base64: true });
+      const data = out.base64?.replace(/^data:[^,]*,/, "") ?? "";
+      if (data && data.length <= MAX_DATA) {
+        photos.push({ uri: out.uri, data });
+        break;
+      }
+    }
   }
   return photos;
 }

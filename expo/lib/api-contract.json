@@ -2423,7 +2423,7 @@
           "data": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 7200000
+            "maxLength": 1000000
           }
         },
         "required": [
@@ -2484,7 +2484,7 @@
     "src/routes/api/public/conversations.ts": "sha256:44af29d19540538dec4f55fdcff688f6cef5c8ee3ea9903f9736de0f92c5a87f",
     "src/routes/api/public/favorites.$id.ts": "sha256:231ed85d0034777b46b77aa6736e0729ff6264d7d1f7e6507f1215490f726dce",
     "src/routes/api/public/favorites.ts": "sha256:82a1c22b401840046cdfe189129ad3304ddcc1ea46d33f18eb489da8cdd66610",
-    "src/routes/api/public/listing-photos.ts": "sha256:a00b60fc66d338575b635080c9465a123b0fc56b4303f18a1652abd25836572f",
+    "src/routes/api/public/listing-photos.ts": "sha256:89e2b4becdb17b7f5c2135df0a63029abbc4c48c6caced13e2f32125c76039a3",
     "src/routes/api/public/listing-reports.ts": "sha256:84dfe85f5bff7394b5f46ef6e985fda98e3ef9f20fc6636c3d448f7e43e8062f",
     "src/routes/api/public/listings.$id.ts": "sha256:fbd9de79f92da489fd37ff5a2dfbcbf68057505f6650a80ff01cbb0793aad513",
     "src/routes/api/public/listings.ts": "sha256:dd27b43da3c91f358943edaf0ae29c473bae080901cb1ec50590758260c11e41",

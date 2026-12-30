@@ -19,6 +19,7 @@ type Kind = (typeof KINDS)[number];
 
 /** What the site answered a refusal with, when it names something the member can correct. */
 function said(error: unknown, fallback: string): string {
+  if (error instanceof ApiError && error.status === 413) return "Une photo est trop lourde pour être envoyée. Retirez-la et réessayez.";
   if (error instanceof ApiError && error.status >= 400 && error.status < 500) {
     const text = (error.body as { error?: unknown } | null)?.error;
     if (typeof text === "string" && text) return text;
@@ -123,8 +124,8 @@ function PostAd({ kind }: { kind: Kind }) {
       const answer = await publishAd({ kind, values, images });
       setDone(answer.status);
     } catch (error) {
-      // Only a refusal that names a field to correct (422) keeps the photos on the site.
-      if (error instanceof ApiError && error.status !== 422 && error.status < 500) sent.current.clear();
+      // Only a refusal that names a field to correct (422) or a photo too heavy (413) keeps the photos on the site.
+      if (error instanceof ApiError && error.status !== 422 && error.status !== 413 && error.status < 500) sent.current.clear();
       setNote(said(error, "L’annonce n’a pas pu être envoyée. Vérifiez votre connexion et réessayez."));
     } finally {
       setBusy(false);
