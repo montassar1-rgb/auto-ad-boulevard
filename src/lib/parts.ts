@@ -263,12 +263,26 @@ export function partsQueryOptions(search: PartSearch) {
   });
 }
 
-/** The motorisations sellers gave on the online ads of one model, in alphabetical order. */
+/** The motorisations offered for one model: its new-car versions, oldest first, then those sellers gave on online ads. */
+export function mergeEngines(versions: string[], fromAds: string[]): string[] {
+  return [...new Set([...versions, ...fromAds].map(cleanEngine).filter(Boolean))];
+}
+
+/** The motorisations of one model: the versions of the new-car catalogue and those of the online ads. */
 export function partEnginesQueryOptions(brand: string, model: string) {
   return queryOptions({
     queryKey: ["parts", "engines", brand, model],
     enabled: brand !== "" && model !== "",
     queryFn: async (): Promise<string[]> => {
+      const versions = await supabase
+        .from("new_car_versions")
+        .select("name, new_cars!inner(brand, model)")
+        .eq("new_cars.brand", brand)
+        .eq("new_cars.model", model)
+        .order("created_at")
+        .order("name")
+        .limit(200);
+      if (versions.error) throw new Error(versions.error.message);
       const { data, error } = await supabase
         .from("part_listings")
         .select("engine")
@@ -279,7 +293,10 @@ export function partEnginesQueryOptions(brand: string, model: string) {
         .order("engine")
         .limit(1000);
       if (error) throw new Error(error.message);
-      return [...new Set(data.map((row) => row.engine))];
+      return mergeEngines(
+        versions.data.map((row) => row.name),
+        data.map((row) => row.engine),
+      );
     },
   });
 }

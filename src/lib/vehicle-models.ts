@@ -104,8 +104,22 @@ const CATALOG: Record<string, string> = {
 
 export const OTHER = "Autre";
 
+// New-car models stored under another spelling than the list above, so each one can be picked by its catalogue name.
+const NEW_CAR_NAMES: Record<string, string> = {
+  Avantier: "C",
+  "Great Wall": "Haval H6 Hybride|Haval Jolion",
+  Isuzu: "DMAX 2P|DMAX 4P",
+  "Mercedes-Benz": "Classe G Électrique",
+  MG: "3|3 Hybrid+|4 Urban|5|7",
+  "Omoda & Jaecoo": "C5|E5|J5|J7|J8",
+  Toyota: "Prado",
+};
+
 export const MODELS_BY_BRAND: Record<string, string[]> = Object.fromEntries(
-  Object.entries(CATALOG).map(([brand, models]) => [brand, models.split("|")]),
+  Object.entries(CATALOG).map(([brand, models]) => [
+    brand,
+    [...new Set([...models.split("|"), ...(NEW_CAR_NAMES[brand]?.split("|") ?? [])])],
+  ]),
 );
 
 export const BRANDS = [...Object.keys(MODELS_BY_BRAND), OTHER];

@@ -41,11 +41,9 @@ export function PartVehicleFields({
   const [brand, setBrand] = useState(defaultBrand);
   const [model, setModel] = useState(defaultModel);
   const [engine, setEngine] = useState(defaultEngine);
-  const engines = useQuery({ ...partEnginesQueryOptions(brand, model), enabled: filter && model !== "" });
+  const engines = useQuery({ ...partEnginesQueryOptions(brand, model.trim()), enabled: model.trim() !== "" });
   // The chosen motorisation stays listed while the list loads.
-  const engineChoices = [...new Set([...(engine ? [engine] : []), ...(engines.data ?? [])])].sort((a, b) =>
-    a.localeCompare(b, "fr"),
-  );
+  const engineChoices = [...new Set([...(engines.data ?? []), ...(engine ? [engine] : [])])];
   const models = modelsForBrand(brand);
   const typed = !filter && brand !== "" && (models.length === 0 || (model !== "" && !models.includes(model)));
 
@@ -154,15 +152,25 @@ export function PartVehicleFields({
             </Select>
           </>
         ) : (
-          <Input
-            id={`${idPrefix}engine`}
-            name={engineName}
-            maxLength={60}
-            value={engine}
-            onChange={(e) => setEngine(e.target.value)}
-            disabled={model.trim() === ""}
-            placeholder={model.trim() === "" ? "Choisissez d’abord le modèle" : "Ex. : 1.2 PureTech 82 ch"}
-          />
+          <>
+            <Input
+              id={`${idPrefix}engine`}
+              name={engineName}
+              maxLength={60}
+              value={engine}
+              onChange={(e) => setEngine(e.target.value)}
+              disabled={model.trim() === ""}
+              list={`${idPrefix}engine-list`}
+              autoComplete="off"
+              placeholder={model.trim() === "" ? "Choisissez d’abord le modèle" : "Ex. : 1.2 PureTech 82 ch"}
+            />
+            {/* Suggestions only: a seller may still type a motorisation that is not listed. */}
+            <datalist id={`${idPrefix}engine-list`}>
+              {(engines.data ?? []).map((e) => (
+                <option key={e} value={e} />
+              ))}
+            </datalist>
+          </>
         )}
       </div>
     </>

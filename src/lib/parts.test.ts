@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   cleanKeyword,
+  mergeEngines,
   formatPartPrice,
   isVin,
   normalizeVin,
@@ -27,6 +28,14 @@ const valid = {
 };
 
 describe("pièces détachées", () => {
+  it("propose les versions du neuf dans leur ordre de création, puis les motorisations des annonces, sans doublon", () => {
+    expect(mergeEngines(["1.2 PureTech  Active", "Allure"], ["Allure", "1.6 HDi 92 ch", ""])).toEqual([
+      "1.2 PureTech Active",
+      "Allure",
+      "1.6 HDi 92 ch",
+    ]);
+  });
+
   it("accepte un VIN de 17 caractères sans I, O ni Q, quelle que soit la casse", () => {
     expect(normalizeVin("vf3 ccyhz-pkt000123")).toBe("VF3CCYHZPKT000123");
     expect(isVin("VF3CCYHZPKT000123")).toBe(true);
