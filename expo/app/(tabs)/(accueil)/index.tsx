@@ -10,12 +10,13 @@ import type { Listing, NewCar } from "@/components/cards";
 import { Display } from "@/components/display";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { Photo } from "@/components/photo";
+import { UsedSlider } from "@/components/used-slider";
 import { listListings, listNewCars } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, space, useAppColorScheme, useThemeColors } from "@/lib/theme";
 
-type Home = { status: "loading" } | { status: "error" } | { status: "ready"; car: NewCar | null; used: Listing | null };
+type Home = { status: "loading" } | { status: "error" } | { status: "ready"; car: NewCar | null; used: Listing[] };
 
 const SECTIONS: { section: string | null; label: string; icon: SFSymbol }[] = [
   { section: "occasion", label: "Occasions", icon: "car.fill" },
@@ -96,7 +97,7 @@ export default function HomeScreen() {
         setHome({
           status: "ready",
           car: cars.cars.find((car) => car.image) ?? null,
-          used: used.listings.find((listing) => listing.image) ?? null,
+          used: used.listings.slice(0, 12),
         }),
       )
       .catch(() => setHome({ status: "error" }));
@@ -183,12 +184,7 @@ export default function HomeScreen() {
       <View style={{ paddingTop: space.stack }}>
         <SectionTitle title="Voitures d’occasion" onAll={() => openSearch("occasion")} />
       </View>
-      <Showcase
-        label="Découvrir les annonces de voitures d’occasion"
-        title="Découvrir les annonces"
-        image={home.status === "ready" && home.used ? home.used.image : null}
-        onPress={() => openSearch("occasion")}
-      />
+      <UsedSlider items={home.status === "ready" ? home.used : []} loading={home.status === "loading"} />
     </ScrollView>
   );
 }
