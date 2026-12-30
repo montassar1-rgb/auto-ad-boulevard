@@ -97,4 +97,14 @@ describe("pièces détachées", () => {
     expect(formatPartPrice(null)).toBe("Prix sur demande");
     expect(formatPartPrice(1250)).toBe("1 250 DT");
   });
+
+  it("ne garde une motorisation que pour un modèle précis", () => {
+    expect(partFormSchema.parse({ ...valid, engine: "  1.2   PureTech 82 ch " }).engine).toBe("1.2 PureTech 82 ch");
+    expect(partFormSchema.parse({ ...valid, model: "", engine: "1.2 PureTech" }).engine).toBe("");
+    expect(partFormSchema.parse(valid).engine).toBe("");
+    expect(parsePartSearch({ marque: "Peugeot", modele: "208", moteur: "1.2 PureTech 82 ch" }).moteur).toBe(
+      "1.2 PureTech 82 ch",
+    );
+    expect(parsePartSearch({ marque: "Peugeot", moteur: "1.2 PureTech 82 ch" }).moteur).toBeUndefined();
+  });
 });

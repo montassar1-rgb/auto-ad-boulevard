@@ -75,12 +75,13 @@ function PartsPage() {
   const family = families.find((f) => f.value === search.categorie);
   const formRef = useRef<HTMLFormElement>(null);
   /** Runs the search with what the form holds; `vehicle` wins over fields not yet re-rendered. */
-  const runSearch = (vehicle?: { brand: string; model: string }) => {
+  const runSearch = (vehicle?: { brand: string; model: string; engine: string }) => {
     if (!formRef.current) return;
     const form: Record<string, unknown> = Object.fromEntries(new FormData(formRef.current));
     if (vehicle) {
       form["marque"] = vehicle.brand;
       form["modele"] = vehicle.model;
+      form["moteur"] = vehicle.engine;
     }
     const vin = normalizeVin(String(form["vin"] ?? ""));
     if (vin && !isVin(vin)) {
@@ -124,13 +125,15 @@ function PartsPage() {
             <CarFront className="size-5 text-primary" aria-hidden="true" />
             Sélectionnez votre véhicule
           </legend>
-          <div className="clear-both grid items-end gap-4 sm:grid-cols-3">
+          <div className="clear-both grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <PartVehicleFields
               idPrefix="part-filter-"
               brandName="marque"
               modelName="modele"
+              engineName="moteur"
               defaultBrand={search.marque ?? ""}
               defaultModel={search.modele ?? ""}
+              defaultEngine={search.moteur ?? ""}
               filter
               onPick={runSearch}
             />
@@ -304,9 +307,9 @@ function PartsPage() {
                 </p>
                 <h3 className="line-clamp-2 text-base leading-snug font-semibold break-words">{p.title}</h3>
                 <p className="text-lg font-extrabold text-price">{formatPartPrice(p.price)}</p>
-                {vehicle || p.reference ? (
+                {vehicle || p.engine || p.reference ? (
                   <p className="text-sm break-words text-muted-foreground">
-                    {[vehicle, p.reference ? `Réf. ${p.reference}` : ""].filter(Boolean).join(" · ")}
+                    {[vehicle, p.engine, p.reference ? `Réf. ${p.reference}` : ""].filter(Boolean).join(" · ")}
                   </p>
                 ) : null}
                 <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">

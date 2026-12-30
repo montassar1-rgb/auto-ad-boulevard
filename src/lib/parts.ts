@@ -64,6 +64,7 @@ export type PartSearch = {
   etat?: string;
   marque?: string;
   modele?: string;
+  moteur?: string;
   annee?: number;
   ville?: string;
   delegation?: string;
@@ -79,6 +80,11 @@ export function cleanKeyword(value: string): string {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 60);
+}
+
+/** A motorisation as it is stored: single spaces, 60 characters at most. */
+export function cleanEngine(value: string): string {
+  return value.replace(/\s+/g, " ").trim().slice(0, 60);
 }
 
 /** Unknown values are dropped; a model only counts for its brand, a delegation for its governorate. */
@@ -100,7 +106,12 @@ export function parsePartSearch(search: Record<string, unknown>): PartSearch {
   if (BRANDS.includes(brand)) {
     result.marque = brand;
     const model = text("modele");
-    if (modelsForBrand(brand).includes(model)) result.modele = model;
+    if (modelsForBrand(brand).includes(model)) {
+      result.modele = model;
+      // A motorisation only narrows a chosen model.
+      const engine = cleanEngine(text("moteur"));
+      if (engine) result.moteur = engine;
+    }
   }
   const year = Math.floor(Number(text("annee")));
   if (year >= 1950 && year <= 2100) result.annee = year;
@@ -157,6 +168,11 @@ export const partFormSchema = z
       .default("")
       .refine((v) => v === "" || BRANDS.includes(v), "Choisissez une marque dans la liste"),
     model: z.string().trim().max(60, "Le modèle ne peut pas dépasser 60 caractères").default(""),
+    engine: z
+      .string()
+      .default("")
+      .transform(cleanEngine)
+      .refine((v) => v.length <= 60, "La motorisation ne peut pas dépasser 60 caractères"),
     year: optionalNumber("Saisissez une année valide", 1950, new Date().getFullYear() + 1),
     vin: z
       .string()
@@ -178,7 +194,9 @@ export const partFormSchema = z
       return z.NEVER;
     }
     // A model without its brand says nothing about the vehicle.
-    return { ...data, model: data.brand ? data.model : "", delegation: delegation || null };
+    const model = data.brand ? data.model : "";
+    // A motorisation only describes a named model.
+    return { ...data, model, engine: model ? data.engine : "", delegation: delegation || null };
   });
 
 export function formatPartPrice(price: number | null): string {
@@ -208,7 +226,7 @@ export const partCategoriesQueryOptions = queryOptions({
 });
 
 const PART_CARD_COLUMNS =
-  "id,title,category,subcategory,condition,reference,brand,model,year,price,seller_name,seller_type,city,delegation,images,created_at" as const;
+  "id,title,category,subcategory,condition,reference,brand,model,engine,year,price,seller_name,seller_type,city,delegation,images,created_at" as const;
 
 export function partsQueryOptions(search: PartSearch) {
   const page = search.page ?? 1;
@@ -224,6 +242,7 @@ export function partsQueryOptions(search: PartSearch) {
       if (search.etat) query = query.eq("condition", search.etat);
       if (search.marque) query = query.eq("brand", search.marque);
       if (search.modele) query = query.eq("model", search.modele);
+      if (search.moteur) query = query.eq("engine", search.moteur);
       if (search.annee) query = query.eq("year", search.annee);
       if (search.ville) query = query.eq("city", search.ville);
       if (search.delegation) query = query.eq("delegation", search.delegation);
@@ -240,6 +259,27 @@ export function partsQueryOptions(search: PartSearch) {
         throw new Error(error.message);
       }
       return { items: data, count: count ?? data.length };
+    },
+  });
+}
+
+/** The motorisations sellers gave on the online ads of one model, in alphabetical order. */
+export function partEnginesQueryOptions(brand: string, model: string) {
+  return queryOptions({
+    queryKey: ["parts", "engines", brand, model],
+    enabled: brand !== "" && model !== "",
+    queryFn: async (): Promise<string[]> => {
+      const { data, error } = await supabase
+        .from("part_listings")
+        .select("engine")
+        .eq("status", "active")
+        .eq("brand", brand)
+        .eq("model", model)
+        .neq("engine", "")
+        .order("engine")
+        .limit(1000);
+      if (error) throw new Error(error.message);
+      return [...new Set(data.map((row) => row.engine))];
     },
   });
 }

@@ -186,11 +186,13 @@ export function PartListingForm({ userId, defaults, initial, onSaved }: Props) {
             Ces informations sont facultatives : elles aident les acheteurs à trouver votre pièce.
           </p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <PartVehicleFields
             idPrefix="part-"
             brandName="brand"
             modelName="model"
+            engineName="engine"
+            defaultEngine={initial?.engine ?? ""}
             defaultBrand={initial?.brand ?? ""}
             defaultModel={initial?.model ?? ""}
           />

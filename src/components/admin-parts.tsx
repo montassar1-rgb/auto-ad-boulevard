@@ -41,7 +41,7 @@ export function PartsAdmin() {
     queryFn: async () => {
       let query = supabase
         .from("part_listings")
-        .select("id,title,subcategory,condition,reference,brand,model,year,vin,price,status,seller_name,city,delegation,phone,description,created_at", {
+        .select("id,title,subcategory,condition,reference,brand,model,engine,year,vin,price,status,seller_name,city,delegation,phone,description,created_at", {
           count: "exact",
         });
       if (status !== "all") query = query.eq("status", status);
@@ -153,9 +153,9 @@ export function PartsAdmin() {
                     {formatPartPrice(s.price)} · {s.seller_name} · {s.city}
                     {s.delegation ? `, ${s.delegation}` : ""} · {s.phone} · {formatDate(s.created_at)}
                   </p>
-                  {partVehicle(s) || s.reference || s.vin ? (
+                  {partVehicle(s) || s.engine || s.reference || s.vin ? (
                     <p className="text-sm break-words text-muted-foreground">
-                      {[partVehicle(s), s.reference ? `Réf. ${s.reference}` : "", s.vin ? `VIN ${s.vin}` : ""]
+                      {[partVehicle(s), s.engine, s.reference ? `Réf. ${s.reference}` : "", s.vin ? `VIN ${s.vin}` : ""]
                         .filter(Boolean)
                         .join(" · ")}
                     </p>

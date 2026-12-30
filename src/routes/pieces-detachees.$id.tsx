@@ -75,6 +75,7 @@ function PartPage() {
     { label: "Sous-catégorie", value: partCategoryLabel(part.subcategory, categories) },
     { label: "Référence", value: part.reference },
     { label: "Véhicule compatible", value: vehicle },
+    { label: "Motorisation", value: part.engine },
     { label: "Numéro de châssis (VIN)", value: part.vin },
   ].filter((d) => d.value);
 

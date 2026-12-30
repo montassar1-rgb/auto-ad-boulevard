@@ -961,6 +961,7 @@ export type Database = {
           created_at: string
           delegation: string | null
           description: string
+          engine: string
           id: string
           images: string[]
           model: string
@@ -985,6 +986,7 @@ export type Database = {
           created_at?: string
           delegation?: string | null
           description: string
+          engine?: string
           id?: string
           images?: string[]
           model?: string
@@ -1008,6 +1010,7 @@ export type Database = {
           created_at?: string
           delegation?: string | null
           description?: string
+          engine?: string
           id?: string
           images?: string[]
           model?: string
