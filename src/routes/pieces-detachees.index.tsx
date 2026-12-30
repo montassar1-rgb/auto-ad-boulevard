@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Cog, MapPin, Plus } from "lucide-react";
+import { ArrowRight, CarFront, Cog, MapPin, Plus } from "lucide-react";
 import { CitySelect } from "@/components/city-select";
 import { DelegationSelect } from "@/components/delegation-select";
 import { Pager } from "@/components/pager";
@@ -73,6 +73,23 @@ function PartsPage() {
   const [condition, setCondition] = useState(search.etat ?? "tous");
   const [vinError, setVinError] = useState("");
   const family = families.find((f) => f.value === search.categorie);
+  const formRef = useRef<HTMLFormElement>(null);
+  /** Runs the search with what the form holds; `vehicle` wins over fields not yet re-rendered. */
+  const runSearch = (vehicle?: { brand: string; model: string }) => {
+    if (!formRef.current) return;
+    const form: Record<string, unknown> = Object.fromEntries(new FormData(formRef.current));
+    if (vehicle) {
+      form["marque"] = vehicle.brand;
+      form["modele"] = vehicle.model;
+    }
+    const vin = normalizeVin(String(form["vin"] ?? ""));
+    if (vin && !isVin(vin)) {
+      setVinError("Le VIN compte 17 lettres et chiffres, sans I, O ni Q.");
+      return;
+    }
+    setVinError("");
+    void navigate({ to: ".", search: parsePartSearch(form) });
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -94,20 +111,42 @@ function PartsPage() {
 
       <form
         key={JSON.stringify(criteria)}
+        ref={formRef}
         aria-label="Rechercher une pièce"
         className="mt-6 grid items-end gap-4 rounded-xl border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4"
         onSubmit={(e) => {
           e.preventDefault();
-          const form = Object.fromEntries(new FormData(e.currentTarget));
-          const vin = normalizeVin(String(form["vin"] ?? ""));
-          if (vin && !isVin(vin)) {
-            setVinError("Le VIN compte 17 lettres et chiffres, sans I, O ni Q.");
-            return;
-          }
-          setVinError("");
-          void navigate({ to: ".", search: parsePartSearch(form) });
+          runSearch();
         }}
       >
+        <fieldset className="min-w-0 rounded-xl bg-accent p-4 sm:col-span-2 lg:col-span-4">
+          <legend className="float-left mb-3 flex w-full items-center gap-2 text-base font-bold">
+            <CarFront className="size-5 text-primary" aria-hidden="true" />
+            Sélectionnez votre véhicule
+          </legend>
+          <div className="clear-both grid items-end gap-4 sm:grid-cols-3">
+            <PartVehicleFields
+              idPrefix="part-filter-"
+              brandName="marque"
+              modelName="modele"
+              defaultBrand={search.marque ?? ""}
+              defaultModel={search.modele ?? ""}
+              filter
+              onPick={runSearch}
+            />
+            <div className="grid min-w-0 gap-1.5">
+              <Label htmlFor="part-filter-year">Année du véhicule</Label>
+              <Input
+                id="part-filter-year"
+                name="annee"
+                inputMode="numeric"
+                maxLength={4}
+                defaultValue={search.annee ?? ""}
+                placeholder="Toutes"
+              />
+            </div>
+          </div>
+        </fieldset>
         <PartCategoryFields
           idPrefix="part-filter-"
           families={families}
@@ -115,14 +154,6 @@ function PartsPage() {
           subcategoryName="sous"
           defaultCategory={search.categorie ?? ""}
           defaultSubcategory={search.sous ?? ""}
-          filter
-        />
-        <PartVehicleFields
-          idPrefix="part-filter-"
-          brandName="marque"
-          modelName="modele"
-          defaultBrand={search.marque ?? ""}
-          defaultModel={search.modele ?? ""}
           filter
         />
         <div className="grid min-w-0 gap-1.5">
@@ -141,17 +172,6 @@ function PartsPage() {
               ))}
             </SelectContent>
           </Select>
-        </div>
-        <div className="grid min-w-0 gap-1.5">
-          <Label htmlFor="part-filter-year">Année du véhicule</Label>
-          <Input
-            id="part-filter-year"
-            name="annee"
-            inputMode="numeric"
-            maxLength={4}
-            defaultValue={search.annee ?? ""}
-            placeholder="Toutes"
-          />
         </div>
         <div className="grid min-w-0 gap-1.5">
           <Label htmlFor="part-filter-city">Ville</Label>

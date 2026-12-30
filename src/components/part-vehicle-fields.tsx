@@ -20,6 +20,7 @@ export function PartVehicleFields({
   defaultBrand = "",
   defaultModel = "",
   filter = false,
+  onPick,
 }: {
   idPrefix: string;
   brandName: string;
@@ -28,6 +29,8 @@ export function PartVehicleFields({
   defaultModel?: string;
   /** In a search, only listed models are offered; a form also takes a typed model. */
   filter?: boolean;
+  /** Called when the visitor picks or clears a brand or a model, so a search can start at once. */
+  onPick?: (vehicle: { brand: string; model: string }) => void;
 }) {
   const [brand, setBrand] = useState(defaultBrand);
   const [model, setModel] = useState(defaultModel);
@@ -37,20 +40,22 @@ export function PartVehicleFields({
   return (
     <>
       <div className="grid min-w-0 gap-1.5">
-        <Label htmlFor={`${idPrefix}brand`}>Marque du véhicule</Label>
+        <Label htmlFor={`${idPrefix}brand`}>{filter ? "Constructeur" : "Marque du véhicule"}</Label>
         <input type="hidden" name={brandName} value={brand} />
         <Select
           value={brand || ANY}
           onValueChange={(value) => {
-            setBrand(value === ANY ? "" : value);
+            const next = value === ANY ? "" : value;
+            setBrand(next);
             setModel("");
+            onPick?.({ brand: next, model: "" });
           }}
         >
           <SelectTrigger id={`${idPrefix}brand`} className="w-full min-w-0">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={ANY}>{filter ? "Toutes les marques" : "Toutes marques / non précisée"}</SelectItem>
+            <SelectItem value={ANY}>{filter ? "Choisissez un constructeur" : "Toutes marques / non précisée"}</SelectItem>
             {BRANDS.map((b) => (
               <SelectItem key={b} value={b}>
                 {b}
@@ -75,7 +80,11 @@ export function PartVehicleFields({
             <Select
               key={brand}
               value={model || ANY}
-              onValueChange={(value) => setModel(value === ANY ? "" : value)}
+              onValueChange={(value) => {
+                const next = value === ANY ? "" : value;
+                setModel(next);
+                onPick?.({ brand, model: next });
+              }}
               disabled={models.length === 0}
             >
               <SelectTrigger id={`${idPrefix}model`} className="w-full min-w-0">
@@ -83,7 +92,7 @@ export function PartVehicleFields({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={ANY}>
-                  {brand === "" ? "Choisissez d’abord la marque" : filter ? "Tous les modèles" : "Non précisé"}
+                  {filter ? "Choisissez un modèle" : brand === "" ? "Choisissez d’abord la marque" : "Non précisé"}
                 </SelectItem>
                 {models.map((m) => (
                   <SelectItem key={m} value={m}>
