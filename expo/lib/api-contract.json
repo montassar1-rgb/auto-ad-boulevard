@@ -1516,7 +1516,7 @@
     "src/lib/dealers.ts": "sha256:7f7c4c008494a30c529032ad6abae2402c3a358cd7a3274ab6cb08cf43a7c577",
     "src/lib/export-countries.ts": "sha256:c2623f50b3c020c763087cc114640f54d8faad889c67b1fae55e0ecc9a422e25",
     "src/lib/governorates.ts": "sha256:c058d723b38765a79f21e5827a230b7036b6d62cba28a02b32e3521c1653929a",
-    "src/lib/listings.ts": "sha256:864f37c552bce2cb282ac7d2c423ae3d0dd017dd8333942d9480ba305be6c2de",
+    "src/lib/listings.ts": "sha256:59e117feb2f3ae13f8e49a7a66628279ad9ceed20b74a6ca299d7cde25d64a1f",
     "src/lib/mobile-api.server.ts": "sha256:6774f1dae103df02e85b72d03f5d511d35b2139aa4c1d1839adc69c24aefe4cd",
     "src/lib/mobile-services.server.ts": "sha256:885c68c5c70231508fb96c9f5f75c6463bbe86faef775b2d1391c72345152a7d",
     "src/lib/opening-hours.ts": "sha256:def7bb7c7835b959b7d06778f5deda632bd9f860d2e75719448de985a94ad216",
