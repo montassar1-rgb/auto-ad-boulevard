@@ -353,6 +353,7 @@ export interface ListListingsInput {
   brand?: string;
   model?: string;
   delegation?: string;
+  fuel?: string;
   sellerId?: string;
 }
 export interface ListListingsOutput {

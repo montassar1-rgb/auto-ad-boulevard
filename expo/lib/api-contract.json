@@ -1495,6 +1495,10 @@
             "type": "string",
             "maxLength": 100
           },
+          "fuel": {
+            "type": "string",
+            "maxLength": 30
+          },
           "sellerId": {
             "type": "string",
             "format": "uuid",
@@ -2613,7 +2617,7 @@
     "src/routes/api/public/listing-photos.ts": "sha256:89e2b4becdb17b7f5c2135df0a63029abbc4c48c6caced13e2f32125c76039a3",
     "src/routes/api/public/listing-reports.ts": "sha256:84dfe85f5bff7394b5f46ef6e985fda98e3ef9f20fc6636c3d448f7e43e8062f",
     "src/routes/api/public/listings.$id.ts": "sha256:fbd9de79f92da489fd37ff5a2dfbcbf68057505f6650a80ff01cbb0793aad513",
-    "src/routes/api/public/listings.ts": "sha256:dd27b43da3c91f358943edaf0ae29c473bae080901cb1ec50590758260c11e41",
+    "src/routes/api/public/listings.ts": "sha256:d54cbb3f732f6c41311d4bf450b232656093b62562d013b02ec35ad105db7b67",
     "src/routes/api/public/me.ts": "sha256:30d18c57dfdafbedab9743fb20efe4b932b9360f7dfa34a3bb543be0f47b6b1f",
     "src/routes/api/public/new-car-versions.$id.ts": "sha256:58914ef1bfa26994851748b9fe302f8e81c151d263e8a9056c7a73bc63f8bac3",
     "src/routes/api/public/new-cars.$id.ts": "sha256:d740f872894951b158ecada6d4d9253ef5dc6b09983ea0287f69ca68d135409c",

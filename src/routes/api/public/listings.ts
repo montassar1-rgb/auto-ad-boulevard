@@ -19,6 +19,8 @@ export const Route = createFileRoute("/api/public/listings")({
           brand: z.string().trim().max(60).optional(),
           model: z.string().trim().max(80).optional(),
           delegation: z.string().trim().max(100).optional(),
+          /** A stored fuel value, such as `diesel`. */
+          fuel: z.string().trim().max(30).optional(),
           /** Only the ads of one seller, such as a showroom. */
           sellerId: z.guid().optional(),
         }),
@@ -40,6 +42,7 @@ export const Route = createFileRoute("/api/public/listings")({
           if (input.brand) query = query.eq("brand", input.brand);
           if (input.model) query = query.eq("model", input.model);
           if (input.delegation) query = query.eq("delegation", input.delegation);
+          if (input.fuel) query = query.eq("fuel", input.fuel);
           if (input.sellerId) query = query.eq("user_id", input.sellerId);
           if (input.maxPrice !== undefined) query = query.lte("price", input.maxPrice);
           const { data, error } = await query

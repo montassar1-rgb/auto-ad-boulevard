@@ -22,6 +22,15 @@ type Section = (typeof SECTIONS)[number]["value"];
 
 const BUDGETS = [20000, 30000, 50000, 80000, 120000].map((max) => ({ value: String(max), label: `Jusqu’à ${group(max)} DT` }));
 
+// The values the site stores for a used car's fuel.
+const FUELS = [
+  { value: "essence", label: "Essence" },
+  { value: "diesel", label: "Diesel" },
+  { value: "hybride", label: "Hybride" },
+  { value: "electrique", label: "Électrique" },
+  { value: "gpl", label: "GPL" },
+];
+
 type Item = { kind: "listing"; data: Listing } | { kind: "car"; data: NewCar };
 
 function isSection(value: unknown): value is Section {
@@ -37,6 +46,7 @@ export default function SearchScreen() {
   const [city, setCity] = useState<string | null>(null);
   const [delegation, setDelegation] = useState<string | null>(null);
   const [budget, setBudget] = useState<string | null>(null);
+  const [fuel, setFuel] = useState<string | null>(null);
   const q = useDebounced(query.trim());
   const hearts = useFavorites("listing");
 
@@ -60,7 +70,7 @@ export default function SearchScreen() {
     if (isSection(params.section)) pickRef.current(params.section);
   }, [params.section]);
 
-  const key = [section, q, brand, model, local ? city : "", local ? delegation : "", local ? budget : ""].join("|");
+  const key = [section, q, brand, model, local ? city : "", local ? delegation : "", local ? budget : "", local ? fuel : ""].join("|");
   const list = usePaged<Item>(key, async (offset) => {
     const common = { offset, ...(q ? { q } : {}), ...(brand ? { brand } : {}), ...(model ? { model } : {}) };
     if (section === "occasion") {
@@ -70,6 +80,7 @@ export default function SearchScreen() {
         ...(local && city ? { city } : {}),
         ...(local && delegation ? { delegation } : {}),
         ...(local && budget ? { maxPrice: Number(budget) } : {}),
+        ...(local && fuel ? { fuel } : {}),
       });
       return { items: page.listings.map((data) => ({ kind: "listing" as const, data })), nextOffset: page.nextOffset };
     }
@@ -77,7 +88,7 @@ export default function SearchScreen() {
     return { items: page.cars.map((data) => ({ kind: "car" as const, data })), nextOffset: page.nextOffset };
   });
 
-  const filtered = Boolean(q || brand || model || (local && (city || delegation || budget)));
+  const filtered = Boolean(q || brand || model || (local && (city || delegation || budget || fuel)));
 
   return (
     <CatalogList
@@ -131,6 +142,9 @@ export default function SearchScreen() {
                 setDelegation(nextDelegation);
               }}
             />
+          ) : null}
+          {local ? (
+            <FilterPill label="Carburant" allLabel="Tous les carburants" options={FUELS} value={fuel} onChange={setFuel} />
           ) : null}
           {local ? (
             <FilterPill label="Budget" icon="banknote" allLabel="Tous les budgets" options={BUDGETS} value={budget} onChange={setBudget} />
