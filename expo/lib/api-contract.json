@@ -2494,7 +2494,7 @@
     "src/routes/api/public/new-cars.ts": "sha256:33dc253532a0f4c4563feb1276b0df16f449497a47c9b0d8f244d132ed8db105",
     "src/routes/api/public/parts.$id.ts": "sha256:9521638bab81c679fe780ff69d8893dd5ad6fea1f013446fd962086616453686",
     "src/routes/api/public/parts.ts": "sha256:c00ec1cef2d54c18a7ea35236003462d2ffe0466adfd63081794da0a3cba14ee",
-    "src/routes/api/public/publish-ad.ts": "sha256:408af4c5e7547394517611d855fc05b26ff368b72ebe0c9a9c8d414c394a3316",
+    "src/routes/api/public/publish-ad.ts": "sha256:ce178c7842c808cd5f53d491401e32492bbd341796a5b72f0ea4b928ea0a2903",
     "src/routes/api/public/publish-form.ts": "sha256:2054b43883a5407ed56021e3523335d8ce6c08f3b3a3e336ecd5b3da937a8965",
     "src/routes/api/public/search-choices.ts": "sha256:6dc36a13b5c05b525a53ffed8dcc315d61d9af009e96c62b3a16f094677fc5a1",
     "src/routes/api/public/seller-profile.ts": "sha256:752c5a95fbe9498390da561762f5c775401167ec4a2214f45c6c3482c3027aed",
