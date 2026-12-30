@@ -1522,7 +1522,7 @@
     "src/lib/opening-hours.ts": "sha256:def7bb7c7835b959b7d06778f5deda632bd9f860d2e75719448de985a94ad216",
     "src/lib/search-alert-emails-api.server.ts": "sha256:3470d1245c7859a0985bf2c7e93b249cfc061aaa2eaa14dfa2b4bfeea2e3af86",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
-    "src/lib/vehicle-models.ts": "sha256:d8824fdc27b35c68639e6f03fd5e49077249f3353bd365e1351b62c923641572",
+    "src/lib/vehicle-models.ts": "sha256:b83d47346ac6ea660f7410d5b82f7114e95cc7145468f5ca78e30fa58d5105f2",
     "src/routes/api/public/admin-delete-account.ts": "sha256:e4876aee71ad2f71232325fc59c94bddfa59cb7b57bc95f4fdd1de952c89bc2b",
     "src/routes/api/public/admin-search-alert-emails.ts": "sha256:fd7468dd897ca8568f7ee3c0b64698ef01f52b00c2be7557d340e71b801276eb",
     "src/routes/api/public/charging-operators.ts": "sha256:fbb50d9e8c130b57c5699385120d2ea4f1eeaac651ba7d0444c325cf13ad0980",
