@@ -14,6 +14,7 @@ import { hairline, space, useThemeColors } from "@/lib/theme";
 const KINDS = [
   { value: "voiture", title: "Une voiture", detail: "Voiture d’occasion", icon: "car.fill", path: "/deposer" },
   { value: "service", title: "Un service auto", detail: "Entretien, réparation et plus", icon: "wrench.fill", path: "/deposer-service" },
+  { value: "piece", title: "Une pièce détachée", detail: "Pièce neuve ou d’occasion", icon: "gearshape.fill", path: "/deposer-piece" },
 ] as const satisfies readonly { value: string; title: string; detail: string; icon: SFSymbol; path: string }[];
 
 const STEPS: { label: string; icon: SFSymbol }[] = [
@@ -46,7 +47,7 @@ export default function PublishScreen() {
       </Display>
       <Text className="text-[17px] text-foreground">Que souhaitez-vous proposer ?</Text>
 
-      <View style={{ flexDirection: "row", gap: space.item }}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.item }}>
         {KINDS.map((k) => {
           const selected = k.value === kind;
           return (
@@ -57,7 +58,7 @@ export default function PublishScreen() {
               accessibilityLabel={`${k.title}, ${k.detail}`}
               onPress={() => setKind(k.value)}
               className="rounded-card bg-card active:bg-secondary"
-              style={{ flex: 1, gap: space.stack, padding: space.inset, borderWidth: selected ? 2 : hairline, borderColor: selected ? colors.primary : colors.border }}
+              style={{ flexBasis: "47%", flexGrow: 1, gap: space.stack, padding: space.inset, borderWidth: selected ? 2 : hairline, borderColor: selected ? colors.primary : colors.border }}
             >
               <View className="bg-primary/10" style={{ width: 64, height: 64, borderRadius: 32, alignItems: "center", justifyContent: "center" }}>
                 <SymbolView {...symbolProps(k.icon)} size={34} tintColor={colors.primary} />

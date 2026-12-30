@@ -562,6 +562,122 @@
       }
     },
     {
+      "name": "getPart",
+      "method": "GET",
+      "path": "/api/public/parts/$id",
+      "file": "src/routes/api/public/parts.$id.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "categoryLabel": {
+            "type": "string"
+          },
+          "conditionLabel": {
+            "type": "string"
+          },
+          "vehicle": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sellerName": {
+            "type": "string"
+          },
+          "professional": {
+            "type": "boolean"
+          },
+          "city": {
+            "type": "string"
+          },
+          "delegation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "familyLabel": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "vin": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "categoryLabel",
+          "conditionLabel",
+          "vehicle",
+          "reference",
+          "price",
+          "sellerName",
+          "professional",
+          "city",
+          "delegation",
+          "image",
+          "familyLabel",
+          "description",
+          "engine",
+          "vin",
+          "phone",
+          "images"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getSearchChoices",
       "method": "GET",
       "path": "/api/public/search-choices",
@@ -1192,6 +1308,187 @@
       }
     },
     {
+      "name": "listParts",
+      "method": "GET",
+      "path": "/api/public/parts",
+      "file": "src/routes/api/public/parts.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "subcategory": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "condition": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "brand": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "delegation": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "vin": {
+            "type": "string",
+            "maxLength": 30
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "categoryLabel": {
+                  "type": "string"
+                },
+                "conditionLabel": {
+                  "type": "string"
+                },
+                "vehicle": {
+                  "type": "string"
+                },
+                "reference": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "sellerName": {
+                  "type": "string"
+                },
+                "professional": {
+                  "type": "boolean"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "delegation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "image": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "categoryLabel",
+                "conditionLabel",
+                "vehicle",
+                "reference",
+                "price",
+                "sellerName",
+                "professional",
+                "city",
+                "delegation",
+                "image"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "families": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "children": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "value",
+                "label",
+                "children"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextOffset": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "parts",
+          "families",
+          "nextOffset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listServices",
       "method": "GET",
       "path": "/api/public/services",
@@ -1505,10 +1802,10 @@
     "src/integrations/supabase/client.ts": "sha256:480229c8f31f3e56766dfbe3e3bea9ee8e594161d0cd8e2d3856a1f1cf81b029",
     "src/integrations/supabase/previewAuthStorage.ts": "sha256:0855688980acece5ecb074d6a9eb3d22f6b0ce0789ee403089569a6cfdd8f564",
     "src/lib/account-deletion-api.server.ts": "sha256:f73a6672900f0ac3341a9df5b68a041d42629815b8aafd6810d97fd6e39b8666",
-    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
-    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
+    "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/mobile-messages.ts": "sha256:14a0c2ba0d650d1caffb33952de1a0833d4eb1b774424e1bb313a972841bbddc",
-    "src/lib/api-schemas/mobile.ts": "sha256:eed4a36d7519b0a3efc2f7c8e5283270a97278da5234f34c505c0780b8c7de28",
+    "src/lib/api-schemas/mobile.ts": "sha256:6521064fdf65592637f8270cd9baa215a015a804cf749f0a279fa0dee2102ad9",
     "src/lib/catalog.ts": "sha256:5eb2ed9886e7ecb272bf9a505b6f4ceff538f30e61bf3549cf5c704c28db3dba",
     "src/lib/charging-search.ts": "sha256:686e5499ca3e10029833708a2fb603265621a74ec5261a0b17002c408d7a4db1",
     "src/lib/comparison-summary-api.server.ts": "sha256:a65501e4e3edf2e12754bdee728e3f603dfeeed2b20f61a478bb97b2c39afb9d",
@@ -1518,8 +1815,10 @@
     "src/lib/governorates.ts": "sha256:c058d723b38765a79f21e5827a230b7036b6d62cba28a02b32e3521c1653929a",
     "src/lib/listings.ts": "sha256:59e117feb2f3ae13f8e49a7a66628279ad9ceed20b74a6ca299d7cde25d64a1f",
     "src/lib/mobile-api.server.ts": "sha256:6774f1dae103df02e85b72d03f5d511d35b2139aa4c1d1839adc69c24aefe4cd",
+    "src/lib/mobile-parts.server.ts": "sha256:0d198e3d77a4417ed460f2b51d984d6bf9968c0071f7fcffbb9024bd28425bb4",
     "src/lib/mobile-services.server.ts": "sha256:885c68c5c70231508fb96c9f5f75c6463bbe86faef775b2d1391c72345152a7d",
     "src/lib/opening-hours.ts": "sha256:def7bb7c7835b959b7d06778f5deda632bd9f860d2e75719448de985a94ad216",
+    "src/lib/parts.ts": "sha256:9810eab0c86ccbbed60d0286a2697f6771aceb5348df56b9521483b042a7ee2a",
     "src/lib/search-alert-emails-api.server.ts": "sha256:3470d1245c7859a0985bf2c7e93b249cfc061aaa2eaa14dfa2b4bfeea2e3af86",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/vehicle-models.ts": "sha256:b83d47346ac6ea660f7410d5b82f7114e95cc7145468f5ca78e30fa58d5105f2",
@@ -1537,10 +1836,13 @@
     "src/routes/api/public/new-car-versions.$id.ts": "sha256:58914ef1bfa26994851748b9fe302f8e81c151d263e8a9056c7a73bc63f8bac3",
     "src/routes/api/public/new-cars.$id.ts": "sha256:d740f872894951b158ecada6d4d9253ef5dc6b09983ea0287f69ca68d135409c",
     "src/routes/api/public/new-cars.ts": "sha256:33dc253532a0f4c4563feb1276b0df16f449497a47c9b0d8f244d132ed8db105",
+    "src/routes/api/public/parts.$id.ts": "sha256:9521638bab81c679fe780ff69d8893dd5ad6fea1f013446fd962086616453686",
+    "src/routes/api/public/parts.ts": "sha256:c00ec1cef2d54c18a7ea35236003462d2ffe0466adfd63081794da0a3cba14ee",
     "src/routes/api/public/search-choices.ts": "sha256:6dc36a13b5c05b525a53ffed8dcc315d61d9af009e96c62b3a16f094677fc5a1",
     "src/routes/api/public/services.$id.ts": "sha256:d1308eb263eb51a4cd17ab7531e6bee74e50dea73a25353d88651d309db38636",
     "src/routes/api/public/services.ts": "sha256:6452b7eb79bc85d3494e91624567d4fed7f5264b2080dc60b12d9a108e92bcc4",
     "src/routes/api/public/showrooms.ts": "sha256:275e6afcfbc2c45d05aaaf65014a2d8ed25580b858cbf50b96203f592ba45a03",
-    "src/routes/api/public/version.ts": "sha256:703194780c2457ac82ae61033d342d3a458b38c182f8fa077e520840df8c6b1e"
+    "src/routes/api/public/version.ts": "sha256:703194780c2457ac82ae61033d342d3a458b38c182f8fa077e520840df8c6b1e",
+    "src/start.ts": "sha256:073e9714aeb604ddc862ea8524555a476fba2cf84d5288b9025ed66264ff2e83"
   }
 }

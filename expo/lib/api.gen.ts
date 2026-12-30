@@ -134,6 +134,34 @@ export function getNewCarVersion(input: GetNewCarVersionInput): Promise<GetNewCa
   return api.get<GetNewCarVersionOutput>(`/api/public/new-car-versions/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface GetPartInput {
+  id: string;
+}
+export interface GetPartOutput {
+  id: string;
+  title: string;
+  categoryLabel: string;
+  conditionLabel: string;
+  vehicle: string;
+  reference: string;
+  price: number | null;
+  sellerName: string;
+  professional: boolean;
+  city: string;
+  delegation: string | null;
+  image: string | null;
+  familyLabel: string;
+  description: string;
+  engine: string;
+  vin: string;
+  phone: string;
+  images: string[];
+}
+export function getPart(input: GetPartInput): Promise<GetPartOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetPartOutput>(`/api/public/parts/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface GetSearchChoicesInput {
   catalog?: "occasion" | "neuf" | "electrique";
 }
@@ -281,6 +309,47 @@ export interface ListNewCarsOutput {
 }
 export function listNewCars(input: ListNewCarsInput = {}): Promise<ListNewCarsOutput> {
   return api.get<ListNewCarsOutput>(`/api/public/new-cars` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListPartsInput {
+  q?: string;
+  offset?: number;
+  category?: string;
+  subcategory?: string;
+  condition?: string;
+  brand?: string;
+  model?: string;
+  city?: string;
+  delegation?: string;
+  vin?: string;
+}
+export interface ListPartsOutput {
+  parts: {
+    id: string;
+    title: string;
+    categoryLabel: string;
+    conditionLabel: string;
+    vehicle: string;
+    reference: string;
+    price: number | null;
+    sellerName: string;
+    professional: boolean;
+    city: string;
+    delegation: string | null;
+    image: string | null;
+  }[];
+  families: {
+    value: string;
+    label: string;
+    children: {
+      value: string;
+      label: string;
+    }[];
+  }[];
+  nextOffset: number | null;
+}
+export function listParts(input: ListPartsInput = {}): Promise<ListPartsOutput> {
+  return api.get<ListPartsOutput>(`/api/public/parts` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface ListServicesInput {

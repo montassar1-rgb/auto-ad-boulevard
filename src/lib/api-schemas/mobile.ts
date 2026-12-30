@@ -94,6 +94,39 @@ export const ServiceDetail = ServiceCard.extend({
   hours: z.array(z.object({ label: z.string(), time: z.string() })),
 });
 
+/** A spare-part ad. `price` is null when the seller gives it on request. */
+export const PartCard = z.object({
+  id: z.uuid(),
+  title: z.string(),
+  /** The sub-category, such as « Plaquettes de frein ». */
+  categoryLabel: z.string(),
+  /** « Neuf » or « Occasion ». */
+  conditionLabel: z.string(),
+  /** Brand, model and year the part fits; empty when the seller named none. */
+  vehicle: z.string(),
+  reference: z.string(),
+  price: z.number().nullable(),
+  sellerName: z.string(),
+  professional: z.boolean(),
+  city: z.string(),
+  delegation: z.string().nullable(),
+  image: z.string().nullable(),
+});
+
+export const PartDetail = PartCard.extend({
+  familyLabel: z.string(),
+  description: z.string(),
+  engine: z.string(),
+  vin: z.string(),
+  phone: z.string(),
+  images: z.array(z.string()),
+});
+
+/** The part families in their order, each with its sub-categories. */
+export const PartFamilies = z.array(
+  z.object({ value: z.string(), label: z.string(), children: z.array(z.object({ value: z.string(), label: z.string() })) }),
+);
+
 /** A charging place. Tariffs and sources stay off the public list, as on the site. */
 export const ChargingStation = z.object({
   id: z.uuid(),

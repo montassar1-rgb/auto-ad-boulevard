@@ -52,3 +52,9 @@ export function formatTime(iso: string): string {
   const date = new Date(iso);
   return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
 }
+
+/** The VIN typed in a search field: 17 letters and digits without I, O or Q, spaces and hyphens dropped; null for anything else. */
+export function vinFrom(text: string): string | null {
+  const vin = text.toUpperCase().replace(/[\s-]/g, "");
+  return /^[A-HJ-NPR-Z0-9]{17}$/.test(vin) ? vin : null;
+}

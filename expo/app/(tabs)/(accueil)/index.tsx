@@ -26,9 +26,10 @@ const SECTIONS: { section: string; label: string; icon: SFSymbol }[] = [
   { section: "electrique", label: "Électrique", icon: "leaf.fill" },
 ];
 
-const LINKS: { path: "/bornes" | "/showrooms"; label: string; icon: SFSymbol }[] = [
+const LINKS: { path: "/bornes" | "/showrooms" | "/pieces"; label: string; icon: SFSymbol }[] = [
   { path: "/bornes", label: "Listes des Bornes", icon: "bolt.fill" },
   { path: "/showrooms", label: "Showrooms", icon: "storefront" },
+  { path: "/pieces", label: "Pièces détachées", icon: "gearshape.fill" },
 ];
 
 const logoLight = require("../../../assets/logo-light.png");
@@ -155,7 +156,7 @@ export default function HomeScreen() {
         ))}
       </View>
 
-      <View style={{ flexDirection: "row", gap: space.stack }}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.stack }}>
         {LINKS.map((link) => (
           <Pressable
             key={link.path}
@@ -163,7 +164,7 @@ export default function HomeScreen() {
             accessibilityLabel={link.label}
             onPress={() => router.push(link.path)}
             className="rounded-control bg-card active:bg-secondary"
-            style={[edge, { flex: 1, minHeight: 64, flexDirection: "row", alignItems: "center", gap: space.stack, padding: space.item }]}
+            style={[edge, { flexBasis: "47%", flexGrow: 1, minHeight: 64, flexDirection: "row", alignItems: "center", gap: space.stack, padding: space.item }]}
           >
             <SymbolView {...symbolProps(link.icon)} size={24} tintColor={colors.primary} />
             <Text className="flex-1 text-[15px] font-semibold text-foreground">{link.label}</Text>

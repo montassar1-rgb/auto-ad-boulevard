@@ -20,3 +20,6 @@
 - [x] Application : page « Politique de confidentialité » (depuis Compte et l’écran de connexion) et section dédiée aux applications sur la page Confidentialité du site.
 - [ ] Publier le site pour mettre en ligne la section « Applications Android et iOS », puis saisir l’adresse de la politique dans la Play Console (action du propriétaire).
 - [ ] Lier le compte App Store Connect au projet (attend la validation de la carte par le propriétaire).
+- [x] Application : rubrique « Pièces détachées » (liste, filtres, recherche par référence ou VIN, fiche, entrée sur l’accueil et dans Publier), vérifiée dans l’aperçu.
+- [x] Application Android : l’écran de démarrage n’attend plus indéfiniment la mémoire du téléphone.
+- [ ] Application Android : confirmer la cause de l’écran vide sur un vrai appareil (aucune version Android n’était disponible sur l’émulateur ; attend que le propriétaire ouvre le simulateur Android ou réinstalle l’application).

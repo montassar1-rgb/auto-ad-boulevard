@@ -65,6 +65,7 @@ import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/
 import { Route as ApiPublicListingsRouteImport } from './routes/api/public/listings'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicNewCarsRouteImport } from './routes/api/public/new-cars'
+import { Route as ApiPublicPartsRouteImport } from './routes/api/public/parts'
 import { Route as ApiPublicSearchChoicesRouteImport } from './routes/api/public/search-choices'
 import { Route as ApiPublicServicesRouteImport } from './routes/api/public/services'
 import { Route as ApiPublicShowroomsRouteImport } from './routes/api/public/showrooms'
@@ -76,6 +77,7 @@ import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/publi
 import { Route as ApiPublicListingsIdRouteImport } from './routes/api/public/listings.$id'
 import { Route as ApiPublicNewCarVersionsIdRouteImport } from './routes/api/public/new-car-versions.$id'
 import { Route as ApiPublicNewCarsIdRouteImport } from './routes/api/public/new-cars.$id'
+import { Route as ApiPublicPartsIdRouteImport } from './routes/api/public/parts.$id'
 import { Route as ApiPublicServicesIdRouteImport } from './routes/api/public/services.$id'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -374,6 +376,11 @@ const ApiPublicNewCarsRoute = ApiPublicNewCarsRouteImport.update({
   path: '/api/public/new-cars',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPartsRoute = ApiPublicPartsRouteImport.update({
+  id: '/api/public/parts',
+  path: '/api/public/parts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSearchChoicesRoute = ApiPublicSearchChoicesRouteImport.update({
   id: '/api/public/search-choices',
   path: '/api/public/search-choices',
@@ -432,6 +439,11 @@ const ApiPublicNewCarsIdRoute = ApiPublicNewCarsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
   getParentRoute: () => ApiPublicNewCarsRoute,
+} as any)
+const ApiPublicPartsIdRoute = ApiPublicPartsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicPartsRoute,
 } as any)
 const ApiPublicServicesIdRoute = ApiPublicServicesIdRouteImport.update({
   id: '/$id',
@@ -511,6 +523,7 @@ export interface FileRoutesByFullPath {
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
+  '/api/public/parts': typeof ApiPublicPartsRouteWithChildren
   '/api/public/search-choices': typeof ApiPublicSearchChoicesRoute
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
   '/api/public/showrooms': typeof ApiPublicShowroomsRoute
@@ -522,6 +535,7 @@ export interface FileRoutesByFullPath {
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
+  '/api/public/parts/$id': typeof ApiPublicPartsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -583,6 +597,7 @@ export interface FileRoutesByTo {
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
+  '/api/public/parts': typeof ApiPublicPartsRouteWithChildren
   '/api/public/search-choices': typeof ApiPublicSearchChoicesRoute
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
   '/api/public/showrooms': typeof ApiPublicShowroomsRoute
@@ -594,6 +609,7 @@ export interface FileRoutesByTo {
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
+  '/api/public/parts/$id': typeof ApiPublicPartsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -657,6 +673,7 @@ export interface FileRoutesById {
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
+  '/api/public/parts': typeof ApiPublicPartsRouteWithChildren
   '/api/public/search-choices': typeof ApiPublicSearchChoicesRoute
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
   '/api/public/showrooms': typeof ApiPublicShowroomsRoute
@@ -668,6 +685,7 @@ export interface FileRoutesById {
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
+  '/api/public/parts/$id': typeof ApiPublicPartsIdRoute
   '/api/public/services/$id': typeof ApiPublicServicesIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -731,6 +749,7 @@ export interface FileRouteTypes {
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
+    | '/api/public/parts'
     | '/api/public/search-choices'
     | '/api/public/services'
     | '/api/public/showrooms'
@@ -742,6 +761,7 @@ export interface FileRouteTypes {
     | '/api/public/listings/$id'
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
+    | '/api/public/parts/$id'
     | '/api/public/services/$id'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -803,6 +823,7 @@ export interface FileRouteTypes {
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
+    | '/api/public/parts'
     | '/api/public/search-choices'
     | '/api/public/services'
     | '/api/public/showrooms'
@@ -814,6 +835,7 @@ export interface FileRouteTypes {
     | '/api/public/listings/$id'
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
+    | '/api/public/parts/$id'
     | '/api/public/services/$id'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -876,6 +898,7 @@ export interface FileRouteTypes {
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
+    | '/api/public/parts'
     | '/api/public/search-choices'
     | '/api/public/services'
     | '/api/public/showrooms'
@@ -887,6 +910,7 @@ export interface FileRouteTypes {
     | '/api/public/listings/$id'
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
+    | '/api/public/parts/$id'
     | '/api/public/services/$id'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -936,6 +960,7 @@ export interface RootRouteChildren {
   ApiPublicListingsRoute: typeof ApiPublicListingsRouteWithChildren
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicNewCarsRoute: typeof ApiPublicNewCarsRouteWithChildren
+  ApiPublicPartsRoute: typeof ApiPublicPartsRouteWithChildren
   ApiPublicSearchChoicesRoute: typeof ApiPublicSearchChoicesRoute
   ApiPublicServicesRoute: typeof ApiPublicServicesRouteWithChildren
   ApiPublicShowroomsRoute: typeof ApiPublicShowroomsRoute
@@ -1341,6 +1366,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicNewCarsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/parts': {
+      id: '/api/public/parts'
+      path: '/api/public/parts'
+      fullPath: '/api/public/parts'
+      preLoaderRoute: typeof ApiPublicPartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/search-choices': {
       id: '/api/public/search-choices'
       path: '/api/public/search-choices'
@@ -1417,6 +1449,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/new-cars/$id'
       preLoaderRoute: typeof ApiPublicNewCarsIdRouteImport
       parentRoute: typeof ApiPublicNewCarsRoute
+    }
+    '/api/public/parts/$id': {
+      id: '/api/public/parts/$id'
+      path: '/$id'
+      fullPath: '/api/public/parts/$id'
+      preLoaderRoute: typeof ApiPublicPartsIdRouteImport
+      parentRoute: typeof ApiPublicPartsRoute
     }
     '/api/public/services/$id': {
       id: '/api/public/services/$id'
@@ -1526,6 +1565,18 @@ const ApiPublicNewCarsRouteChildren: ApiPublicNewCarsRouteChildren = {
 const ApiPublicNewCarsRouteWithChildren =
   ApiPublicNewCarsRoute._addFileChildren(ApiPublicNewCarsRouteChildren)
 
+interface ApiPublicPartsRouteChildren {
+  ApiPublicPartsIdRoute: typeof ApiPublicPartsIdRoute
+}
+
+const ApiPublicPartsRouteChildren: ApiPublicPartsRouteChildren = {
+  ApiPublicPartsIdRoute: ApiPublicPartsIdRoute,
+}
+
+const ApiPublicPartsRouteWithChildren = ApiPublicPartsRoute._addFileChildren(
+  ApiPublicPartsRouteChildren,
+)
+
 interface ApiPublicServicesRouteChildren {
   ApiPublicServicesIdRoute: typeof ApiPublicServicesIdRoute
 }
@@ -1580,6 +1631,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicListingsRoute: ApiPublicListingsRouteWithChildren,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicNewCarsRoute: ApiPublicNewCarsRouteWithChildren,
+  ApiPublicPartsRoute: ApiPublicPartsRouteWithChildren,
   ApiPublicSearchChoicesRoute: ApiPublicSearchChoicesRoute,
   ApiPublicServicesRoute: ApiPublicServicesRouteWithChildren,
   ApiPublicShowroomsRoute: ApiPublicShowroomsRoute,

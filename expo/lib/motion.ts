@@ -144,16 +144,28 @@ const SEEN_KEY = "lovable.entrance.seen";
 const seenScreens = new Set<string>(Platform.OS === "ios" ? ((Settings.get(SEEN_KEY) as string[] | undefined) ?? []) : []);
 let seenLoaded = Platform.OS === "ios";
 const seenListeners = new Set<() => void>();
+function finishSeenLoad() {
+  if (seenLoaded) return;
+  seenLoaded = true;
+  seenListeners.forEach((l) => l());
+}
 if (!seenLoaded) {
-  AsyncStorage.getItem(SEEN_KEY)
-    .then((raw) => {
-      for (const key of raw ? (JSON.parse(raw) as string[]) : []) seenScreens.add(key);
-    })
-    .catch(() => {})
-    .finally(() => {
-      seenLoaded = true;
-      seenListeners.forEach((l) => l());
-    });
+  // The first screen waits for this answer: storage that stays silent must not leave the app on an empty screen.
+  const giveUp = setTimeout(finishSeenLoad, 400);
+  const answered = () => {
+    clearTimeout(giveUp);
+    finishSeenLoad();
+  };
+  try {
+    AsyncStorage.getItem(SEEN_KEY)
+      .then((raw) => {
+        for (const key of raw ? (JSON.parse(raw) as string[]) : []) seenScreens.add(key);
+      })
+      .catch(() => {})
+      .finally(answered);
+  } catch {
+    answered();
+  }
 }
 
 function onSeenLoaded(listener: () => void) {
