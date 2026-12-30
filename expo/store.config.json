@@ -3,12 +3,11 @@
   "apple": {
     "info": {
       "en-US": {
-        "title": "Sayara: l'auto à portée de main",
-        "subtitle": "Neuves, occasion et services ",
+        "title": "Sayara: auto à portée de main",
+        "subtitle": "Neuves, occasion et services",
         "description": "Trouvez votre prochaine voiture en Tunisie, sans vous perdre dans les annonces.\n\nParcourez le catalogue des voitures neuves, découvrez les annonces de voitures d'occasion et recherchez le modèle qui vous correspond depuis un seul écran de recherche.\n\nVisitez les showrooms pour voir ce que proposent les professionnels, puis contactez directement les vendeurs grâce à la messagerie intégrée. Vos conversations restent à portée de main dans l'onglet Messages.\n\nVous avez une voiture à proposer ? Publiez votre annonce depuis l'application en quelques étapes.\n\nSayara vous aide aussi au quotidien avec une section de services auto et une liste de bornes de recharge, avec leur opérateur, leur puissance et leurs types de prises.\n\nCréez votre compte pour suivre vos échanges et gérer vos annonces.",
         "keywords": [
           "voiture",
-          "auto",
           "annonce",
           "vente",
           "achat",
@@ -17,7 +16,9 @@
           "borne",
           "recharge",
           "electrique",
-          "vehicule"
+          "vehicule",
+          "tunisie",
+          "pieces"
         ],
         "promoText": "",
         "privacyPolicyUrl": "https://auto-ad-boulevard.lovable.app/confidentialite"
@@ -27,7 +28,7 @@
   "play": {
     "info": {
       "en-US": {
-        "title": "Sayara: l'auto à portée de main",
+        "title": "Sayara: auto à portée de main",
         "shortDescription": "Voitures neuves et d'occasion, showrooms, services auto et bornes de recharge.",
         "fullDescription": "Sayara rassemble l'essentiel pour acheter, vendre et entretenir une voiture en Tunisie.\n\nRecherchez une voiture\nUtilisez l'écran de recherche pour trouver rapidement le véhicule qui vous intéresse. Le catalogue de voitures neuves vous permet de découvrir les modèles disponibles, tandis que les annonces de voitures d'occasion présentent les offres des vendeurs.\n\nVisitez les showrooms\nParcourez la liste des showrooms et ouvrez la fiche de chacun pour voir son offre. C'est un moyen simple de comparer les professionnels avant de vous déplacer.\n\nContactez les vendeurs\nLa messagerie intégrée vous permet d'échanger directement avec un vendeur depuis l'application. Retrouvez toutes vos conversations dans un onglet dédié. Les messages plus anciens restent consultables sur le site sayara.tn.\n\nPubliez votre annonce\nVous souhaitez vendre ? Choisissez ce que vous voulez proposer, puis suivez les étapes pour mettre votre annonce en ligne.\n\nServices auto\nUne section dédiée présente des prestataires et des services pour l'entretien et les besoins du quotidien de l'automobiliste.\n\nBornes de recharge\nPour les conducteurs de véhicules électriques, une liste de bornes indique l'opérateur, la puissance et les types de prises disponibles.\n\nCréez un compte pour gérer vos échanges et vos annonces, et retrouvez tout au même endroit."
       }

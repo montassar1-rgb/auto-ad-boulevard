@@ -17,7 +17,8 @@ import { space } from "@/lib/theme";
 
 type Mode = "connexion" | "inscription";
 
-// Apple asks for Sign in with Apple next to any other provider on iOS, so Google stays off there.
+// App Store guideline 4.8: no third-party sign-in on iPhone without Sign in with Apple, which needs the owner's
+// Apple credentials. Until they exist the iPhone app offers e-mail and password only, never Google.
 const GOOGLE_AVAILABLE = Platform.OS !== "ios";
 
 function codeOf(error: unknown): string {

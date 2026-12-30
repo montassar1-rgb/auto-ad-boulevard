@@ -15,6 +15,7 @@ const SECTIONS: { title: string; lines: string[] }[] = [
     title: "Données que vous nous confiez",
     lines: [
       "Compte : votre adresse e-mail et votre mot de passe, conservé sous forme chiffrée. Le même compte sert dans l’application et sur sayara.tn, avec le nom, le téléphone et la ville saisis sur le site.",
+      "Annonces : le texte, les photos et le téléphone que vous publiez, visibles par tous une fois l’annonce validée.",
       "Messages : ceux que vous échangez avec un vendeur ou un acheteur, visibles uniquement par les deux participants.",
       "Recherches : les filtres choisis servent à afficher les résultats et ne sont pas enregistrés.",
     ],
@@ -31,14 +32,15 @@ const SECTIONS: { title: string; lines: string[] }[] = [
     lines: [
       "L’application affiche des bannières Google AdMob. Nous demandons des annonces non personnalisées : elles ne reposent pas sur votre profil publicitaire.",
       "Pour afficher et mesurer ces annonces, Google reçoit des informations techniques sur votre appareil, comme son modèle, son système et son adresse IP.",
+      "Si votre téléphone vous demande l’autorisation de suivre votre activité et que vous acceptez, Google peut aussi utiliser l’identifiant publicitaire de l’appareil pour mesurer les annonces et limiter leur répétition. Vous pouvez refuser, ou changer d’avis dans les réglages du téléphone.",
     ],
   },
   {
     title: "Accès au téléphone",
     lines: [
-      "L’application ne demande ni votre position, ni vos contacts, ni votre appareil photo, ni vos photos.",
+      "L’application ne demande ni votre position, ni vos contacts, ni votre appareil photo.",
+      "Photos : lorsque vous déposez une annonce, vous choisissez dans votre galerie les photos à publier ; seules celles que vous sélectionnez nous sont envoyées.",
       "Les boutons « Appeler » et « Itinéraire » ouvrent le téléphone ou l’application de cartes de votre appareil, uniquement lorsque vous appuyez dessus.",
-      "Le dépôt d’une annonce s’ouvre sur sayara.tn, où s’applique la politique de confidentialité du site.",
     ],
   },
   {
@@ -72,7 +74,7 @@ export default function PrivacyScreen() {
           Politique de confidentialité
         </Display>
         <Text className="text-[17px] text-muted-foreground">
-          Ce que l’application Sayara pour Android et iOS collecte, et pourquoi.
+          Ce que l’application Sayara collecte, et pourquoi.
         </Text>
       </View>
       {SECTIONS.map((section) => (

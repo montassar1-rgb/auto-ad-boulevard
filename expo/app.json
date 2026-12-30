@@ -7,7 +7,11 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "pdf6324a8a1dd4d7aac4206fcd7cd6812",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -39,6 +43,12 @@
         {
           "androidAppId": "ca-app-pub-3940256099942544~3347511713",
           "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "Votre accord permet à Google d’utiliser l’identifiant publicitaire de cet appareil pour mesurer les annonces affichées dans Sayara et éviter de vous montrer toujours les mêmes."
         }
       ]
     ],
