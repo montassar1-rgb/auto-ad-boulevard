@@ -52,7 +52,7 @@ use the editor.
 
 - Internal messaging uses browser Cloud queries under participant-only RLS; conversation creation derives the seller from an active listing in a narrowly scoped RPC, and messages are immutable. Why: visitors must not spoof recipients or read another conversation.
 
-- Charging stations live in Lovable Cloud with public reads and admin-only RLS writes through the browser client. Why: the administrator edits the same data visitors see, without static copies.
+- Charging stations live in Lovable Cloud with public reads and admin-only RLS writes through the browser client. Why: the admin edits what visitors see.
 
 - New-car reviews use browser Cloud queries under RLS; author snapshots and immutable targets are enforced by a trigger (the author type is professional only with an `approved_professionals` row, otherwise `particulier`), reports stay reporter/admin-only, and replies must reference a root comment on the same model/version, enforced by the trigger; legacy ratings are unused. Why: public reviews must not expose private profiles or trust client-provided authors.
 
@@ -77,12 +77,13 @@ use the editor.
 - Seller statistics use a private per-listing counter table with owner-only reads and a narrowly scoped increment RPC for active listings; no visitor identity is stored. Why: public listing columns must not disclose seller analytics or accept arbitrary total edits.
 
 - Listing promotions (`featured_until`, `urgent_until`) are written only by the admin through the `admin_set_listing_promotion` RPC; `set_listing_seller` discards seller-supplied values, and professionals only insert or delete rows in `listing_promotion_requests`. Why: a seller must not promote a listing without the owner's decision.
-- Credit, import, valuation and used-car comparison tools compute in the browser from pure functions in `src/lib` and public listing reads; the comparison selection lives in local storage and the address. Why: these tools store nothing and need no account.
+- Import, valuation and used-car comparison tools compute in the browser from pure functions in `src/lib` and public listing reads; the comparison selection lives in local storage and the address. Why: they store nothing and need no account.
 
 - Account deletion uses the shared `deleteAccountAsAdmin` helper: Cloud UI calls `deleteAccount`; sayara.tn sends its bearer token to Cloud `/api/public/admin-delete-account` (exact origin allowlist, verified identity). Both check `has_role` as the caller before privileged deletion; administrators and self-deletion are refused. Why: Hostinger must never need or receive the Cloud service-role key.
 
 - Service ads live in `service_listings`, separate from car `listings`, read and written from the browser client under RLS; the `set_service_listing_owner` trigger snapshots the provider name from the profile, forces member inserts and content edits to `pending` and leaves status decisions to the admin role; photos reuse the private `listing-photos` bucket. Why: a service is not a vehicle, yet nothing reaches the public without the owner's validation.
-- Service categories live in `service_categories` with public reads and admin-only inserts/deletes; `service_listings.category` references them and a category still used by an ad cannot be deleted. Why: the administrator can manage the list without leaving existing service ads without a valid category.
+- Spare-part ads (`part_listings`, tree in `part_categories.parent`) follow the service-ad rules. Why: one validation path.
+- Service categories live in `service_categories` (public reads, admin-only inserts/deletes), referenced by `service_listings.category`; a category still used cannot be deleted. Why: ads keep a valid category.
 - Service accounts are two extra `profiles.account_type` values (`service_particulier`, `service_pro`), separate from car-seller types: only they (and the admin) insert `service_listings`, they cannot insert `listings`, and `service_listings.provider_type` is snapshotted from the profile by trigger and kept in sync on profile changes. `admin_list_accounts` takes `services` or `vehicules` to list one family. Why: service registration is independent of car sellers and the provider type must not be spoofed.
 - A professional Services auto account keeps its logo (`profiles.logo_path`, own folder of `professional-logos`) and `opening_hours` on its profile; triggers snapshot both onto `service_listings` (`provider_logo_path`, `provider_hours`) and the logo is publicly signable only while one of its ads is active. Why: profiles are owner-only, yet service pages must show the provider's logo and hours without trusting the client.
 

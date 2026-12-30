@@ -13,6 +13,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AccountsAdmin } from "@/components/admin-accounts";
 import { ListingsAdmin } from "@/components/admin-listings";
 import { ServicesAdmin } from "@/components/admin-services";
+import { PartsAdmin } from "@/components/admin-parts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { DeleteButton } from "@/components/delete-button";
@@ -49,7 +50,7 @@ import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos, uploadListingPhotos } from "@
 
 const TITLE = "Gestion du site — Sayara";
 
-const TABS = ["articles", "neuf", "electrique", "annonces", "services", "comptes", "bornes", "avis", "signalements", "applications", "publicites"];
+const TABS = ["articles", "neuf", "electrique", "annonces", "services", "pieces", "comptes", "bornes", "avis", "signalements", "applications", "publicites"];
 
 export const Route = createFileRoute("/_authenticated/admin")({
   staticData: { sitemap: false },
@@ -130,6 +131,7 @@ function AdminPage() {
             <TabsTrigger value="electrique">Voitures neuves électriques</TabsTrigger>
             <TabsTrigger value="annonces">Annonces occasion</TabsTrigger>
             <TabsTrigger value="services">Services auto</TabsTrigger>
+            <TabsTrigger value="pieces">Pièces détachées</TabsTrigger>
             <TabsTrigger value="mises-en-avant">Mises en avant</TabsTrigger>
             <TabsTrigger value="comptes">Comptes</TabsTrigger>
             <TabsTrigger value="bornes">Bornes de recharge</TabsTrigger>
@@ -155,6 +157,9 @@ function AdminPage() {
           </TabsContent>
           <TabsContent value="bornes" className="mt-6">
             <ChargingStationsAdmin />
+          </TabsContent>
+          <TabsContent value="pieces" className="mt-6">
+            <PartsAdmin />
           </TabsContent>
           <TabsContent value="services" className="mt-6">
             <ServicesAdmin adminId={user.id} />

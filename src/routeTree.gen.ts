@@ -31,9 +31,11 @@ import { Route as SimulateurCreditRouteImport } from './routes/simulateur-credit
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDeposerRouteImport } from './routes/_authenticated/deposer'
+import { Route as AuthenticatedDeposerPieceRouteImport } from './routes/_authenticated/deposer-piece'
 import { Route as AuthenticatedDeposerServiceRouteImport } from './routes/_authenticated/deposer-service'
 import { Route as AuthenticatedMesAnnoncesRouteImport } from './routes/_authenticated/mes-annonces'
 import { Route as AuthenticatedMesFavorisRouteImport } from './routes/_authenticated/mes-favoris'
+import { Route as AuthenticatedMesPiecesRouteImport } from './routes/_authenticated/mes-pieces'
 import { Route as AuthenticatedMesRecherchesRouteImport } from './routes/_authenticated/mes-recherches'
 import { Route as AuthenticatedMesServicesRouteImport } from './routes/_authenticated/mes-services'
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
@@ -44,11 +46,14 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as NeufIndexRouteImport } from './routes/neuf.index'
 import { Route as NeufSlugRouteImport } from './routes/neuf.$slug'
+import { Route as PiecesDetacheesIndexRouteImport } from './routes/pieces-detachees.index'
+import { Route as PiecesDetacheesIdRouteImport } from './routes/pieces-detachees.$id'
 import { Route as ProfessionnelsIndexRouteImport } from './routes/professionnels.index'
 import { Route as ProfessionnelsIdRouteImport } from './routes/professionnels.$id'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesIdRouteImport } from './routes/services.$id'
 import { Route as AuthenticatedMesAnnoncesIdRouteImport } from './routes/_authenticated/mes-annonces_.$id'
+import { Route as AuthenticatedMesPiecesIdRouteImport } from './routes/_authenticated/mes-pieces_.$id'
 import { Route as AuthenticatedMesServicesIdRouteImport } from './routes/_authenticated/mes-services_.$id'
 import { Route as ApiPublicAdminDeleteAccountRouteImport } from './routes/api/public/admin-delete-account'
 import { Route as ApiPublicAdminSearchAlertEmailsRouteImport } from './routes/api/public/admin-search-alert-emails'
@@ -185,6 +190,12 @@ const AuthenticatedDeposerRoute = AuthenticatedDeposerRouteImport.update({
   path: '/deposer',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDeposerPieceRoute =
+  AuthenticatedDeposerPieceRouteImport.update({
+    id: '/deposer-piece',
+    path: '/deposer-piece',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDeposerServiceRoute =
   AuthenticatedDeposerServiceRouteImport.update({
     id: '/deposer-service',
@@ -200,6 +211,11 @@ const AuthenticatedMesAnnoncesRoute =
 const AuthenticatedMesFavorisRoute = AuthenticatedMesFavorisRouteImport.update({
   id: '/mes-favoris',
   path: '/mes-favoris',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMesPiecesRoute = AuthenticatedMesPiecesRouteImport.update({
+  id: '/mes-pieces',
+  path: '/mes-pieces',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedMesRecherchesRoute =
@@ -254,6 +270,16 @@ const NeufSlugRoute = NeufSlugRouteImport.update({
   path: '/neuf/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PiecesDetacheesIndexRoute = PiecesDetacheesIndexRouteImport.update({
+  id: '/pieces-detachees/',
+  path: '/pieces-detachees/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PiecesDetacheesIdRoute = PiecesDetacheesIdRouteImport.update({
+  id: '/pieces-detachees/$id',
+  path: '/pieces-detachees/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfessionnelsIndexRoute = ProfessionnelsIndexRouteImport.update({
   id: '/professionnels/',
   path: '/professionnels/',
@@ -278,6 +304,12 @@ const AuthenticatedMesAnnoncesIdRoute =
   AuthenticatedMesAnnoncesIdRouteImport.update({
     id: '/mes-annonces_/$id',
     path: '/mes-annonces/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMesPiecesIdRoute =
+  AuthenticatedMesPiecesIdRouteImport.update({
+    id: '/mes-pieces_/$id',
+    path: '/mes-pieces/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedMesServicesIdRoute =
@@ -445,9 +477,11 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
+  '/deposer-piece': typeof AuthenticatedDeposerPieceRoute
   '/deposer-service': typeof AuthenticatedDeposerServiceRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
   '/mes-favoris': typeof AuthenticatedMesFavorisRoute
+  '/mes-pieces': typeof AuthenticatedMesPiecesRoute
   '/mes-recherches': typeof AuthenticatedMesRecherchesRoute
   '/mes-services': typeof AuthenticatedMesServicesRoute
   '/messages': typeof AuthenticatedMessagesRoute
@@ -455,14 +489,17 @@ export interface FileRoutesByFullPath {
   '/annonces/$id': typeof AnnoncesIdRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/neuf/$slug': typeof NeufSlugRoute
+  '/pieces-detachees/$id': typeof PiecesDetacheesIdRoute
   '/professionnels/$id': typeof ProfessionnelsIdRoute
   '/services/$id': typeof ServicesIdRoute
   '/annonces/': typeof AnnoncesIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/neuf/': typeof NeufIndexRoute
+  '/pieces-detachees/': typeof PiecesDetacheesIndexRoute
   '/professionnels/': typeof ProfessionnelsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
+  '/mes-pieces/$id': typeof AuthenticatedMesPiecesIdRoute
   '/mes-services/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
   '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
@@ -512,9 +549,11 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/deposer': typeof AuthenticatedDeposerRoute
+  '/deposer-piece': typeof AuthenticatedDeposerPieceRoute
   '/deposer-service': typeof AuthenticatedDeposerServiceRoute
   '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
   '/mes-favoris': typeof AuthenticatedMesFavorisRoute
+  '/mes-pieces': typeof AuthenticatedMesPiecesRoute
   '/mes-recherches': typeof AuthenticatedMesRecherchesRoute
   '/mes-services': typeof AuthenticatedMesServicesRoute
   '/messages': typeof AuthenticatedMessagesRoute
@@ -522,14 +561,17 @@ export interface FileRoutesByTo {
   '/annonces/$id': typeof AnnoncesIdRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/neuf/$slug': typeof NeufSlugRoute
+  '/pieces-detachees/$id': typeof PiecesDetacheesIdRoute
   '/professionnels/$id': typeof ProfessionnelsIdRoute
   '/services/$id': typeof ServicesIdRoute
   '/annonces': typeof AnnoncesIndexRoute
   '/blog': typeof BlogIndexRoute
   '/neuf': typeof NeufIndexRoute
+  '/pieces-detachees': typeof PiecesDetacheesIndexRoute
   '/professionnels': typeof ProfessionnelsIndexRoute
   '/services': typeof ServicesIndexRoute
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
+  '/mes-pieces/$id': typeof AuthenticatedMesPiecesIdRoute
   '/mes-services/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
   '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
@@ -581,9 +623,11 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/deposer': typeof AuthenticatedDeposerRoute
+  '/_authenticated/deposer-piece': typeof AuthenticatedDeposerPieceRoute
   '/_authenticated/deposer-service': typeof AuthenticatedDeposerServiceRoute
   '/_authenticated/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
   '/_authenticated/mes-favoris': typeof AuthenticatedMesFavorisRoute
+  '/_authenticated/mes-pieces': typeof AuthenticatedMesPiecesRoute
   '/_authenticated/mes-recherches': typeof AuthenticatedMesRecherchesRoute
   '/_authenticated/mes-services': typeof AuthenticatedMesServicesRoute
   '/_authenticated/messages': typeof AuthenticatedMessagesRoute
@@ -591,14 +635,17 @@ export interface FileRoutesById {
   '/annonces/$id': typeof AnnoncesIdRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/neuf/$slug': typeof NeufSlugRoute
+  '/pieces-detachees/$id': typeof PiecesDetacheesIdRoute
   '/professionnels/$id': typeof ProfessionnelsIdRoute
   '/services/$id': typeof ServicesIdRoute
   '/annonces/': typeof AnnoncesIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/neuf/': typeof NeufIndexRoute
+  '/pieces-detachees/': typeof PiecesDetacheesIndexRoute
   '/professionnels/': typeof ProfessionnelsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/_authenticated/mes-annonces_/$id': typeof AuthenticatedMesAnnoncesIdRoute
+  '/_authenticated/mes-pieces_/$id': typeof AuthenticatedMesPiecesIdRoute
   '/_authenticated/mes-services_/$id': typeof AuthenticatedMesServicesIdRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
   '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
@@ -650,9 +697,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/admin'
     | '/deposer'
+    | '/deposer-piece'
     | '/deposer-service'
     | '/mes-annonces'
     | '/mes-favoris'
+    | '/mes-pieces'
     | '/mes-recherches'
     | '/mes-services'
     | '/messages'
@@ -660,14 +709,17 @@ export interface FileRouteTypes {
     | '/annonces/$id'
     | '/blog/$slug'
     | '/neuf/$slug'
+    | '/pieces-detachees/$id'
     | '/professionnels/$id'
     | '/services/$id'
     | '/annonces/'
     | '/blog/'
     | '/neuf/'
+    | '/pieces-detachees/'
     | '/professionnels/'
     | '/services/'
     | '/mes-annonces/$id'
+    | '/mes-pieces/$id'
     | '/mes-services/$id'
     | '/api/public/admin-delete-account'
     | '/api/public/admin-search-alert-emails'
@@ -717,9 +769,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/admin'
     | '/deposer'
+    | '/deposer-piece'
     | '/deposer-service'
     | '/mes-annonces'
     | '/mes-favoris'
+    | '/mes-pieces'
     | '/mes-recherches'
     | '/mes-services'
     | '/messages'
@@ -727,14 +781,17 @@ export interface FileRouteTypes {
     | '/annonces/$id'
     | '/blog/$slug'
     | '/neuf/$slug'
+    | '/pieces-detachees/$id'
     | '/professionnels/$id'
     | '/services/$id'
     | '/annonces'
     | '/blog'
     | '/neuf'
+    | '/pieces-detachees'
     | '/professionnels'
     | '/services'
     | '/mes-annonces/$id'
+    | '/mes-pieces/$id'
     | '/mes-services/$id'
     | '/api/public/admin-delete-account'
     | '/api/public/admin-search-alert-emails'
@@ -785,9 +842,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/_authenticated/deposer'
+    | '/_authenticated/deposer-piece'
     | '/_authenticated/deposer-service'
     | '/_authenticated/mes-annonces'
     | '/_authenticated/mes-favoris'
+    | '/_authenticated/mes-pieces'
     | '/_authenticated/mes-recherches'
     | '/_authenticated/mes-services'
     | '/_authenticated/messages'
@@ -795,14 +854,17 @@ export interface FileRouteTypes {
     | '/annonces/$id'
     | '/blog/$slug'
     | '/neuf/$slug'
+    | '/pieces-detachees/$id'
     | '/professionnels/$id'
     | '/services/$id'
     | '/annonces/'
     | '/blog/'
     | '/neuf/'
+    | '/pieces-detachees/'
     | '/professionnels/'
     | '/services/'
     | '/_authenticated/mes-annonces_/$id'
+    | '/_authenticated/mes-pieces_/$id'
     | '/_authenticated/mes-services_/$id'
     | '/api/public/admin-delete-account'
     | '/api/public/admin-search-alert-emails'
@@ -855,11 +917,13 @@ export interface RootRouteChildren {
   AnnoncesIdRoute: typeof AnnoncesIdRoute
   BlogSlugRoute: typeof BlogSlugRoute
   NeufSlugRoute: typeof NeufSlugRoute
+  PiecesDetacheesIdRoute: typeof PiecesDetacheesIdRoute
   ProfessionnelsIdRoute: typeof ProfessionnelsIdRoute
   ServicesIdRoute: typeof ServicesIdRoute
   AnnoncesIndexRoute: typeof AnnoncesIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   NeufIndexRoute: typeof NeufIndexRoute
+  PiecesDetacheesIndexRoute: typeof PiecesDetacheesIndexRoute
   ProfessionnelsIndexRoute: typeof ProfessionnelsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiPublicAdminDeleteAccountRoute: typeof ApiPublicAdminDeleteAccountRoute
@@ -1039,6 +1103,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDeposerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/deposer-piece': {
+      id: '/_authenticated/deposer-piece'
+      path: '/deposer-piece'
+      fullPath: '/deposer-piece'
+      preLoaderRoute: typeof AuthenticatedDeposerPieceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/deposer-service': {
       id: '/_authenticated/deposer-service'
       path: '/deposer-service'
@@ -1058,6 +1129,13 @@ declare module '@tanstack/react-router' {
       path: '/mes-favoris'
       fullPath: '/mes-favoris'
       preLoaderRoute: typeof AuthenticatedMesFavorisRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mes-pieces': {
+      id: '/_authenticated/mes-pieces'
+      path: '/mes-pieces'
+      fullPath: '/mes-pieces'
+      preLoaderRoute: typeof AuthenticatedMesPiecesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/mes-recherches': {
@@ -1130,6 +1208,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NeufSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pieces-detachees/': {
+      id: '/pieces-detachees/'
+      path: '/pieces-detachees'
+      fullPath: '/pieces-detachees/'
+      preLoaderRoute: typeof PiecesDetacheesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pieces-detachees/$id': {
+      id: '/pieces-detachees/$id'
+      path: '/pieces-detachees/$id'
+      fullPath: '/pieces-detachees/$id'
+      preLoaderRoute: typeof PiecesDetacheesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/professionnels/': {
       id: '/professionnels/'
       path: '/professionnels'
@@ -1163,6 +1255,13 @@ declare module '@tanstack/react-router' {
       path: '/mes-annonces/$id'
       fullPath: '/mes-annonces/$id'
       preLoaderRoute: typeof AuthenticatedMesAnnoncesIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mes-pieces_/$id': {
+      id: '/_authenticated/mes-pieces_/$id'
+      path: '/mes-pieces/$id'
+      fullPath: '/mes-pieces/$id'
+      preLoaderRoute: typeof AuthenticatedMesPiecesIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/mes-services_/$id': {
@@ -1353,14 +1452,17 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDeposerRoute: typeof AuthenticatedDeposerRoute
+  AuthenticatedDeposerPieceRoute: typeof AuthenticatedDeposerPieceRoute
   AuthenticatedDeposerServiceRoute: typeof AuthenticatedDeposerServiceRoute
   AuthenticatedMesAnnoncesRoute: typeof AuthenticatedMesAnnoncesRoute
   AuthenticatedMesFavorisRoute: typeof AuthenticatedMesFavorisRoute
+  AuthenticatedMesPiecesRoute: typeof AuthenticatedMesPiecesRoute
   AuthenticatedMesRecherchesRoute: typeof AuthenticatedMesRecherchesRoute
   AuthenticatedMesServicesRoute: typeof AuthenticatedMesServicesRoute
   AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
   AuthenticatedMonCompteRoute: typeof AuthenticatedMonCompteRoute
   AuthenticatedMesAnnoncesIdRoute: typeof AuthenticatedMesAnnoncesIdRoute
+  AuthenticatedMesPiecesIdRoute: typeof AuthenticatedMesPiecesIdRoute
   AuthenticatedMesServicesIdRoute: typeof AuthenticatedMesServicesIdRoute
   AuthenticatedAdminAnnoncesIdRoute: typeof AuthenticatedAdminAnnoncesIdRoute
   AuthenticatedAdminVersionsCarIdRoute: typeof AuthenticatedAdminVersionsCarIdRoute
@@ -1369,14 +1471,17 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDeposerRoute: AuthenticatedDeposerRoute,
+  AuthenticatedDeposerPieceRoute: AuthenticatedDeposerPieceRoute,
   AuthenticatedDeposerServiceRoute: AuthenticatedDeposerServiceRoute,
   AuthenticatedMesAnnoncesRoute: AuthenticatedMesAnnoncesRoute,
   AuthenticatedMesFavorisRoute: AuthenticatedMesFavorisRoute,
+  AuthenticatedMesPiecesRoute: AuthenticatedMesPiecesRoute,
   AuthenticatedMesRecherchesRoute: AuthenticatedMesRecherchesRoute,
   AuthenticatedMesServicesRoute: AuthenticatedMesServicesRoute,
   AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
   AuthenticatedMonCompteRoute: AuthenticatedMonCompteRoute,
   AuthenticatedMesAnnoncesIdRoute: AuthenticatedMesAnnoncesIdRoute,
+  AuthenticatedMesPiecesIdRoute: AuthenticatedMesPiecesIdRoute,
   AuthenticatedMesServicesIdRoute: AuthenticatedMesServicesIdRoute,
   AuthenticatedAdminAnnoncesIdRoute: AuthenticatedAdminAnnoncesIdRoute,
   AuthenticatedAdminVersionsCarIdRoute: AuthenticatedAdminVersionsCarIdRoute,
@@ -1456,11 +1561,13 @@ const rootRouteChildren: RootRouteChildren = {
   AnnoncesIdRoute: AnnoncesIdRoute,
   BlogSlugRoute: BlogSlugRoute,
   NeufSlugRoute: NeufSlugRoute,
+  PiecesDetacheesIdRoute: PiecesDetacheesIdRoute,
   ProfessionnelsIdRoute: ProfessionnelsIdRoute,
   ServicesIdRoute: ServicesIdRoute,
   AnnoncesIndexRoute: AnnoncesIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   NeufIndexRoute: NeufIndexRoute,
+  PiecesDetacheesIndexRoute: PiecesDetacheesIndexRoute,
   ProfessionnelsIndexRoute: ProfessionnelsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiPublicAdminDeleteAccountRoute: ApiPublicAdminDeleteAccountRoute,

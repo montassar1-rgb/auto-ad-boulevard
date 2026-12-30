@@ -922,6 +922,131 @@ export type Database = {
           },
         ]
       }
+      part_categories: {
+        Row: {
+          label: string
+          parent: string | null
+          position: number
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          label: string
+          parent?: string | null
+          position?: number
+          value: string
+        }
+        Update: {
+          label?: string
+          parent?: string | null
+          position?: number
+          value?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "part_categories_parent_fkey"
+            columns: ["parent"]
+            isOneToOne: false
+            referencedRelation: "part_categories"
+            referencedColumns: ["value"]
+          },
+        ]
+      }
+      part_listings: {
+        Row: {
+          brand: string
+          category: string
+          city: string
+          condition: string
+          created_at: string
+          delegation: string | null
+          description: string
+          id: string
+          images: string[]
+          model: string
+          phone: string
+          price: number | null
+          reference: string
+          seller_name: string
+          seller_type: string
+          status: string
+          subcategory: string
+          title: string
+          user_id: string
+          vin: string
+          year: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand?: string
+          category: string
+          city: string
+          condition: string
+          created_at?: string
+          delegation?: string | null
+          description: string
+          id?: string
+          images?: string[]
+          model?: string
+          phone: string
+          price?: number | null
+          reference?: string
+          seller_name?: string
+          seller_type?: string
+          status?: string
+          subcategory: string
+          title: string
+          user_id: string
+          vin?: string
+          year?: number | null
+        }
+        Update: {
+          brand?: string
+          category?: string
+          city?: string
+          condition?: string
+          created_at?: string
+          delegation?: string | null
+          description?: string
+          id?: string
+          images?: string[]
+          model?: string
+          phone?: string
+          price?: number | null
+          reference?: string
+          seller_name?: string
+          seller_type?: string
+          status?: string
+          subcategory?: string
+          title?: string
+          user_id?: string
+          vin?: string
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "part_listings_category_fkey"
+            columns: ["category"]
+            isOneToOne: false
+            referencedRelation: "part_categories"
+            referencedColumns: ["value"]
+          },
+          {
+            foreignKeyName: "part_listings_subcategory_fkey"
+            columns: ["subcategory"]
+            isOneToOne: false
+            referencedRelation: "part_categories"
+            referencedColumns: ["value"]
+          },
+          {
+            foreignKeyName: "part_listings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           account_type: string

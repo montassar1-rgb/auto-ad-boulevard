@@ -83,6 +83,10 @@ function PostListingPage() {
         <Link to="/deposer-service" className="font-medium text-primary hover:underline">
           Déposez une annonce de service
         </Link>
+        . Vous vendez une pièce ?{" "}
+        <Link to="/deposer-piece" className="font-medium text-primary hover:underline">
+          Déposez une annonce de pièce détachée
+        </Link>
         .
       </p>
       {suspended.data ? (

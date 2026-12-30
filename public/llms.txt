@@ -1,6 +1,6 @@
 # Sayara.tn
 
-> Sayara.tn est un site tunisien d'annonces automobiles et de prix des voitures neuves. On y trouve les voitures d'occasion vendues par des particuliers et des professionnels en Tunisie, le catalogue des voitures neuves avec prix en dinars tunisiens (DT) et fiches techniques, les voitures électriques, la liste des bornes de recharge, les services auto et des guides pratiques.
+> Sayara.tn est un site tunisien d'annonces automobiles et de prix des voitures neuves. On y trouve les voitures d'occasion vendues par des particuliers et des professionnels en Tunisie, le catalogue des voitures neuves avec prix en dinars tunisiens (DT) et fiches techniques, les voitures électriques, la liste des bornes de recharge, les services auto, les pièces détachées et des guides pratiques.
 
 Le site est en français et concerne uniquement le marché tunisien. Les prix sont en dinars tunisiens (DT, TND). Les annonces sont validées par l'administrateur avant publication. La consultation est gratuite et sans compte ; un compte est nécessaire pour publier une annonce ou écrire à un vendeur.
 
@@ -26,6 +26,7 @@ Le site est en français et concerne uniquement le marché tunisien. Les prix so
 ## Services et guides
 
 - [Services auto](https://sayara.tn/services): annonces de prestataires automobiles, particuliers et professionnels, par catégorie, ville et délégation
+- [Pièces détachées](https://sayara.tn/pieces-detachees): annonces de pièces auto neuves et d'occasion, de particuliers et de professionnels, par catégorie, véhicule, référence ou numéro de châssis (VIN)
 - [Guide d'importation d'une voiture en Tunisie](https://sayara.tn/guide-import): guide et estimation des frais
 - [Questions fréquentes](https://sayara.tn/faq)
 

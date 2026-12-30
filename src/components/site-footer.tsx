@@ -115,6 +115,9 @@ export function SiteFooter() {
           <Link to="/deposer-service" className={link}>
             Proposer un service auto
           </Link>
+          <Link to="/deposer-piece" className={link}>
+            Vendre une pièce détachée
+          </Link>
           <Link to="/auth" className={link}>
             Connexion / Inscription
           </Link>
@@ -130,6 +133,7 @@ export function SiteFooter() {
         <Link to="/a-propos" className={link}>À propos</Link>
         <Link to="/contact" className={link}>Contact</Link>
         <Link to="/services" search={{}} className={link}>Services auto</Link>
+        <Link to="/pieces-detachees" search={{}} className={link}>Pièces détachées</Link>
         <Link to="/estimation" search={{}} className={link}>Estimer une voiture</Link>
         <Link to="/comparateur-occasion" search={{}} className={link}>Comparateur d’occasions</Link>
         <Link to="/guide-import" search={{}} className={link}>Guide d’importation</Link>
