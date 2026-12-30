@@ -376,8 +376,10 @@ export function listingQueryOptions(key: string) {
   });
 }
 
-export function rankSimilarListings(current: Listing, candidates: Listing[]): Listing[] {
-  const score = (item: Listing) =>
+type SimilarFields = Pick<Listing, "id" | "brand" | "model" | "body_type" | "price" | "fuel" | "status">;
+
+export function rankSimilarListings<T extends SimilarFields>(current: SimilarFields, candidates: T[]): T[] {
+  const score = (item: T) =>
     (item.brand === current.brand ? 8 : 0) +
     (item.brand === current.brand && item.model.toLowerCase() === current.model.toLowerCase()
       ? 8

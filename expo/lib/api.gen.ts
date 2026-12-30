@@ -435,6 +435,43 @@ export function listShowrooms(input: ListShowroomsInput = {}): Promise<ListShowr
   return api.get<ListShowroomsOutput>(`/api/public/showrooms` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface ListSimilarListingsInput {
+  id: string;
+}
+export interface ListSimilarListingsOutput {
+  listings: {
+    id: string;
+    title: string;
+    price: number;
+    currency: string;
+    year: number;
+    mileage: number;
+    fuel: string;
+    city: string;
+    sellerType: string;
+    sellerName: string;
+    image: string | null;
+    urgent: boolean;
+    featured: boolean;
+  }[];
+}
+export function listSimilarListings(input: ListSimilarListingsInput): Promise<ListSimilarListingsOutput> {
+  const { id, ...rest } = input;
+  return api.get<ListSimilarListingsOutput>(`/api/public/similar-listings/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface ReportListingInput {
+  listingId: string;
+  reason: string;
+  details?: string;
+}
+export interface ReportListingOutput {
+  reported: boolean;
+}
+export function reportListing(input: ReportListingInput): Promise<ReportListingOutput> {
+  return api.post<ReportListingOutput>(`/api/public/listing-reports`, input);
+}
+
 export interface SendMessageInput {
   id: string;
   body: string;

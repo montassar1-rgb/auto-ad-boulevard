@@ -1,15 +1,18 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Linking, Pressable, Text, View } from "react-native";
 
+import type { Listing } from "@/components/cards";
 import { DetailScreen, Facts, Gallery } from "@/components/detail";
 import { Display, Price } from "@/components/display";
-import { getFavorite, getListing, setFavorite, startConversation } from "@/lib/api.gen";
+import { UsedSlider } from "@/components/used-slider";
+import { getFavorite, getListing, listSimilarListings, setFavorite, startConversation } from "@/lib/api.gen";
 import { formatKm, fuelLabel } from "@/lib/format";
 import { useSession } from "@/lib/supabase-auth";
 import { symbolProps } from "@/lib/symbols";
-import { useThemeColors } from "@/lib/theme";
+import { SITE_URL } from "@/lib/tabs";
+import { hairline, space, useThemeColors } from "@/lib/theme";
 import { useDetail } from "@/lib/use-detail";
 
 const SELLERS: Record<string, string> = { particulier: "Particulier", garage: "Professionnel", export: "Export" };
@@ -48,6 +51,24 @@ export default function ListingScreen() {
       current = false;
     };
   }, [userId, listingId]);
+
+  // Suggestions are an extra: when they cannot be read, the ad stays complete without them.
+  const [similar, setSimilar] = useState<Listing[] | null>(null);
+  useEffect(() => {
+    setSimilar(null);
+    if (!listingId) return;
+    let current = true;
+    listSimilarListings({ id: listingId })
+      .then((answer) => {
+        if (current) setSimilar(answer.listings);
+      })
+      .catch(() => {
+        if (current) setSimilar([]);
+      });
+    return () => {
+      current = false;
+    };
+  }, [listingId]);
 
   function toggleSaved() {
     if (!item || saving) return;
@@ -144,6 +165,36 @@ export default function ListingScreen() {
               ["Téléphone", item.phone ? null : "Non affiché par le vendeur"],
             ]}
           />
+          <View style={{ borderTopWidth: hairline, borderBottomWidth: hairline, borderColor: colors.border, paddingVertical: space.stack }}>
+            {canWrite ? (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push({ pathname: "/signaler/[id]", params: { id: item.id } })}
+                className="active:opacity-60"
+                style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: space.item }}
+              >
+                <SymbolView {...symbolProps("flag")} size={22} tintColor={colors.foreground} />
+                <Text className="flex-1 text-[17px] font-semibold text-foreground underline">Signaler cette annonce</Text>
+              </Pressable>
+            ) : null}
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => void Linking.openURL(`${SITE_URL}/conditions-utilisation`)}
+              className="active:opacity-60"
+              style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: space.item }}
+            >
+              <SymbolView {...symbolProps("info.circle")} size={22} tintColor={colors.foreground} />
+              <Text className="flex-1 text-[17px] font-semibold text-foreground underline">Vos droits et obligations</Text>
+            </Pressable>
+          </View>
+          {similar === null || similar.length > 0 ? (
+            <View style={{ gap: space.item }}>
+              <Display size={22} accessibilityRole="header">
+                Ces annonces peuvent vous intéresser
+              </Display>
+              <UsedSlider items={similar ?? []} loading={similar === null} />
+            </View>
+          ) : null}
         </>
       ) : null}
     </DetailScreen>
