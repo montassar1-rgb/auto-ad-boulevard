@@ -52,6 +52,27 @@
       }
     },
     {
+      "name": "deleteMyAccount",
+      "method": "DELETE",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getConversation",
       "method": "GET",
       "path": "/api/public/conversations/$id",
@@ -2577,9 +2598,11 @@
   ],
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/integrations/supabase/client.ts": "sha256:480229c8f31f3e56766dfbe3e3bea9ee8e594161d0cd8e2d3856a1f1cf81b029",
     "src/integrations/supabase/previewAuthStorage.ts": "sha256:0855688980acece5ecb074d6a9eb3d22f6b0ce0789ee403089569a6cfdd8f564",
     "src/lib/account-deletion-api.server.ts": "sha256:f73a6672900f0ac3341a9df5b68a041d42629815b8aafd6810d97fd6e39b8666",
+    "src/lib/account-deletion.server.ts": "sha256:a6b8be3c5e48a8b8d1ca0e218c277e6fbc0e3680a99ede1f202b934f01f52cf9",
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/mobile-messages.ts": "sha256:14a0c2ba0d650d1caffb33952de1a0833d4eb1b774424e1bb313a972841bbddc",
@@ -2604,6 +2627,7 @@
     "src/lib/services.ts": "sha256:29d8513a937426776311052adf8189d48f14432502703399f8aa03cfebdbae40",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/vehicle-models.ts": "sha256:b83d47346ac6ea660f7410d5b82f7114e95cc7145468f5ca78e30fa58d5105f2",
+    "src/routes/api/public/account.ts": "sha256:6260d4abc87a92377faa18a76ecb76d357d71db22c8cc69e2c8efa5652f03dd8",
     "src/routes/api/public/admin-delete-account.ts": "sha256:e4876aee71ad2f71232325fc59c94bddfa59cb7b57bc95f4fdd1de952c89bc2b",
     "src/routes/api/public/admin-search-alert-emails.ts": "sha256:fd7468dd897ca8568f7ee3c0b64698ef01f52b00c2be7557d340e71b801276eb",
     "src/routes/api/public/charging-operators.ts": "sha256:fbb50d9e8c130b57c5699385120d2ea4f1eeaac651ba7d0444c325cf13ad0980",

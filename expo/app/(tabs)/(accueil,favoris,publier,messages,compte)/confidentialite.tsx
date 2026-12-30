@@ -52,7 +52,8 @@ const SECTIONS: { title: string; lines: string[] }[] = [
   {
     title: "Vos droits",
     lines: [
-      `Pour consulter, corriger ou faire supprimer vos données, ou pour supprimer votre compte, écrivez à ${CONTACT_EMAIL}. La suppression du compte efface aussi vos annonces et vos messages.`,
+      "Vous pouvez supprimer votre compte vous-même depuis l’onglet Compte, avec « Supprimer mon compte ». La suppression est définitive et efface aussi vos annonces, vos photos, vos favoris et vos messages.",
+      `Pour consulter ou corriger vos données, ou pour toute autre demande, écrivez à ${CONTACT_EMAIL}.`,
     ],
   },
   {

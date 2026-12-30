@@ -62,3 +62,34 @@ export async function deleteAccountAsAdmin(input: {
   }
   return { ok: true };
 }
+
+/**
+ * Permanently removes the caller's own account, asked from the phone app's account page. `userId` must come
+ * from the verified session, never from the request. Administrator accounts are refused by the database.
+ */
+export async function deleteOwnAccount(input: {
+  userId: string;
+  getAdmin: () => Promise<Client>;
+}): Promise<AccountDeletionResult> {
+  const admin = await input.getAdmin();
+  const cleared = await admin.rpc("admin_delete_account_data", { _user_id: input.userId });
+  if (cleared.error) {
+    if (cleared.error.code === "42501") {
+      return { ok: false, error: "Un compte administrateur ne peut pas être supprimé." };
+    }
+    console.error("own account deletion: data", cleared.error.message);
+    return { ok: false, error: "La suppression a échoué. Réessayez." };
+  }
+  try {
+    await removeAccountFiles(admin, input.userId);
+  } catch (error) {
+    console.error("own account deletion: files", error);
+    return { ok: false, error: "La suppression a échoué. Réessayez." };
+  }
+  const removed = await admin.auth.admin.deleteUser(input.userId);
+  if (removed.error && removed.error.status !== 404) {
+    console.error("own account deletion: user", removed.error.message);
+    return { ok: false, error: "La suppression a échoué. Réessayez." };
+  }
+  return { ok: true };
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { deleteAccountAsAdmin } from "./account-deletion.server";
+import { deleteAccountAsAdmin, deleteOwnAccount } from "./account-deletion.server";
 
 type Input = Parameters<typeof deleteAccountAsAdmin>[0];
 
@@ -80,5 +80,23 @@ describe("suppression d’un compte par l’administrateur", () => {
       "remove professional-logos b/photo.webp",
       "deleteUser b",
     ]);
+  });
+});
+
+describe("suppression de son propre compte depuis l’application", () => {
+  it("supprime les données, les fichiers puis l’accès du membre connecté", async () => {
+    const { steps, getAdmin } = setup({ isAdmin: false });
+    const result = await deleteOwnAccount({ userId: "moi", getAdmin });
+    expect(result).toEqual({ ok: true });
+    expect(steps[0]).toBe("admin_delete_account_data");
+    expect(steps.some((step) => step.startsWith("remove listing-photos moi/"))).toBe(true);
+    expect(steps[steps.length - 1]).toBe("deleteUser moi");
+  });
+
+  it("refuse un compte administrateur et conserve ses fichiers et son accès", async () => {
+    const { steps, getAdmin } = setup({ isAdmin: true, dataError: { code: "42501", message: "admin" } });
+    const result = await deleteOwnAccount({ userId: "admin", getAdmin });
+    expect(result.ok).toBe(false);
+    expect(steps).toEqual(["admin_delete_account_data"]);
   });
 });

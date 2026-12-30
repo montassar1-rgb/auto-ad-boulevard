@@ -19,6 +19,13 @@ export function createSellerProfile(input: CreateSellerProfileInput): Promise<Cr
   return api.post<CreateSellerProfileOutput>(`/api/public/seller-profile`, input);
 }
 
+export interface DeleteMyAccountOutput {
+  deleted: boolean;
+}
+export function deleteMyAccount(): Promise<DeleteMyAccountOutput> {
+  return api.delete<DeleteMyAccountOutput>(`/api/public/account`);
+}
+
 export interface GetConversationInput {
   id: string;
 }

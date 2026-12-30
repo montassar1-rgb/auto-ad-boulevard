@@ -55,6 +55,7 @@ import { Route as ServicesIdRouteImport } from './routes/services.$id'
 import { Route as AuthenticatedMesAnnoncesIdRouteImport } from './routes/_authenticated/mes-annonces_.$id'
 import { Route as AuthenticatedMesPiecesIdRouteImport } from './routes/_authenticated/mes-pieces_.$id'
 import { Route as AuthenticatedMesServicesIdRouteImport } from './routes/_authenticated/mes-services_.$id'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicAdminDeleteAccountRouteImport } from './routes/api/public/admin-delete-account'
 import { Route as ApiPublicAdminSearchAlertEmailsRouteImport } from './routes/api/public/admin-search-alert-emails'
 import { Route as ApiPublicChargingOperatorsRouteImport } from './routes/api/public/charging-operators'
@@ -330,6 +331,11 @@ const AuthenticatedMesServicesIdRoute =
     path: '/mes-services/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAdminDeleteAccountRoute =
   ApiPublicAdminDeleteAccountRouteImport.update({
     id: '/api/public/admin-delete-account',
@@ -575,6 +581,7 @@ export interface FileRoutesByFullPath {
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/mes-pieces/$id': typeof AuthenticatedMesPiecesIdRoute
   '/mes-services/$id': typeof AuthenticatedMesServicesIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
   '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
@@ -659,6 +666,7 @@ export interface FileRoutesByTo {
   '/mes-annonces/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/mes-pieces/$id': typeof AuthenticatedMesPiecesIdRoute
   '/mes-services/$id': typeof AuthenticatedMesServicesIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
   '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
@@ -745,6 +753,7 @@ export interface FileRoutesById {
   '/_authenticated/mes-annonces_/$id': typeof AuthenticatedMesAnnoncesIdRoute
   '/_authenticated/mes-pieces_/$id': typeof AuthenticatedMesPiecesIdRoute
   '/_authenticated/mes-services_/$id': typeof AuthenticatedMesServicesIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/admin-delete-account': typeof ApiPublicAdminDeleteAccountRoute
   '/api/public/admin-search-alert-emails': typeof ApiPublicAdminSearchAlertEmailsRoute
   '/api/public/charging-operators': typeof ApiPublicChargingOperatorsRoute
@@ -831,6 +840,7 @@ export interface FileRouteTypes {
     | '/mes-annonces/$id'
     | '/mes-pieces/$id'
     | '/mes-services/$id'
+    | '/api/public/account'
     | '/api/public/admin-delete-account'
     | '/api/public/admin-search-alert-emails'
     | '/api/public/charging-operators'
@@ -915,6 +925,7 @@ export interface FileRouteTypes {
     | '/mes-annonces/$id'
     | '/mes-pieces/$id'
     | '/mes-services/$id'
+    | '/api/public/account'
     | '/api/public/admin-delete-account'
     | '/api/public/admin-search-alert-emails'
     | '/api/public/charging-operators'
@@ -1000,6 +1011,7 @@ export interface FileRouteTypes {
     | '/_authenticated/mes-annonces_/$id'
     | '/_authenticated/mes-pieces_/$id'
     | '/_authenticated/mes-services_/$id'
+    | '/api/public/account'
     | '/api/public/admin-delete-account'
     | '/api/public/admin-search-alert-emails'
     | '/api/public/charging-operators'
@@ -1072,6 +1084,7 @@ export interface RootRouteChildren {
   PiecesDetacheesIndexRoute: typeof PiecesDetacheesIndexRoute
   ProfessionnelsIndexRoute: typeof ProfessionnelsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicAdminDeleteAccountRoute: typeof ApiPublicAdminDeleteAccountRoute
   ApiPublicAdminSearchAlertEmailsRoute: typeof ApiPublicAdminSearchAlertEmailsRoute
   ApiPublicChargingOperatorsRoute: typeof ApiPublicChargingOperatorsRoute
@@ -1425,6 +1438,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/mes-services/$id'
       preLoaderRoute: typeof AuthenticatedMesServicesIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/admin-delete-account': {
       id: '/api/public/admin-delete-account'
@@ -1846,6 +1866,7 @@ const rootRouteChildren: RootRouteChildren = {
   PiecesDetacheesIndexRoute: PiecesDetacheesIndexRoute,
   ProfessionnelsIndexRoute: ProfessionnelsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicAdminDeleteAccountRoute: ApiPublicAdminDeleteAccountRoute,
   ApiPublicAdminSearchAlertEmailsRoute: ApiPublicAdminSearchAlertEmailsRoute,
   ApiPublicChargingOperatorsRoute: ApiPublicChargingOperatorsRoute,

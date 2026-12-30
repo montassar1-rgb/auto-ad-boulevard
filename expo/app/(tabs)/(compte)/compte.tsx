@@ -98,6 +98,9 @@ export default function AccountScreen() {
         <Button variant="ghost" onPress={() => router.push("/confidentialite")}>
           Politique de confidentialité
         </Button>
+        <Button variant="ghost" onPress={() => router.push("/supprimer-compte")}>
+          Supprimer mon compte
+        </Button>
       </View>
     </ScrollView>
   );
