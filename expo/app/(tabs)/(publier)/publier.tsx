@@ -1,21 +1,21 @@
 import { SymbolView } from "expo-symbols";
 import type { SFSymbol } from "expo-symbols";
 import { useState } from "react";
-import { Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { router } from "expo-router";
+import { Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Display } from "@/components/display";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { readable } from "@/lib/layout";
 import { symbolProps } from "@/lib/symbols";
-import { SITE_URL } from "@/lib/tabs";
 import { hairline, space, useThemeColors } from "@/lib/theme";
 
 const KINDS = [
-  { value: "voiture", title: "Une voiture", detail: "Voiture d’occasion", icon: "car.fill", path: "/deposer" },
-  { value: "service", title: "Un service auto", detail: "Entretien, réparation et plus", icon: "wrench.fill", path: "/deposer-service" },
-  { value: "piece", title: "Une pièce détachée", detail: "Pièce neuve ou d’occasion", icon: "gearshape.fill", path: "/deposer-piece" },
-] as const satisfies readonly { value: string; title: string; detail: string; icon: SFSymbol; path: string }[];
+  { value: "voiture", title: "Une voiture", detail: "Voiture d’occasion", icon: "car.fill" },
+  { value: "service", title: "Un service auto", detail: "Entretien, réparation et plus", icon: "wrench.fill" },
+  { value: "piece", title: "Une pièce détachée", detail: "Pièce neuve ou d’occasion", icon: "gearshape.fill" },
+] as const satisfies readonly { value: string; title: string; detail: string; icon: SFSymbol }[];
 
 const STEPS: { label: string; icon: SFSymbol }[] = [
   { label: "Ajouter les informations", icon: "doc.text" },
@@ -86,7 +86,7 @@ export default function PublishScreen() {
         <View style={{ flexDirection: "row", gap: space.item, paddingTop: space.stack }}>
           <SymbolView {...symbolProps("info.circle")} size={20} tintColor={colors.mutedForeground} />
           <Text className="flex-1 text-[13px] text-muted-foreground">
-            Les comptes Services auto sont distincts des comptes vendeurs. Le formulaire s’ouvre sur sayara.tn, avec votre compte Sayara.
+            Les comptes Services auto sont distincts des comptes vendeurs.
           </Text>
         </View>
       </View>
@@ -94,7 +94,7 @@ export default function PublishScreen() {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Commencer : ${chosen.title}`}
-        onPress={() => void Linking.openURL(`${SITE_URL}${chosen.path}`)}
+        onPress={() => router.push(`/deposer/${chosen.value}`)}
         className="rounded-control bg-primary active:bg-primary/90"
         style={{ minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.stack, paddingHorizontal: space.inset }}
       >

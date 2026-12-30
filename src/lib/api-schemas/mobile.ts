@@ -184,3 +184,38 @@ export function searchTerm(q: string | undefined): string {
 export function nextOffset(offset: number, received: number): number | null {
   return received < PAGE_SIZE ? null : offset + received;
 }
+
+const FormOption = z.object({ value: z.string(), label: z.string() });
+
+/** One line of a form the phone draws as described, so the site can change a form without a new app build. */
+export const FormField = z.object({
+  name: z.string(),
+  label: z.string(),
+  /** `text`, `number`, `phone`, `long`, `code`, `choice` or `switch`; the phone draws anything else as text. */
+  type: z.string(),
+  required: z.boolean(),
+  placeholder: z.string(),
+  value: z.string(),
+  maxLength: z.number().nullable(),
+  options: z.array(FormOption),
+  /** The field whose value picks this field's choices, such as the brand for a model. */
+  parent: z.string().nullable(),
+  optionsByParent: z.array(z.object({ parent: z.string(), options: z.array(FormOption) })),
+  freeText: z.boolean(),
+  onlyWhen: z.object({ field: z.string(), value: z.string() }).nullable(),
+});
+
+/** What the Publier page shows a member: the ad form, the profile to fill in first, or why they cannot publish. */
+export const PublishForm = z.object({
+  /** `annonce`, `profil` or `bloque`. */
+  step: z.string(),
+  title: z.string(),
+  intro: z.string(),
+  submitLabel: z.string(),
+  sections: z.array(z.object({ title: z.string(), fields: z.array(FormField) })),
+  maxPhotos: z.number(),
+});
+
+export const AdKindInput = z.enum(["voiture", "service", "piece"]);
+/** The values of a form, keyed by field name, as the member typed them. */
+export const FormValues = z.record(z.string().max(40), z.string().max(4000));

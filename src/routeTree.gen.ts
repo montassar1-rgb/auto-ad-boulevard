@@ -63,12 +63,16 @@ import { Route as ApiPublicComparisonSummaryRouteImport } from './routes/api/pub
 import { Route as ApiPublicContactMessageEmailRouteImport } from './routes/api/public/contact-message-email'
 import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
 import { Route as ApiPublicFavoritesRouteImport } from './routes/api/public/favorites'
+import { Route as ApiPublicListingPhotosRouteImport } from './routes/api/public/listing-photos'
 import { Route as ApiPublicListingReportsRouteImport } from './routes/api/public/listing-reports'
 import { Route as ApiPublicListingsRouteImport } from './routes/api/public/listings'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicNewCarsRouteImport } from './routes/api/public/new-cars'
 import { Route as ApiPublicPartsRouteImport } from './routes/api/public/parts'
+import { Route as ApiPublicPublishAdRouteImport } from './routes/api/public/publish-ad'
+import { Route as ApiPublicPublishFormRouteImport } from './routes/api/public/publish-form'
 import { Route as ApiPublicSearchChoicesRouteImport } from './routes/api/public/search-choices'
+import { Route as ApiPublicSellerProfileRouteImport } from './routes/api/public/seller-profile'
 import { Route as ApiPublicServicesRouteImport } from './routes/api/public/services'
 import { Route as ApiPublicShowroomsRouteImport } from './routes/api/public/showrooms'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
@@ -370,6 +374,11 @@ const ApiPublicFavoritesRoute = ApiPublicFavoritesRouteImport.update({
   path: '/api/public/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicListingPhotosRoute = ApiPublicListingPhotosRouteImport.update({
+  id: '/api/public/listing-photos',
+  path: '/api/public/listing-photos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicListingReportsRoute = ApiPublicListingReportsRouteImport.update({
   id: '/api/public/listing-reports',
   path: '/api/public/listing-reports',
@@ -395,9 +404,24 @@ const ApiPublicPartsRoute = ApiPublicPartsRouteImport.update({
   path: '/api/public/parts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPublishAdRoute = ApiPublicPublishAdRouteImport.update({
+  id: '/api/public/publish-ad',
+  path: '/api/public/publish-ad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPublishFormRoute = ApiPublicPublishFormRouteImport.update({
+  id: '/api/public/publish-form',
+  path: '/api/public/publish-form',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSearchChoicesRoute = ApiPublicSearchChoicesRouteImport.update({
   id: '/api/public/search-choices',
   path: '/api/public/search-choices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSellerProfileRoute = ApiPublicSellerProfileRouteImport.update({
+  id: '/api/public/seller-profile',
+  path: '/api/public/seller-profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicServicesRoute = ApiPublicServicesRouteImport.update({
@@ -546,12 +570,16 @@ export interface FileRoutesByFullPath {
   '/api/public/contact-message-email': typeof ApiPublicContactMessageEmailRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
+  '/api/public/listing-photos': typeof ApiPublicListingPhotosRoute
   '/api/public/listing-reports': typeof ApiPublicListingReportsRoute
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
   '/api/public/parts': typeof ApiPublicPartsRouteWithChildren
+  '/api/public/publish-ad': typeof ApiPublicPublishAdRoute
+  '/api/public/publish-form': typeof ApiPublicPublishFormRoute
   '/api/public/search-choices': typeof ApiPublicSearchChoicesRoute
+  '/api/public/seller-profile': typeof ApiPublicSellerProfileRoute
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
   '/api/public/showrooms': typeof ApiPublicShowroomsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -624,12 +652,16 @@ export interface FileRoutesByTo {
   '/api/public/contact-message-email': typeof ApiPublicContactMessageEmailRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
+  '/api/public/listing-photos': typeof ApiPublicListingPhotosRoute
   '/api/public/listing-reports': typeof ApiPublicListingReportsRoute
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
   '/api/public/parts': typeof ApiPublicPartsRouteWithChildren
+  '/api/public/publish-ad': typeof ApiPublicPublishAdRoute
+  '/api/public/publish-form': typeof ApiPublicPublishFormRoute
   '/api/public/search-choices': typeof ApiPublicSearchChoicesRoute
+  '/api/public/seller-profile': typeof ApiPublicSellerProfileRoute
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
   '/api/public/showrooms': typeof ApiPublicShowroomsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -704,12 +736,16 @@ export interface FileRoutesById {
   '/api/public/contact-message-email': typeof ApiPublicContactMessageEmailRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
   '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
+  '/api/public/listing-photos': typeof ApiPublicListingPhotosRoute
   '/api/public/listing-reports': typeof ApiPublicListingReportsRoute
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
   '/api/public/parts': typeof ApiPublicPartsRouteWithChildren
+  '/api/public/publish-ad': typeof ApiPublicPublishAdRoute
+  '/api/public/publish-form': typeof ApiPublicPublishFormRoute
   '/api/public/search-choices': typeof ApiPublicSearchChoicesRoute
+  '/api/public/seller-profile': typeof ApiPublicSellerProfileRoute
   '/api/public/services': typeof ApiPublicServicesRouteWithChildren
   '/api/public/showrooms': typeof ApiPublicShowroomsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -784,12 +820,16 @@ export interface FileRouteTypes {
     | '/api/public/contact-message-email'
     | '/api/public/conversations'
     | '/api/public/favorites'
+    | '/api/public/listing-photos'
     | '/api/public/listing-reports'
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
     | '/api/public/parts'
+    | '/api/public/publish-ad'
+    | '/api/public/publish-form'
     | '/api/public/search-choices'
+    | '/api/public/seller-profile'
     | '/api/public/services'
     | '/api/public/showrooms'
     | '/api/public/version'
@@ -862,12 +902,16 @@ export interface FileRouteTypes {
     | '/api/public/contact-message-email'
     | '/api/public/conversations'
     | '/api/public/favorites'
+    | '/api/public/listing-photos'
     | '/api/public/listing-reports'
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
     | '/api/public/parts'
+    | '/api/public/publish-ad'
+    | '/api/public/publish-form'
     | '/api/public/search-choices'
+    | '/api/public/seller-profile'
     | '/api/public/services'
     | '/api/public/showrooms'
     | '/api/public/version'
@@ -941,12 +985,16 @@ export interface FileRouteTypes {
     | '/api/public/contact-message-email'
     | '/api/public/conversations'
     | '/api/public/favorites'
+    | '/api/public/listing-photos'
     | '/api/public/listing-reports'
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
     | '/api/public/parts'
+    | '/api/public/publish-ad'
+    | '/api/public/publish-form'
     | '/api/public/search-choices'
+    | '/api/public/seller-profile'
     | '/api/public/services'
     | '/api/public/showrooms'
     | '/api/public/version'
@@ -1007,12 +1055,16 @@ export interface RootRouteChildren {
   ApiPublicContactMessageEmailRoute: typeof ApiPublicContactMessageEmailRoute
   ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
   ApiPublicFavoritesRoute: typeof ApiPublicFavoritesRouteWithChildren
+  ApiPublicListingPhotosRoute: typeof ApiPublicListingPhotosRoute
   ApiPublicListingReportsRoute: typeof ApiPublicListingReportsRoute
   ApiPublicListingsRoute: typeof ApiPublicListingsRouteWithChildren
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicNewCarsRoute: typeof ApiPublicNewCarsRouteWithChildren
   ApiPublicPartsRoute: typeof ApiPublicPartsRouteWithChildren
+  ApiPublicPublishAdRoute: typeof ApiPublicPublishAdRoute
+  ApiPublicPublishFormRoute: typeof ApiPublicPublishFormRoute
   ApiPublicSearchChoicesRoute: typeof ApiPublicSearchChoicesRoute
+  ApiPublicSellerProfileRoute: typeof ApiPublicSellerProfileRoute
   ApiPublicServicesRoute: typeof ApiPublicServicesRouteWithChildren
   ApiPublicShowroomsRoute: typeof ApiPublicShowroomsRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
@@ -1404,6 +1456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/listing-photos': {
+      id: '/api/public/listing-photos'
+      path: '/api/public/listing-photos'
+      fullPath: '/api/public/listing-photos'
+      preLoaderRoute: typeof ApiPublicListingPhotosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/listing-reports': {
       id: '/api/public/listing-reports'
       path: '/api/public/listing-reports'
@@ -1439,11 +1498,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPartsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/publish-ad': {
+      id: '/api/public/publish-ad'
+      path: '/api/public/publish-ad'
+      fullPath: '/api/public/publish-ad'
+      preLoaderRoute: typeof ApiPublicPublishAdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/publish-form': {
+      id: '/api/public/publish-form'
+      path: '/api/public/publish-form'
+      fullPath: '/api/public/publish-form'
+      preLoaderRoute: typeof ApiPublicPublishFormRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/search-choices': {
       id: '/api/public/search-choices'
       path: '/api/public/search-choices'
       fullPath: '/api/public/search-choices'
       preLoaderRoute: typeof ApiPublicSearchChoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/seller-profile': {
+      id: '/api/public/seller-profile'
+      path: '/api/public/seller-profile'
+      fullPath: '/api/public/seller-profile'
+      preLoaderRoute: typeof ApiPublicSellerProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/services': {
@@ -1720,12 +1800,16 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicContactMessageEmailRoute: ApiPublicContactMessageEmailRoute,
   ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
   ApiPublicFavoritesRoute: ApiPublicFavoritesRouteWithChildren,
+  ApiPublicListingPhotosRoute: ApiPublicListingPhotosRoute,
   ApiPublicListingReportsRoute: ApiPublicListingReportsRoute,
   ApiPublicListingsRoute: ApiPublicListingsRouteWithChildren,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicNewCarsRoute: ApiPublicNewCarsRouteWithChildren,
   ApiPublicPartsRoute: ApiPublicPartsRouteWithChildren,
+  ApiPublicPublishAdRoute: ApiPublicPublishAdRoute,
+  ApiPublicPublishFormRoute: ApiPublicPublishFormRoute,
   ApiPublicSearchChoicesRoute: ApiPublicSearchChoicesRoute,
+  ApiPublicSellerProfileRoute: ApiPublicSellerProfileRoute,
   ApiPublicServicesRoute: ApiPublicServicesRouteWithChildren,
   ApiPublicShowroomsRoute: ApiPublicShowroomsRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,

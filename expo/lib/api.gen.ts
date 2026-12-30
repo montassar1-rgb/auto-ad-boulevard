@@ -6,6 +6,19 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+export interface CreateSellerProfileInput {
+  kind: "voiture" | "service" | "piece";
+  values: {
+    [k: string]: string | undefined;
+  };
+}
+export interface CreateSellerProfileOutput {
+  saved: boolean;
+}
+export function createSellerProfile(input: CreateSellerProfileInput): Promise<CreateSellerProfileOutput> {
+  return api.post<CreateSellerProfileOutput>(`/api/public/seller-profile`, input);
+}
+
 export interface GetConversationInput {
   id: string;
 }
@@ -172,6 +185,49 @@ export interface GetPartOutput {
 export function getPart(input: GetPartInput): Promise<GetPartOutput> {
   const { id, ...rest } = input;
   return api.get<GetPartOutput>(`/api/public/parts/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetPublishFormInput {
+  kind: "voiture" | "service" | "piece";
+}
+export interface GetPublishFormOutput {
+  step: string;
+  title: string;
+  intro: string;
+  submitLabel: string;
+  sections: {
+    title: string;
+    fields: {
+      name: string;
+      label: string;
+      type: string;
+      required: boolean;
+      placeholder: string;
+      value: string;
+      maxLength: number | null;
+      options: {
+        value: string;
+        label: string;
+      }[];
+      parent: string | null;
+      optionsByParent: {
+        parent: string;
+        options: {
+          value: string;
+          label: string;
+        }[];
+      }[];
+      freeText: boolean;
+      onlyWhen: {
+        field: string;
+        value: string;
+      } | null;
+    }[];
+  }[];
+  maxPhotos: number;
+}
+export function getPublishForm(input: GetPublishFormInput): Promise<GetPublishFormOutput> {
+  return api.get<GetPublishFormOutput>(`/api/public/publish-form` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface GetSearchChoicesInput {
@@ -460,6 +516,23 @@ export function listSimilarListings(input: ListSimilarListingsInput): Promise<Li
   return api.get<ListSimilarListingsOutput>(`/api/public/similar-listings/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface PublishAdInput {
+  kind: "voiture" | "service" | "piece";
+  values: {
+    [k: string]: string | undefined;
+  };
+  /**
+   * @maxItems 6
+   */
+  images: string[];
+}
+export interface PublishAdOutput {
+  status: string;
+}
+export function publishAd(input: PublishAdInput): Promise<PublishAdOutput> {
+  return api.post<PublishAdOutput>(`/api/public/publish-ad`, input);
+}
+
 export interface ReportListingInput {
   listingId: string;
   reason: string;
@@ -507,4 +580,14 @@ export interface StartConversationOutput {
 }
 export function startConversation(input: StartConversationInput): Promise<StartConversationOutput> {
   return api.post<StartConversationOutput>(`/api/public/conversations`, input);
+}
+
+export interface UploadListingPhotoInput {
+  data: string;
+}
+export interface UploadListingPhotoOutput {
+  url: string;
+}
+export function uploadListingPhoto(input: UploadListingPhotoInput): Promise<UploadListingPhotoOutput> {
+  return api.post<UploadListingPhotoOutput>(`/api/public/listing-photos`, input);
 }

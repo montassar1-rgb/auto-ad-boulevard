@@ -23,10 +23,14 @@ type Props = {
   disabled?: boolean;
   /** Read by screen readers while disabled, such as « Choisissez d’abord une marque ». */
   hint?: string;
+  /** Shown while nothing is picked, in a form whose field already carries its label. */
+  placeholder?: string;
+  /** Fills the row, as a form field does. */
+  wide?: boolean;
 };
 
 /** A rounded filter with a chevron; it opens its choices in a sheet from the bottom. */
-export function FilterPill({ label, icon, allLabel, options, value, onChange, disabled = false, hint }: Props) {
+export function FilterPill({ label, icon, allLabel, options, value, onChange, disabled = false, hint, placeholder, wide = false }: Props) {
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
@@ -55,11 +59,12 @@ export function FilterPill({ label, icon, allLabel, options, value, onChange, di
           borderWidth: hairline,
           borderColor: picked ? colors.primary : colors.border,
           opacity: disabled ? 0.45 : 1,
+          ...(wide ? { alignSelf: "stretch" as const, justifyContent: "space-between" as const } : {}),
         }}
       >
         {icon ? <SymbolView {...symbolProps(icon)} size={18} tintColor={tint} /> : null}
         <Text className={picked ? "text-[15px] font-semibold text-primary" : "text-[15px] text-foreground"}>
-          {picked ? picked.label : label}
+          {picked ? picked.label : (placeholder ?? label)}
         </Text>
         <SymbolView {...symbolProps("chevron.down")} size={16} tintColor={tint} />
       </Pressable>
