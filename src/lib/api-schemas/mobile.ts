@@ -33,6 +33,8 @@ export const ListingDetail = ListingCard.extend({
   delegation: z.string().nullable(),
   fiscalHp: z.number().nullable(),
   originCountry: z.string().nullable(),
+  /** The seller's own text; empty when none was written. */
+  description: z.string(),
   /** Empty when the seller hides the number. */
   phone: z.string(),
   /** The seller's account, so the app hides « Envoyer un message » on the caller's own listing. */

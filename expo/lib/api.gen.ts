@@ -69,6 +69,7 @@ export interface GetListingOutput {
   delegation: string | null;
   fiscalHp: number | null;
   originCountry: string | null;
+  description: string;
   phone: string;
   sellerId: string;
   createdAt: string;

@@ -129,6 +129,14 @@ export default function ListingScreen() {
               ["Pays d’origine", item.originCountry],
             ]}
           />
+          {item.description ? (
+            <View style={{ gap: 8 }}>
+              <Display size={20} accessibilityRole="header">
+                Description
+              </Display>
+              <Text className="text-[17px] leading-[24px] text-foreground">{item.description}</Text>
+            </View>
+          ) : null}
           <Facts
             rows={[
               ["Vendeur", item.sellerName],

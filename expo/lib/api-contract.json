@@ -264,6 +264,9 @@
               "null"
             ]
           },
+          "description": {
+            "type": "string"
+          },
           "phone": {
             "type": "string"
           },
@@ -302,6 +305,7 @@
           "delegation",
           "fiscalHp",
           "originCountry",
+          "description",
           "phone",
           "sellerId",
           "createdAt"
@@ -1963,7 +1967,7 @@
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/mobile-messages.ts": "sha256:14a0c2ba0d650d1caffb33952de1a0833d4eb1b774424e1bb313a972841bbddc",
-    "src/lib/api-schemas/mobile.ts": "sha256:6521064fdf65592637f8270cd9baa215a015a804cf749f0a279fa0dee2102ad9",
+    "src/lib/api-schemas/mobile.ts": "sha256:640186d8a580a0228ded43a655402d32bb9b79bed18b4c02a6f4cf465cf81db5",
     "src/lib/catalog.ts": "sha256:5eb2ed9886e7ecb272bf9a505b6f4ceff538f30e61bf3549cf5c704c28db3dba",
     "src/lib/charging-search.ts": "sha256:686e5499ca3e10029833708a2fb603265621a74ec5261a0b17002c408d7a4db1",
     "src/lib/comparison-summary-api.server.ts": "sha256:a65501e4e3edf2e12754bdee728e3f603dfeeed2b20f61a478bb97b2c39afb9d",
@@ -1990,7 +1994,7 @@
     "src/routes/api/public/conversations.ts": "sha256:44af29d19540538dec4f55fdcff688f6cef5c8ee3ea9903f9736de0f92c5a87f",
     "src/routes/api/public/favorites.$id.ts": "sha256:231ed85d0034777b46b77aa6736e0729ff6264d7d1f7e6507f1215490f726dce",
     "src/routes/api/public/favorites.ts": "sha256:82a1c22b401840046cdfe189129ad3304ddcc1ea46d33f18eb489da8cdd66610",
-    "src/routes/api/public/listings.$id.ts": "sha256:d2b5354b99d1c4763196407349f4b13518a32be2c781a533874642f7ba681de5",
+    "src/routes/api/public/listings.$id.ts": "sha256:fbd9de79f92da489fd37ff5a2dfbcbf68057505f6650a80ff01cbb0793aad513",
     "src/routes/api/public/listings.ts": "sha256:dd27b43da3c91f358943edaf0ae29c473bae080901cb1ec50590758260c11e41",
     "src/routes/api/public/me.ts": "sha256:30d18c57dfdafbedab9743fb20efe4b932b9360f7dfa34a3bb543be0f47b6b1f",
     "src/routes/api/public/new-car-versions.$id.ts": "sha256:58914ef1bfa26994851748b9fe302f8e81c151d263e8a9056c7a73bc63f8bac3",
