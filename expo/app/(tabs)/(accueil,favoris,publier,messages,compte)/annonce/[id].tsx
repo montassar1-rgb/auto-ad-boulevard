@@ -1,12 +1,15 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import { Text, View } from "react-native";
+import { SymbolView } from "expo-symbols";
+import { useEffect, useState } from "react";
+import { Pressable, Text, View } from "react-native";
 
 import { DetailScreen, Facts, Gallery } from "@/components/detail";
 import { Display, Price } from "@/components/display";
-import { getListing, startConversation } from "@/lib/api.gen";
+import { getFavorite, getListing, setFavorite, startConversation } from "@/lib/api.gen";
 import { formatKm, fuelLabel } from "@/lib/format";
 import { useSession } from "@/lib/supabase-auth";
+import { symbolProps } from "@/lib/symbols";
+import { useThemeColors } from "@/lib/theme";
 import { useDetail } from "@/lib/use-detail";
 
 const SELLERS: Record<string, string> = { particulier: "Particulier", garage: "Professionnel", export: "Export" };
@@ -24,6 +27,45 @@ export default function ListingScreen() {
   const [note, setNote] = useState("");
   // A seller cannot write to themselves; everyone else can, after signing in.
   const canWrite = item !== null && session?.user.id !== item.sellerId;
+
+  const colors = useThemeColors();
+  const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const userId = session?.user.id;
+  const listingId = item?.id;
+
+  // Favourites belong to the account: the heart is filled only once the member's own list says so.
+  useEffect(() => {
+    setSaved(false);
+    if (!userId || !listingId) return;
+    let current = true;
+    getFavorite({ id: listingId })
+      .then((answer) => {
+        if (current) setSaved(answer.favorite);
+      })
+      .catch(() => {});
+    return () => {
+      current = false;
+    };
+  }, [userId, listingId]);
+
+  function toggleSaved() {
+    if (!item || saving) return;
+    if (!session) {
+      router.push("/connexion");
+      return;
+    }
+    const next = !saved;
+    setSaved(next);
+    setSaving(true);
+    setNote("");
+    setFavorite({ id: item.id, favorite: next })
+      .catch(() => {
+        setSaved(!next);
+        setNote("Vos favoris n’ont pas pu être mis à jour.");
+      })
+      .finally(() => setSaving(false));
+  }
 
   function write() {
     if (!item) return;
@@ -53,9 +95,21 @@ export default function ListingScreen() {
       {item ? (
         <>
           <View style={{ gap: 8 }}>
-            <Display size={28} accessibilityRole="header">
-              {item.title}
-            </Display>
+            <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
+              <Display size={28} accessibilityRole="header" style={{ flex: 1 }}>
+                {item.title}
+              </Display>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={saved ? "Retirer des favoris" : "Ajouter aux favoris"}
+                accessibilityState={{ selected: saved }}
+                onPress={toggleSaved}
+                className="rounded-control bg-card active:bg-secondary"
+                style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+              >
+                <SymbolView {...symbolProps(saved ? "heart.fill" : "heart")} size={26} tintColor={saved ? colors.primary : colors.mutedForeground} />
+              </Pressable>
+            </View>
             <Price amount={item.price} currency={item.currency} size={28} />
             <Text className="text-[15px] text-muted-foreground">
               {[item.city, item.delegation].filter(Boolean).join(", ")}

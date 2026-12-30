@@ -31,6 +31,17 @@ export function getConversation(input: GetConversationInput): Promise<GetConvers
   return api.get<GetConversationOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface GetFavoriteInput {
+  id: string;
+}
+export interface GetFavoriteOutput {
+  favorite: boolean;
+}
+export function getFavorite(input: GetFavoriteInput): Promise<GetFavoriteOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetFavoriteOutput>(`/api/public/favorites/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface GetListingInput {
   id: string;
 }
@@ -255,6 +266,27 @@ export function listConversations(input: ListConversationsInput = {}): Promise<L
   return api.get<ListConversationsOutput>(`/api/public/conversations` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface ListFavoritesOutput {
+  listings: {
+    id: string;
+    title: string;
+    price: number;
+    currency: string;
+    year: number;
+    mileage: number;
+    fuel: string;
+    city: string;
+    sellerType: string;
+    sellerName: string;
+    image: string | null;
+    urgent: boolean;
+    featured: boolean;
+  }[];
+}
+export function listFavorites(): Promise<ListFavoritesOutput> {
+  return api.get<ListFavoritesOutput>(`/api/public/favorites`);
+}
+
 export interface ListListingsInput {
   q?: string;
   offset?: number;
@@ -415,6 +447,18 @@ export interface SendMessageOutput {
 export function sendMessage(input: SendMessageInput): Promise<SendMessageOutput> {
   const { id, ...rest } = input;
   return api.post<SendMessageOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface SetFavoriteInput {
+  id: string;
+  favorite: boolean;
+}
+export interface SetFavoriteOutput {
+  favorite: boolean;
+}
+export function setFavorite(input: SetFavoriteInput): Promise<SetFavoriteOutput> {
+  const { id, ...rest } = input;
+  return api.put<SetFavoriteOutput>(`/api/public/favorites/${encodeURIComponent(String(id))}`, rest);
 }
 
 export interface StartConversationInput {

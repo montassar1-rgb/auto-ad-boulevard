@@ -115,6 +115,40 @@
       }
     },
     {
+      "name": "getFavorite",
+      "method": "GET",
+      "path": "/api/public/favorites/$id",
+      "file": "src/routes/api/public/favorites.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "favorite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "favorite"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getListing",
       "method": "GET",
       "path": "/api/public/listings/$id",
@@ -1073,6 +1107,92 @@
       }
     },
     {
+      "name": "listFavorites",
+      "method": "GET",
+      "path": "/api/public/favorites",
+      "file": "src/routes/api/public/favorites.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "listings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "year": {
+                  "type": "number"
+                },
+                "mileage": {
+                  "type": "number"
+                },
+                "fuel": {
+                  "type": "string"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "sellerType": {
+                  "type": "string"
+                },
+                "sellerName": {
+                  "type": "string"
+                },
+                "image": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "urgent": {
+                  "type": "boolean"
+                },
+                "featured": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "price",
+                "currency",
+                "year",
+                "mileage",
+                "fuel",
+                "city",
+                "sellerType",
+                "sellerName",
+                "image",
+                "urgent",
+                "featured"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "listings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listListings",
       "method": "GET",
       "path": "/api/public/listings",
@@ -1761,6 +1881,44 @@
       }
     },
     {
+      "name": "setFavorite",
+      "method": "PUT",
+      "path": "/api/public/favorites/$id",
+      "file": "src/routes/api/public/favorites.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "favorite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "favorite"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "favorite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "favorite"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "startConversation",
       "method": "POST",
       "path": "/api/public/conversations",
@@ -1814,7 +1972,7 @@
     "src/lib/export-countries.ts": "sha256:c2623f50b3c020c763087cc114640f54d8faad889c67b1fae55e0ecc9a422e25",
     "src/lib/governorates.ts": "sha256:c058d723b38765a79f21e5827a230b7036b6d62cba28a02b32e3521c1653929a",
     "src/lib/listings.ts": "sha256:59e117feb2f3ae13f8e49a7a66628279ad9ceed20b74a6ca299d7cde25d64a1f",
-    "src/lib/mobile-api.server.ts": "sha256:6774f1dae103df02e85b72d03f5d511d35b2139aa4c1d1839adc69c24aefe4cd",
+    "src/lib/mobile-api.server.ts": "sha256:4a7b642dff7a0d78ecd02d321081dae7652a974a5f59eb37a19261e9abd891b5",
     "src/lib/mobile-parts.server.ts": "sha256:0d198e3d77a4417ed460f2b51d984d6bf9968c0071f7fcffbb9024bd28425bb4",
     "src/lib/mobile-services.server.ts": "sha256:885c68c5c70231508fb96c9f5f75c6463bbe86faef775b2d1391c72345152a7d",
     "src/lib/opening-hours.ts": "sha256:def7bb7c7835b959b7d06778f5deda632bd9f860d2e75719448de985a94ad216",
@@ -1830,6 +1988,8 @@
     "src/routes/api/public/contact-message-email.ts": "sha256:a2bbd03909dd6d23cfc6a459fd53643dc9e96d64a8bb9bb6c2fbd0de2438169f",
     "src/routes/api/public/conversations.$id.ts": "sha256:33b30ad49c1aba414e897841c4b50996f6ef94d7ad9a1987f98204ba76cdbbbf",
     "src/routes/api/public/conversations.ts": "sha256:44af29d19540538dec4f55fdcff688f6cef5c8ee3ea9903f9736de0f92c5a87f",
+    "src/routes/api/public/favorites.$id.ts": "sha256:231ed85d0034777b46b77aa6736e0729ff6264d7d1f7e6507f1215490f726dce",
+    "src/routes/api/public/favorites.ts": "sha256:82a1c22b401840046cdfe189129ad3304ddcc1ea46d33f18eb489da8cdd66610",
     "src/routes/api/public/listings.$id.ts": "sha256:d2b5354b99d1c4763196407349f4b13518a32be2c781a533874642f7ba681de5",
     "src/routes/api/public/listings.ts": "sha256:dd27b43da3c91f358943edaf0ae29c473bae080901cb1ec50590758260c11e41",
     "src/routes/api/public/me.ts": "sha256:30d18c57dfdafbedab9743fb20efe4b932b9360f7dfa34a3bb543be0f47b6b1f",

@@ -53,7 +53,7 @@ export default function SearchScreen() {
   const pickRef = useRef(pick);
   pickRef.current = pick;
 
-  // A tile on the home screen opens this tab on its section.
+  // A tile on the home screen opens this page on its section.
   useEffect(() => {
     if (isSection(params.section)) pickRef.current(params.section);
   }, [params.section]);
@@ -80,6 +80,7 @@ export default function SearchScreen() {
   return (
     <CatalogList
       title="Trouver une voiture"
+      tabbed={false}
       searchLabel={used ? "Marque ou modèle" : "Marque ou modèle neuf"}
       query={query}
       onQuery={setQuery}

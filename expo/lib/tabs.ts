@@ -11,7 +11,7 @@ export type AppTab = {
 /** The app's places, in order of use. Both tab layouts map over this list. */
 export const tabs: AppTab[] = [
   { name: "(accueil)", title: "Accueil", sf: { default: "house", selected: "house.fill" }, md: "home", web: "home" },
-  { name: "(recherche)", title: "Recherche", sf: { default: "magnifyingglass", selected: "magnifyingglass" }, md: "search", web: "search" },
+  { name: "(favoris)", title: "Favoris", sf: { default: "heart", selected: "heart.fill" }, md: "favorite", web: "favorite" },
   { name: "(publier)", title: "Publier", sf: { default: "plus.circle.fill", selected: "plus.circle.fill" }, md: "add_circle", web: "add" },
   { name: "(messages)", title: "Messages", sf: { default: "bubble.left.and.bubble.right", selected: "bubble.left.and.bubble.right.fill" }, md: "chat", web: "chat" },
   { name: "(compte)", title: "Compte", sf: { default: "person", selected: "person.fill" }, md: "person", web: "person" },

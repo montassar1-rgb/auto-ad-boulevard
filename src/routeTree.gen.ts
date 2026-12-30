@@ -62,6 +62,7 @@ import { Route as ApiPublicChargingStationsRouteImport } from './routes/api/publ
 import { Route as ApiPublicComparisonSummaryRouteImport } from './routes/api/public/comparison-summary'
 import { Route as ApiPublicContactMessageEmailRouteImport } from './routes/api/public/contact-message-email'
 import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
+import { Route as ApiPublicFavoritesRouteImport } from './routes/api/public/favorites'
 import { Route as ApiPublicListingsRouteImport } from './routes/api/public/listings'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicNewCarsRouteImport } from './routes/api/public/new-cars'
@@ -74,6 +75,7 @@ import { Route as NeufSlugVersionRouteImport } from './routes/neuf.$slug_.$versi
 import { Route as AuthenticatedAdminAnnoncesIdRouteImport } from './routes/_authenticated/admin_.annonces.$id'
 import { Route as AuthenticatedAdminVersionsCarIdRouteImport } from './routes/_authenticated/admin_.versions.$carId'
 import { Route as ApiPublicConversationsIdRouteImport } from './routes/api/public/conversations.$id'
+import { Route as ApiPublicFavoritesIdRouteImport } from './routes/api/public/favorites.$id'
 import { Route as ApiPublicListingsIdRouteImport } from './routes/api/public/listings.$id'
 import { Route as ApiPublicNewCarVersionsIdRouteImport } from './routes/api/public/new-car-versions.$id'
 import { Route as ApiPublicNewCarsIdRouteImport } from './routes/api/public/new-cars.$id'
@@ -361,6 +363,11 @@ const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
   path: '/api/public/conversations',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFavoritesRoute = ApiPublicFavoritesRouteImport.update({
+  id: '/api/public/favorites',
+  path: '/api/public/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicListingsRoute = ApiPublicListingsRouteImport.update({
   id: '/api/public/listings',
   path: '/api/public/listings',
@@ -424,6 +431,11 @@ const ApiPublicConversationsIdRoute =
     path: '/$id',
     getParentRoute: () => ApiPublicConversationsRoute,
   } as any)
+const ApiPublicFavoritesIdRoute = ApiPublicFavoritesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicFavoritesRoute,
+} as any)
 const ApiPublicListingsIdRoute = ApiPublicListingsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -520,6 +532,7 @@ export interface FileRoutesByFullPath {
   '/api/public/comparison-summary': typeof ApiPublicComparisonSummaryRoute
   '/api/public/contact-message-email': typeof ApiPublicContactMessageEmailRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
@@ -532,6 +545,7 @@ export interface FileRoutesByFullPath {
   '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/admin/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
+  '/api/public/favorites/$id': typeof ApiPublicFavoritesIdRoute
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
@@ -594,6 +608,7 @@ export interface FileRoutesByTo {
   '/api/public/comparison-summary': typeof ApiPublicComparisonSummaryRoute
   '/api/public/contact-message-email': typeof ApiPublicContactMessageEmailRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
@@ -606,6 +621,7 @@ export interface FileRoutesByTo {
   '/admin/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/admin/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
+  '/api/public/favorites/$id': typeof ApiPublicFavoritesIdRoute
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
@@ -670,6 +686,7 @@ export interface FileRoutesById {
   '/api/public/comparison-summary': typeof ApiPublicComparisonSummaryRoute
   '/api/public/contact-message-email': typeof ApiPublicContactMessageEmailRoute
   '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/favorites': typeof ApiPublicFavoritesRouteWithChildren
   '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/new-cars': typeof ApiPublicNewCarsRouteWithChildren
@@ -682,6 +699,7 @@ export interface FileRoutesById {
   '/_authenticated/admin_/annonces/$id': typeof AuthenticatedAdminAnnoncesIdRoute
   '/_authenticated/admin_/versions/$carId': typeof AuthenticatedAdminVersionsCarIdRoute
   '/api/public/conversations/$id': typeof ApiPublicConversationsIdRoute
+  '/api/public/favorites/$id': typeof ApiPublicFavoritesIdRoute
   '/api/public/listings/$id': typeof ApiPublicListingsIdRoute
   '/api/public/new-car-versions/$id': typeof ApiPublicNewCarVersionsIdRoute
   '/api/public/new-cars/$id': typeof ApiPublicNewCarsIdRoute
@@ -746,6 +764,7 @@ export interface FileRouteTypes {
     | '/api/public/comparison-summary'
     | '/api/public/contact-message-email'
     | '/api/public/conversations'
+    | '/api/public/favorites'
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
@@ -758,6 +777,7 @@ export interface FileRouteTypes {
     | '/admin/annonces/$id'
     | '/admin/versions/$carId'
     | '/api/public/conversations/$id'
+    | '/api/public/favorites/$id'
     | '/api/public/listings/$id'
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
@@ -820,6 +840,7 @@ export interface FileRouteTypes {
     | '/api/public/comparison-summary'
     | '/api/public/contact-message-email'
     | '/api/public/conversations'
+    | '/api/public/favorites'
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
@@ -832,6 +853,7 @@ export interface FileRouteTypes {
     | '/admin/annonces/$id'
     | '/admin/versions/$carId'
     | '/api/public/conversations/$id'
+    | '/api/public/favorites/$id'
     | '/api/public/listings/$id'
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
@@ -895,6 +917,7 @@ export interface FileRouteTypes {
     | '/api/public/comparison-summary'
     | '/api/public/contact-message-email'
     | '/api/public/conversations'
+    | '/api/public/favorites'
     | '/api/public/listings'
     | '/api/public/me'
     | '/api/public/new-cars'
@@ -907,6 +930,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin_/annonces/$id'
     | '/_authenticated/admin_/versions/$carId'
     | '/api/public/conversations/$id'
+    | '/api/public/favorites/$id'
     | '/api/public/listings/$id'
     | '/api/public/new-car-versions/$id'
     | '/api/public/new-cars/$id'
@@ -957,6 +981,7 @@ export interface RootRouteChildren {
   ApiPublicComparisonSummaryRoute: typeof ApiPublicComparisonSummaryRoute
   ApiPublicContactMessageEmailRoute: typeof ApiPublicContactMessageEmailRoute
   ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
+  ApiPublicFavoritesRoute: typeof ApiPublicFavoritesRouteWithChildren
   ApiPublicListingsRoute: typeof ApiPublicListingsRouteWithChildren
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicNewCarsRoute: typeof ApiPublicNewCarsRouteWithChildren
@@ -1345,6 +1370,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicConversationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/favorites': {
+      id: '/api/public/favorites'
+      path: '/api/public/favorites'
+      fullPath: '/api/public/favorites'
+      preLoaderRoute: typeof ApiPublicFavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/listings': {
       id: '/api/public/listings'
       path: '/api/public/listings'
@@ -1428,6 +1460,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/conversations/$id'
       preLoaderRoute: typeof ApiPublicConversationsIdRouteImport
       parentRoute: typeof ApiPublicConversationsRoute
+    }
+    '/api/public/favorites/$id': {
+      id: '/api/public/favorites/$id'
+      path: '/$id'
+      fullPath: '/api/public/favorites/$id'
+      preLoaderRoute: typeof ApiPublicFavoritesIdRouteImport
+      parentRoute: typeof ApiPublicFavoritesRoute
     }
     '/api/public/listings/$id': {
       id: '/api/public/listings/$id'
@@ -1543,6 +1582,17 @@ const ApiPublicConversationsRouteWithChildren =
     ApiPublicConversationsRouteChildren,
   )
 
+interface ApiPublicFavoritesRouteChildren {
+  ApiPublicFavoritesIdRoute: typeof ApiPublicFavoritesIdRoute
+}
+
+const ApiPublicFavoritesRouteChildren: ApiPublicFavoritesRouteChildren = {
+  ApiPublicFavoritesIdRoute: ApiPublicFavoritesIdRoute,
+}
+
+const ApiPublicFavoritesRouteWithChildren =
+  ApiPublicFavoritesRoute._addFileChildren(ApiPublicFavoritesRouteChildren)
+
 interface ApiPublicListingsRouteChildren {
   ApiPublicListingsIdRoute: typeof ApiPublicListingsIdRoute
 }
@@ -1628,6 +1678,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicComparisonSummaryRoute: ApiPublicComparisonSummaryRoute,
   ApiPublicContactMessageEmailRoute: ApiPublicContactMessageEmailRoute,
   ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
+  ApiPublicFavoritesRoute: ApiPublicFavoritesRouteWithChildren,
   ApiPublicListingsRoute: ApiPublicListingsRouteWithChildren,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicNewCarsRoute: ApiPublicNewCarsRouteWithChildren,

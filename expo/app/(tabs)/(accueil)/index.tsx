@@ -20,10 +20,12 @@ import { hairline, space, useAppColorScheme, useThemeColors } from "@/lib/theme"
 type Category = ListServicesOutput["categories"][number];
 type Home = { status: "loading" } | { status: "error" } | { status: "ready"; car: NewCar | null; used: Listing | null; categories: Category[]; services: Service[] };
 
-const SECTIONS: { section: string; label: string; icon: SFSymbol }[] = [
+const SECTIONS: { section: string | null; label: string; icon: SFSymbol }[] = [
   { section: "occasion", label: "Occasions", icon: "car.fill" },
   { section: "neuf", label: "Neuf", icon: "sparkles" },
   { section: "electrique", label: "Électrique", icon: "leaf.fill" },
+  // Services have a list of their own, outside the car search.
+  { section: null, label: "Services auto", icon: "wrench.fill" },
 ];
 
 const LINKS: { path: "/bornes" | "/showrooms" | "/pieces"; label: string; icon: SFSymbol }[] = [
@@ -36,7 +38,7 @@ const logoLight = require("../../../assets/logo-light.png");
 const logoDark = require("../../../assets/logo-dark.png");
 
 function openSearch(section?: string) {
-  router.navigate({ pathname: "/recherche", params: section ? { section } : {} });
+  router.push({ pathname: "/recherche", params: section ? { section } : {} });
 }
 
 function SectionTitle({ title, onAll }: { title: string; onAll: () => void }) {
@@ -143,15 +145,15 @@ export default function HomeScreen() {
       <View style={{ flexDirection: "row", gap: space.stack }}>
         {SECTIONS.map((s) => (
           <Pressable
-            key={s.section}
+            key={s.label}
             accessibilityRole="button"
             accessibilityLabel={s.label}
-            onPress={() => openSearch(s.section)}
+            onPress={() => (s.section ? openSearch(s.section) : router.push("/services"))}
             className="rounded-control bg-card active:bg-secondary"
-            style={[edge, { flex: 1, minHeight: 76, alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: space.item }]}
+            style={[edge, { flex: 1, minHeight: 76, alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: space.item, paddingHorizontal: 4 }]}
           >
             <SymbolView {...symbolProps(s.icon)} size={26} tintColor={colors.primary} />
-            <Text className="text-[13px] font-medium text-foreground">{s.label}</Text>
+            <Text className="text-center text-[13px] font-medium text-foreground">{s.label}</Text>
           </Pressable>
         ))}
       </View>

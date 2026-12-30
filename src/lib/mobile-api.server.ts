@@ -21,3 +21,41 @@ export function absoluteImages(paths: (string | null | undefined)[]): string[] {
 export function isActive(until: string | null): boolean {
   return until !== null && Date.parse(until) > Date.now();
 }
+
+/** The columns a listing card is built from. */
+export const LISTING_CARD_SELECT =
+  "id,images,seller_type,title,price,currency,year,mileage,fuel,city,seller_name,featured_until,urgent_until" as const;
+
+type ListingCardRow = {
+  id: string;
+  images: string[];
+  seller_type: string;
+  title: string;
+  price: number;
+  currency: string;
+  year: number;
+  mileage: number;
+  fuel: string;
+  city: string;
+  seller_name: string;
+  featured_until: string | null;
+  urgent_until: string | null;
+};
+
+export function toListingCard(row: ListingCardRow) {
+  return {
+    id: row.id,
+    title: row.title,
+    price: row.price,
+    currency: row.currency,
+    year: row.year,
+    mileage: row.mileage,
+    fuel: row.fuel,
+    city: row.city,
+    sellerType: row.seller_type,
+    sellerName: row.seller_name,
+    image: absoluteImage(row.images[0]),
+    urgent: isActive(row.urgent_until),
+    featured: isActive(row.featured_until),
+  };
+}
