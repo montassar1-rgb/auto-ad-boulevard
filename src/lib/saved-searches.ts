@@ -29,7 +29,7 @@ export function searchAlertsQueryOptions(userId: string, searchId: string, page:
     queryKey: ["search-alerts", userId, searchId, page],
     queryFn: async () => {
       const { data, error, count } = await supabase.from("search_alerts")
-        .select("id,listing_id,created_at,read_at,listings(id,title,price,currency)", { count: "exact" })
+        .select("id,listing_id,created_at,read_at,listings(id,ref,title,price,currency)", { count: "exact" })
         .eq("saved_search_id", searchId)
         .order("created_at", { ascending: false }).order("id")
         .range((page - 1) * 10, page * 10 - 1);

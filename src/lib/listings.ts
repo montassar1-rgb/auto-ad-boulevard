@@ -13,10 +13,11 @@ export type Listing = Tables<"listings">;
 
 // Lists only read what a card shows; the description and the technical fields stay on the detail page.
 export const LISTING_CARD_COLUMNS =
-  "id,images,seller_type,title,price,currency,year,condition,mileage,fuel,city,origin_country,seller_name,featured_until,urgent_until";
+  "id,ref,images,seller_type,title,price,currency,year,condition,mileage,fuel,city,origin_country,seller_name,featured_until,urgent_until";
 export type ListingCardData = Pick<
   Listing,
   | "id"
+  | "ref"
   | "images"
   | "seller_type"
   | "title"
@@ -354,16 +355,20 @@ export const latestListingsQueryOptions = queryOptions({
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export function listingQueryOptions(id: string) {
+const REF = /^\d{1,15}$/;
+
+// `key` is the listing's UUID or its short public number, as `listingKeyFromParam` reads it from an address.
+export function listingQueryOptions(key: string) {
   return queryOptions({
-    queryKey: ["listings", "detail", id],
+    queryKey: ["listings", "detail", key],
     queryFn: async (): Promise<Listing> => {
-      if (!UUID.test(id)) throw notFound();
-      const { data, error } = await supabase
-        .from("listings")
-        .select("*")
-        .eq("id", id)
-        .maybeSingle();
+      const byId = UUID.test(key);
+      if (!byId && !REF.test(key)) throw notFound();
+      const query = supabase.from("listings").select("*");
+      const { data, error } = await (byId
+        ? query.eq("id", key)
+        : query.eq("ref", Number(key))
+      ).maybeSingle();
       if (error) throw new Error(error.message);
       if (!data) throw notFound();
       return data;

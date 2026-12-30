@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BRANDS, MAX_LISTING_YEAR, formatKm, formatPrice } from "@/lib/listings";
-import { seoHead, slugParam } from "@/lib/seo";
+import { listingParam, seoHead } from "@/lib/seo";
 import {
   MIN_COMPARABLES,
   VALUATION_YEAR_SPAN,
@@ -129,7 +129,7 @@ function ValuationPage() {
                   <ul className="!list-none !pl-0">
                     {comparables.data.slice(0, 8).map((c) => (
                       <li key={c.id} className="text-sm">
-                        <Link to="/annonces/$id" params={{ id: slugParam(c.title, c.id) }}>
+                        <Link to="/annonces/$id" params={{ id: listingParam(c) }}>
                           {c.title}
                         </Link>{" "}
                         — {c.year}, {formatKm(c.mileage)}, {formatPrice(c.price)}

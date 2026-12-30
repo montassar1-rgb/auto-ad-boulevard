@@ -262,6 +262,7 @@ describe("critères d’occasion", () => {
 describe("annonces similaires", () => {
   const base: Listing = {
     id: "current",
+    ref: 1,
     featured_until: null,
     urgent_until: null,
     user_id: "seller",

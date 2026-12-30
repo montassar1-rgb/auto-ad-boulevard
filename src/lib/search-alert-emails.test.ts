@@ -18,6 +18,7 @@ function setup(
 ) {
   const listing = {
     id: listingId,
+    ref: 1042,
     title: "Peugeot 208",
     price: 54500,
     currency: "TND",
@@ -79,7 +80,7 @@ describe("e-mails d’alerte de recherche", () => {
         title: "Peugeot 208",
         price: expect.stringMatching(/^54\s500\sDT$/),
         city: "Tunis",
-        url: `https://sayara.tn/annonces/peugeot-208-${listingId}`,
+        url: "https://sayara.tn/annonces/peugeot-208-1042",
       },
       `search-alert-${listingId}-u1`,
     );

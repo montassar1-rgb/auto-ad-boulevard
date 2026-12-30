@@ -65,7 +65,7 @@ use the editor.
 - Uploads pass through `compressPhoto`; list queries select `LISTING_CARD_COLUMNS`, not `*`. Why: heavy photos and unused columns slow lists.
 
 - Public pages build their head with `seoHead` (`src/lib/seo.ts`); `SITE_URL` is the fixed base for canonical, og:url, JSON-LD and the sitemap; canonical on leaf routes only. Why: one public address, never the request host.
-- Listings and professionals are linked as `slugParam(label, id)` and routes read the record with `idFromParam`. Why: readable URLs while bare-UUID links keep working.
+- Car listings link as `listingParam` (slug + database-assigned `listings.ref`), read with `listingKeyFromParam`; older addresses 301. Other records keep `slugParam`/`idFromParam`. Why: short URLs, old links still work.
 - Every route declares `staticData.sitemap`; `/sitemap.xml` reads public content with the publishable key. Why: private pages stay out.
 
 - Blog categories live in `blog_categories` (public reads, admin writes), referenced by `blog_posts.category`; category and post slugs never change after creation. Why: stable public addresses for search engines.

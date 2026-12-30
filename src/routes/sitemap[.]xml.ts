@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 
-import { SITE_URL, slugParam } from "@/lib/seo";
+import { SITE_URL, listingParam, slugParam } from "@/lib/seo";
 import {
   isSitemapRouteIncluded,
   sitemapPathForLocation,
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           for (let offset = 0; ; ) {
             const { data, error } = await supabase
               .from("listings")
-              .select("id,title")
+              .select("id,ref,title")
               .eq("status", "active")
               .order("id")
               .range(offset, offset + PAGE_SIZE - 1);
@@ -61,7 +61,7 @@ export const Route = createFileRoute("/sitemap.xml")({
                 "/annonces/$id",
                 router.buildLocation({
                   to: "/annonces/$id",
-                  params: { id: slugParam(row.title as string, row.id as string) },
+                  params: { id: listingParam(row) },
                   search: () => ({}),
                   hash: "",
                 }),

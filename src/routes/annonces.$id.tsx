@@ -1,6 +1,13 @@
-import { breadcrumbJsonLd, idFromParam, noindexHead, seoHead, slugParam, vehicleJsonLd } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  listingKeyFromParam,
+  listingParam,
+  noindexHead,
+  seoHead,
+  vehicleJsonLd,
+} from "@/lib/seo";
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -47,13 +54,20 @@ import {
 
 export const Route = createFileRoute("/annonces/$id")({
   staticData: { sitemap: true },
-  loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(listingQueryOptions(idFromParam(params.id))),
+  loader: async ({ context, params }) => {
+    const listing = await context.queryClient.ensureQueryData(
+      listingQueryOptions(listingKeyFromParam(params.id)),
+    );
+    // Older links (long identifier, former title) move for good to the listing's current address.
+    const id = listingParam(listing);
+    if (params.id !== id) throw redirect({ to: "/annonces/$id", params: { id }, statusCode: 301 });
+    return listing;
+  },
   head: ({ loaderData }) => {
     if (!loaderData) return noindexHead("Annonce — Sayara");
     const l = loaderData;
     const used = l.condition !== "neuf";
-    const path = `/annonces/${slugParam(l.title, l.id)}`;
+    const path = `/annonces/${listingParam(l)}`;
     const title = `${l.title} — ${formatPrice(l.price, l.currency)} | Sayara`;
     const description = `${l.brand} ${l.model} ${l.year}${used ? `, ${formatKm(l.mileage)}` : ", neuve"}, ${optionLabel(FUELS, l.fuel)}, à ${l.city}. ${formatPrice(l.price, l.currency)}. Vendu par ${l.seller_name.replace(/\.$/, "")}.`;
     const section =
@@ -111,8 +125,9 @@ function Missing({ text }: { text: string }) {
 }
 
 function ListingPage() {
-  const id = idFromParam(Route.useParams().id);
-  const { data: listing } = useSuspenseQuery(listingQueryOptions(id));
+  const { data: listing } = useSuspenseQuery(
+    listingQueryOptions(listingKeyFromParam(Route.useParams().id)),
+  );
   const [current, setCurrent] = useState(0);
   const [showPhone, setShowPhone] = useState(false);
   const image = listing.images[current] ?? listing.images[0];

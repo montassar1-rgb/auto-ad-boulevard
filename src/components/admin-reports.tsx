@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { DeleteButton } from "@/components/delete-button";
 import { formatDate, optionLabel } from "@/lib/listings";
 import { REPORT_REASONS } from "@/lib/reports";
-import { slugParam } from "@/lib/seo";
+import { listingParam } from "@/lib/seo";
 
 const FAILED = "L’action n’a pas pu être effectuée. Rechargez la liste.";
 
@@ -17,7 +17,7 @@ export function ReportsAdmin() {
     queryFn: async () => {
       const { data, error, count } = await supabase
         .from("listing_reports")
-        .select("id,reason,details,created_at,listings(id,title,status)", { count: "exact" })
+        .select("id,reason,details,created_at,listings(id,ref,title,status)", { count: "exact" })
         .order("created_at", { ascending: false })
         .order("id")
         .limit(50);
@@ -106,7 +106,7 @@ export function ReportsAdmin() {
                         <Button asChild variant="outline" size="sm">
                           <Link
                             to="/annonces/$id"
-                            params={{ id: slugParam(report.listings.title, report.listings.id) }}
+                            params={{ id: listingParam(report.listings) }}
                           >
                             Voir l’annonce
                           </Link>

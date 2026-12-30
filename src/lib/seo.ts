@@ -37,6 +37,20 @@ export function idFromParam(param: string) {
   return UUID_AT_END.exec(param)?.[0] ?? param;
 }
 
+// Address of a car listing: "renault-clio-2019-1042". The words are decoration: the short number the database
+// gave the listing identifies it, so the address survives a title change.
+export function listingParam(listing: { title: string; ref: number }) {
+  const slug = slugify(listing.title);
+  return slug ? `${slug}-${listing.ref}` : String(listing.ref);
+}
+
+const REF_AT_END = /(?:^|-)(\d{1,15})$/;
+
+// What identifies the listing in an address: its short number, or the UUID of links made before the numbers.
+export function listingKeyFromParam(param: string) {
+  return UUID_AT_END.exec(param)?.[0] ?? REF_AT_END.exec(param)?.[1] ?? param;
+}
+
 export function clip(text: string, max = 160) {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= max) return clean;

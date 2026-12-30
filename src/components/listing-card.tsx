@@ -1,4 +1,4 @@
-import { slugParam } from "@/lib/seo";
+import { listingParam } from "@/lib/seo";
 import { Link } from "@tanstack/react-router";
 import { Car, MapPin } from "lucide-react";
 import { CompareButton } from "@/components/compare-button";
@@ -67,7 +67,7 @@ export function ListingCard({ listing, eager = false, demonstration = false }: {
     <article className={className} aria-label={`${listing.title} — exemple fictif`}>{content}</article>
   ) : (
     <div className="relative">
-      <Link to="/annonces/$id" params={{ id: slugParam(listing.title, listing.id) }} className={`${className} h-full`}>{content}</Link>
+      <Link to="/annonces/$id" params={{ id: listingParam(listing) }} className={`${className} h-full`}>{content}</Link>
       <FavoriteButton listingId={listing.id} className="absolute top-2 right-2" />
       {listing.seller_type === "export" ? null : (
         <CompareButton listingId={listing.id} className="absolute top-14 right-2" />

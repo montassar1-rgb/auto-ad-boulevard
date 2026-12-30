@@ -540,6 +540,7 @@ export type Database = {
           price: number
           recharge_ac: string | null
           recharge_dc: string | null
+          ref: number
           seller_name: string
           seller_type: string
           status: string
@@ -575,6 +576,7 @@ export type Database = {
           price: number
           recharge_ac?: string | null
           recharge_dc?: string | null
+          ref?: never
           seller_name: string
           seller_type: string
           status?: string
@@ -609,6 +611,7 @@ export type Database = {
           price?: number
           recharge_ac?: string | null
           recharge_dc?: string | null
+          ref?: never
           seller_name?: string
           seller_type?: string
           status?: string

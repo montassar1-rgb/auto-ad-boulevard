@@ -14,7 +14,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate, optionLabel } from "@/lib/listings";
 import { PROMOTION_DURATIONS, PROMOTION_KINDS, isPromoted } from "@/lib/promotions";
-import { slugParam } from "@/lib/seo";
+import { listingParam } from "@/lib/seo";
 
 const KEY = ["admin", "promotions"];
 
@@ -27,7 +27,7 @@ export function PromotionsAdmin() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("listing_promotion_requests")
-        .select("id,kind,created_at,listings(id,title,seller_name,status)")
+        .select("id,kind,created_at,listings(id,ref,title,seller_name,status)")
         .order("created_at")
         .order("id")
         .limit(100);
@@ -151,7 +151,7 @@ export function PromotionsAdmin() {
                       <Button asChild variant="outline" size="sm">
                         <Link
                           to="/annonces/$id"
-                          params={{ id: slugParam(request.listings.title, request.listings.id) }}
+                          params={{ id: listingParam(request.listings) }}
                         >
                           Voir
                         </Link>

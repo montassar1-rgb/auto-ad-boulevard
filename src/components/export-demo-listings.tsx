@@ -9,22 +9,22 @@ import toyota from "@/assets/export-demo/toyota.webp.asset.json";
 // Visual examples only: never inserted into the real listings or linked to seller contacts.
 const EXAMPLES: ListingCardData[] = [
   {
-    id: "demo-bmw", title: "BMW Série 3 320d", images: [bmw.url], seller_type: "export",
+    id: "demo-bmw", ref: 1, title: "BMW Série 3 320d", images: [bmw.url], seller_type: "export",
     seller_name: "Showroom démo Europe", price: 24500, currency: "EUR", year: 2022,
     condition: "occasion", mileage: 48000, fuel: "diesel", city: "Berlin", origin_country: "Allemagne", featured_until: null, urgent_until: null,
   },
   {
-    id: "demo-byd", title: "BYD Atto 3 électrique", images: [byd.url], seller_type: "export",
+    id: "demo-byd", ref: 2, title: "BYD Atto 3 électrique", images: [byd.url], seller_type: "export",
     seller_name: "Showroom démo Chine", price: 21900, currency: "USD", year: 2026,
     condition: "neuf", mileage: 0, fuel: "electrique", city: "Shenzhen", origin_country: "Chine", featured_until: null, urgent_until: null,
   },
   {
-    id: "demo-hyundai", title: "Hyundai Tucson", images: [hyundai.url], seller_type: "export",
+    id: "demo-hyundai", ref: 3, title: "Hyundai Tucson", images: [hyundai.url], seller_type: "export",
     seller_name: "Showroom démo Corée", price: 89000, currency: "TND", year: 2023,
     condition: "occasion", mileage: 32000, fuel: "essence", city: "Séoul", origin_country: "Corée du Sud", featured_until: null, urgent_until: null,
   },
   {
-    id: "demo-toyota", title: "Toyota Land Cruiser", images: [toyota.url], seller_type: "export",
+    id: "demo-toyota", ref: 4, title: "Toyota Land Cruiser", images: [toyota.url], seller_type: "export",
     seller_name: "Showroom démo Golfe", price: 57000, currency: "USD", year: 2024,
     condition: "occasion", mileage: 18000, fuel: "essence", city: "Dubaï", origin_country: "Émirats arabes unis", featured_until: null, urgent_until: null,
   },

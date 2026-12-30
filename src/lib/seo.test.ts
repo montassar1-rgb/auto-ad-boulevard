@@ -1,7 +1,28 @@
 import { describe, expect, it } from "vitest";
-import { idFromParam, pathWithSearch, seoHead, slugParam, vehicleJsonLd } from "@/lib/seo";
+import {
+  idFromParam,
+  listingKeyFromParam,
+  listingParam,
+  pathWithSearch,
+  seoHead,
+  slugParam,
+  vehicleJsonLd,
+} from "@/lib/seo";
 
 const ID = "e7358e40-77ff-4dba-af7f-cf8417db885b";
+
+describe("adresses des annonces", () => {
+  it("termine l'adresse par le numéro court de l'annonce", () => {
+    const param = listingParam({ title: "Volkswagen Passat 1.6 TDI Bluemotion année 2010", ref: 1042 });
+    expect(param).toBe("volkswagen-passat-1-6-tdi-bluemotion-annee-2010-1042");
+    expect(listingKeyFromParam(param)).toBe("1042");
+    expect(listingKeyFromParam("1042")).toBe("1042");
+  });
+  it("retrouve l'annonce d'un ancien lien à identifiant long", () => {
+    expect(listingKeyFromParam(`volkswagen-passat-annee-2010-${ID}`)).toBe(ID);
+    expect(listingKeyFromParam(ID)).toBe(ID);
+  });
+});
 
 describe("adresses lisibles", () => {
   it("place le titre avant l'identifiant et retrouve l'identifiant", () => {

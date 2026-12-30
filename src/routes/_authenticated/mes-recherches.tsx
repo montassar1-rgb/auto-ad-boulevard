@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { savedSearchesQueryOptions, searchAlertsQueryOptions } from "@/lib/saved-searches";
 import { formatPrice, parseListingSearch } from "@/lib/listings";
-import { noindexHead, slugParam } from "@/lib/seo";
+import { listingParam, noindexHead } from "@/lib/seo";
 export const Route = createFileRoute("/_authenticated/mes-recherches")({
   staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(savedSearchesQueryOptions(context.user.id)),
@@ -61,7 +61,7 @@ function SearchMatches({ userId, searchId }: { userId: string; searchId: string 
   return <div className="mt-3">
     {query.data.items.length === 0 ? <p className="text-sm text-muted-foreground">Aucune nouvelle annonce correspondante pour le moment.</p> : <ul className="divide-y divide-border">{query.data.items.map((alert) => alert.listings ? <li key={alert.id} className="py-3">
       {!alert.read_at ? <span className="text-xs font-semibold text-primary">Nouvelle annonce</span> : <span className="text-xs text-muted-foreground">Consultée</span>}
-      <Link to="/annonces/$id" params={{ id: slugParam(alert.listings.title, alert.listings.id) }} onClick={() => mark.mutate(alert.id)} className="mt-1 block [overflow-wrap:anywhere] font-semibold hover:underline">{alert.listings.title}</Link>
+      <Link to="/annonces/$id" params={{ id: listingParam(alert.listings) }} onClick={() => mark.mutate(alert.id)} className="mt-1 block [overflow-wrap:anywhere] font-semibold hover:underline">{alert.listings.title}</Link>
       <p className="text-price">{formatPrice(alert.listings.price, alert.listings.currency)}</p>
     </li> : null)}</ul>}
     {query.data.count > 10 ? <div className="mt-2 flex items-center gap-2"><Button variant="outline" disabled={page === 1} onClick={() => setPage(page - 1)}>Précédent</Button><span className="text-sm">Page {page}</span><Button variant="outline" disabled={page * 10 >= query.data.count} onClick={() => setPage(page + 1)}>Suivant</Button></div> : null}

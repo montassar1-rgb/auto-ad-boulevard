@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { formatPrice } from "@/lib/listings";
-import { SITE_URL, slugParam } from "@/lib/seo";
+import { SITE_URL, listingParam } from "@/lib/seo";
 
 type Client = SupabaseClient<Database>;
 
@@ -54,7 +54,7 @@ export async function sendSearchAlertEmails(input: {
   const admin = await input.getAdmin();
   const listing = await admin
     .from("listings")
-    .select("id,title,price,currency,city,status,seller_type")
+    .select("id,ref,title,price,currency,city,status,seller_type")
     .eq("id", input.listingId)
     .maybeSingle();
   if (listing.error) throw new Error(listing.error.message);
@@ -81,7 +81,7 @@ export async function sendSearchAlertEmails(input: {
     title: ad.title,
     price: formatPrice(ad.price, ad.currency),
     city: ad.city,
-    url: `${SITE_URL}/annonces/${slugParam(ad.title, ad.id)}`,
+    url: `${SITE_URL}/annonces/${listingParam(ad)}`,
   };
   let sent = 0;
   for (const recipient of recipients) {

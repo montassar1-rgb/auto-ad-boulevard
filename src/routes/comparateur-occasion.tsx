@@ -14,7 +14,7 @@ import {
   optionLabel,
   type Listing,
 } from "@/lib/listings";
-import { seoHead, slugParam } from "@/lib/seo";
+import { listingParam, seoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/comparateur-occasion")({
   staticData: { sitemap: true },
@@ -145,7 +145,7 @@ function UsedComparator() {
                       </div>
                       <Link
                         to="/annonces/$id"
-                        params={{ id: slugParam(l.title, l.id) }}
+                        params={{ id: listingParam(l) }}
                         className="mt-2 block [overflow-wrap:anywhere] font-semibold hover:underline"
                       >
                         {l.title}

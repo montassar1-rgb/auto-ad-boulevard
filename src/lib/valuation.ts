@@ -40,7 +40,7 @@ export function parseValuationSearch(s: Record<string, unknown>): ValuationSearc
   return out;
 }
 
-export type Comparable = { id: string; title: string; price: number; year: number; mileage: number };
+export type Comparable = { id: string; ref: number; title: string; price: number; year: number; mileage: number };
 
 // Comparable cars: same brand and model, within two model years, on sale locally in dinars.
 export function comparablesQueryOptions(brand: string, model: string, year: number) {
@@ -49,7 +49,7 @@ export function comparablesQueryOptions(brand: string, model: string, year: numb
     queryFn: async (): Promise<Comparable[]> => {
       const { data, error } = await supabase
         .from("listings")
-        .select("id,title,price,year,mileage")
+        .select("id,ref,title,price,year,mileage")
         .eq("status", "active")
         .neq("seller_type", "export")
         .eq("currency", "TND")
