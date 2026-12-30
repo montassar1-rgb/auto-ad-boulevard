@@ -64,7 +64,6 @@ export type PartSearch = {
   etat?: string;
   marque?: string;
   modele?: string;
-  moteur?: string;
   annee?: number;
   ville?: string;
   delegation?: string;
@@ -106,12 +105,7 @@ export function parsePartSearch(search: Record<string, unknown>): PartSearch {
   if (BRANDS.includes(brand)) {
     result.marque = brand;
     const model = text("modele");
-    if (modelsForBrand(brand).includes(model)) {
-      result.modele = model;
-      // A motorisation only narrows a chosen model.
-      const engine = cleanEngine(text("moteur"));
-      if (engine) result.moteur = engine;
-    }
+    if (modelsForBrand(brand).includes(model)) result.modele = model;
   }
   const year = Math.floor(Number(text("annee")));
   if (year >= 1950 && year <= 2100) result.annee = year;
@@ -242,7 +236,6 @@ export function partsQueryOptions(search: PartSearch) {
       if (search.etat) query = query.eq("condition", search.etat);
       if (search.marque) query = query.eq("brand", search.marque);
       if (search.modele) query = query.eq("model", search.modele);
-      if (search.moteur) query = query.eq("engine", search.moteur);
       if (search.annee) query = query.eq("year", search.annee);
       if (search.ville) query = query.eq("city", search.ville);
       if (search.delegation) query = query.eq("delegation", search.delegation);

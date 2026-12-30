@@ -111,9 +111,13 @@ describe("pièces détachées", () => {
     expect(partFormSchema.parse({ ...valid, engine: "  1.2   PureTech 82 ch " }).engine).toBe("1.2 PureTech 82 ch");
     expect(partFormSchema.parse({ ...valid, model: "", engine: "1.2 PureTech" }).engine).toBe("");
     expect(partFormSchema.parse(valid).engine).toBe("");
-    expect(parsePartSearch({ marque: "Peugeot", modele: "208", moteur: "1.2 PureTech 82 ch" }).moteur).toBe(
-      "1.2 PureTech 82 ch",
-    );
-    expect(parsePartSearch({ marque: "Peugeot", moteur: "1.2 PureTech 82 ch" }).moteur).toBeUndefined();
+  });
+
+  it("cherche par marque et modèle des voitures d'occasion, sans motorisation", () => {
+    expect(parsePartSearch({ marque: "Peugeot", modele: "208", moteur: "1.2 PureTech 82 ch" })).toEqual({
+      marque: "Peugeot",
+      modele: "208",
+    });
+    expect(parsePartSearch({ marque: "Peugeot", modele: "Golf" })).toEqual({ marque: "Peugeot" });
   });
 });
