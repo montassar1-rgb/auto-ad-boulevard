@@ -40,9 +40,6 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
       let path = remove ? "" : profile.logo_path;
       let uploaded = "";
       if (file) {
-        // The storage rule refuses a logo from a professional the administrator has not approved yet.
-        if (approved.data !== true)
-          throw new Error("Vous pourrez ajouter votre logo dès l’approbation de votre fiche.");
         validateProfessionalLogo(file);
         const logo = await compressPhoto(file, 512);
         const ext = logo.type === "image/png" ? "png" : logo.type === "image/webp" ? "webp" : "jpg";
@@ -104,7 +101,6 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
           id="professional-logo"
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          disabled={approved.data !== true}
           onChange={(e) => {
             const next = e.target.files?.[0];
             if (!next) return;
@@ -120,9 +116,10 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
           }}
         />
         <p className="text-xs text-muted-foreground">
+          JPG, PNG ou WebP, 2 Mo maximum. Utilisez un logo que vous êtes autorisé à publier.
           {approved.data === false
-            ? "Vous pourrez ajouter votre logo dès que l’administrateur aura approuvé votre fiche."
-            : "JPG, PNG ou WebP, 2 Mo maximum. Utilisez un logo que vous êtes autorisé à publier."}
+            ? " Il sera visible par les visiteurs dès l’approbation de votre fiche."
+            : ""}
         </p>
       </div>
       {profile.logo_path && !remove ? (

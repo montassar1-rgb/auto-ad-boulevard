@@ -505,6 +505,13 @@
       "when": 1798639130544,
       "tag": "0071_part_favorites",
       "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1798896242450,
+      "tag": "0072_professional_logo_before_approval",
+      "breakpoints": true
     }
   ]
 }
