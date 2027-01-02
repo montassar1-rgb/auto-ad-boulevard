@@ -2607,7 +2607,7 @@
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/mobile-messages.ts": "sha256:14a0c2ba0d650d1caffb33952de1a0833d4eb1b774424e1bb313a972841bbddc",
     "src/lib/api-schemas/mobile.ts": "sha256:374149b1a0838091520ace28b3d620db16624f01eaa6b8888bceba63d36b1ee0",
-    "src/lib/catalog.ts": "sha256:5eb2ed9886e7ecb272bf9a505b6f4ceff538f30e61bf3549cf5c704c28db3dba",
+    "src/lib/catalog.ts": "sha256:5e5cc8058371583f20d38ac73fb68a87804f8651310171176b664e4a3773cc52",
     "src/lib/charging-search.ts": "sha256:686e5499ca3e10029833708a2fb603265621a74ec5261a0b17002c408d7a4db1",
     "src/lib/comparison-summary-api.server.ts": "sha256:a65501e4e3edf2e12754bdee728e3f603dfeeed2b20f61a478bb97b2c39afb9d",
     "src/lib/contact-message-email-api.server.ts": "sha256:8cb70741e362df5a10584b9a035f84adedb2c30add8559d618ab050fb1313e86",
