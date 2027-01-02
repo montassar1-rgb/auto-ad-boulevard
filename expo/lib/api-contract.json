@@ -2618,7 +2618,7 @@
     "src/lib/mobile-api.server.ts": "sha256:4a7b642dff7a0d78ecd02d321081dae7652a974a5f59eb37a19261e9abd891b5",
     "src/lib/mobile-parts.server.ts": "sha256:0d198e3d77a4417ed460f2b51d984d6bf9968c0071f7fcffbb9024bd28425bb4",
     "src/lib/mobile-publish.server.ts": "sha256:4b6c958ad47015104748f1b07da5eafa035d1bf3c5dc6d072a90768bf89b7d88",
-    "src/lib/mobile-publish.ts": "sha256:709ac5f6ed82924db915527e564879282801b629467122fded993ade2c2de8eb",
+    "src/lib/mobile-publish.ts": "sha256:894e2636046ab8e20aeadd9105d9caa6574756d886447b91dc26e6ca9eaa7d08",
     "src/lib/mobile-services.server.ts": "sha256:885c68c5c70231508fb96c9f5f75c6463bbe86faef775b2d1391c72345152a7d",
     "src/lib/opening-hours.ts": "sha256:def7bb7c7835b959b7d06778f5deda632bd9f860d2e75719448de985a94ad216",
     "src/lib/parts.ts": "sha256:9810eab0c86ccbbed60d0286a2697f6771aceb5348df56b9521483b042a7ee2a",
