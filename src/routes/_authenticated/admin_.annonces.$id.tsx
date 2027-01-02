@@ -2,7 +2,7 @@ import { accountHead } from "@/lib/account-pages";
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, X } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Star, X } from "lucide-react";
 import { toast } from "sonner";
 import { ContactFields, VehicleFields } from "@/components/listing-fields";
 import { Button } from "@/components/ui/button";
@@ -64,6 +64,15 @@ function EditListingPage() {
       )}
     </div>
   );
+}
+
+/** Moves one photo to another position, keeping the others in order. */
+function movePhoto(images: string[], from: number, to: number): string[] {
+  const next = [...images];
+  const [moved] = next.splice(from, 1);
+  if (moved === undefined) return images;
+  next.splice(to, 0, moved);
+  return next;
 }
 
 function EditForm({ listing }: { listing: Listing }) {
@@ -140,21 +149,67 @@ function EditForm({ listing }: { listing: Listing }) {
         {images.length === 0 ? (
           <p className="text-sm text-muted-foreground">Cette annonce n'a pas de photo.</p>
         ) : (
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-            {images.map((src, i) => (
-              <div key={src} className="relative aspect-square overflow-hidden rounded-lg bg-muted">
-                <img src={src} alt={`Photo ${i + 1}`} className="size-full object-cover" />
-                <button
-                  type="button"
-                  aria-label={`Retirer la photo ${i + 1}`}
-                  onClick={() => setImages(images.filter((url) => url !== src))}
-                  className="absolute top-1 right-1 cursor-pointer rounded-full bg-foreground/80 p-1 text-background"
-                >
-                  <X className="size-3.5" />
-                </button>
-              </div>
-            ))}
-          </div>
+          <>
+            <p className="text-sm text-muted-foreground">
+              La première photo est la photo principale de l'annonce. Utilisez les flèches pour
+              changer l'ordre, ou l'étoile pour placer une photo en premier.
+            </p>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {images.map((src, i) => (
+                <li key={src} className="grid gap-1.5">
+                  <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
+                    <img src={src} alt={`Photo ${i + 1}`} className="size-full object-cover" />
+                    <span className="absolute top-1 left-1 rounded-full bg-foreground/80 px-2 py-0.5 text-xs font-semibold text-background">
+                      {i === 0 ? "Principale" : i + 1}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={`Retirer la photo ${i + 1}`}
+                      onClick={() => setImages(images.filter((url) => url !== src))}
+                      className="absolute top-1 right-1 cursor-pointer rounded-full bg-foreground/80 p-1 text-background"
+                    >
+                      <X className="size-3.5" />
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between gap-1">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      className="size-8"
+                      aria-label={`Avancer la photo ${i + 1}`}
+                      disabled={i === 0}
+                      onClick={() => setImages(movePhoto(images, i, i - 1))}
+                    >
+                      <ChevronLeft className="size-4" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      className="size-8"
+                      aria-label={`Mettre la photo ${i + 1} en principale`}
+                      disabled={i === 0}
+                      onClick={() => setImages(movePhoto(images, i, 0))}
+                    >
+                      <Star className="size-4" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      className="size-8"
+                      aria-label={`Reculer la photo ${i + 1}`}
+                      disabled={i === images.length - 1}
+                      onClick={() => setImages(movePhoto(images, i, i + 1))}
+                    >
+                      <ChevronRight className="size-4" />
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </section>
 
