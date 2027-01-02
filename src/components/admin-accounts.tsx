@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { SellerBadge } from "@/components/seller-badge";
+import { ProfessionalLogo } from "@/components/professional-logo";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -37,6 +38,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { accountDetailsSchema, adminAccountUpdateArgs } from "@/lib/account";
 import { deleteAccount } from "@/lib/account-deletion.functions";
+import { logoUrl, uploadProfessionalLogo, validateProfessionalLogo } from "@/lib/professionals";
 import { requestCloudAccountDeletion, usesExternalAccountDeletion } from "@/lib/account-deletion-client";
 import {
   ACCOUNT_TYPES,
@@ -364,6 +366,9 @@ export function AccountsAdmin({
               {editing?.email || "Compte vendeur"} — le nom et le type sont repris sur ses annonces.
             </DialogDescription>
           </DialogHeader>
+          {editing && (editing.account_type === "garage" || editing.account_type === "service_pro") ? (
+            <AccountLogo key={editing.id} id={editing.id} name={editing.display_name} />
+          ) : null}
           {editing ? (
             <form
               key={editing.id}
@@ -447,5 +452,103 @@ export function AccountsAdmin({
         </DialogContent>
       </Dialog>
     </section>
+  );
+}
+
+/** The administrator adds, replaces or removes a professional's logo; the change is saved at once. */
+function AccountLogo({ id, name }: { id: string; name: string }) {
+  const queryClient = useQueryClient();
+  const [file, setFile] = useState<File | null>(null);
+  const key = ["admin", "account-logo", id];
+  // Members' profiles are not readable by the administrator: the path comes from a scoped action.
+  const logo = useQuery({
+    queryKey: key,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("admin_account_logo", { _user_id: id });
+      if (error) throw new Error(error.message);
+      return { path: data, url: await logoUrl(data) };
+    },
+  });
+  const change = useMutation({
+    mutationFn: async (next: File | null) => {
+      const path = next ? await uploadProfessionalLogo(id, next) : "";
+      const { data: old, error } = await supabase.rpc("admin_set_account_logo", {
+        _user_id: id,
+        _path: path,
+      });
+      if (error) {
+        if (path) await supabase.storage.from("professional-logos").remove([path]);
+        throw new Error("Le logo n’a pas pu être enregistré. Réessayez.");
+      }
+      if (old && old !== path) {
+        const cleanup = await supabase.storage.from("professional-logos").remove([old]);
+        if (cleanup.error)
+          toast.warning("Logo enregistré, mais l’ancien n’a pas pu être retiré du stockage.");
+      }
+      return next !== null;
+    },
+    onSuccess: async (added) => {
+      setFile(null);
+      toast.success(added ? "Logo enregistré." : "Logo retiré.");
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        queryClient.invalidateQueries({ queryKey: ["profile", id] }),
+        queryClient.invalidateQueries({ queryKey: ["professionals"] }),
+        queryClient.invalidateQueries({ queryKey: ["professional-logo"] }),
+        queryClient.invalidateQueries({ queryKey: ["services"] }),
+      ]);
+    },
+    onError: (e) => toast.error(e.message),
+  });
+  return (
+    <div className="grid gap-3 rounded-xl border border-border p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start">
+      <ProfessionalLogo url={logo.data?.url ?? ""} name={name} />
+      <div className="grid min-w-0 gap-2">
+        <Label htmlFor="account-logo">Logo de l’entreprise</Label>
+        <Input
+          key={logo.data?.path ?? ""}
+          id="account-logo"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={(e) => {
+            const next = e.target.files?.[0];
+            if (!next) return;
+            try {
+              validateProfessionalLogo(next);
+              setFile(next);
+            } catch (error) {
+              e.target.value = "";
+              setFile(null);
+              toast.error(error instanceof Error ? error.message : "Logo invalide");
+            }
+          }}
+        />
+        <p className="text-xs text-muted-foreground">
+          JPG, PNG ou WebP, 2 Mo maximum. Le logo est enregistré dès que vous cliquez sur
+          « Enregistrer le logo ».
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            size="sm"
+            disabled={!file || change.isPending}
+            onClick={() => change.mutate(file)}
+          >
+            {change.isPending ? "Enregistrement…" : "Enregistrer le logo"}
+          </Button>
+          {logo.data?.path ? (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={change.isPending}
+              onClick={() => change.mutate(null)}
+            >
+              Retirer le logo
+            </Button>
+          ) : null}
+        </div>
+      </div>
+    </div>
   );
 }

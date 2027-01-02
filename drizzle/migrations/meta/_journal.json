@@ -526,6 +526,13 @@
       "when": 1798898508767,
       "tag": "0074_services_closed_to_showroom_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1798919724132,
+      "tag": "0075_admin_sets_professional_logo",
+      "breakpoints": true
     }
   ]
 }

@@ -1334,6 +1334,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_account_logo: { Args: { _user_id: string }; Returns: string }
       admin_account_phone: { Args: { _user_id: string }; Returns: string }
       admin_delete_account_data: {
         Args: { _user_id: string }
@@ -1353,6 +1354,10 @@ export type Database = {
           phone: string
           suspended: boolean
         }[]
+      }
+      admin_set_account_logo: {
+        Args: { _path: string; _user_id: string }
+        Returns: string
       }
       admin_set_listing_promotion: {
         Args: { _days: number; _kind: string; _listing_id: string }
