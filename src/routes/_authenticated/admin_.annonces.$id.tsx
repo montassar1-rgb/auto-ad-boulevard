@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -27,22 +28,10 @@ import {
 } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
 
-const TITLE = "Modifier une annonce — Sayara";
-const DESCRIPTION = "Modifiez ou validez une annonce de voiture d'occasion.";
 
 export const Route = createFileRoute("/_authenticated/admin_/annonces/$id")({
   staticData: { sitemap: false },
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/admin_/annonces/$id"),
   component: EditListingPage,
 });
 

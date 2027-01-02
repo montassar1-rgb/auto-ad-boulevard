@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -8,22 +9,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { isServiceAccount, type Profile } from "@/lib/listings";
 
-const TITLE = "Déposer une annonce de service auto — Sayara";
-const DESCRIPTION =
-  "Publiez gratuitement votre service automobile : garage, lavage, pneus, carrosserie, pièces, import, assurance ou location.";
 
 export const Route = createFileRoute("/_authenticated/deposer-service")({
   staticData: { sitemap: false },
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/deposer-service"),
   component: PostServicePage,
 });
 

@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Car, Pencil, Plus } from "lucide-react";
@@ -23,25 +24,7 @@ import { listingStatisticsQueryOptions } from "@/lib/listing-statistics";
 
 export const Route = createFileRoute("/_authenticated/mes-annonces")({
   staticData: { sitemap: false },
-  head: () => ({
-    meta: [
-      { title: "Mes annonces — Sayara" },
-      {
-        name: "description",
-        content:
-          "Gérez vos annonces auto : modifiez-les, marquez-les comme vendues ou supprimez-les.",
-      },
-      { property: "og:title", content: "Mes annonces — Sayara" },
-      {
-        property: "og:description",
-        content:
-          "Gérez vos annonces auto : modifiez-les, marquez-les comme vendues ou supprimez-les.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/mes-annonces"),
   component: MyListingsPage,
 });
 

@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -25,11 +26,7 @@ export const Route = createFileRoute("/_authenticated/messages")({
       context.queryClient.ensureQueryData(messagesQueryOptions(context.user.id, deps.conversation, deps.messagesPage ?? 1)),
     ]);
   },
-  head: () => ({ meta: [
-    { title: "Mes messages — Sayara" }, { name: "description", content: "Échangez en privé avec les acheteurs et vendeurs sur Sayara." },
-    { property: "og:title", content: "Mes messages — Sayara" }, { property: "og:description", content: "Votre messagerie privée entre acheteurs et vendeurs." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
-  ] }),
+  head: () => accountHead("/_authenticated/messages"),
   component: MessagesPage,
   errorComponent: () => <div className="mx-auto max-w-4xl p-8"><h1 className="text-2xl font-bold">Messagerie indisponible</h1><p className="mt-3">Cette conversation est inaccessible ou n’a pas pu être chargée.</p><Link to="/messages" search={{}} className="mt-4 block text-primary">Retour à mes messages</Link></div>,
   notFoundComponent: () => <p className="p-8">Conversation introuvable.</p>,

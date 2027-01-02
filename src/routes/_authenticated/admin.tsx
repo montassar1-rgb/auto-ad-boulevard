@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { BlogAdmin } from "@/components/admin-blog";
 import { AdvertisingAdmin } from "@/components/admin-advertising";
 import { PromotionsAdmin } from "@/components/admin-promotions";
@@ -48,7 +49,6 @@ import {
 } from "@/lib/listings";
 import { ACCEPTED_PHOTO_TYPES, removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
-const TITLE = "Gestion du site — Sayara";
 
 const TABS = ["articles", "neuf", "electrique", "annonces", "services", "pieces", "comptes", "bornes", "avis", "signalements", "applications", "publicites"];
 
@@ -70,25 +70,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
         }
       : {};
   },
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      {
-        name: "description",
-        content:
-          "Gérez les articles, les voitures neuves, les annonces d’occasion, les comptes et les bornes de recharge.",
-      },
-      { property: "og:title", content: TITLE },
-      {
-        property: "og:description",
-        content:
-          "Gérez les articles, les voitures neuves, les annonces d’occasion, les comptes et les bornes de recharge.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/admin"),
   component: AdminPage,
 });
 

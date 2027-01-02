@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -23,22 +24,11 @@ import {
 import { formatPrice } from "@/lib/listings";
 import { removeStoredPhotos } from "@/lib/photos";
 
-const TITLE = "Versions d'une voiture neuve — Sayara";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const Route = createFileRoute("/_authenticated/admin_/versions/$carId")({
   staticData: { sitemap: false },
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: "Complétez la fiche technique de chaque version." },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: "Complétez la fiche technique de chaque version." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/admin_/versions/$carId"),
   component: VersionsAdminPage,
 });
 

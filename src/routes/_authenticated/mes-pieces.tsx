@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Cog, Pencil, Plus } from "lucide-react";
@@ -17,22 +18,10 @@ import {
 import { removeStoredPhotos } from "@/lib/photos";
 import { slugParam } from "@/lib/seo";
 
-const TITLE = "Mes pièces — Sayara";
-const DESCRIPTION = "Gérez vos annonces de pièces détachées : modifiez-les ou supprimez-les.";
 
 export const Route = createFileRoute("/_authenticated/mes-pieces")({
   staticData: { sitemap: false },
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/mes-pieces"),
   component: MyPartsPage,
 });
 

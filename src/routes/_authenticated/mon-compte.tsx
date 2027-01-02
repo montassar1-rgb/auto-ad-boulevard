@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { useState } from "react";
 import { CitySelect } from "@/components/city-select";
 import { createFileRoute } from "@tanstack/react-router";
@@ -14,23 +15,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { accountDetailsSchema, emailChangeSchema, passwordChangeSchema } from "@/lib/account";
 import { firstError, type Profile } from "@/lib/listings";
 
-const TITLE = "Mon compte — Sayara";
-const DESCRIPTION =
-  "Modifiez votre nom, votre téléphone, votre adresse e-mail et votre mot de passe.";
 
 export const Route = createFileRoute("/_authenticated/mon-compte")({
   staticData: { sitemap: false },
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/mon-compte"),
   component: AccountPage,
 });
 

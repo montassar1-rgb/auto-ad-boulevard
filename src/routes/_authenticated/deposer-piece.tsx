@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -8,22 +9,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { isAdminQueryOptions } from "@/lib/catalog";
 import { sellerNeedsProfessionalApproval, type Profile } from "@/lib/listings";
 
-const TITLE = "Vendre une pièce détachée — Sayara";
-const DESCRIPTION =
-  "Déposez gratuitement une annonce de pièce auto neuve ou d'occasion, en tant que particulier ou professionnel.";
 
 export const Route = createFileRoute("/_authenticated/deposer-piece")({
   staticData: { sitemap: false },
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/deposer-piece"),
   component: PostPartPage,
 });
 

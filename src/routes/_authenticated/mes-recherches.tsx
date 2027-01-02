@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
@@ -6,11 +7,11 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { savedSearchesQueryOptions, searchAlertsQueryOptions } from "@/lib/saved-searches";
 import { formatPrice, parseListingSearch } from "@/lib/listings";
-import { listingParam, noindexHead } from "@/lib/seo";
+import { listingParam } from "@/lib/seo";
 export const Route = createFileRoute("/_authenticated/mes-recherches")({
   staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(savedSearchesQueryOptions(context.user.id)),
-  head: () => noindexHead("Mes alertes — Sayara"),
+  head: () => accountHead("/_authenticated/mes-recherches"),
   component: SavedSearches,
   errorComponent: () => <p className="p-8">Vos recherches n’ont pas pu être chargées. Rechargez la page pour réessayer.</p>,
   notFoundComponent: () => <p className="p-8">Page introuvable.</p>,

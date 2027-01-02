@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -13,24 +14,7 @@ import { removeStoredPhotos, uploadListingPhotos } from "@/lib/photos";
 
 export const Route = createFileRoute("/_authenticated/deposer")({
   staticData: { sitemap: false },
-  head: () => ({
-    meta: [
-      { title: "Déposer une annonce — Sayara" },
-      {
-        name: "description",
-        content:
-          "Publiez gratuitement votre annonce de voiture, en tant que particulier ou professionnel.",
-      },
-      { property: "og:title", content: "Déposer une annonce — Sayara" },
-      {
-        property: "og:description",
-        content:
-          "Publiez gratuitement votre annonce de voiture, en tant que particulier ou professionnel.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/deposer"),
   component: PostListingPage,
 });
 

@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
@@ -7,22 +8,10 @@ import { PartListingForm } from "@/components/part-listing-form";
 import { isAdminQueryOptions } from "@/lib/catalog";
 import { partQueryOptions } from "@/lib/parts";
 
-const TITLE = "Modifier ma pièce — Sayara";
-const DESCRIPTION = "Modifiez le contenu, le prix et les photos de votre annonce de pièce.";
 
 export const Route = createFileRoute("/_authenticated/mes-pieces_/$id")({
   staticData: { sitemap: false },
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/mes-pieces_/$id"),
   component: EditMyPartPage,
 });
 

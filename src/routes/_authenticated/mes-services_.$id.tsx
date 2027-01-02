@@ -1,3 +1,4 @@
+import { accountHead } from "@/lib/account-pages";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
@@ -7,22 +8,10 @@ import { ServiceListingForm } from "@/components/service-listing-form";
 import { isAdminQueryOptions } from "@/lib/catalog";
 import { serviceQueryOptions } from "@/lib/services";
 
-const TITLE = "Modifier mon service — Sayara";
-const DESCRIPTION = "Modifiez le contenu, le lieu et les photos de votre annonce de service.";
 
 export const Route = createFileRoute("/_authenticated/mes-services_/$id")({
   staticData: { sitemap: false },
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => accountHead("/_authenticated/mes-services_/$id"),
   component: EditMyServicePage,
 });
 
