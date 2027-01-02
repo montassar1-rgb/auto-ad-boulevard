@@ -91,4 +91,4 @@ use the editor.
 - The phone app signs in with the site's Supabase Auth accounts (`expo/lib/supabase-auth.ts`, server verifier `src/lib/supabase-auth-api.server.ts`); messaging operations require sign-in and run under the caller's RLS, and a conversation is opened only through the `start_listing_conversation` RPC. Why: the app and the site share one account and the same messaging rules.
 - Phone app pages live in the shared tab group under `expo/app/(tabs)/`; bottom content uses `useTabSpace`. Why: the bottom menu stays on every page.
 
-- Signed-in pages take their title and description from `src/lib/account-pages.ts`, read by both the page and the `_authenticated` layout head. Why: the layout is `ssr: false`, so the server never runs a child's `head()`.
+- Signed-in pages get title and description from `src/lib/account-pages.ts`, shared with the `_authenticated` layout head. Why: `ssr: false` stops the server before a child's `head()`.
