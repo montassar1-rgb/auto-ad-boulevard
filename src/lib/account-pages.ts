@@ -92,3 +92,10 @@ export function accountLayoutHead(routeId: string | undefined) {
     ? accountHead(routeId as AccountPage)
     : { meta: [NOINDEX] };
 }
+
+/** Short name of a signed-in page, for the navigation trail. */
+export function accountPageName(routeId: string): string | null {
+  return Object.hasOwn(PAGES, routeId)
+    ? PAGES[routeId as AccountPage][0].replace(/ — Sayara$/, "")
+    : null;
+}

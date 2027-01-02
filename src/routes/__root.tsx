@@ -17,6 +17,7 @@ import { AUTH_USER_KEY } from "@/hooks/use-auth";
 import { AdvertisingProvider } from "@/components/advertising-provider";
 import { AdvertisementPreviewProvider } from "@/components/advertisement-preview-context";
 import { SiteHeader } from "@/components/site-header";
+import { PageTrail } from "@/components/page-trail";
 import { SiteFooter } from "@/components/site-footer";
 import { CompareBar } from "@/components/compare-button";
 import { Toaster } from "@/components/ui/sonner";
@@ -176,6 +177,7 @@ function RootComponent() {
       <AdvertisingProvider>
         <div className="flex min-h-screen flex-col">
           <SiteHeader />
+          <PageTrail />
           <main className="flex-1">
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />

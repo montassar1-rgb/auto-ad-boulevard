@@ -89,23 +89,6 @@ function PartPage() {
         >
           <ArrowLeft className="size-4" aria-hidden="true" /> Toutes les pièces
         </Link>
-        <nav aria-label="Fil d’Ariane" className="min-w-0 text-sm text-muted-foreground">
-          <Link to="/pieces-detachees" search={{}} className="hover:underline">
-            Pièces détachées
-          </Link>
-          {" › "}
-          <Link to="/pieces-detachees" search={{ categorie: part.category }} className="hover:underline">
-            {partCategoryLabel(part.category, categories)}
-          </Link>
-          {" › "}
-          <Link
-            to="/pieces-detachees"
-            search={{ categorie: part.category, sous: part.subcategory }}
-            className="hover:underline"
-          >
-            {partCategoryLabel(part.subcategory, categories)}
-          </Link>
-        </nav>
       </div>
 
       {part.status !== "active" ? (

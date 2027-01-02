@@ -751,3 +751,21 @@ export const blogCategoryFormSchema = z.object({
     .max(999, "Ordre invalide")
     .default(0),
 });
+
+/** Models of one brand with their page address, for the navigation trail. */
+export function brandModelsQueryOptions(brand: string) {
+  return queryOptions({
+    queryKey: ["new-cars", "brand-models", brand],
+    queryFn: async (): Promise<{ model: string; slug: string }[]> => {
+      const { data, error } = await supabase
+        .from("new_cars")
+        .select("model,slug")
+        .eq("brand", brand)
+        .order("model")
+        .order("id")
+        .limit(200);
+      if (error) throw new Error(error.message);
+      return data;
+    },
+  });
+}

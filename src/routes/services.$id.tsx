@@ -109,15 +109,6 @@ function ServicePage() {
         >
           <ArrowLeft className="size-4" aria-hidden="true" /> Tous les services
         </Link>
-        <nav aria-label="Fil d’Ariane" className="min-w-0 text-sm text-muted-foreground">
-          <Link to="/services" search={{}} className="hover:underline">
-            Services
-          </Link>
-          {" › "}
-          <Link to="/services" search={{ categorie: service.category }} className="hover:underline">
-            {serviceCategoryLabel(service.category, categories)}
-          </Link>
-        </nav>
       </div>
 
       {service.status !== "active" ? (
