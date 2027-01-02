@@ -45,22 +45,6 @@ function PostServicePage() {
   });
 
   const admin = useQuery(isAdminQueryOptions(user.id));
-  // A professional car seller is shown as a professional: the administrator approves the account first.
-  const needsApproval = profile.data?.account_type === "garage";
-  const approved = useQuery({
-    queryKey: ["profile", user.id, "approved"],
-    enabled: needsApproval,
-    queryFn: async (): Promise<boolean> => {
-      const { data, error } = await supabase
-        .from("approved_professionals")
-        .select("user_id")
-        .eq("user_id", user.id)
-        .maybeSingle();
-      if (error) throw new Error(error.message);
-      return data !== null;
-    },
-  });
-
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-3xl font-extrabold sm:text-4xl">Déposer une annonce de service</h1>
@@ -85,18 +69,12 @@ function PostServicePage() {
         <p className="mt-6 text-muted-foreground">
           Votre profil n'a pas pu être chargé. Rechargez la page pour réessayer.
         </p>
-      ) : needsApproval && !admin.data && approved.isPending ? (
-        <p className="mt-6 text-muted-foreground">Vérification de votre approbation…</p>
-      ) : needsApproval && !admin.data && approved.isError ? (
-        <p className="mt-6 text-muted-foreground">
-          Votre approbation n’a pas pu être vérifiée. Rechargez la page pour réessayer.
-        </p>
-      ) : needsApproval && !admin.data && approved.data !== true ? (
+      ) : profile.data?.account_type === "garage" && !admin.data ? (
         <div className="mt-6 rounded-xl border border-border bg-card p-6">
-          <h2 className="text-lg font-bold">Compte professionnel en attente de validation</h2>
+          <h2 className="text-lg font-bold">Compte Services auto requis</h2>
           <p className="mt-2 text-muted-foreground">
-            Votre demande a été enregistrée. L’administrateur doit l’approuver avant votre première
-            annonce.
+            Votre compte est un compte professionnel vendeur de voitures. Pour proposer des
+            services, créez un compte Services auto distinct avec une autre adresse e-mail.
           </p>
           <Button asChild variant="outline" className="mt-4">
             <Link to="/services" search={{}}>Voir les services auto</Link>

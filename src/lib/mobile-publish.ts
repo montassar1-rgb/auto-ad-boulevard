@@ -189,9 +189,15 @@ export function publishBlock(kind: AdKind, who: Publisher): { title: string; mes
   const service = isServiceAccount(who.accountType);
   if (kind === "service") {
     if (who.admin || service || who.accountType === "particulier") return null;
-    if (who.accountType !== "garage") {
-      return { title: "Dépôt de service indisponible", message: "Ce type de compte ne peut pas publier d’annonce de service." };
+    // A showroom (professional car seller) and a professional service provider are two distinct accounts.
+    if (who.accountType === "garage") {
+      return {
+        title: "Compte Services auto requis",
+        message:
+          "Votre compte est un compte professionnel vendeur de voitures. Pour proposer des services, créez un compte Services auto distinct avec une autre adresse e-mail.",
+      };
     }
+    return { title: "Dépôt de service indisponible", message: "Ce type de compte ne peut pas publier d’annonce de service." };
   }
   if (kind === "voiture" && service) {
     return {

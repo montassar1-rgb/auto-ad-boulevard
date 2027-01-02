@@ -5,18 +5,15 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { OpeningHoursEditor } from "@/components/opening-hours-editor";
 import { ProfessionalLogo } from "@/components/professional-logo";
 import { supabase } from "@/integrations/supabase/client";
 import { firstError, type Profile } from "@/lib/listings";
-import { parseOpeningHours, validateOpeningHours } from "@/lib/opening-hours";
 import { logoUrl, professionalDetailsSchema, validateProfessionalLogo } from "@/lib/professionals";
 
 export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
   const client = useQueryClient();
   const [file, setFile] = useState<File | null>(null);
   const [remove, setRemove] = useState(false);
-  const [hours, setHours] = useState(() => parseOpeningHours(profile.opening_hours));
   const logo = useQuery({
     queryKey: ["professional-logo", profile.logo_path],
     queryFn: () => logoUrl(profile.logo_path),
@@ -40,7 +37,6 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
         full_address: form.get("full_address"),
       });
       if (!parsed.success) throw new Error(firstError(parsed.error));
-      const opening_hours = validateOpeningHours(hours);
       let path = remove ? "" : profile.logo_path;
       let uploaded = "";
       if (file) {
@@ -56,7 +52,7 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
       }
       const { data, error } = await supabase
         .from("profiles")
-        .update({ ...parsed.data, logo_path: path, opening_hours })
+        .update({ ...parsed.data, logo_path: path })
         .eq("id", profile.id)
         .select("id");
       if (error || !data?.length) {
@@ -80,8 +76,6 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
         client.invalidateQueries({ queryKey: ["profile", profile.id] }),
         client.invalidateQueries({ queryKey: ["professionals"] }),
         client.invalidateQueries({ queryKey: ["professional-logo"] }),
-        client.invalidateQueries({ queryKey: ["services"] }),
-        client.invalidateQueries({ queryKey: ["my-services"] }),
       ]);
       toast.success("Fiche professionnelle enregistrée.");
     },
@@ -154,10 +148,6 @@ export function ProfessionalProfileForm({ profile }: { profile: Profile }) {
           autoComplete="street-address"
         />
       </div>
-      <OpeningHoursEditor value={hours} onChange={setHours} />
-      <p className="text-xs text-muted-foreground">
-        Vos horaires de travail sont affichés sur vos annonces de services.
-      </p>
       <p className="rounded-lg bg-accent p-3 text-sm text-accent-foreground">
         {approved.data === false
           ? "Votre fiche est en attente d’approbation par l’administrateur : elle apparaîtra dans l’annuaire Showrooms dès son accord. "

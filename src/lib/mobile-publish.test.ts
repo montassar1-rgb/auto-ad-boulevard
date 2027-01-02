@@ -21,10 +21,11 @@ describe("who may publish from the phone app", () => {
     expect(publishBlock("piece", member)).toBeNull();
     expect(publishBlock("service", member)).toBeNull();
   });
-  it("lets a professional car seller publish services once approved, never an export account", () => {
+  it("keeps showroom accounts, even approved, and export accounts out of service ads", () => {
     const pro = { ...member, accountType: "garage" };
-    expect(publishBlock("service", pro)?.title).toBe("Compte professionnel en attente de validation");
-    expect(publishBlock("service", { ...pro, approved: true })).toBeNull();
+    expect(publishBlock("service", pro)?.title).toBe("Compte Services auto requis");
+    expect(publishBlock("service", { ...pro, approved: true })?.title).toBe("Compte Services auto requis");
+    expect(publishBlock("service", { ...pro, admin: true })).toBeNull();
     expect(publishBlock("service", { ...member, accountType: "export", approved: true })?.title).toBe("Dépôt de service indisponible");
   });
   it("keeps a professional waiting for the administrator's approval", () => {

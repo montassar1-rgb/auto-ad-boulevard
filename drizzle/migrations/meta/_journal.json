@@ -519,6 +519,13 @@
       "when": 1798896441169,
       "tag": "0073_services_open_to_seller_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1798898508767,
+      "tag": "0074_services_closed_to_showroom_accounts",
+      "breakpoints": true
     }
   ]
 }
