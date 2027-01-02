@@ -16,10 +16,16 @@ const keys = (schema: unknown): string[] => {
 const names = (sections: { fields: { name: string }[] }[]) => sections.flatMap((s) => s.fields.map((f) => f.name)).sort();
 
 describe("who may publish from the phone app", () => {
-  it("lets a private seller publish cars and parts, not services", () => {
+  it("lets a private seller publish cars, parts and services", () => {
     expect(publishBlock("voiture", member)).toBeNull();
     expect(publishBlock("piece", member)).toBeNull();
-    expect(publishBlock("service", member)?.title).toBe("Compte Services auto requis");
+    expect(publishBlock("service", member)).toBeNull();
+  });
+  it("lets a professional car seller publish services once approved, never an export account", () => {
+    const pro = { ...member, accountType: "garage" };
+    expect(publishBlock("service", pro)?.title).toBe("Compte professionnel en attente de validation");
+    expect(publishBlock("service", { ...pro, approved: true })).toBeNull();
+    expect(publishBlock("service", { ...member, accountType: "export", approved: true })?.title).toBe("Dépôt de service indisponible");
   });
   it("keeps a professional waiting for the administrator's approval", () => {
     const pro = { ...member, accountType: "garage" };

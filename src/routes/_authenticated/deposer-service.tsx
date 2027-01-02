@@ -7,7 +7,7 @@ import { ProfileForm } from "@/components/profile-form";
 import { ServiceListingForm } from "@/components/service-listing-form";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { isServiceAccount, type Profile } from "@/lib/listings";
+import { type Profile } from "@/lib/listings";
 
 
 export const Route = createFileRoute("/_authenticated/deposer-service")({
@@ -45,6 +45,21 @@ function PostServicePage() {
   });
 
   const admin = useQuery(isAdminQueryOptions(user.id));
+  // A professional car seller is shown as a professional: the administrator approves the account first.
+  const needsApproval = profile.data?.account_type === "garage";
+  const approved = useQuery({
+    queryKey: ["profile", user.id, "approved"],
+    enabled: needsApproval,
+    queryFn: async (): Promise<boolean> => {
+      const { data, error } = await supabase
+        .from("approved_professionals")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      return data !== null;
+    },
+  });
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
@@ -70,17 +85,29 @@ function PostServicePage() {
         <p className="mt-6 text-muted-foreground">
           Votre profil n'a pas pu être chargé. Rechargez la page pour réessayer.
         </p>
-      ) : profile.data && !isServiceAccount(profile.data.account_type) && !admin.data ? (
+      ) : needsApproval && !admin.data && approved.isPending ? (
+        <p className="mt-6 text-muted-foreground">Vérification de votre approbation…</p>
+      ) : needsApproval && !admin.data && approved.isError ? (
+        <p className="mt-6 text-muted-foreground">
+          Votre approbation n’a pas pu être vérifiée. Rechargez la page pour réessayer.
+        </p>
+      ) : needsApproval && !admin.data && approved.data !== true ? (
         <div className="mt-6 rounded-xl border border-border bg-card p-6">
-          <h2 className="text-lg font-bold">Compte Services auto requis</h2>
+          <h2 className="text-lg font-bold">Compte professionnel en attente de validation</h2>
           <p className="mt-2 text-muted-foreground">
-            Votre compte est un compte vendeur de voitures. Les annonces de services sont réservées
-            aux comptes Services auto, indépendants : créez-en un avec une autre adresse e-mail, en
-            choisissant « Particulier » ou « Professionnel ».
+            Votre demande a été enregistrée. L’administrateur doit l’approuver avant votre première
+            annonce.
           </p>
           <Button asChild variant="outline" className="mt-4">
             <Link to="/services" search={{}}>Voir les services auto</Link>
           </Button>
+        </div>
+      ) : profile.data?.account_type === "export" && !admin.data ? (
+        <div className="mt-6 rounded-xl border border-border bg-card p-6">
+          <h2 className="text-lg font-bold">Dépôt de service indisponible</h2>
+          <p className="mt-2 text-muted-foreground">
+            Ce type de compte ne peut pas publier d’annonce de service.
+          </p>
         </div>
       ) : profile.data ? (
         <ServiceListingForm

@@ -33,7 +33,7 @@ export const Route = createFileRoute("/api/public/services/$id")({
             title: data.title,
             categoryLabel: labels.get(data.category) ?? data.category,
             providerName: data.provider_name,
-            professional: data.provider_type === "service_pro",
+            professional: data.provider_type === "professionnel",
             logo: await signedLogo(supabase, data.provider_logo_path),
             city: data.city,
             delegation: data.delegation,

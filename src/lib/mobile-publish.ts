@@ -188,13 +188,10 @@ export function publishBlock(kind: AdKind, who: Publisher): { title: string; mes
   }
   const service = isServiceAccount(who.accountType);
   if (kind === "service") {
-    return service || who.admin
-      ? null
-      : {
-          title: "Compte Services auto requis",
-          message:
-            "Votre compte est un compte vendeur de voitures. Les annonces de services sont réservées aux comptes Services auto, indépendants : créez-en un avec une autre adresse e-mail.",
-        };
+    if (who.admin || service || who.accountType === "particulier") return null;
+    if (who.accountType !== "garage") {
+      return { title: "Dépôt de service indisponible", message: "Ce type de compte ne peut pas publier d’annonce de service." };
+    }
   }
   if (kind === "voiture" && service) {
     return {

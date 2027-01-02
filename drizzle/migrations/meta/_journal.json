@@ -512,6 +512,13 @@
       "when": 1798896242450,
       "tag": "0072_professional_logo_before_approval",
       "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1798896441169,
+      "tag": "0073_services_open_to_seller_accounts",
+      "breakpoints": true
     }
   ]
 }
